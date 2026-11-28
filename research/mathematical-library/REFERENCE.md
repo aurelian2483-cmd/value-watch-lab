@@ -7661,3 +7661,67 @@ Limitations — One division for precomputation; per reduction two integer multi
 Mechanism — Write B/m=μ+δ with 0≤δ<1. Then xμ/B=x/m−xδ/B, where 0≤xδ/B<1. Taking floors yields q≤floor(x/m)≤q+1. Thus r is the true remainder or the true remainder plus m, proving the single correction. Unlike binary modular exponentiation, this is a reciprocal-based remainder computation rather than an exponentiation schedule.
 
 Source — FLINT developer documentation, Barrett and Lemire reduction, Proposition 1, https://flintlib.org/doc/algorithms/arithmetic/barrett.html ; full-product quotient bound independently derived.
+
+## Montgomery radix modular reduction (montgomery-radix-modular-reduction)
+
+> For odd m≥3, R=2^k>m, 0≤T<mR, set n'=−m^(−1) mod R, u=(T+((Tn') mod R)m)/R; return u−m if u≥m, otherwise u.
+
+m odd modulus; R power-of-two radix; T bounded input; n' inverse constant; u intermediate.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact integer arithmetic, odd m≥3, R a power of two exceeding m, 0≤T<mR; inverse constant verified for the same m and R.
+
+Limitations — Precomputation requires an inverse; each reduction uses two products, shifts or masks, an addition and at most one subtraction. With k-bit radix exponent, intermediates can require 2k+1 bits; O(M(k)+k) bit operations for multiplication cost M(k). No timing or constant-time claim.
+
+Mechanism — Since q is in [0,R), T+qm is divisible by R and lies in [0,2mR). Thus u is an integer in [0,2m) and uR≡T mod m; invertibility of R proves the residue and one correction suffices. Distinct from Barrett: it cancels low radix digits and uses scaled residues rather than estimating an ordinary quotient.
+
+Source — FLINT developer documentation, Montgomery multiplication (REDC), Algorithm 1 and Theorem 1, https://flintlib.org/doc/algorithms/arithmetic/montgomery.html ; divisibility and bounds independently derived.
+
+## Prefix-product simultaneous modular inversion (prefix-product-simultaneous-modular-inversion)
+
+> For units a_1,…,a_n modulo m≥2, let P_0=1, P_i=P_(i−1)a_i mod m; invert P_n once, then sweep backward with a_i^(−1)=vP_(i−1) mod m and v←va_i mod m.
+
+m modulus; a_i unit residues; P_i prefix products; v inverse accumulator.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Nonempty list of integer unit residues modulo the same m≥2; normalize signed residues and use exact modular arithmetic.
+
+Limitations — The written loop uses one inversion and at most 3n modular multiplications, reducible to 3(n−1) by omitting identity operations; O(n) residue storage. Nonunit product causes the entire batch to fail; no measured speed claim.
+
+Mechanism — At step i, v=P_i^(−1); vP_(i−1)=a_i^(−1) and va_i=P_(i−1)^(−1). This invariant proves all results by induction. A product is a unit exactly when every factor is a unit. This is a distinct batching strategy, not another single-residue inverse routine.
+
+Source — FLINT developer documentation, Simultaneous inversion, Algorithm 1 and Theorem 1, https://flintlib.org/doc/algorithms/arithmetic/batch-inversion.html ; prefix invariant independently derived.
+
+## Miller–Rabin strong probable prime test (miller-rabin-strong-probable-prime-test)
+
+> For odd n≥5, write n−1=2^s d with d odd; a base a in [2,n−2] passes when a^d≡1 mod n or a^(2^j d)≡−1 mod n for some 0≤j<s.
+
+n odd integer; a base; s,d decomposition; j squaring index.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Odd integer n≥5, integer base 2≤a≤n−2 and exact modular arithmetic; probabilistic multi-round bound requires independent uniform bases.
+
+Limitations — A passing base is inconclusive; a failed base proves compositeness. For fixed odd composite n the standard strong-liar bound is at most 1/4 per independent uniform round, not a posterior probability of primality. O(log n) modular multiplications per round; no fixed-base universal guarantee.
+
+Mechanism — For prime n, Fermat implies the final square is 1; in a prime field the only square roots of 1 are ±1. Therefore either the first value is 1 or a predecessor is −1. This is a distinct compositeness test using a modular power chain, not merely an exponentiation algorithm. The strong-liar theorem is a literature result, not proved by the finite tests.
+
+Source — Ben Lynn, Number Theory: Primality Tests, Miller-Rabin section, Stanford-hosted notes, https://crypto.stanford.edu/pbc/notes/numbertheory/millerrabin.html ; prime-case argument independently checked.
+
+## Least common multiple gcd quotient product (lcm-gcd-quotient-product)
+
+> For positive integers a,b, lcm(a,b)=(a/gcd(a,b))b; return zero if either operand is zero.
+
+a,b nonnegative integer operands; gcd greatest common divisor.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Nonnegative exact integers; use the explicit zero convention before division.
+
+Limitations — One gcd, exact division and multiplication; final product can exceed fixed-width capacity even when dividing first. This is a derived integer identity rather than a distinct algorithm.
+
+Mechanism — For each prime the sum of the minimum and maximum of the two valuations equals their sum. Thus gcd(a,b) times lcm(a,b) equals ab for positive operands. Classification is diagnostic: it derives a number-theoretic quantity using the existing gcd procedure.
+
+Source — Carnegie Mellon University contest programming tutorial, Number Theory, GCD and LCM, https://contest.cs.cmu.edu/295/s20/tutorials/number.mark ; positive-integer identity independently derived.

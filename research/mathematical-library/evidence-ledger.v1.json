@@ -11007,5 +11007,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Write B/m=μ+δ with 0≤δ<1. Then xμ/B=x/m−xδ/B, where 0≤xδ/B<1. Taking floors yields q≤floor(x/m)≤q+1. Thus r is the true remainder or the true remainder plus m, proving the single correction. Unlike binary modular exponentiation, this is a reciprocal-based remainder computation rather than an exponentiation schedule."
+  },
+  {
+    "id": "montgomery-radix-modular-reduction",
+    "source": {
+      "kind": "literature",
+      "citation": "FLINT developer documentation, Montgomery multiplication (REDC), Algorithm 1 and Theorem 1, https://flintlib.org/doc/algorithms/arithmetic/montgomery.html ; divisibility and bounds independently derived.",
+      "url": "https://flintlib.org/doc/algorithms/arithmetic/montgomery.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Since q is in [0,R), T+qm is divisible by R and lies in [0,2mR). Thus u is an integer in [0,2m) and uR≡T mod m; invertibility of R proves the residue and one correction suffices. Distinct from Barrett: it cancels low radix digits and uses scaled residues rather than estimating an ordinary quotient."
+  },
+  {
+    "id": "prefix-product-simultaneous-modular-inversion",
+    "source": {
+      "kind": "literature",
+      "citation": "FLINT developer documentation, Simultaneous inversion, Algorithm 1 and Theorem 1, https://flintlib.org/doc/algorithms/arithmetic/batch-inversion.html ; prefix invariant independently derived.",
+      "url": "https://flintlib.org/doc/algorithms/arithmetic/batch-inversion.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "At step i, v=P_i^(−1); vP_(i−1)=a_i^(−1) and va_i=P_(i−1)^(−1). This invariant proves all results by induction. A product is a unit exactly when every factor is a unit. This is a distinct batching strategy, not another single-residue inverse routine."
+  },
+  {
+    "id": "miller-rabin-strong-probable-prime-test",
+    "source": {
+      "kind": "literature",
+      "citation": "Ben Lynn, Number Theory: Primality Tests, Miller-Rabin section, Stanford-hosted notes, https://crypto.stanford.edu/pbc/notes/numbertheory/millerrabin.html ; prime-case argument independently checked.",
+      "url": "https://crypto.stanford.edu/pbc/notes/numbertheory/millerrabin.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "For prime n, Fermat implies the final square is 1; in a prime field the only square roots of 1 are ±1. Therefore either the first value is 1 or a predecessor is −1. This is a distinct compositeness test using a modular power chain, not merely an exponentiation algorithm. The strong-liar theorem is a literature result, not proved by the finite tests."
+  },
+  {
+    "id": "lcm-gcd-quotient-product",
+    "source": {
+      "kind": "literature",
+      "citation": "Carnegie Mellon University contest programming tutorial, Number Theory, GCD and LCM, https://contest.cs.cmu.edu/295/s20/tutorials/number.mark ; positive-integer identity independently derived.",
+      "url": "https://contest.cs.cmu.edu/295/s20/tutorials/number.mark"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "For each prime the sum of the minimum and maximum of the two valuations equals their sum. Thus gcd(a,b) times lcm(a,b) equals ab for positive operands. Classification is diagnostic: it derives a number-theoretic quantity using the existing gcd procedure."
   }
 ]

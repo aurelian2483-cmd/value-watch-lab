@@ -26,15 +26,16 @@
     "name": "Montgomery radix modular reduction",
     "definition": "For odd m≥3, R=2^k>m, 0≤T<mR, set n'=−m^(−1) mod R, u=(T+((Tn') mod R)m)/R; return u−m if u≥m, otherwise u.",
     "variables": "m odd modulus; R power-of-two radix; T bounded input; n' inverse constant; u intermediate",
-    "assumptions": "Exact arithmetic; verified inverse modulo R and input bounds",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Exact integer arithmetic, odd m≥3, R a power of two exceeding m, 0≤T<mR; inverse constant verified for the same m and R",
+    "limitations": "Precomputation requires an inverse; each reduction uses two products, shifts or masks, an addition and at most one subtraction. With k-bit radix exponent, intermediates can require 2k+1 bits; O(M(k)+k) bit operations for multiplication cost M(k). No timing or constant-time claim",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Even or invalid modulus, non-power-of-two radix, bad inverse constant, out-of-range T or insufficient integer width"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Check domain and m n'≡−1 mod R; calculate q=(T n') mod R and verify exact divisibility of T+qm by R, then conditionally subtract m. Result is the canonical residue of TR^(−1), not T itself.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "FLINT developer documentation, Montgomery multiplication (REDC), Algorithm 1 and Theorem 1, https://flintlib.org/doc/algorithms/arithmetic/montgomery.html ; divisibility and bounds independently derived.",
+      "url": "https://flintlib.org/doc/algorithms/arithmetic/montgomery.html"
     },
     "required_inputs": "Odd modulus, radix and bounded exact integer input",
     "compatible_methods": [
@@ -46,7 +47,7 @@
         "target": "barrett-reciprocal-modular-reduction"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Since q is in [0,R), T+qm is divisible by R and lies in [0,2mR). Thus u is an integer in [0,2m) and uR≡T mod m; invertibility of R proves the residue and one correction suffices. Distinct from Barrett: it cancels low radix digits and uses scaled residues rather than estimating an ordinary quotient."
   },
   {
     "profile": "multifeature",
@@ -75,15 +76,16 @@
     "name": "Prefix-product simultaneous modular inversion",
     "definition": "For units a_1,…,a_n modulo m≥2, let P_0=1, P_i=P_(i−1)a_i mod m; invert P_n once, then sweep backward with a_i^(−1)=vP_(i−1) mod m and v←va_i mod m.",
     "variables": "m modulus; a_i unit residues; P_i prefix products; v inverse accumulator",
-    "assumptions": "All inputs are units modulo m and exact modular arithmetic",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Nonempty list of integer unit residues modulo the same m≥2; normalize signed residues and use exact modular arithmetic",
+    "limitations": "The written loop uses one inversion and at most 3n modular multiplications, reducible to 3(n−1) by omitting identity operations; O(n) residue storage. Nonunit product causes the entire batch to fail; no measured speed claim",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Empty list, modulus below two, noninteger inputs, noninvertible total product or resource failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Build prefixes, invert the last via extended Euclid and reject if no inverse exists. Sweep backward, storing the inverse before updating v with the original input. Keep inputs intact until used.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "FLINT developer documentation, Simultaneous inversion, Algorithm 1 and Theorem 1, https://flintlib.org/doc/algorithms/arithmetic/batch-inversion.html ; prefix invariant independently derived.",
+      "url": "https://flintlib.org/doc/algorithms/arithmetic/batch-inversion.html"
     },
     "required_inputs": "Nonempty list of unit residues and integer modulus",
     "compatible_methods": [
@@ -95,7 +97,7 @@
         "target": "extended-euclidean-bezout"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "At step i, v=P_i^(−1); vP_(i−1)=a_i^(−1) and va_i=P_(i−1)^(−1). This invariant proves all results by induction. A product is a unit exactly when every factor is a unit. This is a distinct batching strategy, not another single-residue inverse routine."
   },
   {
     "profile": "multifeature",
@@ -124,15 +126,16 @@
     "name": "Miller–Rabin strong probable prime test",
     "definition": "For odd n≥5, write n−1=2^s d with d odd; a base a in [2,n−2] passes when a^d≡1 mod n or a^(2^j d)≡−1 mod n for some 0≤j<s.",
     "variables": "n odd integer; a base; s,d decomposition; j squaring index",
-    "assumptions": "Exact modular arithmetic; a passing base alone does not prove primality",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Odd integer n≥5, integer base 2≤a≤n−2 and exact modular arithmetic; probabilistic multi-round bound requires independent uniform bases",
+    "limitations": "A passing base is inconclusive; a failed base proves compositeness. For fixed odd composite n the standard strong-liar bound is at most 1/4 per independent uniform round, not a posterior probability of primality. O(log n) modular multiplications per round; no fixed-base universal guarantee",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Out-of-domain integer or base, failed modular arithmetic, or interpreting a passing round as a primality certificate"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Factor powers of two from n−1, compute a^d mod n by modular exponentiation and check for 1 or −1; square up to s−1 times, checking for −1. Report composite if none pass; otherwise report strong probable prime to the tested base. Handle 2, 3 and even integers separately outside this domain.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Ben Lynn, Number Theory: Primality Tests, Miller-Rabin section, Stanford-hosted notes, https://crypto.stanford.edu/pbc/notes/numbertheory/millerrabin.html ; prime-case argument independently checked.",
+      "url": "https://crypto.stanford.edu/pbc/notes/numbertheory/millerrabin.html"
     },
     "required_inputs": "Odd integer and explicitly chosen test base",
     "compatible_methods": [
@@ -144,7 +147,7 @@
         "target": "binary-modular-exponentiation"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "For prime n, Fermat implies the final square is 1; in a prime field the only square roots of 1 are ±1. Therefore either the first value is 1 or a predecessor is −1. This is a distinct compositeness test using a modular power chain, not merely an exponentiation algorithm. The strong-liar theorem is a literature result, not proved by the finite tests."
   },
   {
     "profile": "multifeature",
@@ -173,15 +176,16 @@
     "name": "Least common multiple gcd quotient product",
     "definition": "For positive integers a,b, lcm(a,b)=(a/gcd(a,b))b; return zero if either operand is zero.",
     "variables": "a,b nonnegative integer operands; gcd greatest common divisor",
-    "assumptions": "Exact arithmetic; handle zero operands before division",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Nonnegative exact integers; use the explicit zero convention before division",
+    "limitations": "One gcd, exact division and multiplication; final product can exceed fixed-width capacity even when dividing first. This is a derived integer identity rather than a distinct algorithm",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Negative or noninteger operand, zero denominator without zero guard, overflow or arithmetic failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Return zero if either operand is zero; otherwise compute g=gcd(a,b), divide a exactly by g and multiply by b.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Carnegie Mellon University contest programming tutorial, Number Theory, GCD and LCM, https://contest.cs.cmu.edu/295/s20/tutorials/number.mark ; positive-integer identity independently derived.",
+      "url": "https://contest.cs.cmu.edu/295/s20/tutorials/number.mark"
     },
     "required_inputs": "Nonnegative integer pair",
     "compatible_methods": [
@@ -193,6 +197,6 @@
         "target": "euclidean-remainder-gcd"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "For each prime the sum of the minimum and maximum of the two valuations equals their sum. Thus gcd(a,b) times lcm(a,b) equals ab for positive operands. Classification is diagnostic: it derives a number-theoretic quantity using the existing gcd procedure."
   }
 ]
