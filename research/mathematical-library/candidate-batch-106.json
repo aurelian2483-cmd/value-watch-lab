@@ -26,27 +26,33 @@
     "name": "Restoring binary integer square root",
     "definition": "For integer N≥0, scan base-4 digits d from most significant to least; maintain q=0,r=0 initially. Set r←4r+d, t=4q+1; if r≥t set r←r−t and q←2q+1, else q←2q. Return q=floor(√N).",
     "variables": "N nonnegative integer; q partial root; r remainder; d base-4 digit",
-    "assumptions": "Exact integer arithmetic; N≥0",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Exact nonnegative integer N, arbitrary-precision arithmetic or sufficient checked integer width; digits in {0,1,2,3}",
+    "limitations": "For L=max(1,bit length of N), ceil(L/2) digit steps with shifts, comparison and conditional subtraction; O(L²) bit operations with ordinary linear-cost digit operations and O(L) bits of working storage when scanning digits in order. No floating-point or negative-input extension; not constant time",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Negative or noninteger input, invalid digit representation, integer overflow, failed invariant or resource exhaustion."
     ],
-    "computation": "Provisional recurrence; verify independent references, bounds, invariants and edge cases before admission.",
+    "computation": "Extract base-4 digits from most significant to least, treating zero as a single zero digit. At each step compute the trial threshold from the old q before changing q. Retain the updated nonnegative remainder; return q, and optionally r=N−q². Check q²≤N<(q+1)² in exact arithmetic.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "B. Parhami, Computer Arithmetic, Part VI: Function Evaluation, UCSB, May 2015, section 21.2, slide 13 (restoring binary square-root example), https://web.ece.ucsb.edu/~parhami/pres_folder/f31-book-arith-pres-pt6.pdf ; integer-prefix recurrence and bounds independently derived.",
+      "url": "https://web.ece.ucsb.edu/~parhami/pres_folder/f31-book-arith-pres-pt6.pdf"
     },
-    "required_inputs": "Exact integer arithmetic; N≥0",
+    "required_inputs": "Nonnegative exact integer N",
     "compatible_methods": [
-      "binary-modular-exponentiation"
+      "newton-root",
+      "fermat-difference-of-squares-factorization"
     ],
     "relationships": [
       {
         "type": "related",
-        "target": "binary-modular-exponentiation"
+        "target": "newton-root"
+      },
+      {
+        "type": "related",
+        "target": "fermat-difference-of-squares-factorization"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "For processed prefix P maintain P=q²+r and 0≤r≤2q, hence q=floor(√P). The next prefix 4P+d lies between (2q)² and (2q+2)² exclusively at the upper end. The only possible roots are 2q and 2q+1, whose squares differ by 4q+1. Conditional subtraction therefore preserves the invariant and establishes the exact floor after the final digit. This digit-extraction mechanism differs from real Newton iteration and modular square-root order reduction."
   },
   {
     "profile": "multifeature",
@@ -75,26 +81,32 @@
     "name": "Incremental mixed-radix CRT reconstruction",
     "definition": "For pairwise coprime m_i≥2, set x=0,M=1; for each congruence a_i set t_i≡(a_i−x)·M^(−1) (mod m_i), 0≤t_i<m_i; x←x+Mt_i; M←Mm_i.",
     "variables": "a_i residues; m_i moduli; x partial reconstruction; M partial modulus; t_i mixed-radix digit",
-    "assumptions": "Exact arithmetic; verified pairwise coprime moduli; at least one congruence",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Nonempty equal-length arrays of integer residues and moduli m_i≥2; pairwise coprimality verified incrementally; exact arithmetic with least nonnegative modular reductions",
+    "limitations": "For k moduli, k modular inverse calculations (first inverse trivial) and O(k) additional multiprecision arithmetic operations, with growing operand lengths up to the total modulus bit length. These are arithmetic-operation counts, not bit complexity; unlike the small-modulus Garner implementation this recurrence materialises the growing prefix product and partial solution. Noncoprime moduli are outside scope",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Empty or unequal-length inputs, noninteger values, modulus less than two, gcd(M,m_i)≠1, failed inverse or resource exhaustion."
     ],
-    "computation": "Provisional recurrence; verify independent references, bounds, invariants and edge cases before admission.",
+    "computation": "For each residue and modulus verify gcd(M,m_i)=1 using extended Euclid and obtain the inverse of M modulo m_i. Reduce the correction to [0,m_i), update x before M, and check 0≤x<M. Return the canonical x modulo the final M.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "K. O. Geddes, Homomorphisms and Chinese Remainder Algorithms, University of Waterloo Research Report CS-81-35 (1981), section 5.4, equations (15)–(17), Algorithm 5.1, pp. 5-21–5-23, https://cs.uwaterloo.ca/research/tr/1981/CS-81-35.pdf ; incremental multiprecision recurrence independently derived.",
+      "url": "https://cs.uwaterloo.ca/research/tr/1981/CS-81-35.pdf"
     },
-    "required_inputs": "Exact arithmetic; verified pairwise coprime moduli; at least one congruence",
+    "required_inputs": "Equal-length nonempty lists of exact integer residues and pairwise coprime integer moduli at least two",
     "compatible_methods": [
-      "pairwise-coprime-chinese-remainder-construction"
+      "pairwise-coprime-chinese-remainder-construction",
+      "extended-euclidean-bezout"
     ],
     "relationships": [
       {
         "type": "variant-of",
         "target": "pairwise-coprime-chinese-remainder-construction"
+      },
+      {
+        "type": "related",
+        "target": "extended-euclidean-bezout"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "At every prefix x satisfies all processed congruences and 0≤x<M. Adding Mt preserves earlier residues; the inverse of M modulo the next modulus gives the unique correction digit t in [0,m_i). The updated x is in [0,Mm_i), establishing the invariant and final uniqueness. This is a mixed-radix CRT variant with incremental large-integer reconstruction, not the small-modulus-only implementation of Garner or a new independent CRT mechanism."
   }
 ]

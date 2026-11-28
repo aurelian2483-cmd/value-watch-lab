@@ -10869,5 +10869,51 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "The invariant is the original Jacobi symbol equals J times the current symbol. Supplementary law for 2 and quadratic reciprocity preserve it; for noncoprime inputs both sides of the reciprocity swap are zero. Each swap decreases the denominator, with at least a factor-two decrease every two swaps; stripping factors of 2 preserves the odd common divisor. Final denominator is the original gcd, so a denominator greater than one gives zero. The sign-augmented Euclidean reduction is recorded as a variant rather than inflating independent algorithm counts."
+  },
+  {
+    "id": "integer-square-root-restoring",
+    "source": {
+      "kind": "literature",
+      "citation": "B. Parhami, Computer Arithmetic, Part VI: Function Evaluation, UCSB, May 2015, section 21.2, slide 13 (restoring binary square-root example), https://web.ece.ucsb.edu/~parhami/pres_folder/f31-book-arith-pres-pt6.pdf ; integer-prefix recurrence and bounds independently derived.",
+      "url": "https://web.ece.ucsb.edu/~parhami/pres_folder/f31-book-arith-pres-pt6.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "For processed prefix P maintain P=q²+r and 0≤r≤2q, hence q=floor(√P). The next prefix 4P+d lies between (2q)² and (2q+2)² exclusively at the upper end. The only possible roots are 2q and 2q+1, whose squares differ by 4q+1. Conditional subtraction therefore preserves the invariant and establishes the exact floor after the final digit. This digit-extraction mechanism differs from real Newton iteration and modular square-root order reduction."
+  },
+  {
+    "id": "incremental-mixed-radix-crt",
+    "source": {
+      "kind": "literature",
+      "citation": "K. O. Geddes, Homomorphisms and Chinese Remainder Algorithms, University of Waterloo Research Report CS-81-35 (1981), section 5.4, equations (15)–(17), Algorithm 5.1, pp. 5-21–5-23, https://cs.uwaterloo.ca/research/tr/1981/CS-81-35.pdf ; incremental multiprecision recurrence independently derived.",
+      "url": "https://cs.uwaterloo.ca/research/tr/1981/CS-81-35.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "At every prefix x satisfies all processed congruences and 0≤x<M. Adding Mt preserves earlier residues; the inverse of M modulo the next modulus gives the unique correction digit t in [0,m_i). The updated x is in [0,Mm_i), establishing the invariant and final uniqueness. This is a mixed-radix CRT variant with incremental large-integer reconstruction, not the small-modulus-only implementation of Garner or a new independent CRT mechanism."
   }
 ]

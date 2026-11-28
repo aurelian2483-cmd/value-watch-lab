@@ -1,0 +1,100 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "107",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "prime-power-divisor-count",
+    "name": "Prime-power divisor count product",
+    "definition": "For n=∏p_i^(e_i), τ(n)=∏(e_i+1), with τ(1)=1.",
+    "variables": "n positive integer; p_i distinct primes; e_i positive exponents",
+    "assumptions": "Verified prime factorization and exact integer arithmetic",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Verified prime factorization and exact integer arithmetic",
+    "compatible_methods": [
+      "prime-power-divisor-sum"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "prime-power-divisor-sum"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "107",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "karatsuba-integer-multiplication",
+    "name": "Karatsuba three-product integer multiplication",
+    "definition": "For nonnegative x=x_1 B+x_0 and y=y_1 B+y_0, set z_0=x_0y_0,z_2=x_1y_1,z_1=(x_0+x_1)(y_0+y_1)−z_0−z_2; xy=z_2 B²+z_1 B+z_0; recursively split above a fixed base-case size.",
+    "variables": "x,y integer operands; B radix power; z_j partial products",
+    "assumptions": "Exact integer arithmetic with explicit terminating base case",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Exact integer arithmetic with explicit terminating base case",
+    "compatible_methods": [
+      "binary-modular-exponentiation"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "binary-modular-exponentiation"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  }
+]

@@ -7565,3 +7565,35 @@ Limitations — O(log(n+1)) remainder steps and total halving steps after initia
 Mechanism — The invariant is the original Jacobi symbol equals J times the current symbol. Supplementary law for 2 and quadratic reciprocity preserve it; for noncoprime inputs both sides of the reciprocity swap are zero. Each swap decreases the denominator, with at least a factor-two decrease every two swaps; stripping factors of 2 preserves the odd common divisor. Final denominator is the original gcd, so a denominator greater than one gives zero. The sign-augmented Euclidean reduction is recorded as a variant rather than inflating independent algorithm counts.
 
 Source — B. Lynn, Number Theory: Quadratic Reciprocity, Stanford-hosted notes, Jacobi symbol section, https://crypto.stanford.edu/pbc/notes/numbertheory/quadrecip.html ; iterative recurrence and complexity independently derived.
+
+## Restoring binary integer square root (integer-square-root-restoring)
+
+> For integer N≥0, scan base-4 digits d from most significant to least; maintain q=0,r=0 initially. Set r←4r+d, t=4q+1; if r≥t set r←r−t and q←2q+1, else q←2q. Return q=floor(√N).
+
+N nonnegative integer; q partial root; r remainder; d base-4 digit.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact nonnegative integer N, arbitrary-precision arithmetic or sufficient checked integer width; digits in {0,1,2,3}.
+
+Limitations — For L=max(1,bit length of N), ceil(L/2) digit steps with shifts, comparison and conditional subtraction; O(L²) bit operations with ordinary linear-cost digit operations and O(L) bits of working storage when scanning digits in order. No floating-point or negative-input extension; not constant time.
+
+Mechanism — For processed prefix P maintain P=q²+r and 0≤r≤2q, hence q=floor(√P). The next prefix 4P+d lies between (2q)² and (2q+2)² exclusively at the upper end. The only possible roots are 2q and 2q+1, whose squares differ by 4q+1. Conditional subtraction therefore preserves the invariant and establishes the exact floor after the final digit. This digit-extraction mechanism differs from real Newton iteration and modular square-root order reduction.
+
+Source — B. Parhami, Computer Arithmetic, Part VI: Function Evaluation, UCSB, May 2015, section 21.2, slide 13 (restoring binary square-root example), https://web.ece.ucsb.edu/~parhami/pres_folder/f31-book-arith-pres-pt6.pdf ; integer-prefix recurrence and bounds independently derived.
+
+## Incremental mixed-radix CRT reconstruction (incremental-mixed-radix-crt)
+
+> For pairwise coprime m_i≥2, set x=0,M=1; for each congruence a_i set t_i≡(a_i−x)·M^(−1) (mod m_i), 0≤t_i<m_i; x←x+Mt_i; M←Mm_i.
+
+a_i residues; m_i moduli; x partial reconstruction; M partial modulus; t_i mixed-radix digit.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Nonempty equal-length arrays of integer residues and moduli m_i≥2; pairwise coprimality verified incrementally; exact arithmetic with least nonnegative modular reductions.
+
+Limitations — For k moduli, k modular inverse calculations (first inverse trivial) and O(k) additional multiprecision arithmetic operations, with growing operand lengths up to the total modulus bit length. These are arithmetic-operation counts, not bit complexity; unlike the small-modulus Garner implementation this recurrence materialises the growing prefix product and partial solution. Noncoprime moduli are outside scope.
+
+Mechanism — At every prefix x satisfies all processed congruences and 0≤x<M. Adding Mt preserves earlier residues; the inverse of M modulo the next modulus gives the unique correction digit t in [0,m_i). The updated x is in [0,Mm_i), establishing the invariant and final uniqueness. This is a mixed-radix CRT variant with incremental large-integer reconstruction, not the small-modulus-only implementation of Garner or a new independent CRT mechanism.
+
+Source — K. O. Geddes, Homomorphisms and Chinese Remainder Algorithms, University of Waterloo Research Report CS-81-35 (1981), section 5.4, equations (15)–(17), Algorithm 5.1, pp. 5-21–5-23, https://cs.uwaterloo.ca/research/tr/1981/CS-81-35.pdf ; incremental multiprecision recurrence independently derived.
