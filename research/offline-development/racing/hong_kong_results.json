@@ -1,0 +1,130 @@
+{
+  "coverage": {
+    "source_runner_rows": 79447,
+    "source_races": 6349,
+    "accepted": 6156,
+    "incomplete_or_tied_rank": 189,
+    "unsupported_field_size": 4
+  },
+  "sample": {
+    "scored_runners": 13743,
+    "scored_races": 1098
+  },
+  "draw_increment_over_going": {
+    "win": {
+      "relative_gain_pct": 0.30342535931028314,
+      "adjusted_paired_interval_pct": [
+        -0.10436957355320957,
+        0.7060576352094962
+      ]
+    },
+    "top_four": {
+      "relative_gain_pct": 0.6473330815428113,
+      "adjusted_paired_interval_pct": [
+        0.32446348505843997,
+        0.9744533242655146
+      ]
+    }
+  },
+  "warmup_dates": 562,
+  "shifted_development_start": "2004-02-22",
+  "shifted_development_end": "2005-08-28",
+  "models": {
+    "uniform": {
+      "win": {
+        "loss": 2.519722432929783,
+        "brier": 0.9188067498176751,
+        "runner_ece": 0.0,
+        "reference": "uniform",
+        "relative_gain_pct": 0.0,
+        "adjusted_paired_interval_pct": [
+          0.0,
+          0.0
+        ]
+      },
+      "top_four": {
+        "loss": 0.6252478079834081,
+        "brier": 0.21692824156019455,
+        "runner_ece": 1.7145727624713907e-16,
+        "reference": "uniform",
+        "relative_gain_pct": 0.0,
+        "adjusted_paired_interval_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "prior_horse_form": {
+      "win": {
+        "loss": 2.433628399748844,
+        "brier": 0.9046453916308923,
+        "runner_ece": 0.010018953285081008,
+        "reference": "uniform",
+        "relative_gain_pct": 3.4168062345198202,
+        "adjusted_paired_interval_pct": [
+          2.6564522667458066,
+          4.17920081642146
+        ]
+      },
+      "top_four": {
+        "loss": 0.6014284757608761,
+        "brier": 0.20682604186244996,
+        "runner_ece": 0.031689543618700224,
+        "reference": "uniform",
+        "relative_gain_pct": 3.809582683601198,
+        "adjusted_paired_interval_pct": [
+          3.21897824191332,
+          4.328265414104469
+        ]
+      }
+    },
+    "going_form": {
+      "win": {
+        "loss": 2.410105917073956,
+        "brier": 0.9003944668814501,
+        "runner_ece": 0.009290305527611445,
+        "reference": "prior_horse_form",
+        "relative_gain_pct": 0.9665601649502142,
+        "adjusted_paired_interval_pct": [
+          0.43679424356579843,
+          1.4907433846006897
+        ]
+      },
+      "top_four": {
+        "loss": 0.596574949654476,
+        "brier": 0.2048564754455163,
+        "runner_ece": 0.02176193405925918,
+        "reference": "prior_horse_form",
+        "relative_gain_pct": 0.8069997185051525,
+        "adjusted_paired_interval_pct": [
+          0.3493206485882563,
+          1.273046938078134
+        ]
+      }
+    },
+    "going_form_plus_draw": {
+      "win": {
+        "loss": 2.402793044535316,
+        "brier": 0.8988220741762362,
+        "runner_ece": 0.007382041732137579,
+        "reference": "prior_horse_form",
+        "relative_gain_pct": 1.2670527356070438,
+        "adjusted_paired_interval_pct": [
+          0.538923979815326,
+          1.9901932575789245
+        ]
+      },
+      "top_four": {
+        "loss": 0.5927131226491652,
+        "brier": 0.20311743067784993,
+        "runner_ece": 0.02210580701950734,
+        "reference": "prior_horse_form",
+        "relative_gain_pct": 1.4491088239021233,
+        "adjusted_paired_interval_pct": [
+          0.8518687641374107,
+          2.077640163930428
+        ]
+      }
+    }
+  }
+}
