@@ -7629,3 +7629,35 @@ Limitations — Worst-case O(L^(log₂3)) bit operations under linear-cost addit
 Mechanism — Expanding the sum product gives the two cross terms after subtracting the low and high products. For L≥4, split sums have at most ceil(L/2)+1<L bits, establishing termination; induction on L proves exact reconstruction. The recurrence T(L)≤3T(ceil(L/2)+1)+O(L) yields the stated bound after a constant shift of the size variable. This three-product divide-and-conquer mechanism differs from modular powering and transform-based arithmetic.
 
 Source — Carnegie Mellon University hosted teaching notes, Divide and Conquer to Multiply and Order, section Being Clever, https://www.cs.cmu.edu/~cburch/pgss99/lecture/0721-divide.html ; binary split, termination guard and cost bound independently derived.
+
+## Stein binary greatest common divisor (stein-binary-gcd)
+
+> For nonnegative integers a,b, return the other operand if either is zero, with gcd(0,0)=0 by convention. Otherwise set g=1; while both are even halve both and double g; while both are positive halve any even operand, or replace the larger odd operand by half the difference when both are odd. Return g times the surviving operand.
+
+a,b nonnegative integer operands; g accumulated common power of two.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact nonnegative integer arithmetic and shifts; zero operands handled before parity loops.
+
+Limitations — For L=max(1, bit lengths of inputs), O(L) iterations and O(L²) bit operations with linear-cost shifts, comparisons and subtraction. Uses a constant number of integer registers, not constant bit storage; no constant-time or performance claim.
+
+Mechanism — Variant of Euclidean gcd. A common factor of two scales the gcd by two; an unshared factor of two can be removed because the other operand is odd. For odd operands their difference is even and halving it preserves the gcd with the smaller odd operand. The invariant is g times the current gcd equals the original gcd. Each positive iteration at least halves the product of the operands, or terminates; the initial product has at most 2L bits. The zero-zero value is an explicit convention beyond the existing remainder specification's domain.
+
+Source — Paul E. Black, binary GCD, NIST Dictionary of Algorithms and Data Structures, 2 November 2020, https://xlinux.nist.gov/dads/HTML/binaryGCD.html ; zero guard, termination and cost independently derived.
+
+## Barrett reciprocal modular reduction (barrett-reciprocal-modular-reduction)
+
+> For integers k≥1, 2≤m<2^k and 0≤x<2^k, let B=2^k and μ=floor(B/m); compute q=floor(xμ/B), r=x−qm; return r−m if r≥m, otherwise r.
+
+m integer modulus; x bounded integer input; k positive bit bound; B scale; μ scaled reciprocal; q approximate quotient; r provisional residue.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact integer arithmetic; fixed modulus 2≤m<B; 0≤x<B; full product xμ available; reciprocal calculated exactly for the same modulus and scale.
+
+Limitations — One division for precomputation; per reduction two integer multiplications, a shift, subtraction and at most one conditional correction. At most O(M(k)+k) bit operations per reduction if M(k) bounds k-bit multiplication; full product can require up to 2k bits. Not the truncated multiword formulation; no constant-time or measured speed claim.
+
+Mechanism — Write B/m=μ+δ with 0≤δ<1. Then xμ/B=x/m−xδ/B, where 0≤xδ/B<1. Taking floors yields q≤floor(x/m)≤q+1. Thus r is the true remainder or the true remainder plus m, proving the single correction. Unlike binary modular exponentiation, this is a reciprocal-based remainder computation rather than an exponentiation schedule.
+
+Source — FLINT developer documentation, Barrett and Lemire reduction, Proposition 1, https://flintlib.org/doc/algorithms/arithmetic/barrett.html ; full-product quotient bound independently derived.

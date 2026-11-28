@@ -1,0 +1,198 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "109",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "montgomery-radix-modular-reduction",
+    "name": "Montgomery radix modular reduction",
+    "definition": "For odd m≥3, R=2^k>m, 0≤T<mR, set n'=−m^(−1) mod R, u=(T+((Tn') mod R)m)/R; return u−m if u≥m, otherwise u.",
+    "variables": "m odd modulus; R power-of-two radix; T bounded input; n' inverse constant; u intermediate",
+    "assumptions": "Exact arithmetic; verified inverse modulo R and input bounds",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Odd modulus, radix and bounded exact integer input",
+    "compatible_methods": [
+      "barrett-reciprocal-modular-reduction"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "barrett-reciprocal-modular-reduction"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "109",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "prefix-product-simultaneous-modular-inversion",
+    "name": "Prefix-product simultaneous modular inversion",
+    "definition": "For units a_1,…,a_n modulo m≥2, let P_0=1, P_i=P_(i−1)a_i mod m; invert P_n once, then sweep backward with a_i^(−1)=vP_(i−1) mod m and v←va_i mod m.",
+    "variables": "m modulus; a_i unit residues; P_i prefix products; v inverse accumulator",
+    "assumptions": "All inputs are units modulo m and exact modular arithmetic",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Nonempty list of unit residues and integer modulus",
+    "compatible_methods": [
+      "extended-euclidean-bezout"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "extended-euclidean-bezout"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "109",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "miller-rabin-strong-probable-prime-test",
+    "name": "Miller–Rabin strong probable prime test",
+    "definition": "For odd n≥5, write n−1=2^s d with d odd; a base a in [2,n−2] passes when a^d≡1 mod n or a^(2^j d)≡−1 mod n for some 0≤j<s.",
+    "variables": "n odd integer; a base; s,d decomposition; j squaring index",
+    "assumptions": "Exact modular arithmetic; a passing base alone does not prove primality",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Odd integer and explicitly chosen test base",
+    "compatible_methods": [
+      "binary-modular-exponentiation"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "binary-modular-exponentiation"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "109",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "lcm-gcd-quotient-product",
+    "name": "Least common multiple gcd quotient product",
+    "definition": "For positive integers a,b, lcm(a,b)=(a/gcd(a,b))b; return zero if either operand is zero.",
+    "variables": "a,b nonnegative integer operands; gcd greatest common divisor",
+    "assumptions": "Exact arithmetic; handle zero operands before division",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Nonnegative integer pair",
+    "compatible_methods": [
+      "euclidean-remainder-gcd"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "euclidean-remainder-gcd"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  }
+]

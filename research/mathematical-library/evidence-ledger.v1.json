@@ -10961,5 +10961,51 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Expanding the sum product gives the two cross terms after subtracting the low and high products. For L≥4, split sums have at most ceil(L/2)+1<L bits, establishing termination; induction on L proves exact reconstruction. The recurrence T(L)≤3T(ceil(L/2)+1)+O(L) yields the stated bound after a constant shift of the size variable. This three-product divide-and-conquer mechanism differs from modular powering and transform-based arithmetic."
+  },
+  {
+    "id": "stein-binary-gcd",
+    "source": {
+      "kind": "literature",
+      "citation": "Paul E. Black, binary GCD, NIST Dictionary of Algorithms and Data Structures, 2 November 2020, https://xlinux.nist.gov/dads/HTML/binaryGCD.html ; zero guard, termination and cost independently derived.",
+      "url": "https://xlinux.nist.gov/dads/HTML/binaryGCD.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Variant of Euclidean gcd. A common factor of two scales the gcd by two; an unshared factor of two can be removed because the other operand is odd. For odd operands their difference is even and halving it preserves the gcd with the smaller odd operand. The invariant is g times the current gcd equals the original gcd. Each positive iteration at least halves the product of the operands, or terminates; the initial product has at most 2L bits. The zero-zero value is an explicit convention beyond the existing remainder specification's domain."
+  },
+  {
+    "id": "barrett-reciprocal-modular-reduction",
+    "source": {
+      "kind": "literature",
+      "citation": "FLINT developer documentation, Barrett and Lemire reduction, Proposition 1, https://flintlib.org/doc/algorithms/arithmetic/barrett.html ; full-product quotient bound independently derived.",
+      "url": "https://flintlib.org/doc/algorithms/arithmetic/barrett.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Write B/m=μ+δ with 0≤δ<1. Then xμ/B=x/m−xδ/B, where 0≤xδ/B<1. Taking floors yields q≤floor(x/m)≤q+1. Thus r is the true remainder or the true remainder plus m, proving the single correction. Unlike binary modular exponentiation, this is a reciprocal-based remainder computation rather than an exponentiation schedule."
   }
 ]
