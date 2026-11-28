@@ -24,17 +24,18 @@
     "classification": "model-variant",
     "id": "stein-binary-gcd",
     "name": "Stein binary greatest common divisor",
-    "definition": "For nonnegative integers a,b, gcd(2a,2b)=2gcd(a,b), gcd(2a,b)=gcd(a,b) for odd b, and gcd(a,b)=gcd(|a−b|,min(a,b)) for odd a,b; apply until a zero operand remains.",
-    "variables": "a,b nonnegative integer operands",
-    "assumptions": "Exact integer shifts and subtraction; gcd(0,0)=0",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "For nonnegative integers a,b, return the other operand if either is zero, with gcd(0,0)=0 by convention. Otherwise set g=1; while both are even halve both and double g; while both are positive halve any even operand, or replace the larger odd operand by half the difference when both are odd. Return g times the surviving operand.",
+    "variables": "a,b nonnegative integer operands; g accumulated common power of two",
+    "assumptions": "Exact nonnegative integer arithmetic and shifts; zero operands handled before parity loops",
+    "limitations": "For L=max(1, bit lengths of inputs), O(L) iterations and O(L²) bit operations with linear-cost shifts, comparisons and subtraction. Uses a constant number of integer registers, not constant bit storage; no constant-time or performance claim",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Negative or noninteger input, insufficient integer width, resource exhaustion or invalid arithmetic; stop rather than shifting zero indefinitely."
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Check inputs and return immediately if either operand is zero. Extract shared factors of two; then halve the even operand if one is even, otherwise subtract the smaller odd operand from the larger and halve the difference. Stop when either is zero and restore the shared factor.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Paul E. Black, binary GCD, NIST Dictionary of Algorithms and Data Structures, 2 November 2020, https://xlinux.nist.gov/dads/HTML/binaryGCD.html ; zero guard, termination and cost independently derived.",
+      "url": "https://xlinux.nist.gov/dads/HTML/binaryGCD.html"
     },
     "required_inputs": "Nonnegative exact integers",
     "compatible_methods": [
@@ -46,7 +47,7 @@
         "target": "euclidean-remainder-gcd"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Variant of Euclidean gcd. A common factor of two scales the gcd by two; an unshared factor of two can be removed because the other operand is odd. For odd operands their difference is even and halving it preserves the gcd with the smaller odd operand. The invariant is g times the current gcd equals the original gcd. Each positive iteration at least halves the product of the operands, or terminates; the initial product has at most 2L bits. The zero-zero value is an explicit convention beyond the existing remainder specification's domain."
   },
   {
     "profile": "multifeature",
@@ -73,17 +74,18 @@
     "classification": "distinct-algorithm",
     "id": "barrett-reciprocal-modular-reduction",
     "name": "Barrett reciprocal modular reduction",
-    "definition": "For m≥2 and 0≤x<2^k, precompute μ=floor(2^k/m); set q=floor(xμ/2^k), r=x−qm; if r≥m subtract m.",
-    "variables": "m modulus; x input; k positive bit bound; μ scaled reciprocal; q approximate quotient; r residue",
-    "assumptions": "Exact integer arithmetic and a fixed modulus with bounded nonnegative input",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "For integers k≥1, 2≤m<2^k and 0≤x<2^k, let B=2^k and μ=floor(B/m); compute q=floor(xμ/B), r=x−qm; return r−m if r≥m, otherwise r.",
+    "variables": "m integer modulus; x bounded integer input; k positive bit bound; B scale; μ scaled reciprocal; q approximate quotient; r provisional residue",
+    "assumptions": "Exact integer arithmetic; fixed modulus 2≤m<B; 0≤x<B; full product xμ available; reciprocal calculated exactly for the same modulus and scale",
+    "limitations": "One division for precomputation; per reduction two integer multiplications, a shift, subtraction and at most one conditional correction. At most O(M(k)+k) bit operations per reduction if M(k) bounds k-bit multiplication; full product can require up to 2k bits. Not the truncated multiword formulation; no constant-time or measured speed claim",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Invalid modulus, scale or input range, stale or incorrect reciprocal, insufficient intermediate width or resource exhaustion."
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Verify the integer bounds and precompute μ using exact division; for repeated inputs use the same modulus and scale. Multiply x by μ, shift right by k, subtract qm from x and correct once if necessary. Return the canonical residue in [0,m).",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "FLINT developer documentation, Barrett and Lemire reduction, Proposition 1, https://flintlib.org/doc/algorithms/arithmetic/barrett.html ; full-product quotient bound independently derived.",
+      "url": "https://flintlib.org/doc/algorithms/arithmetic/barrett.html"
     },
     "required_inputs": "Modulus and exact bounded nonnegative integer input",
     "compatible_methods": [
@@ -95,6 +97,6 @@
         "target": "binary-modular-exponentiation"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Write B/m=μ+δ with 0≤δ<1. Then xμ/B=x/m−xδ/B, where 0≤xδ/B<1. Taking floors yields q≤floor(x/m)≤q+1. Thus r is the true remainder or the true remainder plus m, proving the single correction. Unlike binary modular exponentiation, this is a reciprocal-based remainder computation rather than an exponentiation schedule."
   }
 ]
