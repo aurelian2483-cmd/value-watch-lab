@@ -10823,5 +10823,51 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Initially r²≡at, c has order 2^m and the order of t divides 2^(m−1). When t has order 2^i, b² has order 2^i and both raise to −1 at exponent 2^(i−1), so their product has order dividing 2^(i−1). The update preserves r²≡at and sets m=i, strictly decreasing the bound until t=1. Modular exponentiation is a primitive, not the order-reduction mechanism."
+  },
+  {
+    "id": "hensel-simple-root-prime-power-lifting",
+    "source": {
+      "kind": "literature",
+      "citation": "C. Williams, MA4M3 Local Fields lecture notes, Warwick Mathematical Institute (2022), Theorem 5.1, p. 58, https://warwick.ac.uk/fac/sci/maths/people/staff/cwilliams/lecturenotes/lecturenotes.pdf ; finite digit formula and complexity independently derived.",
+      "url": "https://warwick.ac.uk/fac/sci/maths/people/staff/cwilliams/lecturenotes/lecturenotes.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Taylor expansion modulo p^(k+1) gives f(r_k+d p^k)≡f(r_k)+d p^k f′(r_k); higher terms vanish because 2k≥k+1. The derivative remains congruent to f′(r_1) modulo p and is invertible, making the correction unique. Induction establishes the unique compatible root at every target precision. Classified conservatively as a modular Newton linearisation variant, not a new independent real-root algorithm."
+  },
+  {
+    "id": "jacobi-symbol-quadratic-reciprocity",
+    "source": {
+      "kind": "literature",
+      "citation": "B. Lynn, Number Theory: Quadratic Reciprocity, Stanford-hosted notes, Jacobi symbol section, https://crypto.stanford.edu/pbc/notes/numbertheory/quadrecip.html ; iterative recurrence and complexity independently derived.",
+      "url": "https://crypto.stanford.edu/pbc/notes/numbertheory/quadrecip.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "The invariant is the original Jacobi symbol equals J times the current symbol. Supplementary law for 2 and quadratic reciprocity preserve it; for noncoprime inputs both sides of the reciprocity swap are zero. Each swap decreases the denominator, with at least a factor-two decrease every two swaps; stripping factors of 2 preserves the odd common divisor. Final denominator is the original gcd, so a denominator greater than one gives zero. The sign-augmented Euclidean reduction is recorded as a variant rather than inflating independent algorithm counts."
   }
 ]

@@ -7533,3 +7533,35 @@ Limitations — With a supplied verified nonresidue, O(log(p)+s²) modular multi
 Mechanism — Initially r²≡at, c has order 2^m and the order of t divides 2^(m−1). When t has order 2^i, b² has order 2^i and both raise to −1 at exponent 2^(i−1), so their product has order dividing 2^(i−1). The update preserves r²≡at and sets m=i, strictly decreasing the bound until t=1. Modular exponentiation is a primitive, not the order-reduction mechanism.
 
 Source — J.-C. Schlage-Puchta, On Shanks’ Algorithm for Modular Square Roots (2011), Algorithm 1 and order argument, https://arxiv.org/abs/1105.1456 ; input guards and cost accounting independently reviewed.
+
+## Hensel simple-root prime-power lifting (hensel-simple-root-prime-power-lifting)
+
+> For integer polynomial f and prime p, let 0≤r_1<p satisfy f(r_1)≡0 (mod p) and f′(r_1) not divisible by p. For k=1,…,K−1 set d_k≡−(f(r_k)/p^k)·(f′(r_1))^(−1) (mod p), 0≤d_k<p; r_(k+1)=r_k+d_k p^k.
+
+p verified prime; f integer polynomial; K target positive integer exponent; r_k root modulo p^k; d_k correction digit.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Verified prime p including 2; integer coefficients; canonical simple root r_1 modulo p; integer K≥1; exact arithmetic.
+
+Limitations — K−1 lifts, each using a degree-d polynomial evaluation with O(d+1) integer arithmetic operations, exact division and modular correction; inverse computed once modulo p. Operand bit lengths grow with K and coefficient sizes; not constant time. Does not handle singular roots or discover initial roots.
+
+Mechanism — Taylor expansion modulo p^(k+1) gives f(r_k+d p^k)≡f(r_k)+d p^k f′(r_k); higher terms vanish because 2k≥k+1. The derivative remains congruent to f′(r_1) modulo p and is invertible, making the correction unique. Induction establishes the unique compatible root at every target precision. Classified conservatively as a modular Newton linearisation variant, not a new independent real-root algorithm.
+
+Source — C. Williams, MA4M3 Local Fields lecture notes, Warwick Mathematical Institute (2022), Theorem 5.1, p. 58, https://warwick.ac.uk/fac/sci/maths/people/staff/cwilliams/lecturenotes/lecturenotes.pdf ; finite digit formula and complexity independently derived.
+
+## Jacobi symbol by quadratic reciprocity (jacobi-symbol-quadratic-reciprocity)
+
+> For odd positive n, set a←a mod n and J=1. While a≠0, strip factors of 2 from a, flipping J for each when n mod 8 is 3 or 5. If the resulting odd a and n are both 3 mod 4 flip J; replace (a,n) by (n mod a,a). At a=0 return J if n=1, otherwise 0.
+
+a integer numerator (reduced to a nonnegative remainder); n odd positive denominator; J accumulated sign.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact integer arithmetic; odd positive denominator including n=1; least nonnegative remainder.
+
+Limitations — O(log(n+1)) remainder steps and total halving steps after initial reduction, with bit cost dependent on division implementation and original numerator size. Constant number of integer registers. For composite n, result +1 does not certify a square; not constant time or a primality proof.
+
+Mechanism — The invariant is the original Jacobi symbol equals J times the current symbol. Supplementary law for 2 and quadratic reciprocity preserve it; for noncoprime inputs both sides of the reciprocity swap are zero. Each swap decreases the denominator, with at least a factor-two decrease every two swaps; stripping factors of 2 preserves the odd common divisor. Final denominator is the original gcd, so a denominator greater than one gives zero. The sign-augmented Euclidean reduction is recorded as a variant rather than inflating independent algorithm counts.
+
+Source — B. Lynn, Number Theory: Quadratic Reciprocity, Stanford-hosted notes, Jacobi symbol section, https://crypto.stanford.edu/pbc/notes/numbertheory/quadrecip.html ; iterative recurrence and complexity independently derived.

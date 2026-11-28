@@ -1,0 +1,100 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "106",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "integer-square-root-restoring",
+    "name": "Restoring binary integer square root",
+    "definition": "For integer N≥0, scan base-4 digits d from most significant to least; maintain q=0,r=0 initially. Set r←4r+d, t=4q+1; if r≥t set r←r−t and q←2q+1, else q←2q. Return q=floor(√N).",
+    "variables": "N nonnegative integer; q partial root; r remainder; d base-4 digit",
+    "assumptions": "Exact integer arithmetic; N≥0",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Provisional recurrence; verify independent references, bounds, invariants and edge cases before admission.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Exact integer arithmetic; N≥0",
+    "compatible_methods": [
+      "binary-modular-exponentiation"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "binary-modular-exponentiation"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "106",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "model-variant",
+    "id": "incremental-mixed-radix-crt",
+    "name": "Incremental mixed-radix CRT reconstruction",
+    "definition": "For pairwise coprime m_i≥2, set x=0,M=1; for each congruence a_i set t_i≡(a_i−x)·M^(−1) (mod m_i), 0≤t_i<m_i; x←x+Mt_i; M←Mm_i.",
+    "variables": "a_i residues; m_i moduli; x partial reconstruction; M partial modulus; t_i mixed-radix digit",
+    "assumptions": "Exact arithmetic; verified pairwise coprime moduli; at least one congruence",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Provisional recurrence; verify independent references, bounds, invariants and edge cases before admission.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Exact arithmetic; verified pairwise coprime moduli; at least one congruence",
+    "compatible_methods": [
+      "pairwise-coprime-chinese-remainder-construction"
+    ],
+    "relationships": [
+      {
+        "type": "variant-of",
+        "target": "pairwise-coprime-chinese-remainder-construction"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  }
+]
