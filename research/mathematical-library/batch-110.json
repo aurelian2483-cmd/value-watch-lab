@@ -1,0 +1,202 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "110",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "legendre-factorial-prime-valuation",
+    "name": "Legendre factorial prime valuation",
+    "definition": "For integer n≥0 and prime p≥2, v_p(n!)=Σ_(j≥1) floor(n/p^j), stopping when p^j>n.",
+    "variables": "n factorial argument; p prime; v_p exponent",
+    "assumptions": "Exact nonnegative integer n and independently verified prime p≥2; 0!=1",
+    "limitations": "O(1+log_p n) divisions for n≥1, with bit costs dependent on operand size; not a general factorization routine",
+    "failure_conditions": [
+      "Negative or noninteger n, unverified prime p, arithmetic failure"
+    ],
+    "computation": "Repeatedly replace q initially n by floor(q/p), accumulate q until zero; no factorial or powers need construction.",
+    "source": {
+      "kind": "literature",
+      "citation": "Gennady Eremin (2019), Legendre's formula and p-adic analysis, arXiv:1907.11902, abstract, https://arxiv.org/abs/1907.11902",
+      "url": "https://arxiv.org/abs/1907.11902"
+    },
+    "required_inputs": "Nonnegative integer and verified prime",
+    "compatible_methods": [
+      "trial-division-prime-factorization"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "trial-division-prime-factorization"
+      }
+    ],
+    "mechanism_note": "Each integer from 1 to n contributes one unit for each power of p dividing it. Exchanging the finite sums gives the floor sum. Diagnostic rather than a new general factorization algorithm."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "110",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "integer-partition-pentagonal-recurrence",
+    "name": "Euler pentagonal integer partition recurrence",
+    "definition": "Set p(0)=1, p(n)=0 for n<0; for n>0, p(n)=Σ_(k≥1)(−1)^(k−1)[p(n−k(3k−1)/2)+p(n−k(3k+1)/2)], omitting negative indices.",
+    "variables": "n nonnegative integer; p(n) partition count; k positive index",
+    "assumptions": "Exact integer arithmetic, unrestricted unordered positive parts, nonnegative integer bound N and storage of prior counts",
+    "limitations": "O(N^(3/2)) integer additions and O(N) stored integers for the full table through N; counts grow, so bit cost is not constant",
+    "failure_conditions": [
+      "Negative or noninteger bound, overflow or insufficient memory"
+    ],
+    "computation": "Start p(0)=1; for successive n, iterate k until k(3k−1)/2 exceeds n, adding or subtracting both valid earlier terms with alternating sign.",
+    "source": {
+      "kind": "literature",
+      "citation": "NIST DLMF §27.14(ii), equations 27.14.4–27.14.6, https://dlmf.nist.gov/27.14",
+      "url": "https://dlmf.nist.gov/27.14"
+    },
+    "required_inputs": "Nonnegative integer bound",
+    "compatible_methods": [
+      "prime-power-divisor-count"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "prime-power-divisor-count"
+      }
+    ],
+    "mechanism_note": "Euler's pentagonal expansion of the reciprocal partition generating function has paired exponents k(3k±1)/2 with coefficient (−1)^k. Multiplication by the partition generating function gives 1; equating positive-degree coefficients gives the recurrence. Sparse additive recurrence distinct from multiplicative divisor identities."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "110",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "model-variant",
+    "id": "horner-synthetic-linear-division",
+    "name": "Horner synthetic linear polynomial division",
+    "definition": "For P(x)=Σ_(j=0)^d a_j x^j, d≥1, set b_(d−1)=a_d and b_(j−1)=a_j+c b_j for j=d−1,…,1; remainder r=a_0+c b_0.",
+    "variables": "a_j coefficients; c divisor root; b_j quotient coefficients; r remainder",
+    "assumptions": "Exact commutative ring arithmetic with identity; d≥1, nonzero leading coefficient, monic divisor x−c",
+    "limitations": "Requires d additions and d multiplications and O(d) output coefficients; floating-point deflation may amplify error near approximate roots",
+    "failure_conditions": [
+      "Missing coefficients, zero leading coefficient, nonmonic or nonlinear divisor, arithmetic failure"
+    ],
+    "computation": "Process coefficients descending, record intermediate Horner values as quotient coefficients, then compute final remainder. Verify P(x)=(x−c)Q(x)+r coefficientwise.",
+    "source": {
+      "kind": "literature",
+      "citation": "OpenStax, Precalculus 2e, §3.6 Dividing Polynomials, synthetic division, https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/03:_Polynomial_and_Rational_Functions/3.06:_Dividing_Polynomials",
+      "url": "https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/03:_Polynomial_and_Rational_Functions/3.06:_Dividing_Polynomials"
+    },
+    "required_inputs": "Polynomial of degree at least one and divisor root",
+    "compatible_methods": [
+      "horner-polynomial-evaluation"
+    ],
+    "relationships": [
+      {
+        "type": "variant-of",
+        "target": "horner-polynomial-evaluation"
+      }
+    ],
+    "mechanism_note": "Coefficient comparison in (x−c)Q(x)+r gives the recurrence and remainder P(c). The intermediates coincide with nested Horner evaluation, hence variant classification."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "110",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "model-variant",
+    "id": "sieve-of-sundaram-prime-enumeration",
+    "name": "Sieve of Sundaram prime enumeration",
+    "definition": "For integer n≥1, remove i+j+2ij≤n from {1,…,n} for 1≤i≤j; output 2 and all 2k+1 for unremoved k.",
+    "variables": "n index bound; i,j removed-index factors; k surviving index",
+    "assumptions": "Exact positive integer n≥1; allocate marks for 1 through n; include 2 and odd primes through 2n+1",
+    "limitations": "Bounded loops require O(n log n) mark operations by harmonic-sum bound and O(n) flags; repeated marking is possible, with no measured speed advantage asserted",
+    "failure_conditions": [
+      "Nonpositive or noninteger bound, overflow or insufficient storage"
+    ],
+    "computation": "For i≥1 while 2i(i+1)≤n, mark i+j+2ij for j=i through floor((n−i)/(2i+1)); return 2 followed by 2k+1 for surviving k in ascending order.",
+    "source": {
+      "kind": "literature",
+      "citation": "Eric W. Weisstein, Sundaram's Sieve, MathWorld, https://mathworld.wolfram.com/SundaramsSieve.html ; Julian Havil (2009), Plus, https://plus.maths.org/sundarams-sieve",
+      "url": "https://mathworld.wolfram.com/SundaramsSieve.html"
+    },
+    "required_inputs": "Positive integer index bound",
+    "compatible_methods": [
+      "eratosthenes-prime-sieve"
+    ],
+    "relationships": [
+      {
+        "type": "variant-of",
+        "target": "eratosthenes-prime-sieve"
+      }
+    ],
+    "mechanism_note": "The identity 2(i+j+2ij)+1=(2i+1)(2j+1) characterizes odd composites in both directions. Minimum index at fixed i occurs at j=i; the outer bound follows. This is an odd-index composite-marking variant of prime sieving."
+  }
+]

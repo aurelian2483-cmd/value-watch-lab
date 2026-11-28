@@ -7725,3 +7725,67 @@ Limitations — One gcd, exact division and multiplication; final product can ex
 Mechanism — For each prime the sum of the minimum and maximum of the two valuations equals their sum. Thus gcd(a,b) times lcm(a,b) equals ab for positive operands. Classification is diagnostic: it derives a number-theoretic quantity using the existing gcd procedure.
 
 Source — Carnegie Mellon University contest programming tutorial, Number Theory, GCD and LCM, https://contest.cs.cmu.edu/295/s20/tutorials/number.mark ; positive-integer identity independently derived.
+
+## Legendre factorial prime valuation (legendre-factorial-prime-valuation)
+
+> For integer n≥0 and prime p≥2, v_p(n!)=Σ_(j≥1) floor(n/p^j), stopping when p^j>n.
+
+n factorial argument; p prime; v_p exponent.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact nonnegative integer n and independently verified prime p≥2; 0!=1.
+
+Limitations — O(1+log_p n) divisions for n≥1, with bit costs dependent on operand size; not a general factorization routine.
+
+Mechanism — Each integer from 1 to n contributes one unit for each power of p dividing it. Exchanging the finite sums gives the floor sum. Diagnostic rather than a new general factorization algorithm.
+
+Source — Gennady Eremin (2019), Legendre's formula and p-adic analysis, arXiv:1907.11902, abstract, https://arxiv.org/abs/1907.11902
+
+## Euler pentagonal integer partition recurrence (integer-partition-pentagonal-recurrence)
+
+> Set p(0)=1, p(n)=0 for n<0; for n>0, p(n)=Σ_(k≥1)(−1)^(k−1)[p(n−k(3k−1)/2)+p(n−k(3k+1)/2)], omitting negative indices.
+
+n nonnegative integer; p(n) partition count; k positive index.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact integer arithmetic, unrestricted unordered positive parts, nonnegative integer bound N and storage of prior counts.
+
+Limitations — O(N^(3/2)) integer additions and O(N) stored integers for the full table through N; counts grow, so bit cost is not constant.
+
+Mechanism — Euler's pentagonal expansion of the reciprocal partition generating function has paired exponents k(3k±1)/2 with coefficient (−1)^k. Multiplication by the partition generating function gives 1; equating positive-degree coefficients gives the recurrence. Sparse additive recurrence distinct from multiplicative divisor identities.
+
+Source — NIST DLMF §27.14(ii), equations 27.14.4–27.14.6, https://dlmf.nist.gov/27.14
+
+## Horner synthetic linear polynomial division (horner-synthetic-linear-division)
+
+> For P(x)=Σ_(j=0)^d a_j x^j, d≥1, set b_(d−1)=a_d and b_(j−1)=a_j+c b_j for j=d−1,…,1; remainder r=a_0+c b_0.
+
+a_j coefficients; c divisor root; b_j quotient coefficients; r remainder.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact commutative ring arithmetic with identity; d≥1, nonzero leading coefficient, monic divisor x−c.
+
+Limitations — Requires d additions and d multiplications and O(d) output coefficients; floating-point deflation may amplify error near approximate roots.
+
+Mechanism — Coefficient comparison in (x−c)Q(x)+r gives the recurrence and remainder P(c). The intermediates coincide with nested Horner evaluation, hence variant classification.
+
+Source — OpenStax, Precalculus 2e, §3.6 Dividing Polynomials, synthetic division, https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/03:_Polynomial_and_Rational_Functions/3.06:_Dividing_Polynomials
+
+## Sieve of Sundaram prime enumeration (sieve-of-sundaram-prime-enumeration)
+
+> For integer n≥1, remove i+j+2ij≤n from {1,…,n} for 1≤i≤j; output 2 and all 2k+1 for unremoved k.
+
+n index bound; i,j removed-index factors; k surviving index.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact positive integer n≥1; allocate marks for 1 through n; include 2 and odd primes through 2n+1.
+
+Limitations — Bounded loops require O(n log n) mark operations by harmonic-sum bound and O(n) flags; repeated marking is possible, with no measured speed advantage asserted.
+
+Mechanism — The identity 2(i+j+2ij)+1=(2i+1)(2j+1) characterizes odd composites in both directions. Minimum index at fixed i occurs at j=i; the outer bound follows. This is an odd-index composite-marking variant of prime sieving.
+
+Source — Eric W. Weisstein, Sundaram's Sieve, MathWorld, https://mathworld.wolfram.com/SundaramsSieve.html ; Julian Havil (2009), Plus, https://plus.maths.org/sundarams-sieve
