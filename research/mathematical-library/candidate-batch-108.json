@@ -1,0 +1,100 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "108",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "model-variant",
+    "id": "stein-binary-gcd",
+    "name": "Stein binary greatest common divisor",
+    "definition": "For nonnegative integers a,b, gcd(2a,2b)=2gcd(a,b), gcd(2a,b)=gcd(a,b) for odd b, and gcd(a,b)=gcd(|a−b|,min(a,b)) for odd a,b; apply until a zero operand remains.",
+    "variables": "a,b nonnegative integer operands",
+    "assumptions": "Exact integer shifts and subtraction; gcd(0,0)=0",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Nonnegative exact integers",
+    "compatible_methods": [
+      "euclidean-remainder-gcd"
+    ],
+    "relationships": [
+      {
+        "type": "variant-of",
+        "target": "euclidean-remainder-gcd"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "108",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "barrett-reciprocal-modular-reduction",
+    "name": "Barrett reciprocal modular reduction",
+    "definition": "For m≥2 and 0≤x<2^k, precompute μ=floor(2^k/m); set q=floor(xμ/2^k), r=x−qm; if r≥m subtract m.",
+    "variables": "m modulus; x input; k positive bit bound; μ scaled reciprocal; q approximate quotient; r residue",
+    "assumptions": "Exact integer arithmetic and a fixed modulus with bounded nonnegative input",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Modulus and exact bounded nonnegative integer input",
+    "compatible_methods": [
+      "binary-modular-exponentiation"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "binary-modular-exponentiation"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  }
+]

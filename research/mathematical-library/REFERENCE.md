@@ -7597,3 +7597,35 @@ Limitations — For k moduli, k modular inverse calculations (first inverse triv
 Mechanism — At every prefix x satisfies all processed congruences and 0≤x<M. Adding Mt preserves earlier residues; the inverse of M modulo the next modulus gives the unique correction digit t in [0,m_i). The updated x is in [0,Mm_i), establishing the invariant and final uniqueness. This is a mixed-radix CRT variant with incremental large-integer reconstruction, not the small-modulus-only implementation of Garner or a new independent CRT mechanism.
 
 Source — K. O. Geddes, Homomorphisms and Chinese Remainder Algorithms, University of Waterloo Research Report CS-81-35 (1981), section 5.4, equations (15)–(17), Algorithm 5.1, pp. 5-21–5-23, https://cs.uwaterloo.ca/research/tr/1981/CS-81-35.pdf ; incremental multiprecision recurrence independently derived.
+
+## Prime-power divisor count product (prime-power-divisor-count)
+
+> For n=∏_i p_i^(e_i), τ(n)=∏_i(e_i+1), with τ(1)=1 by the empty product.
+
+n positive integer; p_i distinct primes; e_i positive integer exponents; τ positive-divisor count.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Verified complete prime factorization with distinct primes and positive exponents; exact integer arithmetic.
+
+Limitations — Given k distinct prime factors, O(k) additions and multiplications on integers of varying bit length; excludes factorization, primality verification and bit-level multiplication costs. Counts divisors without listing them or summing their values.
+
+Mechanism — Every positive divisor has a unique exponent vector with independently chosen coordinates from zero through e_i, yielding the product of e_i+1. This is the zero-power divisor sum, a different arithmetic diagnostic from the existing first-power divisor sum, not a new factorization or distinct computational algorithm.
+
+Source — NIST Digital Library of Mathematical Functions, section 27.3, equation (27.3.5), https://dlmf.nist.gov/27.3.E5 ; combinatorial proof and operation counts independently derived.
+
+## Karatsuba three-product integer multiplication (karatsuba-integer-multiplication)
+
+> For nonnegative x=x_1 B+x_0 and y=y_1 B+y_0 with B=2^floor(L/2), L the maximum operand bit length, recursively compute z_0=x_0y_0, z_2=x_1y_1, z_1=(x_0+x_1)(y_0+y_1)−z_0−z_2; xy=z_2 B²+z_1 B+z_0. Use direct multiplication when L≤3 or either operand is zero.
+
+x,y nonnegative integer operands; L maximum bit length; B binary radix power; x_j,y_j split parts; z_j partial products.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact nonnegative integer operands; fixed base-case threshold at least three bits; binary splitting, exact shifts, additions and subtractions; sufficient memory.
+
+Limitations — Worst-case O(L^(log₂3)) bit operations under linear-cost additions, shifts and splits with fixed-size base multiplication. Recursive sums can gain one bit; the base threshold ensures strict decrease. Recursion overhead can outweigh gains on short or highly unbalanced operands; no constant-time or measured speed claim.
+
+Mechanism — Expanding the sum product gives the two cross terms after subtracting the low and high products. For L≥4, split sums have at most ceil(L/2)+1<L bits, establishing termination; induction on L proves exact reconstruction. The recurrence T(L)≤3T(ceil(L/2)+1)+O(L) yields the stated bound after a constant shift of the size variable. This three-product divide-and-conquer mechanism differs from modular powering and transform-based arithmetic.
+
+Source — Carnegie Mellon University hosted teaching notes, Divide and Conquer to Multiply and Order, section Being Clever, https://www.cs.cmu.edu/~cburch/pgss99/lecture/0721-divide.html ; binary split, termination guard and cost bound independently derived.

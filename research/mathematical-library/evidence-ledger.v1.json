@@ -10915,5 +10915,51 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "At every prefix x satisfies all processed congruences and 0≤x<M. Adding Mt preserves earlier residues; the inverse of M modulo the next modulus gives the unique correction digit t in [0,m_i). The updated x is in [0,Mm_i), establishing the invariant and final uniqueness. This is a mixed-radix CRT variant with incremental large-integer reconstruction, not the small-modulus-only implementation of Garner or a new independent CRT mechanism."
+  },
+  {
+    "id": "prime-power-divisor-count",
+    "source": {
+      "kind": "literature",
+      "citation": "NIST Digital Library of Mathematical Functions, section 27.3, equation (27.3.5), https://dlmf.nist.gov/27.3.E5 ; combinatorial proof and operation counts independently derived.",
+      "url": "https://dlmf.nist.gov/27.3.E5"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Every positive divisor has a unique exponent vector with independently chosen coordinates from zero through e_i, yielding the product of e_i+1. This is the zero-power divisor sum, a different arithmetic diagnostic from the existing first-power divisor sum, not a new factorization or distinct computational algorithm."
+  },
+  {
+    "id": "karatsuba-integer-multiplication",
+    "source": {
+      "kind": "literature",
+      "citation": "Carnegie Mellon University hosted teaching notes, Divide and Conquer to Multiply and Order, section Being Clever, https://www.cs.cmu.edu/~cburch/pgss99/lecture/0721-divide.html ; binary split, termination guard and cost bound independently derived.",
+      "url": "https://www.cs.cmu.edu/~cburch/pgss99/lecture/0721-divide.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Expanding the sum product gives the two cross terms after subtracting the low and high products. For L≥4, split sums have at most ceil(L/2)+1<L bits, establishing termination; induction on L proves exact reconstruction. The recurrence T(L)≤3T(ceil(L/2)+1)+O(L) yields the stated bound after a constant shift of the size variable. This three-product divide-and-conquer mechanism differs from modular powering and transform-based arithmetic."
   }
 ]
