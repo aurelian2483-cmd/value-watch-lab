@@ -7501,3 +7501,35 @@ Limitations — For a single n, O(τ(n)) signed additions and lookups once the d
 Mechanism — Expanding F(n/d) and grouping by each divisor k of n gives f(k) times Σ_(d|n/k) μ(d). The inner sum is one when k=n and zero otherwise. The inverse is a finite divisor-lattice transformation, distinct from the scalar Möbius evaluation and not counted as a distinct algorithm.
 
 Source — NIST Digital Library of Mathematical Functions §27.5 equations 27.5.2 and 27.5.3, https://dlmf.nist.gov/27.5 ; finite double-sum proof and cost accounting independently derived.
+
+## Rational continued fraction convergents (rational-continued-fraction-convergents)
+
+> For rational x=u/v, repeatedly take a_k=floor(u/v) and replace (u,v) by (v,u−a_k v) until v=0. Recurrences P_k=a_k P_(k−1)+P_(k−2), Q_k=a_k Q_(k−1)+Q_(k−2), with P_−2=0, P_−1=1, Q_−2=1, Q_−1=0.
+
+u integer; v positive integer; a_k quotient; P_k,Q_k convergent numerator and denominator.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact integer arithmetic; integer numerator of either sign and positive integer denominator; floor division rather than truncation toward zero.
+
+Limitations — O(1+log(v+1)) quotient iterations for initial denominator v; constant number of integer registers when streaming, one pair per iteration if retained. Bit costs depend on operand sizes. Not an exact irrational expansion.
+
+Mechanism — The quotient sequence is the Euclidean remainder sequence after the first signed floor division. Products of matrices with rows (a_k,1) and (1,0) give the recurrences and consecutive columns have determinant of magnitude one, proving reduced convergents. Finite nested substitution recovers the initial rational. Positive remainders at least halve every two steps. Retain variant-of since the extra output is a rational representation of the same Euclidean quotient sequence.
+
+Source — W. F. Hammond, Continued Fractions and the Euclidean Algorithm, University at Albany MATH 326 (1997), sections 4–7, https://math.albany.edu/math/pers/hammond/course/cfrac/confrac-c.html ; iteration bound independently derived.
+
+## Tonelli–Shanks modular square root (tonelli-shanks-modular-square-root)
+
+> For odd prime p and nonzero quadratic residue a, seek r²≡a (mod p). Write p−1=q·2^s, q odd; initialize c=z^q, r=a^((q+1)/2), t=a^q modulo p and m=s using a quadratic nonresidue z. While t≠1, find least i with 1≤i<m and t^(2^i)=1 modulo p; set b=c^(2^(m−i−1)) modulo p, then (r,t,c,m)←(rb,tb²,b²,i), reducing the first three coordinates modulo p.
+
+p odd prime; a residue; z nonresidue; q odd; s,m,i exponents; r,t,c,b residues.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Verified odd prime p; 1≤a<p and a^((p−1)/2)≡1 modulo p; 1≤z<p and z^((p−1)/2)≡−1 modulo p; exact modular arithmetic.
+
+Limitations — With a supplied verified nonresidue, O(log(p)+s²) modular multiplications including Euler-criterion checks and initialization. Nonresidue search and primality certification are additional costs. Constant number of modular residues and counters. Not constant time; no composite-modulus, implementation-security or empirical claim.
+
+Mechanism — Initially r²≡at, c has order 2^m and the order of t divides 2^(m−1). When t has order 2^i, b² has order 2^i and both raise to −1 at exponent 2^(i−1), so their product has order dividing 2^(i−1). The update preserves r²≡at and sets m=i, strictly decreasing the bound until t=1. Modular exponentiation is a primitive, not the order-reduction mechanism.
+
+Source — J.-C. Schlage-Puchta, On Shanks’ Algorithm for Modular Square Roots (2011), Algorithm 1 and order argument, https://arxiv.org/abs/1105.1456 ; input guards and cost accounting independently reviewed.

@@ -1,0 +1,100 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "105",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "hensel-simple-root-prime-power-lifting",
+    "name": "Hensel simple-root prime-power lifting",
+    "definition": "For integer polynomial f and prime p, start with f(r_1)≡0 (mod p) and f′(r_1) not divisible by p. For k≥1 set d_k≡−(f(r_k)/p^k)·(f′(r_k))^(−1) (mod p), 0≤d_k<p; r_(k+1)=r_k+d_k p^k.",
+    "variables": "p prime; f integer polynomial; r_k root modulo p^k; d_k correction digit",
+    "assumptions": "Verified prime, integer polynomial, simple root modulo p, positive finite target exponent, exact arithmetic",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Use modular inverse and exact quotient to lift one digit at a time; verify each congruence.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Verified prime, integer polynomial, simple root modulo p, positive finite target exponent, exact arithmetic",
+    "compatible_methods": [
+      "extended-euclidean-bezout"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "extended-euclidean-bezout"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "105",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "jacobi-symbol-quadratic-reciprocity",
+    "name": "Jacobi symbol by quadratic reciprocity",
+    "definition": "For odd positive n, reduce a modulo n; maintain sign J=1. Strip factors 2 from a, flipping J for each when n mod 8 is 3 or 5. If a,n both equal 3 mod 4 flip J; replace (a,n) by (n mod a,a) when a is odd and nonzero. At a=0 return J if n=1, otherwise 0.",
+    "variables": "a integer numerator; n odd positive denominator; J accumulated sign",
+    "assumptions": "Exact integer arithmetic; odd positive denominator; n=1 convention gives symbol 1",
+    "limitations": "Provisional complexity and novelty review pending",
+    "failure_conditions": [
+      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+    ],
+    "computation": "Apply supplementary laws and reciprocity until zero numerator; handle n=1 and zero explicitly.",
+    "source": {
+      "kind": "original-derivation",
+      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+    },
+    "required_inputs": "Exact integer arithmetic; odd positive denominator; n=1 convention gives symbol 1",
+    "compatible_methods": [
+      "euclidean-remainder-gcd"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "euclidean-remainder-gcd"
+      }
+    ],
+    "mechanism_note": "Provisional classification; independent review pending."
+  }
+]

@@ -26,15 +26,16 @@
     "name": "Rational continued fraction convergents",
     "definition": "For rational x=u/v, repeatedly take a_k=floor(u/v) and replace (u,v) by (v,u−a_k v) until v=0. Recurrences P_k=a_k P_(k−1)+P_(k−2), Q_k=a_k Q_(k−1)+Q_(k−2), with P_−2=0, P_−1=1, Q_−2=1, Q_−1=0.",
     "variables": "u integer; v positive integer; a_k quotient; P_k,Q_k convergent numerator and denominator",
-    "assumptions": "Exact integer arithmetic, v>0",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Exact integer arithmetic; integer numerator of either sign and positive integer denominator; floor division rather than truncation toward zero",
+    "limitations": "O(1+log(v+1)) quotient iterations for initial denominator v; constant number of integer registers when streaming, one pair per iteration if retained. Bit costs depend on operand sizes. Not an exact irrational expansion",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Noninteger inputs, nonpositive denominator, incorrect signed division convention or arithmetic/resource failure."
     ],
-    "computation": "Use floor division and remainder; update convergent recurrences until remainder vanishes.",
+    "computation": "Generate quotients by floor division and update both recurrences simultaneously. Emit each P_k/Q_k with Q_k>0; stop at zero remainder. Last fraction equals the initial rational in lowest terms.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "W. F. Hammond, Continued Fractions and the Euclidean Algorithm, University at Albany MATH 326 (1997), sections 4–7, https://math.albany.edu/math/pers/hammond/course/cfrac/confrac-c.html ; iteration bound independently derived.",
+      "url": "https://math.albany.edu/math/pers/hammond/course/cfrac/confrac-c.html"
     },
     "required_inputs": "Exact integer arithmetic, v>0",
     "compatible_methods": [
@@ -46,7 +47,7 @@
         "target": "euclidean-remainder-gcd"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "The quotient sequence is the Euclidean remainder sequence after the first signed floor division. Products of matrices with rows (a_k,1) and (1,0) give the recurrences and consecutive columns have determinant of magnitude one, proving reduced convergents. Finite nested substitution recovers the initial rational. Positive remainders at least halve every two steps. Retain variant-of since the extra output is a rational representation of the same Euclidean quotient sequence."
   },
   {
     "profile": "multifeature",
@@ -73,17 +74,18 @@
     "classification": "distinct-algorithm",
     "id": "tonelli-shanks-modular-square-root",
     "name": "Tonelli–Shanks modular square root",
-    "definition": "For odd prime p and nonzero quadratic residue a, find r with r²≡a (mod p). Write p−1=q·2^s, q odd; initialize c=z^q, r=a^((q+1)/2), t=a^q, m=s modulo p using a quadratic nonresidue z; while t≠1 find least i<m with t^(2^i)=1, set b=c^(2^(m−i−1)), then (r,t,c,m)←(rb,tb²,b²,i) modulo p for the first three coordinates.",
+    "definition": "For odd prime p and nonzero quadratic residue a, seek r²≡a (mod p). Write p−1=q·2^s, q odd; initialize c=z^q, r=a^((q+1)/2), t=a^q modulo p and m=s using a quadratic nonresidue z. While t≠1, find least i with 1≤i<m and t^(2^i)=1 modulo p; set b=c^(2^(m−i−1)) modulo p, then (r,t,c,m)←(rb,tb²,b²,i), reducing the first three coordinates modulo p.",
     "variables": "p odd prime; a residue; z nonresidue; q odd; s,m,i exponents; r,t,c,b residues",
-    "assumptions": "Verified odd prime p and nonzero quadratic residue a; verified quadratic nonresidue z; exact modular arithmetic",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Verified odd prime p; 1≤a<p and a^((p−1)/2)≡1 modulo p; 1≤z<p and z^((p−1)/2)≡−1 modulo p; exact modular arithmetic",
+    "limitations": "With a supplied verified nonresidue, O(log(p)+s²) modular multiplications including Euler-criterion checks and initialization. Nonresidue search and primality certification are additional costs. Constant number of modular residues and counters. Not constant time; no composite-modulus, implementation-security or empirical claim",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Unverified or nonprime modulus, p=2, zero or nonresidue a, invalid nonresidue z, missing i<m, nondecreasing m, failed final congruence or resource failure."
     ],
-    "computation": "Apply the recurrence with modular exponentiation and verify r²≡a modulo p; reject violated assumptions.",
+    "computation": "Verify input conditions, split p−1 by repeated halving, apply recurrence using repeated modular squaring. If t=1 initially return immediately. Verify r² mod p=a; two distinct roots are r and p−r.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "J.-C. Schlage-Puchta, On Shanks’ Algorithm for Modular Square Roots (2011), Algorithm 1 and order argument, https://arxiv.org/abs/1105.1456 ; input guards and cost accounting independently reviewed.",
+      "url": "https://arxiv.org/abs/1105.1456"
     },
     "required_inputs": "Verified odd prime p and nonzero quadratic residue a; verified quadratic nonresidue z; exact modular arithmetic",
     "compatible_methods": [
@@ -95,6 +97,6 @@
         "target": "binary-modular-exponentiation"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Initially r²≡at, c has order 2^m and the order of t divides 2^(m−1). When t has order 2^i, b² has order 2^i and both raise to −1 at exponent 2^(i−1), so their product has order dividing 2^(i−1). The update preserves r²≡at and sets m=i, strictly decreasing the bound until t=1. Modular exponentiation is a primitive, not the order-reduction mechanism."
   }
 ]

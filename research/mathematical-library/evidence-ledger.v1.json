@@ -10777,5 +10777,51 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Expanding F(n/d) and grouping by each divisor k of n gives f(k) times Σ_(d|n/k) μ(d). The inner sum is one when k=n and zero otherwise. The inverse is a finite divisor-lattice transformation, distinct from the scalar Möbius evaluation and not counted as a distinct algorithm."
+  },
+  {
+    "id": "rational-continued-fraction-convergents",
+    "source": {
+      "kind": "literature",
+      "citation": "W. F. Hammond, Continued Fractions and the Euclidean Algorithm, University at Albany MATH 326 (1997), sections 4–7, https://math.albany.edu/math/pers/hammond/course/cfrac/confrac-c.html ; iteration bound independently derived.",
+      "url": "https://math.albany.edu/math/pers/hammond/course/cfrac/confrac-c.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "The quotient sequence is the Euclidean remainder sequence after the first signed floor division. Products of matrices with rows (a_k,1) and (1,0) give the recurrences and consecutive columns have determinant of magnitude one, proving reduced convergents. Finite nested substitution recovers the initial rational. Positive remainders at least halve every two steps. Retain variant-of since the extra output is a rational representation of the same Euclidean quotient sequence."
+  },
+  {
+    "id": "tonelli-shanks-modular-square-root",
+    "source": {
+      "kind": "literature",
+      "citation": "J.-C. Schlage-Puchta, On Shanks’ Algorithm for Modular Square Roots (2011), Algorithm 1 and order argument, https://arxiv.org/abs/1105.1456 ; input guards and cost accounting independently reviewed.",
+      "url": "https://arxiv.org/abs/1105.1456"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Initially r²≡at, c has order 2^m and the order of t divides 2^(m−1). When t has order 2^i, b² has order 2^i and both raise to −1 at exponent 2^(i−1), so their product has order dividing 2^(i−1). The update preserves r²≡at and sets m=i, strictly decreasing the bound until t=1. Modular exponentiation is a primitive, not the order-reduction mechanism."
   }
 ]
