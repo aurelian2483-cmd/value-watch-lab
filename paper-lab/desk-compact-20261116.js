@@ -876,6 +876,7 @@
       }).finally(() => safely(() => {
         renderNavigation();
         renderEvents();
+        if (sport === 'darts') renderWildcard();
       }));
     }
     return snapshot;
@@ -2055,7 +2056,7 @@
       make(top,'small',(cov?.eligible||0)+' model lead'+((cov?.eligible||0)===1?'':'s'));
       if(!chosen){
         make(box,'strong','PASS · No supported selection','wildcard-shortlist-pick');
-        make(box,'small','No qualifying model and source evidence.','wildcard-shortlist-detail');
+        make(box,'small',sport === 'racing' ? 'No fresh model forecast matches an upcoming runner field.' : 'No qualifying model and source evidence.','wildcard-shortlist-detail');
         continue;
       }
       make(box,'strong',chosen.outcome,'wildcard-shortlist-pick');
@@ -2072,6 +2073,28 @@
           make(box,'small','Source observed '+dateText(observed)+' UK','wildcard-shortlist-detail');
       }
     }
+    const darts = loadFixtureSnapshot('darts');
+    const dartsLeads = (darts?.usable ? darts.fixtures : []).filter(row =>
+      row.analysisObservedAt && row.start && Date.parse(row.start) > Date.now() + 300000 &&
+      day(row.start) >= from && day(row.start) <= to &&
+      [row.model?.prob_a,row.model?.prob_b].every(p => Number.isFinite(p) && p > 0 && p < 1) &&
+      Math.abs(row.model.prob_a + row.model.prob_b - 1) < .002 && row.model.prob_a !== row.model.prob_b)
+      .map(row => {
+        const {player_a,player_b,prob_a,prob_b} = row.model;
+        return {row,player:prob_a > prob_b ? player_a : player_b,estimate:Math.max(prob_a,prob_b)};
+      }).sort((a,b) => b.estimate - a.estimate || Date.parse(a.row.start) - Date.parse(b.row.start));
+    const dart = dartsLeads[0];
+    const dartCard = make(grid,'article',undefined,'wildcard-shortlist-card'+(dart?'':' wildcard-shortlist-pass'));
+    const dartTop = make(dartCard,'div',undefined,'wildcard-shortlist-top');
+    make(dartTop,'strong','🎯 Darts');
+    make(dartTop,'small',dartsLeads.length+' model leads');
+    make(dartCard,'strong',dart ? dart.player.name : darts?.loading ? 'Checking darts estimates…' : 'PASS · No supported selection','wildcard-shortlist-pick');
+    if (dart) {
+      make(dartCard,'small',dart.row.participants.join(' vs ')+' · '+dateText(dart.row.start),'wildcard-shortlist-detail');
+      make(dartCard,'strong',pct(dart.estimate)+' · experimental estimate','wildcard-shortlist-estimate');
+      make(dartCard,'small','D1 paper contender · uncalibrated · no verified price.','wildcard-shortlist-detail');
+    }
+
     make(target,'p','Combined slip: verified prices unavailable.','wildcard-compact-warning');
     renderWildcardTracker(target,data?.entries||[],openWeeks,keepSavedOpen,Date.now());
     const archive=details(target,'Source audit, limitations and alternatives','wildcard-archive wildcard-current-audit');
