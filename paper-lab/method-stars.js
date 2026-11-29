@@ -25,7 +25,7 @@
     const ranked=values.map((probability,i)=>({probability,id:ids[i]})).sort((a,b)=>b.probability-a.probability);
     return ranked[0].probability-ranked[1].probability>1e-10?ranked[0].id:null;
   }
-  function experimentalDirection(event,now=Date.now()){
+  function experimentalVector(event,now=Date.now()){
     // Engine 3.0 is a market/recent-form blend and requires the original
     // documented complete, same-source, still fresh source observations.
     if(event?.sport!=='football'||!Array.isArray(event.choices)||event.choices.length!==3||
@@ -47,8 +47,10 @@
     const recent=choices.map(c=>c.probability),odds=choices.map(c=>c.quote.decimal);
     if(Math.abs(recent.reduce((a,b)=>a+b,0)-1)>.002)return null;
     const market=odds.map(x=>1/x),sum=market.reduce((a,b)=>a+b,0);
-    const blended=recent.map((p,i)=>.5*p+.5*market[i]/sum);
-    return directionFromVector(blended,outcomes);
+    return recent.map((p,i)=>.5*p+.5*market[i]/sum);
+  }
+  function experimentalDirection(event,now=Date.now()){
+    return directionFromVector(experimentalVector(event,now),outcomes);
   }
   function evaluate(event,{selected=[],leaderId=null,reliability=null,hybrid=null,now=Date.now()}={}){
     const result={byChoice:{},overlaps:[],count:0};
@@ -87,5 +89,5 @@
     result.count=Object.values(result.byChoice).reduce((n,items)=>n+items.length,0);
     return result;
   }
-  return Object.freeze({methods,byId,directionFromVector,experimentalDirection,evaluate});
+  return Object.freeze({methods,byId,directionFromVector,experimentalVector,experimentalDirection,evaluate});
 });

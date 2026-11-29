@@ -847,7 +847,7 @@
       snapshot = {loading:true};
       const request = snapshot;
       fixtureSnapshots.set(sport, request);
-      Promise.allSettled([
+      snapshot.ready = Promise.allSettled([
         fetchFixtureSource(new URL(fixtureLabs[sport].feed, fixtureBase), 'json'),
         fetchFixtureSource(new URL(sport + '/', fixtureBase), 'text'),
         fetchFixtureSource(new URL(sport === 'darts' ? 'darts/analysis.json' : 'rugby/pro-d2-results.json', fixtureBase), 'json'),
@@ -1470,7 +1470,7 @@
           return data;
         }).catch(bundled)
       : bundled();
-    published.then(data => { entry.data = data; })
+    entry.ready = published.then(data => { entry.data = data; })
       .catch(() => {})
       .finally(() => {
         entry.pending = false;
@@ -1566,10 +1566,7 @@
     make(section,'p',fixtures.length+' D1 estimates · '+paired+' eligible Bottleneck comparisons','small');
   }
 
-  function renderBottleneckRacing(root,lab,state) {
-    const section = make(root,'section',undefined,'bottleneck-paper');
-    make(section,'h4','Horse racing paper comparison');
-    make(section,'p','Context form versus recent-form tiebreak on the same frozen field. Unvalidated paper research.','small');
+  function racingPaperRows(lab,state) {
     const snapshots = state.snapshotState?.snapshots || [];
     const cards = snapshots.find(item => item.kind === 'racing')?.document?.races || [];
     const context = snapshots.find(item => item.kind === 'racing-context')?.document;
@@ -1577,48 +1574,63 @@
       !event.futureScheduleOnly && E.statusOf(event).selectable).map(event =>
       JSON.stringify([String(event.providerEventId),Date.parse(event.startUTC)])));
     const now = Date.now();
-    let count = 0;
+    const rows = [];
     for (const race of cards) {
       if (!visible.has(JSON.stringify([String(race.race_id),Date.parse(race.startUTC)]))) continue;
       const checked = RaceCards.contextForecast(race,context,now);
       if (!checked.fresh) continue;
       const pair = lab.racingPaperPair(checked.record);
       if (!pair) continue;
-      count++;
+      rows.push({race, pair, checked});
+    }
+    return rows;
+  }
+
+  function renderBottleneckRacing(root,lab,state) {
+    const section = make(root,'section',undefined,'bottleneck-paper');
+    make(section,'h4','Horse racing paper comparison');
+    make(section,'p','Context form versus recent-form tiebreak on the same frozen field. Unvalidated paper research.','small');
+    const rows = racingPaperRows(lab,state);
+    for (const {race,pair,checked} of rows) {
       const card = details(section,race.racecourse+' · '+race.name+' · '+dateText(race.startUTC)+' UK','bottleneck-paper-evidence');
       make(card,'p','Context form · '+pair.baseline.name+' · '+pct(pair.baseline.model_probability)+' context weight');
       make(card,'p','Bottleneck recent form · '+pair.challenger.name);
       make(card,'p',pair.contenders+' close contender'+(pair.contenders === 1 ? '' : 's')+
         ' · Frozen context captured '+dateText(checked.record.generated_at_utc)+' UK','small');
     }
-    if (!count) make(section,'p','No upcoming race has a fresh matching context forecast and usable prior form in these filters.');
+    if (!rows.length) make(section,'p','No upcoming race has a fresh matching context forecast and usable prior form in these filters.');
     make(section,'p','November replay · 114/206 top-three finishes versus 109/206 for context form. Historical research only.','small');
   }
 
   let nflPaperRequest;
-  function renderBottleneckNFL(root) {
-    const section = make(root,'section',undefined,'bottleneck-paper');
-    make(section,'h4','NFL paper comparison');
-    make(section,'p','Home Elo and margin-weighted Elo · Game result including overtime · Unvalidated paper research.','small');
-    const status = make(section,'p','Loading frozen NFL estimates…');
+  function loadNFLPaper() {
     const local = () => fetchFixtureSource(new URL('research/bottleneck/nfl-paper-pairs.json',rootURL),'json');
     const live = rootURL.hostname === 'aurelian2483-cmd.github.io' && rootURL.pathname === '/value-watch-lab/';
     if (!nflPaperRequest || Date.now() - nflPaperRequest.at >= 60000) {
       const request = live ? fetchFixtureSource(new URL('https://raw.githubusercontent.com/aurelian2483-cmd/value-watch-lab/main/research/bottleneck/nfl-paper-pairs.json'),'json').catch(local) : local();
       nflPaperRequest = {at:Date.now(),request};
     }
-    nflPaperRequest.request.then(data => {
-      if (!section.isConnected) return;
+    return nflPaperRequest.request.then(data => {
       if (data?.schema_version !== 1 || data.research_only !== true || data.model_validation !== 'UNVALIDATED' ||
           data.publication_gate !== 'BLOCKED' || data.market !== 'NFL game result including overtime')
         throw Error('Invalid NFL paper feed');
       const now = Date.now(), vector = row => Array.isArray(row) && row.length === 3 &&
         row.every(p => Number.isFinite(p) && p > 0 && p < 1) && Math.abs(row.reduce((a,b) => a+b,0)-1) < 1e-8;
-      const rows = Object.values(data.records || {}).filter(row => {
+      return Object.values(data.records || {}).filter(row => {
         const start = Date.parse(row.kickoff_utc), captured = Date.parse(row.captured_at_utc);
-        return start > now && captured <= now && start - captured >= 300000 &&
+        return start > now + 300000 && captured <= now && start - captured >= 300000 &&
           /^[a-f0-9]{64}$/.test(row.source_sha256 || '') && vector(row.home_elo) && vector(row.margin_weighted_elo);
       }).sort((a,b) => Date.parse(a.kickoff_utc)-Date.parse(b.kickoff_utc));
+    });
+  }
+
+  function renderBottleneckNFL(root) {
+    const section = make(root,'section',undefined,'bottleneck-paper');
+    make(section,'h4','NFL paper comparison');
+    make(section,'p','Home Elo and margin-weighted Elo · Game result including overtime · Unvalidated paper research.','small');
+    const status = make(section,'p','Loading frozen NFL estimates…');
+    loadNFLPaper().then(rows => {
+      if (!section.isConnected) return;
       write(status,rows.length ? rows.length + ' upcoming frozen comparisons' : 'No upcoming frozen NFL comparisons.');
       for (const row of rows) {
         const card = details(section,row.away+' at '+row.home+' · '+dateText(row.kickoff_utc)+' UK','bottleneck-paper-evidence');
@@ -1629,21 +1641,21 @@
     }).catch(() => { if (section.isConnected) write(status,'NFL paper feed unavailable.'); });
   }
 
-  function renderBottleneckFootball(root, lab) {
-    const section = make(root, 'section', undefined, 'bottleneck-paper');
-    make(section, 'h4', 'Football paper comparison');
-    const content = make(section, 'div', 'Loading frozen football predictions…');
-    const load = path => fetch(new URL(path, rootURL), {cache:'no-store'}).then(response => {
-      if (!response.ok) throw Error('Research feed unavailable');
-      return response.json();
-    }).catch(() => null);
-    bottleneckArchiveRequest ??= Promise.all([
+  function loadFootballPaper() {
+    const load = path => fetchFixtureSource(new URL(path, rootURL), 'json').catch(() => null);
+    return bottleneckArchiveRequest ??= Promise.all([
       load('research/bottleneck/football-paper-pairs.json'),
       load('research/bottleneck/championship-paper-pairs.json'),
       load('research-history.json'),
       load('football-expanded-data.json')
     ]);
-    bottleneckArchiveRequest.then(([premier, championship, history, expanded]) => {
+  }
+
+  function renderBottleneckFootball(root, lab) {
+    const section = make(root, 'section', undefined, 'bottleneck-paper');
+    make(section, 'h4', 'Football paper comparison');
+    const content = make(section, 'div', 'Loading frozen football predictions…');
+    loadFootballPaper().then(([premier, championship, history, expanded]) => {
       if (!section.isConnected) return;
       content.replaceChildren();
       const pairs = lab.footballPaperPairs({...premier, ...championship});
@@ -1879,6 +1891,117 @@
       make(scenario, 'p', 'Margin to break-even ' + (result.fragility * 100).toFixed(2) + ' pp · payoff variance ' + result.variance.toFixed(4) + ' · EV sensitivity ' + result.sensitivity.toFixed(4), 'small');
     }
   }
+  $('nuclear-slip').addEventListener('click', () => safely(async () => {
+    const control = $('nuclear-slip'), result = $('nuclear-result');
+    control.disabled = true;
+    write(result, 'Checking model favourites…');
+    try {
+      const benchmark = loadHybridEvidence();
+      const [football, nfl] = await Promise.all([
+        loadFootballPaper(), loadNFLPaper().catch(() => null), benchmark.ready,
+        loadFixtureSnapshot('darts').ready
+      ]);
+      const state = store.get(), now = Date.now(), lab = window.ValueWatchBottleneckLab;
+      const directions = ValueWatchMethodStars;
+      const rows = new Map();
+      function consider(sport, name, start, ids, labels, votes) {
+        if (Date.parse(start) <= now + 300000 || day(start) < state.plan.from || day(start) > state.plan.to) return;
+        const active = votes.filter(vote => vote != null);
+        const winner = active[0]?.choice;
+        if (active.length < 2 || !winner || active.some(vote => vote.choice !== winner)) return;
+        const index = ids.indexOf(winner);
+        if (index < 0) return;
+        const probabilities = active.map(vote => vote.probability).filter(Number.isFinite);
+        rows.set(JSON.stringify([sport,name,Date.parse(start)]), {sport,name,start,choice:labels[index],active,
+          floor: probabilities.length ? Math.min(...probabilities) : null});
+      }
+      function vote(name, vector, ids) {
+        const choice = directions.directionFromVector(vector,ids);
+        return {name, choice, probability:choice ? vector[ids.indexOf(choice)] : null};
+      }
+      const threeWay = ['home','draw','away'];
+      const pairs = lab.footballPaperPairs({...football[0],...football[1]});
+      const team = name => String(name ?? '').trim().toLowerCase();
+      for (const event of filtered({...state,sport:'all',competition:'all',query:'',eventView:'upcoming'})) {
+        if (event.sport !== 'football' || event.provisionalEntry || !E.statusOf(event,now).selectable) continue;
+        const choices = threeWay.map(id => event.choices.find(choice => choice.id === id));
+        if (choices.some(choice => !choice)) continue;
+        const leader = E.modelLeaders(event).filter(row => row.rank === 1);
+        const hybrid = hybridResult(event,benchmark);
+        const signal = directions.evaluate(event,{selected:['current','experimental','hybrid','reliability'],now,
+          leaderId:leader.length === 1 ? leader[0].id : null,hybrid,reliability:currentHistoryStatus(event)});
+        const matches = pairs.filter(row => Date.parse(row.kickoff_utc) === Date.parse(event.startUTC) &&
+          Date.parse(row.captured_at_utc) <= now &&
+          team(row.home) === team(event.participants[0]?.name) && team(row.away) === team(event.participants[1]?.name));
+        const experimental = directions.experimentalVector(event,now);
+        const votes = Object.entries(signal.byChoice).flatMap(([choice,methods]) => methods.map(method => ({
+          name:method.name,choice,probability:method.id === 'current' ? choices[threeWay.indexOf(choice)].probability :
+            method.id === 'hybrid' ? hybrid.probabilities[threeWay.indexOf(choice)] :
+              method.id === 'experimental' ? experimental?.[threeWay.indexOf(choice)] : null
+        })));
+        if (matches.length === 1) {
+          votes.push(vote('Frozen venue form',matches[0].baseline,threeWay),
+            vote('Bottleneck football',matches[0].challenger,threeWay));
+        }
+        consider('football',event.name,event.startUTC,threeWay,choices.map(choice => choice.label),votes);
+      }
+      const racingState = {...state,sport:'racing',competition:'all',query:'',eventView:'upcoming'};
+      for (const {race,pair} of racingPaperRows(lab,racingState)) {
+        if (pair.contenders < 2) continue;
+        const choice = String(pair.baseline.horse_id);
+        consider('racing',race.racecourse+' · '+race.name,race.startUTC,[choice],[pair.baseline.name],
+          [{name:'Context form',choice},{name:'Bottleneck recent form',choice:String(pair.challenger.horse_id)}]);
+      }
+      for (const row of nfl || []) {
+        consider('nfl',row.away+' at '+row.home,row.kickoff_utc,threeWay,[row.home,'Tie',row.away],
+          [vote('Home Elo',row.home_elo,threeWay),vote('Margin-weighted Elo',row.margin_weighted_elo,threeWay)]);
+      }
+      const darts = loadFixtureSnapshot('darts');
+      let compare = null;
+      if (darts.usable) {
+        try { compare = lab.dartsPaperModel(ValueWatchDarts.validateResults(darts.dartsResults),darts.observedAt); }
+        catch { /* Preserve selections from the other sports if this source is invalid. */ }
+      }
+      if (compare) {
+        const scope = {...state,competition:'all',query:'',eventView:'upcoming'};
+        for (const row of ResearchFixtureEvidence.matching(darts,scope,now)) {
+          const model = row.model;
+          if (!model?.player_a || !model.player_b || !row.start || row.timeConflict) continue;
+          const {probability} = compare(model.player_a.id,model.player_b.id);
+          if (probability === null) continue;
+          const ids = [model.player_a.id,model.player_b.id].map(String);
+          consider('darts',row.name,row.start,ids,[model.player_a.name,model.player_b.name],
+            [vote('D1 Elo',[model.prob_a,model.prob_b],ids),vote('Bradley–Terry',[probability,1-probability],ids)]);
+        }
+      }
+      result.replaceChildren();
+      make(result,'h3','Nuclear paper slip');
+      make(result,'p',state.plan.from+' to '+state.plan.to+' UK · All supported sports · '+rows.size+' selections','small');
+      for (const sport of ['football','racing','nfl','darts']) {
+        const picks = [...rows.values()].filter(row => row.sport === sport)
+          .sort((a,b) => (b.floor ?? -1)-(a.floor ?? -1) || Date.parse(a.start)-Date.parse(b.start));
+        make(result,'h4',sports[sport]);
+        if (!picks.length) {
+          make(result,'p',sport === 'nfl' && nfl === null ? 'NFL paper feed unavailable.' :
+            sport === 'darts' && !compare ? 'Darts history unavailable.' : 'No qualifying agreement.');
+          continue;
+        }
+        const list = make(result,'ul');
+        for (const pick of picks) {
+          const item = make(list,'li',pick.choice+' · '+pick.name+' · '+dateText(pick.start)+' UK');
+          make(item,'p',pick.active.map(method => method.name +
+            (Number.isFinite(method.probability) ? ' '+pct(method.probability) : '')).join(' · '),'small');
+        }
+      }
+      make(result,'p','At least two comparable methods must pick the same unique favourite. Estimates are shown per model, and agreement is unvalidated. Racing uses rankings. Tennis and rugby currently lack comparable live pairs.','small');
+    } catch (error) {
+      write(result,'Nuclear slip could not be generated. Refresh the evidence and try again.');
+      throw error;
+    } finally {
+      control.disabled = false;
+    }
+  }));
+
   function renderEngine(evaluation) {
     const picker = $('engine-methods');
     for (const tile of picker.querySelectorAll('button[data-method]')) {
