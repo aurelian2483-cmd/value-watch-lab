@@ -1891,6 +1891,48 @@
       make(scenario, 'p', 'Margin to break-even ' + (result.fragility * 100).toFixed(2) + ' pp · payoff variance ' + result.variance.toFixed(4) + ' · EV sensitivity ' + result.sensitivity.toFixed(4), 'small');
     }
   }
+  function renderNuclearCharts(result,picks) {
+    const card = make(result,'article',undefined,'nuclear-chart');
+    const nav = make(result,'div',undefined,'nuclear-chart-nav');
+    let index = 0;
+    const previous = button(nav,'Previous pick',() => move(-1));
+    const counter = make(nav,'span',undefined,'small');
+    const next = button(nav,'Next pick',() => move(1));
+
+    function move(offset) {
+      const target = index + offset;
+      if (target < 0 || target >= picks.length) return;
+      index = target;
+      renderChart();
+    }
+
+    function renderChart() {
+      const pick = picks[index];
+      card.replaceChildren();
+      make(card,'p',sports[pick.sport]+' · '+dateText(pick.start)+' UK','small');
+      make(card,'h4',pick.name);
+      make(card,'p','Agreed favourite · '+pick.choice,'nuclear-chart-favourite');
+      for (const method of pick.active) {
+        const row = make(card,'div',undefined,'nuclear-chart-method');
+        make(row,'span',method.name);
+        if (!Number.isFinite(method.probability)) {
+          make(row,'span','Supports favourite','small');
+          continue;
+        }
+        make(row,'strong',pct(method.probability));
+        const bar = make(row,'meter');
+        bar.min = 0; bar.max = 1; bar.value = method.probability;
+        bar.setAttribute('aria-label',method.name+' estimate for '+pick.choice);
+      }
+      write(counter,'Pick '+(index+1)+' of '+picks.length);
+      previous.setAttribute('aria-disabled',String(index === 0));
+      next.setAttribute('aria-disabled',String(index === picks.length-1));
+    }
+
+    if (picks.length === 1) { previous.hidden = true; next.hidden = true; }
+    renderChart();
+  }
+
   $('nuclear-slip').addEventListener('click', () => safely(async () => {
     const control = $('nuclear-slip'), result = $('nuclear-result');
     control.disabled = true;
@@ -1978,22 +2020,17 @@
       result.replaceChildren();
       make(result,'h3','Nuclear paper slip');
       make(result,'p',state.plan.from+' to '+state.plan.to+' UK · All supported sports · '+rows.size+' selections','small');
-      for (const sport of ['football','racing','nfl','darts']) {
-        const picks = [...rows.values()].filter(row => row.sport === sport)
+      const counts = [];
+      const picks = ['football','racing','nfl','darts'].flatMap(sport => {
+        const matches = [...rows.values()].filter(row => row.sport === sport)
           .sort((a,b) => (b.floor ?? -1)-(a.floor ?? -1) || Date.parse(a.start)-Date.parse(b.start));
-        make(result,'h4',sports[sport]);
-        if (!picks.length) {
-          make(result,'p',sport === 'nfl' && nfl === null ? 'NFL paper feed unavailable.' :
-            sport === 'darts' && !compare ? 'Darts history unavailable.' : 'No qualifying agreement.');
-          continue;
-        }
-        const list = make(result,'ul');
-        for (const pick of picks) {
-          const item = make(list,'li',pick.choice+' · '+pick.name+' · '+dateText(pick.start)+' UK');
-          make(item,'p',pick.active.map(method => method.name +
-            (Number.isFinite(method.probability) ? ' '+pct(method.probability) : '')).join(' · '),'small');
-        }
-      }
+        const unavailable = (sport === 'nfl' && nfl === null) || (sport === 'darts' && !compare);
+        counts.push(sports[sport]+' '+(unavailable ? 'feed unavailable' : matches.length));
+        return matches;
+      });
+      make(result,'p',counts.join(' · '),'small');
+      if (picks.length) renderNuclearCharts(result,picks);
+      else make(result,'p','No qualifying agreement in this date range.');
       make(result,'p','At least two comparable methods must pick the same unique favourite. Estimates are shown per model, and agreement is unvalidated. Racing uses rankings. Tennis and rugby currently lack comparable live pairs.','small');
     } catch (error) {
       write(result,'Nuclear slip could not be generated. Refresh the evidence and try again.');

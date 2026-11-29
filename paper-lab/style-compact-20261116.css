@@ -635,3 +635,58 @@
 .bottleneck-paper-evidence{margin-top:14px;overflow-wrap:anywhere}
 .bottleneck-paper-evidence summary{cursor:pointer;padding:8px 0;font-size:.95rem}
 @media(max-width:600px){.bottleneck-paper-controls{grid-template-columns:minmax(0,1fr)}}
+
+.nuclear-trigger {
+  display: inline-grid;
+  justify-items: center;
+  gap: .55rem;
+  padding: .65rem .9rem;
+  color: #fff0e6;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.nuclear-trigger-cap {
+  display: grid;
+  place-items: center;
+  width: 5.4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #240d0a;
+  background: radial-gradient(circle at 35% 25%, #fe8a75, #ef594b 60%, #c83c32);
+  border: 5px solid #211c1b;
+  box-shadow: 0 0 0 2px #76635e, 0 5px 9px #0009, inset 0 1px 2px #ffc2aa;
+  font: 900 1.55rem/1 system-ui, sans-serif;
+  letter-spacing: .06em;
+}
+.nuclear-trigger:hover:not(:disabled) .nuclear-trigger-cap { filter: brightness(1.13); }
+.nuclear-trigger:active:not(:disabled) .nuclear-trigger-cap { transform: translateY(2px); }
+.nuclear-trigger:focus-visible { outline: 2px solid #ffbaaa; outline-offset: 2px; }
+.nuclear-trigger:disabled { cursor: wait; opacity: .7; }
+.nuclear-chart {
+  margin-block: .6rem;
+  padding: .9rem;
+  max-width: 44rem;
+  border: 1px solid #596479;
+  border-radius: .75rem;
+  background: #151e2d;
+  overflow-wrap: anywhere;
+}
+.nuclear-chart h4 { font-size: 1.125rem; margin-block: .25rem; }
+.nuclear-chart-favourite { color: #ffc0ae; font-weight: 700; margin-block-end: .85rem; }
+.nuclear-chart-method {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: .6rem;
+  margin-block: .45rem;
+}
+.nuclear-chart-method meter { grid-column: 1 / -1; width: 100%; height: .9rem; }
+.nuclear-chart-method meter::-webkit-meter-bar { background: #303b4e; border: 0; border-radius: 1rem; }
+.nuclear-chart-method meter::-webkit-meter-optimum-value { background: #f98673; border-radius: 1rem; }
+.nuclear-chart-method meter::-moz-meter-bar { background: #f98673; border-radius: 1rem; }
+.nuclear-chart-nav { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-block: .6rem; }
+.nuclear-chart-nav [aria-disabled="true"] { opacity: .5; cursor: default; }
+.nuclear-workspace { margin-block: .65rem; padding: .65rem .9rem; }
