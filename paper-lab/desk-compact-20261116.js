@@ -2021,17 +2021,17 @@
       result.replaceChildren();
       make(result,'h3','Nuclear paper slip');
       make(result,'p',state.plan.from+' to '+state.plan.to+' UK · All supported sports · '+rows.size+' selections','small');
-      const counts = [];
-      const picks = ['football','racing','nfl','darts'].flatMap(sport => {
-        const matches = [...rows.values()].filter(row => row.sport === sport)
-          .sort((a,b) => (b.floor ?? -1)-(a.floor ?? -1) || Date.parse(a.start)-Date.parse(b.start));
+      const picks = [...rows.values()].sort((a,b) =>
+        (b.floor ?? -1)-(a.floor ?? -1) || Date.parse(a.start)-Date.parse(b.start));
+      const counts = ['football','racing','nfl','darts'].map(sport => {
         const unavailable = (sport === 'nfl' && nfl === null) || (sport === 'darts' && !compare);
-        counts.push(sports[sport]+' '+(unavailable ? 'feed unavailable' : matches.length));
-        return matches;
+        return sports[sport]+' '+(unavailable ? 'feed unavailable' : picks.filter(row => row.sport === sport).length);
       });
       make(result,'p',counts.join(' · '),'small');
-      if (picks.length) renderNuclearCharts(result,picks);
-      else make(result,'p','No qualifying agreement in this date range.');
+      if (picks.length) {
+        make(result,'p','Highest to lowest by each pick’s lowest model estimate. Picks with rankings only come last. Estimates are uncalibrated across sports.','small');
+        renderNuclearCharts(result,picks);
+      } else make(result,'p','No qualifying agreement in this date range.');
       make(result,'p','At least two comparable methods must pick the same unique favourite. Estimates are shown per model, and agreement is unvalidated. Racing uses rankings. Tennis and rugby currently lack comparable live pairs.','small');
     } catch (error) {
       write(result,'Nuclear slip could not be generated. Refresh the evidence and try again.');
