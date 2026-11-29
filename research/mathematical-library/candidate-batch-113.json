@@ -26,15 +26,16 @@
     "name": "Sylvester polynomial resultant determinant",
     "definition": "For nonzero field polynomials f,g with degrees m,n≥1, Res(f,g)=det S(f,g), where S has n shifted descending coefficient rows of f followed by m shifted descending coefficient rows of g.",
     "variables": "f,g polynomials; degrees m,n",
-    "assumptions": "Provisional domain and arithmetic conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Exact univariate field arithmetic; true degrees m,n≥1; roots considered in an algebraic closure",
+    "limitations": "Dense determinant by pivoted elimination uses O((m+n)^3) field operations and O((m+n)^2) storage; coefficient growth and bit costs excluded; not a root finder",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Zero or constant input, invalid field, arithmetic or resource failure; singular matrix returns zero"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Place descending coefficients of f in n rows shifted right by successive offsets 0 through n−1, then g in m rows shifted by offsets 0 through m−1. Zero-pad to width m+n; compute exact determinant by elimination with row-swap signs, returning zero for a missing pivot.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "FLINT, Resultants and discriminants over Z, opening identity; field extension derived independently, https://flintlib.org/doc/algorithms/polynomials/resultant-integers.html",
+      "url": "https://flintlib.org/doc/algorithms/polynomials/resultant-integers.html"
     },
     "required_inputs": "Two positive-degree exact field polynomials",
     "compatible_methods": [
@@ -46,7 +47,7 @@
         "target": "polynomial-euclidean-gcd"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "The matrix is the transpose of the coefficient map (U,V)↦Uf+Vg with deg U<n and deg V<m in descending bases. Its kernel is nontrivial iff a nonconstant gcd exists; the signed root-product identity gives the determinant. Diagnostic with a different output from monic gcd, not a new determinant algorithm"
   },
   {
     "profile": "multifeature",
@@ -73,29 +74,35 @@
     "classification": "diagnostic",
     "id": "polynomial-discriminant-resultant",
     "name": "Polynomial discriminant via resultant",
-    "definition": "For degree d≥1 polynomial f with leading coefficient a, discriminant = (−1)^(d(d−1)/2) Res(f,f′)/a.",
+    "definition": "For degree d≥1 polynomial f with leading coefficient a, Disc(f)=(−1)^(d(d−1)/2) Res(f,f′)/a; Disc(f)=1 if d=1.",
     "variables": "f polynomial; d degree; a leading coefficient",
-    "assumptions": "Provisional domain and arithmetic conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Exact characteristic-zero field, nonconstant f with true leading coefficient a≠0; derivative has degree d−1",
+    "limitations": "Dense determinant route costs O(d^3) field operations and O(d^2) storage; coefficient growth excluded; detects but does not locate repeated roots",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Zero or constant polynomial, unsupported characteristic, invalid leading coefficient or arithmetic failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Return 1 for degree one. Otherwise differentiate exactly, compute the Sylvester resultant with f first, multiply by the parity sign and divide by a.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "FLINT, Resultants and discriminants over Z, discriminant identity; characteristic-zero normalization independently derived, https://flintlib.org/doc/algorithms/polynomials/resultant-integers.html",
+      "url": "https://flintlib.org/doc/algorithms/polynomials/resultant-integers.html"
     },
     "required_inputs": "Nonconstant exact characteristic-zero polynomial",
     "compatible_methods": [
-      "polynomial-squarefree-derivative-gcd"
+      "polynomial-squarefree-derivative-gcd",
+      "sylvester-polynomial-resultant-determinant"
     ],
     "relationships": [
       {
         "type": "related",
         "target": "polynomial-squarefree-derivative-gcd"
+      },
+      {
+        "type": "related",
+        "target": "sylvester-polynomial-resultant-determinant"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Pairing root differences in the resultant yields Disc(f)=a^(2d−2)∏_(i<j)(r_i−r_j)^2. Zero agrees with the squarefree diagnostic but the scalar carries additional information. Not a distinct algorithm"
   },
   {
     "profile": "multifeature",
@@ -124,15 +131,16 @@
     "name": "Rational root divisor enumeration",
     "definition": "For f(x)=a_d x^d+⋯+a_0 with integer coefficients, d≥1 and a_d a_0≠0, enumerate reduced u/v with u|a_0, v|a_d, v>0, and retain only candidates satisfying f(u/v)=0.",
     "variables": "u,v integers; polynomial coefficients",
-    "assumptions": "Provisional domain and arithmetic conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Exact integer coefficients, true degree d≥1, nonzero leading and constant terms; reduced fractions with positive denominator; complete divisor enumeration",
+    "limitations": "At most 2τ(|a_0|)τ(|a_d|) candidate evaluations of O(d) rational operations each; divisor enumeration, gcd and bit costs additional; no irrational roots or multiplicities returned",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Zero leading or constant term, incomplete divisors, noninteger coefficients or arithmetic failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Enumerate positive divisors of both absolute endpoint coefficients; combine both numerator signs and positive denominators, retaining gcd(|u|,v)=1. Evaluate each fraction exactly by Horner; return the set of zeros.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "OpenStax College Algebra §5.5 Rational Zero Theorem, https://openstax.org/books/college-algebra/pages/5-5-zeros-of-polynomial-functions",
+      "url": "https://openstax.org/books/college-algebra/pages/5-5-zeros-of-polynomial-functions"
     },
     "required_inputs": "Nonconstant integer polynomial with nonzero constant",
     "compatible_methods": [
@@ -144,7 +152,7 @@
         "target": "horner-polynomial-evaluation"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Clearing denominators in f(u/v)=0 and reducing modulo u and v gives the necessary divisibilities by coprimality. The converse requires exact evaluation. Finite rational-root diagnostic, not a general root solver"
   },
   {
     "profile": "multifeature",
@@ -173,15 +181,16 @@
     "name": "Cyclotomic polynomial exact divisor recurrence",
     "definition": "For n≥1 compute Φ_n(x)= (x^n−1)/∏_(d|n,d<n) Φ_d(x), using exact polynomial division in increasing divisor order.",
     "variables": "n positive integer; d proper divisors",
-    "assumptions": "Provisional domain and arithmetic conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "assumptions": "Positive integer n; complete positive divisor list processed in increasing order; exact monic polynomial division over Z; empty product is 1",
+    "limitations": "For t=τ(n), sequential monic divisions for each divisor give conservative O(t²(n+1)²) integer operations with classical dense division and O(t(n+1)) stored coefficients; enumeration and bit costs excluded",
     "failure_conditions": [
-      "Invalid input or unverified assumptions; stop on arithmetic or resource failure."
+      "Nonpositive or noninteger index, incomplete divisor list, nonzero division remainder or arithmetic/resource failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "For each divisor k of n in increasing order start P=x^k−1. Divide successively by cached Φ_d for each proper divisor d of k, checking zero remainder; cache Φ_k=P. Return Φ_n, including Φ_1=x−1.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Romyar Sharifi, Abstract Algebra §6.6.5, cyclotomic divisor recurrence, https://math.ucla.edu/~sharifi/notes/algebra-ch06.html",
+      "url": "https://math.ucla.edu/~sharifi/notes/algebra-ch06.html"
     },
     "required_inputs": "Positive integer and complete divisor enumeration",
     "compatible_methods": [
@@ -193,6 +202,6 @@
         "target": "divisor-sum-mobius-inversion"
       }
     ],
-    "mechanism_note": "Provisional multiplicative divisor-inversion analogue of additive divisor-sum Möbius inversion; independent novelty and classification review remains pending."
+    "mechanism_note": "Each nth root of unity has a unique order dividing n, giving the factorization. Exact monic division preserves integer coefficients. Multiplicative divisor inversion is analogous to additive Möbius inversion; conservatively a variant"
   }
 ]

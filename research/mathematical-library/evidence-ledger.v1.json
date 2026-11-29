@@ -11375,5 +11375,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Invariant r_i=A s_i+B t_i survives each quotient update. Common divisors are preserved and nonzero remainder degree decreases. Final unit scaling gives monic d and matching coefficients. Variant of extended integer Euclid."
+  },
+  {
+    "id": "sylvester-polynomial-resultant-determinant",
+    "source": {
+      "kind": "literature",
+      "citation": "FLINT, Resultants and discriminants over Z, opening identity; field extension derived independently, https://flintlib.org/doc/algorithms/polynomials/resultant-integers.html",
+      "url": "https://flintlib.org/doc/algorithms/polynomials/resultant-integers.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "The matrix is the transpose of the coefficient map (U,V)↦Uf+Vg with deg U<n and deg V<m in descending bases. Its kernel is nontrivial iff a nonconstant gcd exists; the signed root-product identity gives the determinant. Diagnostic with a different output from monic gcd, not a new determinant algorithm"
+  },
+  {
+    "id": "polynomial-discriminant-resultant",
+    "source": {
+      "kind": "literature",
+      "citation": "FLINT, Resultants and discriminants over Z, discriminant identity; characteristic-zero normalization independently derived, https://flintlib.org/doc/algorithms/polynomials/resultant-integers.html",
+      "url": "https://flintlib.org/doc/algorithms/polynomials/resultant-integers.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Pairing root differences in the resultant yields Disc(f)=a^(2d−2)∏_(i<j)(r_i−r_j)^2. Zero agrees with the squarefree diagnostic but the scalar carries additional information. Not a distinct algorithm"
+  },
+  {
+    "id": "rational-root-divisor-enumeration",
+    "source": {
+      "kind": "literature",
+      "citation": "OpenStax College Algebra §5.5 Rational Zero Theorem, https://openstax.org/books/college-algebra/pages/5-5-zeros-of-polynomial-functions",
+      "url": "https://openstax.org/books/college-algebra/pages/5-5-zeros-of-polynomial-functions"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Clearing denominators in f(u/v)=0 and reducing modulo u and v gives the necessary divisibilities by coprimality. The converse requires exact evaluation. Finite rational-root diagnostic, not a general root solver"
+  },
+  {
+    "id": "cyclotomic-exact-divisor-recurrence",
+    "source": {
+      "kind": "literature",
+      "citation": "Romyar Sharifi, Abstract Algebra §6.6.5, cyclotomic divisor recurrence, https://math.ucla.edu/~sharifi/notes/algebra-ch06.html",
+      "url": "https://math.ucla.edu/~sharifi/notes/algebra-ch06.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Each nth root of unity has a unique order dividing n, giving the factorization. Exact monic division preserves integer coefficients. Multiplicative divisor inversion is analogous to additive Möbius inversion; conservatively a variant"
   }
 ]

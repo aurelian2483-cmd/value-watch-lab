@@ -7917,3 +7917,67 @@ Limitations — At most D+2 quotient iterations for maximum nonzero input degree
 Mechanism — Invariant r_i=A s_i+B t_i survives each quotient update. Common divisors are preserved and nonzero remainder degree decreases. Final unit scaling gives monic d and matching coefficients. Variant of extended integer Euclid.
 
 Source — UC Davis MATH165, Extended Euclidean Algorithm (pseudocode version), p. 1; source scales each remainder, this variant scales only at termination, https://www.math.ucdavis.edu/~deloera/TEACHING/MATH165/extendedeuclid.pdf
+
+## Sylvester polynomial resultant determinant (sylvester-polynomial-resultant-determinant)
+
+> For nonzero field polynomials f,g with degrees m,n≥1, Res(f,g)=det S(f,g), where S has n shifted descending coefficient rows of f followed by m shifted descending coefficient rows of g.
+
+f,g polynomials; degrees m,n.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact univariate field arithmetic; true degrees m,n≥1; roots considered in an algebraic closure.
+
+Limitations — Dense determinant by pivoted elimination uses O((m+n)^3) field operations and O((m+n)^2) storage; coefficient growth and bit costs excluded; not a root finder.
+
+Mechanism — The matrix is the transpose of the coefficient map (U,V)↦Uf+Vg with deg U<n and deg V<m in descending bases. Its kernel is nontrivial iff a nonconstant gcd exists; the signed root-product identity gives the determinant. Diagnostic with a different output from monic gcd, not a new determinant algorithm
+
+Source — FLINT, Resultants and discriminants over Z, opening identity; field extension derived independently, https://flintlib.org/doc/algorithms/polynomials/resultant-integers.html
+
+## Polynomial discriminant via resultant (polynomial-discriminant-resultant)
+
+> For degree d≥1 polynomial f with leading coefficient a, Disc(f)=(−1)^(d(d−1)/2) Res(f,f′)/a; Disc(f)=1 if d=1.
+
+f polynomial; d degree; a leading coefficient.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact characteristic-zero field, nonconstant f with true leading coefficient a≠0; derivative has degree d−1.
+
+Limitations — Dense determinant route costs O(d^3) field operations and O(d^2) storage; coefficient growth excluded; detects but does not locate repeated roots.
+
+Mechanism — Pairing root differences in the resultant yields Disc(f)=a^(2d−2)∏_(i<j)(r_i−r_j)^2. Zero agrees with the squarefree diagnostic but the scalar carries additional information. Not a distinct algorithm
+
+Source — FLINT, Resultants and discriminants over Z, discriminant identity; characteristic-zero normalization independently derived, https://flintlib.org/doc/algorithms/polynomials/resultant-integers.html
+
+## Rational root divisor enumeration (rational-root-divisor-enumeration)
+
+> For f(x)=a_d x^d+⋯+a_0 with integer coefficients, d≥1 and a_d a_0≠0, enumerate reduced u/v with u|a_0, v|a_d, v>0, and retain only candidates satisfying f(u/v)=0.
+
+u,v integers; polynomial coefficients.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact integer coefficients, true degree d≥1, nonzero leading and constant terms; reduced fractions with positive denominator; complete divisor enumeration.
+
+Limitations — At most 2τ(|a_0|)τ(|a_d|) candidate evaluations of O(d) rational operations each; divisor enumeration, gcd and bit costs additional; no irrational roots or multiplicities returned.
+
+Mechanism — Clearing denominators in f(u/v)=0 and reducing modulo u and v gives the necessary divisibilities by coprimality. The converse requires exact evaluation. Finite rational-root diagnostic, not a general root solver
+
+Source — OpenStax College Algebra §5.5 Rational Zero Theorem, https://openstax.org/books/college-algebra/pages/5-5-zeros-of-polynomial-functions
+
+## Cyclotomic polynomial exact divisor recurrence (cyclotomic-exact-divisor-recurrence)
+
+> For n≥1 compute Φ_n(x)= (x^n−1)/∏_(d|n,d<n) Φ_d(x), using exact polynomial division in increasing divisor order.
+
+n positive integer; d proper divisors.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Positive integer n; complete positive divisor list processed in increasing order; exact monic polynomial division over Z; empty product is 1.
+
+Limitations — For t=τ(n), sequential monic divisions for each divisor give conservative O(t²(n+1)²) integer operations with classical dense division and O(t(n+1)) stored coefficients; enumeration and bit costs excluded.
+
+Mechanism — Each nth root of unity has a unique order dividing n, giving the factorization. Exact monic division preserves integer coefficients. Multiplicative divisor inversion is analogous to additive Möbius inversion; conservatively a variant
+
+Source — Romyar Sharifi, Abstract Algebra §6.6.5, cyclotomic divisor recurrence, https://math.ucla.edu/~sharifi/notes/algebra-ch06.html
