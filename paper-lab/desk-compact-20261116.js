@@ -1935,6 +1935,7 @@
 
   $('nuclear-slip').addEventListener('click', () => safely(async () => {
     const control = $('nuclear-slip'), result = $('nuclear-result');
+    $('engine-details').open = false;
     control.disabled = true;
     write(result, 'Checking model favourites…');
     try {

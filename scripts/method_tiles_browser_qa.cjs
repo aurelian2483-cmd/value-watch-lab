@@ -33,6 +33,8 @@ const server=http.createServer(async(req,res)=>{
         const revealPicker=async()=>{
           const collapsed=page.locator('details.dashboard-slip-tools:not([open]) > summary');
           if(await collapsed.count()) await collapsed.click();
+          assert.equal(await page.locator('#engine-methods').isHidden(),true);
+          await page.locator('#engine-details:not([open]) > summary').press('Enter');
         };
         await revealPicker();
         const picker=page.locator('#engine-methods');
