@@ -16,7 +16,18 @@ const pct = value => new Intl.NumberFormat('en-GB',{style:'percent',maximumFract
 const filterKey = 'value-watch-statistics-filters-v1';
 const probability = value => Number.isFinite(value) && value >= 0 && value <= 1;
 const formatTime = value => Number.isFinite(Date.parse(value)) ? dateText.format(new Date(value)) + ' UK' : 'Time unavailable';
-let events = [], documents = {}, changes = new Map();
+const watchKey = 'value-watch-statistics-watch-v1';
+const quoteKey = 'value-watch-statistics-quotes-v1';
+let events = [], documents = {}, changes = new Map(), quotes = new Map();
+const watched = new Set(readStorage(watchKey, []).filter(value => typeof value === 'string'));
+
+function readStorage(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    if (value && Array.isArray(value) === Array.isArray(fallback) && typeof value === 'object') return value;
+  } catch {}
+  return fallback;
+}
 
 function add(parent, tag, text, className) {
   const element = document.createElement(tag);
@@ -142,6 +153,78 @@ function renderHistory(panel, event, choice) {
   if (!history.childElementCount) add(panel,'p','Recent results unavailable in the published feed.');
 }
 
+// The public desk publishes only quotes which passed its fixture join and price checks.
+async function readPublishedQuotes() {
+  const index = new Map();
+  const seen = new Set();
+  try {
+    const response = await fetch('../index.html',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if (!response.ok) return index;
+    const page = new DOMParser().parseFromString(await response.text(),'text/html');
+    const template = page.querySelector('#vw-published-prices');
+    const now = Date.now();
+    const history = readStorage(quoteKey, {});
+    const next = {};
+    for (const record of template?.content.children || []) {
+      const key = record.dataset.fixture;
+      if (!key?.startsWith('football:')) continue;
+      if (seen.has(key)) { index.delete(key); delete next[key]; continue; }
+      seen.add(key);
+      const [observed,checked,expiry] = [...record.querySelectorAll('time')].map(time => Date.parse(time.dateTime));
+      const expires = Number(record.dataset.expires);
+      if (!(observed <= checked && checked <= now && expires > now && expires === expiry &&
+          expires <= observed + 1800000)) continue;
+      const prices = [...record.querySelectorAll('li')].map(li => /^(Home|Draw|Away) (\d+(?:\.\d+)?)$/.exec(li.textContent));
+      if (prices.length !== 3 || prices.some(price => !price || Number(price[2]) <= 1 || Number(price[2]) > 10000) ||
+          new Set(prices.map(price => price[1])).size !== 3) continue;
+      const sides = Object.fromEntries(prices.map(([,side,price]) => [side.toLowerCase(),Number(price)]));
+      const prior = history[key];
+      const movement = {};
+      for (const [side,price] of Object.entries(sides)) {
+        const previous = prior?.movement?.[side];
+        movement[side] = prior?.observed <= observed && previous
+          ? prior.sides?.[side] === price || prior.observed === observed
+            ? previous
+            : {at:observed,from:prior.sides[side]}
+          : {at:observed};
+      }
+      next[key] = {observed,sides,movement};
+      index.set(key,{observed,checked,expires,sides,movement});
+    }
+    for (const [key,entry] of Object.entries(history)) {
+      if (!Object.hasOwn(next,key) && entry?.observed > now - 86400000) next[key] = entry;
+    }
+    try { localStorage.setItem(quoteKey,JSON.stringify(next)); } catch {}
+  } catch {}
+  return index;
+}
+
+function renderMarket(panel,event,leader,stamp,model) {
+  panel.replaceChildren();
+  add(panel,'h3','Model & market');
+  add(panel,'p','Model estimate · ' + pct(leader.probability) + ' · ' + model + ' · ' + formatTime(stamp));
+  if (leader.probability > 0 && event.model?.probabilityKind !== 'EXPERIMENTAL_CONTEXT_WEIGHT')
+    add(panel,'p','Model-implied fair odds · ' + (1 / leader.probability).toFixed(2) + ' · Experimental');
+  const key = event.sport === 'football' ? 'football:' + JSON.stringify([event.league,
+    ...event.participants.map(participant => participant.name),new Date(event.startUTC).toISOString()]) : null;
+  const quote = quotes.get(key);
+  const price = quote?.sides[leader.id];
+  if (!price || quote.expires <= Date.now()) {
+    add(panel,'p','No fresh published quote for this outcome.');
+    return;
+  }
+  add(panel,'p','Observed price · ' + price.toFixed(2) + ' · Sky Bet via The Odds API · Soccer 1X2 (h2h)');
+  add(panel,'p','Price observed ' + formatTime(quote.observed) + ' · Source checked ' + formatTime(quote.checked));
+  const move = quote.movement[leader.id];
+  add(panel,'p',Number.isFinite(move.from)
+    ? 'Last change observed ' + formatTime(move.at) + ' · ' + move.from.toFixed(2) + ' → ' + price.toFixed(2)
+    : 'First observed on this device ' + formatTime(move.at));
+  add(panel,'small','Exact bookmaker settlement is unconfirmed. Expected value is unavailable.');
+  setTimeout(() => {
+    if (panel.isConnected) renderMarket(panel,event,leader,stamp,model);
+  },Math.max(1,quote.expires-Date.now()+1));
+}
+
 function render() {
   const root = $('charts');
   root.replaceChildren();
@@ -154,7 +237,7 @@ function render() {
   try { localStorage.setItem(filterKey,JSON.stringify({sport:selected,range:$('range').value,from,to})); } catch {}
   for (const [sport,label] of Object.entries(sportNames)) {
     if (sport === 'all' || (selected !== 'all' && sport !== selected)) continue;
-    const upcoming = events.filter(event => event.sport === sport && (!competition || event.competition === competition) && Date.parse(event.startUTC) > now &&
+    const upcoming = events.filter(event => event.sport === sport && (!$('watched-only').checked || watched.has(event.id)) && (!competition || event.competition === competition) && Date.parse(event.startUTC) > now &&
       engine.day(event.startUTC) >= from && engine.day(event.startUTC) <= to &&
       !/CANCEL|ABANDON|VOID|FINAL|FINISH|WEIGHEDIN/i.test(event.providerStatus || ''));
     const rows = upcoming.map(event => estimate(event,now)).filter(Boolean)
@@ -181,6 +264,20 @@ function render() {
       const basis = event.model?.probabilityKind === 'EXPERIMENTAL_CONTEXT_WEIGHT' ? 'Research ranking weight' : leader.market;
       add(detail,'p',basis + ' · ' + (model || 'Current-season comparison') + ' · ' + formatTime(stamp));
       add(detail,'p',choices.map(choice => choice.label + ' ' + pct(choice.probability)).join(' · '));
+      const watch = add(fixture,'button',watched.has(event.id) ? 'Watching' : 'Watch');
+      watch.type = 'button';
+      watch.setAttribute('aria-label','Watch ' + event.name);
+      watch.setAttribute('aria-pressed',String(watched.has(event.id)));
+      watch.addEventListener('click',() => {
+        if (watched.has(event.id)) watched.delete(event.id);
+        else watched.add(event.id);
+        try { localStorage.setItem(watchKey,JSON.stringify([...watched])); } catch {}
+        watch.textContent = watched.has(event.id) ? 'Watching' : 'Watch';
+        watch.setAttribute('aria-pressed',String(watched.has(event.id)));
+        if ($('watched-only').checked) render();
+      });
+      const market = add(detail,'div',undefined,'form');
+      renderMarket(market,event,leader,stamp,model);
       add(detail,'h3','What changed?');
       add(detail,'p',previous === undefined ? 'No previous comparable estimate captured on this device.' :
         pct(previous) + ' → ' + pct(leader.probability) + ' · Reason unavailable.');
@@ -199,6 +296,7 @@ async function refresh() {
   $('refresh').disabled = true;
   $('status').textContent = 'Checking published snapshots…';
   try {
+    const pendingQuotes = readPublishedQuotes();
     const loads = await Promise.allSettled(Object.entries(feeds).map(async ([path,kind]) => {
       const response = await fetch('../' + path,{cache:'no-store',signal:AbortSignal.timeout(15000)});
       if (!response.ok) throw Error(path);
@@ -210,6 +308,7 @@ async function refresh() {
     documents = Object.fromEntries(loaded.map(item => [item.path,item.document]));
     const now = Date.now();
     events = [...engine.normalizeFeeds(loaded,now),...dartsEvents(now)];
+    quotes = await pendingQuotes;
     updateCompetitions();
     recordChanges(events.map(event => estimate(event,now)).filter(Boolean));
     $('status').textContent = 'Checked ' + formatTime(now) +
@@ -247,6 +346,7 @@ try {
 } catch {}
 $('sport').addEventListener('change',() => { updateCompetitions(); render(); });
 $('competition').addEventListener('change',render);
+$('watched-only').addEventListener('change',render);
 $('range').addEventListener('change',() => {
   if ($('range').value !== 'custom') dateRange();
   render();
