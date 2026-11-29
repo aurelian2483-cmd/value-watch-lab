@@ -28,8 +28,8 @@
     },
     nfl: {
       label: 'NFL', baseline: 'K24 Elo with tie prior',
-      bottleneck: 'Recent scoring-margin adjustment', status: 'NOT_IMPLEMENTED',
-      evidence: 'Experimental estimates exist for a regular-season scoreboard sample; full-slate, injury, quarterback and independent settlement inputs are missing.',
+      bottleneck: 'Margin-weighted Elo', status: 'PAPER_PILOT',
+      evidence: 'Frozen home Elo and margin-weighted Elo comparisons use archived regular-season finals. Retrospective improvement is inconclusive.',
       next: 'Use a complete season archive with cutoff-safe team and availability features, then evaluate by season.'
     },
     darts: {
