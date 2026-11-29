@@ -11835,5 +11835,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Counts standard fillings for a fixed shape rather than partitions or constructing a tableau. Independent finite-shape check uses the recurrence from removing the cell occupied by n."
+  },
+  {
+    "id": "lexicographic-next-permutation",
+    "source": {
+      "kind": "literature",
+      "citation": "cppreference, std::next_permutation, ordering contract and possible implementation; stop convention adapted. https://en.cppreference.com/cpp/algorithm/next_permutation",
+      "url": "https://en.cppreference.com/cpp/algorithm/next_permutation"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "The maximal decreasing suffix cannot be increased with its prefix unchanged. The smallest larger pivot and ascending suffix give the immediate successor. Distinct ordered successor mechanism, not random permutation sampling or tableau encoding."
+  },
+  {
+    "id": "heap-permutation-generation",
+    "source": {
+      "kind": "literature",
+      "citation": "R. Sedgewick (1977), Permutation Generation Methods, ACM Computing Surveys 9(2), pp. 140–141, Algorithm 1 and Heap exchange rule. https://www.princeton.edu/~rblee/ELE572Papers/p137-sedgewick.pdf",
+      "url": "https://www.princeton.edu/~rblee/ELE572Papers/p137-sedgewick.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Parity-dependent exchanges organize shorter-prefix blocks with distinct last keys. Unlike lexicographic successor, generates a single-transposition sequence without comparisons or suffix sorting."
+  },
+  {
+    "id": "binary-reflected-gray-code-enumeration",
+    "source": {
+      "kind": "literature",
+      "citation": "E. W. Weisstein, Gray Code, Wolfram MathWorld, binary conversion and reflected construction. https://mathworld.wolfram.com/GrayCode.html",
+      "url": "https://mathworld.wolfram.com/GrayCode.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Each bit is XOR of adjacent binary input bits, highest bit unchanged. Reflection gives the same order by induction; increment flips a trailing run that cancels to one Gray bit. Standalone enumeration used in Ryser updates, not a second permanent formula."
+  },
+  {
+    "id": "knuth-algorithm-x-exact-cover",
+    "source": {
+      "kind": "literature",
+      "citation": "D. E. Knuth (2000), Dancing Links, arXiv:cs/0011047, p. 4, Algorithm X. https://arxiv.org/abs/cs/0011047",
+      "url": "https://arxiv.org/abs/cs/0011047"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Every exact cover contains precisely one row covering the chosen column. Disjoint residual covers partition solutions by that choice. Exact-cover branching differs from subset counting, flow and continuous line search; no DLX implementation claim."
   }
 ]

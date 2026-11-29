@@ -8237,3 +8237,67 @@ Limitations — O(n) arithmetic operations and O(n) auxiliary cells with precomp
 Mechanism — Counts standard fillings for a fixed shape rather than partitions or constructing a tableau. Independent finite-shape check uses the recurrence from removing the cell occupied by n.
 
 Source — Frame–Robinson–Thrall hook-length theorem, as stated in C. Schensted, Longest increasing and decreasing subsequences (1961), p. 180, equation (1), https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf
+
+## Lexicographic next permutation (lexicographic-next-permutation)
+
+> For a_0,…,a_(n−1), i=max{t:a_t<a_(t+1)}; j=max{t>i:a_t>a_i}; swap a_i,a_j; a_(i+1)…a_(n−1)←reverse suffix; if no i return END
+
+a array of n distinct ordered keys; i pivot; j successor index; END sentinel.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Distinct keys with strict total order; mutable random-access array; empty array has one permutation and no successor.
+
+Limitations — O(n) comparisons and swaps per call and O(1) auxiliary cells using in-place reversal; materializing all permutations costs Θ(n·n!) key positions.
+
+Mechanism — The maximal decreasing suffix cannot be increased with its prefix unchanged. The smallest larger pivot and ascending suffix give the immediate successor. Distinct ordered successor mechanism, not random permutation sampling or tableau encoding.
+
+Source — cppreference, std::next_permutation, ordering contract and possible implementation; stop convention adapted. https://en.cppreference.com/cpp/algorithm/next_permutation
+
+## Heap permutation generation (heap-permutation-generation)
+
+> H(k): if k≤1 emit a; otherwise H(k−1), then for i=0,…,k−2 swap a_j,a_(k−1), j=i if k even else 0, and H(k−1)
+
+a mutable array of n distinct keys; k active prefix length; i loop index; j exchange index.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Distinct keys; recursive calls mutate prefix in place; no extra final swap; H(0) emits empty permutation.
+
+Limitations — n! emissions and n!−1 swaps for n≥1; O(n) stack cells; Θ(n·n!) output cost if copying arrays; factorial growth.
+
+Mechanism — Parity-dependent exchanges organize shorter-prefix blocks with distinct last keys. Unlike lexicographic successor, generates a single-transposition sequence without comparisons or suffix sorting.
+
+Source — R. Sedgewick (1977), Permutation Generation Methods, ACM Computing Surveys 9(2), pp. 140–141, Algorithm 1 and Heap exchange rule. https://www.princeton.edu/~rblee/ELE572Papers/p137-sedgewick.pdf
+
+## Binary reflected Gray code enumeration (binary-reflected-gray-code-enumeration)
+
+> g(i)=i XOR (i>>1), 0≤i<2^n; g(0)=0; for n≥1 popcount(g(i) XOR g((i+1) mod 2^n))=1
+
+n bit width; i binary index; g encoded word; XOR exclusive OR; >> unsigned right shift.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Nonnegative integer width and exact unsigned arithmetic; width zero yields one empty word; fixed-width output includes leading zeros.
+
+Limitations — O(2^n) word operations and O(1) working words if width fits a machine word; arbitrary-width arithmetic and bitstring emission cost more; exponential output count.
+
+Mechanism — Each bit is XOR of adjacent binary input bits, highest bit unchanged. Reflection gives the same order by induction; increment flips a trailing run that cancels to one Gray bit. Standalone enumeration used in Ryser updates, not a second permanent formula.
+
+Source — E. W. Weisstein, Gray Code, Wolfram MathWorld, binary conversion and reflected construction. https://mathworld.wolfram.com/GrayCode.html
+
+## Knuth Algorithm X exact cover (knuth-algorithm-x-exact-cover)
+
+> X(C,R,S): if C=∅ emit S; else c=min C; for each labelled r∈R with c∈r recurse X(C∖r,{q∈R:q∩r=∅},S∪{label(r)})
+
+C uncovered columns; R remaining labelled nonempty row supports; S chosen labels; c selected column.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Finite binary incidence matrix; all columns covered exactly once; nonempty row supports and unique labels; duplicate supports may have different labels; empty universe has one empty cover.
+
+Limitations — Exponential worst-case search with at most 2^m partial row subsets for m labelled rows and polynomial work per node using explicit set copies; no polynomial guarantee or dancing-links implementation.
+
+Mechanism — Every exact cover contains precisely one row covering the chosen column. Disjoint residual covers partition solutions by that choice. Exact-cover branching differs from subset counting, flow and continuous line search; no DLX implementation claim.
+
+Source — D. E. Knuth (2000), Dancing Links, arXiv:cs/0011047, p. 4, Algorithm X. https://arxiv.org/abs/cs/0011047
