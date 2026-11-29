@@ -81,6 +81,11 @@ function balanced(rows){
  for(let i=0;buckets.some(b=>i<b.length);i++)for(const bucket of buckets)if(bucket[i])output.push(bucket[i]);
  return output;
 }
-return {market,matchingModel,balanced,contextForecast,reasonLabel,priceMovement};
+function contextChoices(runners){
+ const ranked=[...runners].sort((a,b)=>b.model_probability-a.model_probability);
+ const leader=ranked[0]?.model_probability;
+ return ranked.slice(0,3).filter(r=>leader-r.model_probability<=0.005+Number.EPSILON);
+}
+return {market,matchingModel,balanced,contextForecast,reasonLabel,priceMovement,contextChoices};
 });
 

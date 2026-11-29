@@ -34,3 +34,8 @@ assert.equal(C.contextForecast(r,contextFeed,now).reason,'FORECAST_PENDING');
 assert.equal(C.contextForecast(r,contextFeed,Date.parse(r.startUTC)).reason,'FORECAST_NOT_RECORDED');
 assert.equal(C.contextForecast(r,{...contextFeed,skipped:[{race_id:r.race_id,reason:'INSUFFICIENT_FORM_FOR_FULL_FIELD'}]},now).reason,'INSUFFICIENT_FORM_FOR_FULL_FIELD');
 assert.equal(C.contextForecast({...r,runner_data_status:'RUNNER_FIELD_UNCONFIRMED'},contextFeed,now).reason,'RUNNER_FIELD_UNCONFIRMED');
+
+const choices=(...weights)=>C.contextChoices(weights.map(model_probability=>({model_probability}))).map(r=>r.model_probability);
+assert.deepEqual(choices(.104999,.11),[.11]);
+assert.deepEqual(choices(.105,.11,.104),[.11,.105]);
+assert.deepEqual(choices(.105,.11,.109,.108),[.11,.109,.108]);
