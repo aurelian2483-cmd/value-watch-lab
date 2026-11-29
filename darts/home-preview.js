@@ -19,8 +19,8 @@
    if(d.source_verification!=='PROVIDER_OBSERVED_UNCORROBORATED'||!d.coverage?.sample_only||
       !Array.isArray(d.source_receipts)||d.source_receipts.length!==4||
       !d.source_receipts.every(r=>r&&/^[a-f0-9]{64}$/.test(r.sha256))||
-      !Array.isArray(d.tentative_fixtures)||d.fixtures.length>12||
-      d.results.length>80||d.tentative_fixtures.length>12)throw Error('Unsafe or incomplete provider research sample');
+      !Array.isArray(d.tentative_fixtures)||d.fixtures.length>100||
+      d.results.length>80||d.tentative_fixtures.length>100)throw Error('Unsafe or incomplete provider research sample');
    const collected=Date.parse(d.generated_at_utc);
    if(!Number.isFinite(collected)||collected>Date.now()+300000||Date.now()-collected>172800000)throw Error('Stale provider research sample');
    const upcoming=d.fixtures.filter(f=>f?.status==='SCHEDULED'&&Date.parse(f.start_utc)>Date.now()+300000);

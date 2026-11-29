@@ -135,7 +135,7 @@
   }else if(id==='darts'){
    if(data.schema_version!==1||data.source_verification!=='PROVIDER_OBSERVED_UNCORROBORATED'||!Array.isArray(data.fixtures))
     return {id,state:'SCHEMA_UNVERIFIED',fresh:false,generatedAt:ts,records:[],data};
-   for(const e of data.fixtures.slice(0,12)){
+   for(const e of data.fixtures.slice(0,100)){
     if(e?.status!=='SCHEDULED'||!safeName(e.player_a?.name)||!safeName(e.player_b?.name)||
        !safeName(e.player_a?.id)||!safeName(e.player_b?.id)||e.player_a.id===e.player_b.id)continue;
     add('darts',e.player_a.name+' vs '+e.player_b.name,e.start_utc,e.id,false);

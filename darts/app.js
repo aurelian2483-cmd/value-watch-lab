@@ -48,7 +48,7 @@
    }else if(doc.source_verification==='PROVIDER_OBSERVED_UNCORROBORATED'){
     const receipts=doc.source_receipts;
     if(!Array.isArray(receipts)||receipts.length!==4||!receipts.every(x=>x&&['results','fixtures'].includes(x.endpoint)&&/^[a-f0-9]{64}$/.test(x.sha256))||doc.coverage?.sample_only!==true)throw Error('Provider source receipts incomplete');
-    if(doc.results.length>80||doc.fixtures.length>12||!Array.isArray(doc.tentative_fixtures)||doc.tentative_fixtures.length>12)throw Error('Bounded public display exceeded');
+    if(doc.results.length>80||doc.fixtures.length>100||!Array.isArray(doc.tentative_fixtures)||doc.tentative_fixtures.length>100)throw Error('Bounded public display exceeded');
     const observed=Date.parse(doc.generated_at_utc);
     if(!Number.isFinite(observed)||observed>Date.now()+300000||Date.now()-observed>172800000)throw Error('Provider research snapshot stale or invalid');
    }else throw Error('Unknown provider verification status');
