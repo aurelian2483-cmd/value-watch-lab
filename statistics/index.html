@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistics · Value Watch Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../paper-lab/core.js"></script>
+  <script defer src="../research-audit-core.js"></script>
+  <script defer src="../racecards-core.js"></script>
+  <script defer src="../paper-lab/engine.js"></script>
+  <script defer src="../darts/model.js"></script>
+  <script defer src="../paper-lab/fixture-evidence.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header><a href="../">Value Watch Lab</a><a href="../">Research desk</a></header>
+  <main>
+    <h1>Statistics</h1>
+    <p>Upcoming fixtures ranked within each sport by experimental model estimate.</p>
+    <div class="controls">
+      <label>Sport <select id="sport"></select></label>
+      <label>Competition <select id="competition"><option value="">All competitions</option></select></label>
+      <label>Dates <select id="range"><option value="0">Today</option><option value="1">Tomorrow</option><option value="6" selected>Next 7 days</option><option value="custom">Custom dates</option></select></label>
+      <label>From <input id="from" type="date"></label>
+      <label>To <input id="to" type="date"></label>
+      <button id="refresh" type="button">Refresh data</button>
+    </div>
+    <p id="status" role="status">Loading published snapshots…</p>
+    <div id="charts"></div>
+  </main>
+</body>
+</html>
