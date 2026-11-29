@@ -36,13 +36,13 @@ const server=http.createServer(async(req,res)=>{
         };
         await revealPicker();
         const picker=page.locator('#engine-methods');
-        const box=id=>picker.locator('button[data-method="'+id+'"]');
+        const box=id=>page.locator(':is(#engine-methods,#engine-tools) button[data-method="'+id+'"]');
         await box('current').waitFor();
-        assert.equal(await picker.locator('button').count(),7);
+        assert.equal(await picker.locator('button').count(),4);
         const legend=page.locator('.method-star-guide');
         await legend.waitFor();
-        assert.equal(await legend.locator('.method-star-key').count(),8);
-        assert.equal(await picker.locator('.method-identity-star').count(),7);
+        assert.equal(await legend.locator('.method-star-key').count(),5);
+        assert.equal(await picker.locator('.method-identity-star').count(),4);
         assert.equal(await legend.getByText('Alpha Hunt',{exact:true}).count(),1);
         assert.equal(await legend.locator('a[href$="/alpha-hunt/"]').count(),1);
         const shade=async id=>box(id).locator('.method-identity-star').evaluate(node=>getComputedStyle(node).color);
@@ -56,7 +56,7 @@ const server=http.createServer(async(req,res)=>{
         await box('hybrid').click();
         const overlap = await page.evaluate(() => {
           const picker=document.querySelector('#engine-methods');
-          const tile=document.querySelector('#engine-methods [data-method="bottleneck"]');
+          const tile=document.querySelector('#engine-tools [data-method="bottleneck"]');
           const slip=document.querySelector('#slip-panel');
           const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
           const target=rect(tile),column=rect(picker),panel=rect(slip);
@@ -72,7 +72,7 @@ const server=http.createServer(async(req,res)=>{
         const panels=page.locator('#engine-analysis .engine-mode-panel');
         await page.waitForFunction(()=>document.querySelectorAll('#engine-analysis .engine-mode-panel').length===3);
         assert.deepEqual(await panels.evaluateAll(nodes=>nodes.map(n=>n.dataset.enginePanel)),['experimental','hybrid','bottleneck']);
-        assert((await page.locator('#engine-status').textContent()).includes('3 methods selected'));
+        assert((await page.locator('#engine-status').textContent()).includes('3 views open'));
         const selectedStyle=await box('hybrid').evaluate(e=>getComputedStyle(e).backgroundImage);
         const unselectedStyle=await box('current').evaluate(e=>getComputedStyle(e).backgroundImage);
         assert.notEqual(selectedStyle,unselectedStyle,'Selected boxes need visibly different blue backgrounds');
@@ -88,16 +88,20 @@ const server=http.createServer(async(req,res)=>{
         await box('hybrid').click();
         await box('bottleneck').click();
         assert.equal(await page.locator('#engine-analysis').isHidden(),true);
-        assert.equal(await legend.locator('.method-star-key').count(),8,'Coloured method identity remains visible without any selections');
+        assert.equal(await legend.locator('.method-star-key').count(),5,'Coloured method identity remains visible without any selections');
         assert((await page.locator('#engine-status').textContent()).includes('Select one or more'));
         await box('compare').click();
         assert.equal(await page.locator('#engine-analysis .engine-mode-panel').count(),1);
         assert.equal(await box('compare').getAttribute('aria-pressed'),'true');
+        await box('racing-top-four').click();
+        await page.locator('[data-engine-panel="racing-top-four"]').getByRole('heading',{name:'Research suggestions',exact:true}).waitFor();
+        assert.equal(await picker.locator('[aria-pressed="true"]').count(),0);
+
         assert.equal(errors.length,0,errors.join('\n'));
         checked.push(entry+':'+width);
         await page.close();
       }
     }
-    console.log('PASS real browser method-tile selection, 7 tiles, keyboard, 3 parallel panels, persistence, mobile and desktop:',checked.join(', '));
+    console.log('PASS real browser method-tile selection, 4 tiles and separate research tools, keyboard, 3 parallel panels, persistence, mobile and desktop:',checked.join(', '));
   }finally{await browser.close();server.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;server.close();});

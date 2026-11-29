@@ -63,8 +63,8 @@ async function audit(page,label){const result=await new AxeBuilder({page}).withT
   const legacy24 = JSON.stringify({data:Array.from({length:24},(_,i)=>({id:'saved-paper-'+i})),selected:[]});
   await p.evaluate(value=>localStorage.setItem('vw26-prototype-v2',value),legacy24);
   const workspaceBefore = await p.evaluate(()=>localStorage.getItem('value-watch-research-desk-v4'));
-  const method=id=>p.locator('#engine-methods button[data-method="'+id+'"]');
-  assert.equal(await p.locator('#engine-methods button').count(),7);
+  const method=id=>p.locator(':is(#engine-methods,#engine-tools) button[data-method="'+id+'"]');
+  assert.equal(await p.locator('#engine-methods button').count(),4);
   assert.equal(await method('current').getAttribute('aria-pressed'),'true');
   await method('current').focus();await p.keyboard.press('Space');
   await method('experimental').focus();await p.keyboard.press('Enter');
@@ -77,7 +77,7 @@ async function audit(page,label){const result=await new AxeBuilder({page}).withT
   assert((await p.locator('#engine-status').textContent()).includes('Compare the saved estimate'));
   await method('experimental').click();await method('bottleneck').click();
   assert.equal(await p.locator('#engine-analysis .engine-mode-panel').count(),3);
-  assert((await p.locator('#engine-status').textContent()).includes('3 methods selected'));
+  assert((await p.locator('#engine-status').textContent()).includes('3 views open'));
   assert.equal(await p.evaluate(()=>localStorage.getItem('value-watch-research-desk-v4')),workspaceBefore);
   await p.reload({waitUntil:'networkidle'});await waitBoard(p);
   for (const id of ['compare','experimental','bottleneck'])

@@ -1423,17 +1423,15 @@
     const heading=make(guide,'strong','Method star key · each colour identifies a different method');
     const chips=make(guide,'div',undefined,'method-star-legend');
     for(const method of methodStarRegistry.methods){
+      if (['tool','readiness','place-model'].includes(method.kind)) continue;
       const chip=make(chips,'span',undefined,'method-star-key');
       chip.dataset.methodStar=method.id;
       make(chip,'span','★','method-key-symbol');
       make(chip,'span',method.name);
-      if(['tool','readiness','place-model','separate-unconnected'].includes(method.kind)){
-        make(chip,'small',method.kind==='tool'?'comparison tool':method.kind==='readiness'?'paper lab':method.kind==='place-model'?'top-4 market; separate':'separate / not connected','method-unavailable');
-      }
     }
     const alpha=make(guide,'a','Open Alpha Hunt · separate research','method-alpha-link');
     alpha.href=new URL('alpha-hunt/',rootURL).href;
-    make(guide,'p','Stars beside outcomes appear only when a selected method supplies a usable matching direction. Several stars on one outcome mean directions coincide — NOT independent agreement, validated accuracy or betting value. Racing top-four is a different market.','method-star-disclosure');
+    make(guide,'p','Stars beside outcomes appear only when a selected method supplies a usable matching direction. Several stars on one outcome mean directions coincide — NOT independent agreement, validated accuracy or betting value.','method-star-disclosure');
     status.before(guide);
   }
   mountMethodStarGuide();
@@ -1783,6 +1781,9 @@
       tile.classList.toggle('is-selected',chosen);
       tile.setAttribute('aria-pressed',String(chosen));
     }
+    for (const tool of $('engine-tools').querySelectorAll('button[data-method]')) {
+      tool.setAttribute('aria-pressed',String(selectedMethods.includes(tool.dataset.method)));
+    }
     const legacySelect = $('engine-select');
     if (legacySelect) legacySelect.value = selectedMethods[0] || 'current';
     const root = $('engine-analysis');
@@ -1802,7 +1803,7 @@
     } else if (selectedMethods.length === 1) {
       write($('engine-status'),engineExplanations[selectedMethods[0]] || 'Research-only comparison.');
     } else {
-      write($('engine-status'),selectedMethods.length + ' methods selected · Separate evidence panels below. Models UNVALIDATED; betting publication BLOCKED.');
+      write($('engine-status'),selectedMethods.length + ' views open · Separate evidence panels below. Models UNVALIDATED; betting publication BLOCKED.');
     }
     root.hidden = selectedMethods.length === 0 ||
       (selectedMethods.length === 1 && selectedMethods[0] === 'current');
@@ -1831,6 +1832,10 @@
     const tile = event.target.closest('button[data-method]');
     if (!tile || !$('engine-methods').contains(tile)) return;
     applyMethodSelection(M.toggle(selectedMethods,tile.dataset.method));
+  }));
+  $('engine-tools').addEventListener('click', event => safely(() => {
+    const tool = event.target.closest('button[data-method]');
+    if (tool) applyMethodSelection(M.toggle(selectedMethods,tool.dataset.method));
   }));
   // Hidden legacy select supports old saved single-mode integrations.
   $('engine-select').addEventListener('change', event => safely(() => {

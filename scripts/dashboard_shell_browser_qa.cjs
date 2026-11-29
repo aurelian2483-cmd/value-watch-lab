@@ -73,8 +73,7 @@ async function main() {
         assert.equal(await page.locator('#paper-open').getAttribute('aria-expanded'), 'false');
       }
       await page.screenshot({path: path.join(out, 'dashboard-' + width + '.png')});
-      const engine = page.locator('#engine-methods');
-      const tile = id => engine.locator('button[data-method="' + id + '"]');
+      const tile = id => page.locator(':is(#engine-methods,#engine-tools) button[data-method="' + id + '"]');
       const lanes = page.locator('[data-bottleneck-lane]');
       const activate = async (sport, expected) => {
         await sportsRail.locator(`button[data-sport="${sport}"]`).click();
