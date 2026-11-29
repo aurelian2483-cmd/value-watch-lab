@@ -12,6 +12,7 @@ const feeds = {
 };
 const $ = id => document.getElementById(id);
 const dateText = new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'});
+const kickoffText = new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
 const pct = value => new Intl.NumberFormat('en-GB',{style:'percent',maximumFractionDigits:1}).format(value);
 const filterKey = 'value-watch-statistics-filters-v1';
 const probability = value => Number.isFinite(value) && value >= 0 && value <= 1;
@@ -126,15 +127,25 @@ function renderHistory(panel, event, choice) {
     const filter = add(panel,'label','Venue ');
     const select = add(filter,'select');
     for (const venue of ['All matches','Home','Away']) add(select,'option',venue);
-    const summary = add(panel,'p');
+    const counts = add(panel,'div',undefined,'form-counts');
+    const sample = add(counts,'span');
+    const summary = add(counts,'span');
+    history.classList.add('result-list');
     panel.append(history);
     const draw = () => {
       const rows = matches.filter(row => select.selectedIndex === 0 || row.venue === select.value).slice(0,5);
       history.replaceChildren();
-      summary.textContent = rows.length ? ['Win','Draw','Loss'].map(outcome =>
-        rows.filter(row => row.outcome === outcome).length + ' ' + outcome.toLowerCase()).join(' · ') :
-        'No matching results in the published history.';
-      for (const row of rows) add(history,'li',[row.date.slice(0,10),row.outcome,row.label,row.venue].join(' · '));
+      sample.textContent = rows.length ? 'Last ' + rows.length + (rows.length === 1 ? ' match' : ' matches') : 'No published results for this filter.';
+      summary.textContent = rows.length ? ['Win','Draw','Loss'].map((outcome,index) => {
+        const count = rows.filter(row => row.outcome === outcome).length;
+        return count + ' ' + (count === 1 ? outcome.toLowerCase() : ['wins','draws','losses'][index]);
+      }).join(' · ') : '';
+      for (const row of rows) {
+        const item = add(history,'li');
+        add(item,'abbr',row.outcome[0]).title = row.outcome;
+        add(item,'span',row.label);
+        add(item,'small',row.venue);
+      }
     };
     select.addEventListener('change',draw);
     draw();
@@ -244,13 +255,12 @@ function render() {
       engine.day(event.startUTC) >= from && engine.day(event.startUTC) <= to &&
       !/CANCEL|ABANDON|VOID|FINAL|FINISH|WEIGHEDIN/i.test(event.providerStatus || ''));
     const rows = upcoming.map(event => estimate(event,now)).filter(Boolean)
-      .sort((a,b) => b.leader.probability - a.leader.probability || Date.parse(a.event.startUTC) - Date.parse(b.event.startUTC));
+      .sort((a,b) => ($('sort').value === 'estimate' ? b.leader.probability - a.leader.probability : 0) ||
+        Date.parse(a.event.startUTC) - Date.parse(b.event.startUTC));
     const section = add(root,'section');
     const heading = add(section,'div',undefined,'section-heading');
     add(heading,'h2',label);
-    add(heading,'small','Highest estimate');
-    add(section,'p',rows.length ? rows.length + ' with estimates · ' + upcoming.length + ' upcoming' :
-      upcoming.length ? upcoming.length + ' upcoming · Estimates unavailable' : 'No upcoming fixtures in these dates.');
+    if (!rows.length) add(section,'p',upcoming.length ? upcoming.length + ' upcoming · Estimates unavailable' : 'No upcoming fixtures in these dates.');
     for (const row of rows.slice(0,selected === 'all' ? 5 : rows.length)) {
       const {event,leader,choices,stamp,model} = row;
       const fixture = add(section,'article',undefined,'fixture');
@@ -259,7 +269,7 @@ function render() {
       const shift = (leader.probability - previous) * 100;
       const summary = add(detail,'summary',undefined,'fixture-summary');
       add(summary,'span',event.name,'fixture-name');
-      add(summary,'time',formatTime(event.startUTC),'kickoff').dateTime = event.startUTC;
+      add(summary,'time',kickoffText.format(new Date(event.startUTC)),'kickoff').dateTime = event.startUTC;
       add(summary,'span',leader.label,'leader');
       const bar = add(summary,'meter');
       bar.max = 1;
@@ -268,7 +278,7 @@ function render() {
       add(summary,'strong',pct(leader.probability),'percentage');
       add(summary,'small',previous === undefined ? '—' : (shift > 0 ? '↑ ' : '↓ ') + Math.abs(shift).toFixed(1) + ' pp','movement');
       const body = add(detail,'div',undefined,'fixture-body');
-      const watch = add(body,'button',watched.has(event.id) ? 'Watching' : 'Watch');
+      const watch = add(document.createDocumentFragment(),'button',watched.has(event.id) ? 'Watching' : 'Watch');
       watch.type = 'button';
       watch.setAttribute('aria-label','Watch ' + event.name);
       watch.setAttribute('aria-pressed',String(watched.has(event.id)));
@@ -299,8 +309,9 @@ function render() {
       add(evidence,'summary','Model & market');
       const market = add(evidence,'div');
       renderMarket(market,event,leader,stamp,model);
+      evidence.append(watch);
       add(evidence,'p',choices.map(choice => choice.label + ' ' + pct(choice.probability)).join(' · '));
-      if (previous !== undefined) add(body,'p','Estimate moved ' + pct(previous) + ' → ' + pct(leader.probability) + ' · Reason unavailable.');
+      if (previous !== undefined) add(body.querySelector('.form') || body,'p','Estimate moved ' + pct(previous) + ' → ' + pct(leader.probability) + ' · Reason unavailable.');
 
     }
   }
@@ -378,6 +389,7 @@ for (const button of $('dates').children) button.addEventListener('click',() => 
   render();
 });
 $('competition').addEventListener('change',render);
+$('sort').addEventListener('change',render);
 $('watched-only').addEventListener('change',render);
 for (const id of ['from','to']) $(id).addEventListener('change',render);
 $('refresh').addEventListener('click',refresh);

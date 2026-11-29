@@ -14,9 +14,14 @@
   <script defer src="./app.js"></script>
 </head>
 <body>
-  <header><a href="../">Value Watch Lab</a><a href="../">Research desk</a></header>
+  <header>
+    <a class="brand" href="../">Value Watch Lab</a>
+    <nav aria-label="Research navigation">
+      <h1>Statistics</h1>
+      <details><summary>Research Pages</summary><a href="../">Research desk</a><a href="../paper-lab/">Paper Lab</a></details>
+    </nav>
+  </header>
   <main>
-    <h1>Statistics</h1>
     <div id="sports" class="tabs" role="group" aria-label="Sport"></div>
     <div class="toolbar">
       <div id="dates" class="tabs" role="group" aria-label="Date range">
@@ -36,8 +41,9 @@
       <label>To <input id="to" type="date"></label>
     </div>
     <p id="period"></p>
-    <p id="status" role="status">Loading published snapshots…</p>
+    <div class="sort-row"><label>Sort: <select id="sort"><option value="estimate">Highest estimate</option><option value="kickoff">Kickoff time</option></select></label></div>
     <div id="charts"></div>
+    <p id="status" role="status">Loading published snapshots…</p>
   </main>
 </body>
 </html>
