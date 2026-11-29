@@ -279,7 +279,7 @@ function render() {
       add(replay,'p','The 118-race sample was selected after reviewing November results, including the Southwell exclusion. The full November replay had 113 top-three finishes from 206 races (54.9%).');
       add(replay,'p','Upcoming rows use the published racing context forecast. The November shortlist and filters still need to be reproduced before they can be applied to new races.');
     }
-    if (!rows.length) add(section,'p',upcoming.length ? upcoming.length + ' upcoming · Estimates unavailable' : 'No upcoming fixtures in these dates.');
+    if (!rows.length) add(section,'p',upcoming.length ? upcoming.length + ' upcoming · Estimates unavailable' : sport === 'tennis' ? 'No upcoming player matchups in the published feed.' : 'No upcoming fixtures in these dates.');
     for (const row of rows.slice(0,selected === 'all' ? 5 : rows.length)) {
       const {event,leader,choices,stamp,model} = row;
       const fixture = add(section,'article',undefined,'fixture');
@@ -332,6 +332,37 @@ function render() {
       add(evidence,'p',choices.map(choice => choice.label + ' ' + pct(choice.probability)).join(' · '));
       if (previous !== undefined) add(body.querySelector('.form') || body,'p','Estimate moved ' + pct(previous) + ' → ' + pct(leader.probability) + ' · Reason unavailable.');
 
+    }
+    if (sport === 'racing' || sport === 'tennis') {
+      const ranked = new Set(rows.map(row => row.event.id));
+      const unranked = upcoming.filter(event => !ranked.has(event.id))
+        .sort((a,b) => Date.parse(a.startUTC) - Date.parse(b.startUTC));
+      if (unranked.length) {
+        const schedule = add(section,'details',undefined,'evidence racing-replay');
+        add(schedule,'summary','Schedule · ' + unranked.length + ' without estimates');
+        schedule.open = !rows.length;
+        const list = add(schedule,'ul',undefined,'schedule-list');
+        for (const event of unranked) {
+          const item = add(list,'li');
+          add(item,'span',event.name);
+          add(item,'time',kickoffText.format(new Date(event.startUTC))).dateTime = event.startUTC;
+          add(item,'small',event.futureScheduleOnly || event.provisionalEntry ? 'Declarations unverified' : 'Estimate unavailable');
+        }
+      }
+    }
+    if (sport === 'tennis' && !$('watched-only').checked && !competition) {
+      const days = documents['other-sports-data.json']?.sports?.tennis?.tournament_schedule_days || [];
+      const today = engine.day(new Date(now).toISOString());
+      const entries = days.filter(day => day.date >= today && day.date >= from && day.date <= to)
+        .flatMap(day => (day.tournaments || []).filter(tournament => tournament.verification === 'SOURCE_OBSERVED_TOURNAMENT_ONLY')
+          .map(tournament => ({date:day.date,name:tournament.name})));
+      if (entries.length) {
+        const schedule = add(section,'details',undefined,'evidence racing-replay');
+        add(schedule,'summary','Tournament calendar');
+        schedule.open = !upcoming.length;
+        const list = add(schedule,'ul',undefined,'schedule-list');
+        for (const entry of entries) add(list,'li',entry.date + ' · ' + entry.name + ' · Tournament only');
+      }
     }
   }
 }
