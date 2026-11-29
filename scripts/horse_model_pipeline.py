@@ -289,7 +289,7 @@ def settled_history(records,performance,limit=20):
 
 def race_cycle(data,current,now):
  upcoming=[r for r in data['races'] if stamp(r['startUTC'])>now]
- return {'checked_at_utc':now.isoformat(),'race_date_uk':data['race_date_uk'],'collection_scope':'CURRENT_UK_DAY_ONLY',
+ return {'checked_at_utc':now.isoformat(),'race_date_uk':data['race_date_uk'],'collection_scope':data.get('collection_scope','CURRENT_UK_DAY_ONLY'),
   'upcoming_observed_races':len(upcoming),'upcoming_form_forecasts':len(current),
   'next_observed_start_utc':min((r['startUTC'] for r in upcoming),default=None),
   'status':'UPCOMING_FORECASTS_AVAILABLE' if current else 'NO_SUPPORTED_UPCOMING_FORECASTS' if upcoming else 'COLLECTED_CARD_FINISHED'}

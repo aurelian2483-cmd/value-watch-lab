@@ -211,6 +211,12 @@ def collect(data,now,client=None,cache=None):
    if kind=='cards':cards=rows
    else:results=rows
   except Exception as exc:audit['errors'].append({'stage':kind,'error':str(exc)})
+ tomorrow=now.astimezone(ZoneInfo('Europe/London')).date()+dt.timedelta(days=1)
+ if any(stamp(race['startUTC']).astimezone(ZoneInfo('Europe/London')).date()==tomorrow for race in data['races']):
+  try:
+   rows,_=client.pages('/v1/racecards/free','racecards',{'day':'tomorrow','region_codes':['gb','ire']})
+   cards.extend(rows)
+  except Exception as exc:audit['errors'].append({'stage':'tomorrow_cards','error':str(exc)})
  audit['connection_status']='PARTIAL_OR_UNAVAILABLE' if audit['errors'] else 'CONNECTED'
  for race in data['races']:
   matches=candidates(race,cards)
