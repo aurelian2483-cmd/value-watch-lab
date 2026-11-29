@@ -37,16 +37,27 @@ class DartsAnalysis(unittest.TestCase):
     def test_all_pages_feed_unchanged_d1_without_raw_archive(self, request):
         request.side_effect = self.response
         report = collector.analysis_snapshot(NOW, 'test-key')
-        self.assertEqual(report['training_matches'],56)
-        self.assertEqual(report['fixtures'][0]['prior_a'],56)
+        self.assertEqual(report['training_matches'],70)
+        self.assertEqual(report['fixtures'][0]['prior_a'],70)
         self.assertEqual(report['fixtures'][0]['status'],'EXPERIMENTAL_UNCALIBRATED')
-        self.assertEqual(report['coverage']['history_period'],['2026-10-15','2026-11-11'])
-        self.assertEqual(len(report['source_receipts']),57)
+        self.assertEqual(report['coverage']['history_period'],['2026-10-08','2026-11-11'])
+        self.assertEqual(len(report['source_receipts']),71)
         self.assertNotIn('results',report)
         self.assertNotIn('played_at',json.dumps(report))
         self.assertFalse(report['raw_history_published'])
         self.assertFalse(report['betting_eligible'])
         self.assertIsNone(report['odds'])
+
+    @patch.object(collector, 'request')
+    def test_partial_extra_day_discarded_at_budget(self, request):
+        def bounded(endpoint, params, key):
+            if endpoint == '/v1/results' and params['from']=='2026-10-14' and params.get('cursor'):
+                raise collector.RequestBudgetExhausted
+            return self.response(endpoint, params, key)
+        request.side_effect = bounded
+        report = collector.analysis_snapshot(NOW, 'test-key')
+        self.assertEqual(report['training_matches'],56)
+        self.assertEqual(report['coverage']['history_period'],['2026-10-15','2026-11-11'])
 
     @patch.object(collector, 'request')
     def test_repeated_cursor_withholds_partial_history(self, request):
@@ -69,8 +80,8 @@ class DartsAnalysis(unittest.TestCase):
             return payload, digest
         request.side_effect = with_nonfinal
         report = collector.analysis_snapshot(NOW, 'test-key')
-        self.assertEqual(report['training_matches'],55)
-        self.assertEqual(report['coverage']['returned_result_rows'],56)
+        self.assertEqual(report['training_matches'],69)
+        self.assertEqual(report['coverage']['returned_result_rows'],70)
         self.assertEqual(report['coverage']['non_final_result_rows_excluded'],1)
 
     @patch.object(collector, 'request')
@@ -80,7 +91,7 @@ class DartsAnalysis(unittest.TestCase):
             if endpoint == '/v1/results':payload['data'][0]['winner'] = None
             return payload,digest
         request.side_effect = bad
-        with self.assertRaisesRegex(RuntimeError, 'normalization.*INVALID_PLAYER=56'):
+        with self.assertRaisesRegex(RuntimeError, 'normalization.*INVALID_PLAYER=70'):
             collector.analysis_snapshot(NOW,'test-key')
 
 if __name__ == '__main__':unittest.main()

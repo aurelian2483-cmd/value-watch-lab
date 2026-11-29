@@ -72,7 +72,7 @@
    });
    if(usingAggregate)r.training_matches=analysis.training_matches;
   }
-  const label=usingAggregate?'D1 · 28-day provider history':
+  const label=usingAggregate?'D1 · complete-day provider history':
    kind==='Published feed'&&doc.source_verification==='PROVIDER_OBSERVED_UNCORROBORATED'?'Provider-observed sample':kind;
   display(r,label,tentative);
  }
