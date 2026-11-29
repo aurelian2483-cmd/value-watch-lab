@@ -17,6 +17,13 @@ git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 python scripts/discover_horse_races.py
 python scripts/enrich_horse_runners.py
+future_refreshed=0
+if python scripts/collect_future_racing.py; then
+  future_refreshed=1
+  python scripts/discover_horse_races.py --include-tomorrow racing-future-data.json
+else
+  echo "::warning::Future source refresh failed; retained existing future snapshot"
+fi
 python scripts/archive_horse_markets.py
 python scripts/horse_reference_baseline.py
 python scripts/horse_secondary_source.py
@@ -28,17 +35,10 @@ for feed in racing-research-data horse-model-data horse-challenger-data horse-co
 for archive in horse-challenger horse-evidence-receipts horse-context-archive horse-context-results horse-market-archive horse-reference-archive horse-form-archive horse-results horse-secondary-results; do
   if [ -d "research/$archive" ]; then git add -- "research/$archive"; fi
 done
-# Publish the daily racecards, model decisions and their evidence in one revision.
-publish "Refresh daily racecards and racing forecasts"
-
-# The future collector writes both the full feed and its coverage summary.
-# Publish them together before the independent community collection.
-if python scripts/collect_future_racing.py; then
+if [[ "$future_refreshed" == 1 ]]; then
   git add -- racing-future-data.json racing-future-coverage.json
-  publish "Refresh future racecards and coverage"
-else
-  echo "::warning::Future source refresh failed; retained existing future snapshot"
 fi
+publish "Refresh racecards and racing forecasts"
 python scripts/collect_racing_community.py
 git add -- racing-research/source-observations.json
 publish "Refresh source-linked published racing selections"

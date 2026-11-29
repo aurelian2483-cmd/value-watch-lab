@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Single-source UK/Ireland race discovery. No forecasts, prices or selections."""
+import argparse
 import datetime as dt
 import hashlib
 import json
@@ -86,7 +87,41 @@ def discover(raw,observed,target_date=None,*,page_props=None):
    'No model probabilities or verified Sky Bet odds. Price movements are research inputs only.',
    'Race times interpreted in Europe/London. Completed races are retained as source observations, never new forecasts.']}
 
+def include_tomorrow(data,future):
+ """Add only individually observed, numbered runner fields for the next UK day."""
+ tomorrow=dt.date.fromisoformat(data['race_date_uk'])+dt.timedelta(days=1)
+ ids={str(r['race_id']) for r in data['races']}
+ for row in future['races']:
+  start=dt.datetime.fromisoformat(row['startUTC']).astimezone(ZoneInfo('Europe/London'))
+  if start.date()!=tomorrow or row.get('runner_data_status')!='SINGLE_SOURCE_RUNNERS_OBSERVED':
+   continue
+  active=[runner for runner in row['runners'] if runner.get('active_runner') is True]
+  numbers=[runner.get('cloth_number') for runner in active]
+  source=row.get('runner_source') or ''
+  if len(active)<2 or len(active)!=row.get('active_runner_count') or any(type(n)!=int or n<=0 for n in numbers) or len(set(numbers))!=len(numbers):
+   continue
+  if not re.match(r'https://www\.sportinglife\.com/racing/(?:meeting|racecards)/'+tomorrow.isoformat()+r'/',source):
+   continue
+  if not re.fullmatch(r'[a-f0-9]{64}',row.get('runner_source_sha256') or '') or str(row['race_id']) in ids:
+   continue
+  ids.add(str(row['race_id']))
+  data['races'].append(row)
+ data['races'].sort(key=lambda row:(row['startUTC'],row['race_id']))
+ data['collection_scope']='CURRENT_AND_NEXT_UK_DAY'
+
 def main():
+ parser=argparse.ArgumentParser()
+ parser.add_argument('--include-tomorrow',type=Path)
+ path=parser.parse_args().include_tomorrow
+ if path:
+  target=OUT/'racing-research-data.json'
+  data=json.loads(target.read_text())
+  future=json.loads(path.read_text())
+  from collect_future_racing import validate_publishable_snapshot
+  validate_publishable_snapshot(future)
+  include_tomorrow(data,future)
+  target.write_text(json.dumps(data,indent=2)+'\n')
+  return
  req=urllib.request.Request(SOURCE,headers={'User-Agent':'Mozilla/5.0 (compatible; ValueWatchResearch/1.0)'})
  with urllib.request.urlopen(req,timeout=35) as response:
   if response.status!=200:raise ValueError('Racecard HTTP failure')
