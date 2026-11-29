@@ -64,7 +64,7 @@ async function audit(page,label){const result=await new AxeBuilder({page}).withT
   await p.evaluate(value=>localStorage.setItem('vw26-prototype-v2',value),legacy24);
   const workspaceBefore = await p.evaluate(()=>localStorage.getItem('value-watch-research-desk-v4'));
   const method=id=>p.locator(':is(#engine-methods,#engine-tools) button[data-method="'+id+'"]');
-  assert.equal(await p.locator('#engine-methods button').count(),4);
+  assert.equal(await p.locator('#engine-methods button').count(),5);
   assert.equal(await method('current').getAttribute('aria-pressed'),'true');
   await method('current').focus();await p.keyboard.press('Space');
   await method('experimental').focus();await p.keyboard.press('Enter');

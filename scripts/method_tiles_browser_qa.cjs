@@ -38,11 +38,11 @@ const server=http.createServer(async(req,res)=>{
         const picker=page.locator('#engine-methods');
         const box=id=>page.locator(':is(#engine-methods,#engine-tools) button[data-method="'+id+'"]');
         await box('current').waitFor();
-        assert.equal(await picker.locator('button').count(),4);
+        assert.equal(await picker.locator('button').count(),5);
         const legend=page.locator('.method-star-guide');
         await legend.waitFor();
         assert.equal(await legend.locator('.method-star-key').count(),5);
-        assert.equal(await picker.locator('.method-identity-star').count(),4);
+        assert.equal(await picker.locator('.method-identity-star').count(),5);
         assert.equal(await legend.getByText('Alpha Hunt',{exact:true}).count(),1);
         assert.equal(await legend.locator('a[href$="/alpha-hunt/"]').count(),1);
         const shade=async id=>box(id).locator('.method-identity-star').evaluate(node=>getComputedStyle(node).color);
@@ -56,7 +56,7 @@ const server=http.createServer(async(req,res)=>{
         await box('hybrid').click();
         const overlap = await page.evaluate(() => {
           const picker=document.querySelector('#engine-methods');
-          const tile=document.querySelector('#engine-tools [data-method="bottleneck"]');
+          const tile=document.querySelector('#engine-methods [data-method="bottleneck"]');
           const slip=document.querySelector('#slip-panel');
           const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
           const target=rect(tile),column=rect(picker),panel=rect(slip);
@@ -102,6 +102,6 @@ const server=http.createServer(async(req,res)=>{
         await page.close();
       }
     }
-    console.log('PASS real browser method-tile selection, 4 tiles and separate research tools, keyboard, 3 parallel panels, persistence, mobile and desktop:',checked.join(', '));
+    console.log('PASS real browser method-tile selection, 5 tiles and separate research tools, keyboard, 3 parallel panels, persistence, mobile and desktop:',checked.join(', '));
   }finally{await browser.close();server.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;server.close();});
