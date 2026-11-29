@@ -8429,3 +8429,67 @@ Limitations — O(n) bit operations and O(n) output bits with constant auxiliary
 Mechanism — Since g_i=b_(i+1) XOR b_i, XOR with already recovered higher binary bit isolates b_i. Inverse mapping of parent, not additional distinct enumeration.
 
 Source — Open Book Project, Computer System Architecture, chapter 4, Binary to Gray and Gray to binary, general n-bit expressions. https://open-book-project.github.io/courses/csa_course/adders-subtractors-and-code-converters.html
+
+## Integer partition nondecreasing enumeration (integer-partition-nondecreasing-enumeration)
+
+> Start (r,m)=(n,1); if r=0 emit prefix; otherwise choose each integer x=m,…,r and recurse (r−x,x) after appending x
+
+n integer to partition; r residual sum; m minimum permitted part; x next part.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — n≥0 integer; positive parts in nondecreasing order; n=0 emits one empty tuple; exact integer arithmetic.
+
+Limitations — O(n) working prefix and stack; O(n p(n)) conservative traversal and output bound, where p(n) counts integer partitions; output size can be large.
+
+Mechanism — Sorting parts canonically removes ordering duplicates; every partition has a unique path. Generates objects rather than counting via the pentagonal recurrence or assigning labels to set partitions.
+
+Source — SageMath, Integer partitions, definition and Partitions(n) examples; nondecreasing recursive construction independently derived rather than claiming Sage uses this algorithm. https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html
+
+## Necklace Lyndon prefix enumeration (necklace-lyndon-prefix-enumeration)
+
+> Set a_0=0 and call (t,p)=(1,1). For t≤n extend with a_t=a_(t−p), recurse (t+1,p); for a_(t−p)<j≤k−1 set a_t=j and recurse (t+1,t). At t=n+1 emit a_1…a_n exactly when n mod p=0
+
+n word length; k alphabet size; a array with sentinel; t next position; p longest Lyndon prefix length.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Integers n≥1 and k≥1; alphabet 0,…,k−1; equivalence by rotations only, not reversal; lexicographically least representatives; initial sentinel and call as stated.
+
+Limitations — O(n) working storage; conservative O(sum from i=0 to n of k^i + n N) work with N output necklaces, including copying; excludes empty words and reflection quotient.
+
+Mechanism — Prenecklace prefix rule maintains the longest Lyndon prefix; terminal divisibility identifies full necklaces. Unlike generic restricted growth labels or Burnside counting, enumerates rotation representatives.
+
+Source — Ruskey and Sawada (1999), SIAM Journal on Computing 29(2), 671–684, section 3, figures 3.1–3.2, unrestricted necklace recursion (not the fixed-density modification). https://www.cis.uoguelph.ca/~sawada/papers/fix.pdf
+
+## De Bruijn Eulerian sequence construction (de-bruijn-eulerian-sequence)
+
+> For each word w∈{0,…,k−1}^n add a labelled arc prefix_(n−1)(w)→suffix_(n−1)(w), label=w_n. Read labels in an Euler circuit to form a cyclic word of length k^n
+
+k alphabet size; n window length; vertices length n−1 words; arcs distinct length n words; w_n last symbol.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Integers k≥1 and n≥1; directed labelled multigraph, retaining loops and parallel arcs (especially n=1); cyclic windows including wraparound; exact arc identity.
+
+Limitations — With integer-encoded vertices and constant-cost index arithmetic, O(k^n) traversal time and storage including circuit; explicit word storage or big integers incur additional costs; exponential in n for k>1.
+
+Mechanism — Balanced indegree and outdegree k, and reachability by appending target symbols, ensure an Euler circuit. Each traversed arc corresponds to exactly one cyclic length-n window, including n=1 labelled loops. Graph application variant of Hierholzer, not a separate traversal algorithm.
+
+Source — De Bruijn Sequences and Universal Cycles, A graph model and Euler cycles, order n−1 Euler circuit construction; Hierholzer traversal adaptation. https://debruijnsequence.org/db/graph
+
+## Gosper fixed popcount successor (gosper-fixed-popcount-successor)
+
+> For 0<x<2^n, c=x AND (−x), r=x+c, y=r OR floor(((r XOR x)>>2)/c); return y if y<2^n, else no successor; x=0 has no same-popcount successor
+
+n mask width; x current unsigned mask; c lowest set bit; r carry-propagated mask; y next same-popcount mask; >> logical right shift.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — n≥0 integer, 0≤x<2^n; exact nonnegative bit arithmetic with sufficient width for carry (or arbitrary precision); AND with −x interpreted in two's-complement or infinite signed bit semantics; floor integer division, never floating point.
+
+Limitations — Constant number of word operations for fitting widths, not constant bit complexity at arbitrary precision; one successor per call; increasing numeric mask order is colex on ascending set indices, not ordinary tuple lex order.
+
+Mechanism — Carries through lowest contiguous run of ones, then packs remaining ones at low positions, producing the smallest larger mask of the same weight. Fixed-cardinality successor variant using bit representation and a different enumeration order; not an additional distinct subset generator.
+
+Source — Eddie Kohler, Harvard CS 207 lecture 12 (2012), Gosper's hack proof and next_subset expression; bounded nonwrapping adaptation. https://read.seas.harvard.edu/~kohler/class/cs207-s12/lec12.html
