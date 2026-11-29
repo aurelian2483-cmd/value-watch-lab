@@ -24,7 +24,7 @@
     "classification": "diagnostic",
     "id": "sylvester-polynomial-resultant-determinant",
     "name": "Sylvester polynomial resultant determinant",
-    "definition": "For nonzero positive-degree field polynomials f,g, form the Sylvester matrix from shifted coefficient rows and compute its determinant.",
+    "definition": "For nonzero field polynomials f,g with degrees m,n≥1, Res(f,g)=det S(f,g), where S has n shifted descending coefficient rows of f followed by m shifted descending coefficient rows of g.",
     "variables": "f,g polynomials; degrees m,n",
     "assumptions": "Provisional domain and arithmetic conditions; independently review before admission",
     "limitations": "Provisional complexity and novelty review pending",
@@ -122,7 +122,7 @@
     "classification": "diagnostic",
     "id": "rational-root-divisor-enumeration",
     "name": "Rational root divisor enumeration",
-    "definition": "For integer polynomial with nonzero constant and leading coefficients, enumerate reduced rational candidates u/v with u dividing constant and v dividing leading coefficient; test exactly.",
+    "definition": "For f(x)=a_d x^d+⋯+a_0 with integer coefficients, d≥1 and a_d a_0≠0, enumerate reduced u/v with u|a_0, v|a_d, v>0, and retain only candidates satisfying f(u/v)=0.",
     "variables": "u,v integers; polynomial coefficients",
     "assumptions": "Provisional domain and arithmetic conditions; independently review before admission",
     "limitations": "Provisional complexity and novelty review pending",
@@ -189,10 +189,10 @@
     ],
     "relationships": [
       {
-        "type": "related",
+        "type": "variant-of",
         "target": "divisor-sum-mobius-inversion"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Provisional multiplicative divisor-inversion analogue of additive divisor-sum Möbius inversion; independent novelty and classification review remains pending."
   }
 ]
