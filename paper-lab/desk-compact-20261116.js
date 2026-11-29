@@ -1892,23 +1892,33 @@
     }
   }
   function renderNuclearCharts(result,picks) {
-    const card = make(result,'article',undefined,'nuclear-chart');
+    const pageSize = 10;
+    const pageCount = Math.ceil(picks.length / pageSize);
+    let page = 0;
     const nav = make(result,'div',undefined,'nuclear-chart-nav');
-    let index = 0;
-    const previous = button(nav,'Previous pick',() => move(-1));
+    const previous = button(nav,'Previous page',() => move(-1));
     const counter = make(nav,'span',undefined,'small');
-    const next = button(nav,'Next pick',() => move(1));
+    const next = button(nav,'Next page',() => move(1));
+    const grid = make(result,'div',undefined,'nuclear-chart-grid');
 
     function move(offset) {
-      const target = index + offset;
-      if (target < 0 || target >= picks.length) return;
-      index = target;
-      renderChart();
+      const target = page + offset;
+      if (target < 0 || target >= pageCount) return;
+      page = target;
+      renderPage();
     }
 
-    function renderChart() {
-      const pick = picks[index];
-      card.replaceChildren();
+    function renderPage() {
+      const start = page * pageSize;
+      grid.replaceChildren();
+      picks.slice(start,start + pageSize).forEach(renderCard);
+      write(counter,'Picks '+(start+1)+'–'+Math.min(start+pageSize,picks.length)+' of '+picks.length);
+      previous.setAttribute('aria-disabled',String(page === 0));
+      next.setAttribute('aria-disabled',String(page === pageCount-1));
+    }
+
+    function renderCard(pick) {
+      const card = make(grid,'article',undefined,'nuclear-chart');
       make(card,'p',sports[pick.sport]+' · '+dateText(pick.start)+' UK','small');
       make(card,'h4',pick.name);
       make(card,'p','Agreed favourite · '+pick.choice,'nuclear-chart-favourite');
@@ -1924,13 +1934,10 @@
         bar.min = 0; bar.max = 1; bar.value = method.probability;
         bar.setAttribute('aria-label',method.name+' estimate for '+pick.choice);
       }
-      write(counter,'Pick '+(index+1)+' of '+picks.length);
-      previous.setAttribute('aria-disabled',String(index === 0));
-      next.setAttribute('aria-disabled',String(index === picks.length-1));
     }
 
-    if (picks.length === 1) { previous.hidden = true; next.hidden = true; }
-    renderChart();
+    if (pageCount === 1) { previous.hidden = true; next.hidden = true; }
+    renderPage();
   }
 
   $('nuclear-slip').addEventListener('click', () => safely(async () => {
