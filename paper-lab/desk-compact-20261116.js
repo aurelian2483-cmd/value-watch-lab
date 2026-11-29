@@ -869,6 +869,7 @@
         const evidence = ResearchFixtureEvidence.normalize(sport, doc, officialRows, Date.now(), analysis.status === 'fulfilled' ? analysis.value : null, markets.status === 'fulfilled' ? markets.value : null);
         if (fixtureSnapshots.get(sport) === request) {
           fixtureSnapshots.set(sport, {...evidence, usable:evidence.current,
+            dartsResults:sport === 'darts' && evidence.current ? doc.results : null,
             hasOfficial:Boolean(officialDoc?.querySelector('#official-snapshot'))});
         }
       }).catch(() => {
@@ -876,7 +877,7 @@
       }).finally(() => safely(() => {
         renderNavigation();
         renderEvents();
-        if (sport === 'darts') renderWildcard();
+        if (sport === 'darts') { renderWildcard(); if (selectedMethods.includes('bottleneck')) renderSlip(); }
       }));
     }
     return snapshot;
@@ -1530,6 +1531,41 @@
   let bottleneckFootballMethod = 'challenger';
   let bottleneckArchiveRequest;
 
+  function renderBottleneckDarts(root,lab,state) {
+    const section = make(root,'section',undefined,'bottleneck-paper');
+    make(section,'h4','Darts paper comparison');
+    make(section,'p','D1 Elo versus regularized Bradley–Terry · Match winner · Unvalidated paper research.','small');
+    const snapshot = loadFixtureSnapshot('darts');
+    if (snapshot.loading || !snapshot.usable) {
+      make(section,'p',snapshot.loading ? 'Loading darts research…' : 'Current darts evidence unavailable.');
+      return;
+    }
+    let compare;
+    try {
+      compare = lab.dartsPaperModel(ValueWatchDarts.validateResults(snapshot.dartsResults),snapshot.observedAt);
+    } catch {
+      make(section,'p','Darts result history failed validation.');
+      return;
+    }
+    const now = Date.now();
+    const fixtures = ResearchFixtureEvidence.matching(snapshot,{...state,sport:'darts'}).filter(row =>
+      row.model?.player_a && row.model?.player_b && Date.parse(row.start) > now+300000 &&
+      !row.timeConflict && Number.isFinite(row.model.prob_a) && Number.isFinite(row.model.prob_b));
+    let paired = 0;
+    for (const row of fixtures) {
+      const model = row.model, result = compare(model.player_a.id,model.player_b.id);
+      const card = details(section,row.participants.join(' vs ')+' · '+dateText(row.start)+' UK','bottleneck-paper-evidence');
+      make(card,'p','D1 Elo · '+model.player_a.name+' '+pct(model.prob_a)+' / '+model.player_b.name+' '+pct(model.prob_b));
+      if (result.probability === null) {
+        make(card,'p','Bottleneck unavailable · '+result.counts.join(' / ')+' earlier results. Requires eight per player and a connected opponent history.');
+      } else {
+        paired++;
+        make(card,'p','Bottleneck · '+model.player_a.name+' '+pct(result.probability)+' / '+model.player_b.name+' '+pct(1-result.probability));
+      }
+    }
+    make(section,'p',fixtures.length+' D1 estimates · '+paired+' eligible Bottleneck comparisons','small');
+  }
+
   function renderBottleneckRacing(root,lab,state) {
     const section = make(root,'section',undefined,'bottleneck-paper');
     make(section,'h4','Horse racing paper comparison');
@@ -1718,6 +1754,7 @@
         renderBottleneckFootball(root, lab);
       }
       if (state.sport === 'all' || state.sport === 'nfl') renderBottleneckNFL(root);
+      if (lab && (state.sport === 'all' || state.sport === 'darts')) renderBottleneckDarts(root,lab,state);
       if (lab && (state.sport === 'all' || state.sport === 'racing')) renderBottleneckRacing(root,lab,state);
       const rows = lab?.forSelection(state.sport, filtered(state), E.statusOf) || [];
       const readiness = details(root, 'Readiness and previous research', 'bottleneck-paper-evidence');
@@ -1731,7 +1768,7 @@
         make(card, 'p', 'Baseline path: ' + row.baseline + (row.baselineEstimateCount ?
           ' · ' + row.baselineEstimateCount + ' fresh estimates in the filtered desk feed' :
           ' · no fresh estimate counted in the filtered desk feed'), 'small');
-        make(card, 'p', row.key === 'racing' ? 'Eligible races appear in the paper comparison above. Second star withheld.' : row.key === 'nfl' ? 'Frozen NFL comparisons are shown above. Second star withheld.' : row.key === 'football' ? 'Premier League and Championship pilot estimates are isolated in the paper comparison. Second star withheld.' : 'Bottleneck estimate: unavailable for current events. Second star withheld.', 'small');
+        make(card, 'p', row.key === 'darts' ? 'Darts comparisons require matched pre-event histories. Second star withheld.' : row.key === 'racing' ? 'Eligible races appear in the paper comparison above. Second star withheld.' : row.key === 'nfl' ? 'Frozen NFL comparisons are shown above. Second star withheld.' : row.key === 'football' ? 'Premier League and Championship pilot estimates are isolated in the paper comparison. Second star withheld.' : 'Bottleneck estimate: unavailable for current events. Second star withheld.', 'small');
         make(card, 'p', 'Research candidate: ' + row.bottleneck, 'small');
         make(card, 'p', row.evidence, 'small');
         make(card, 'p', 'Next: ' + row.next, 'small');

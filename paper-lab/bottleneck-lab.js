@@ -34,7 +34,7 @@
     },
     darts: {
       label: 'Darts', baseline: 'D1 Elo',
-      bottleneck: 'Leg-difference and form adjustment', status: 'NOT_IMPLEMENTED',
+      bottleneck: 'Regularized Bradley–Terry match winner', status: 'PAPER_PILOT',
       evidence: 'An experimental rating path exists, but many result times are delayed or uncorroborated and the timed fixture crosswalk is limited.',
       next: 'Establish exact match IDs, format and pre-event result histories before comparing a challenger.'
     },
@@ -170,5 +170,42 @@
     return {baseline,challenger,contenders:close.length};
   }
 
-  return Object.freeze({ forSelection, footballPaperPairs, scoreFootballPairs, racingPaperPair });
+  function dartsPaperModel(results, observedAt) {
+    // Date-only results enter from strictly earlier dates in this snapshot.
+    const day = observedAt.slice(0,10);
+    const prior = results.filter(row => row.played_at.slice(0,10) < day);
+    const ratings = new Map(), counts = new Map(), opponents = new Map();
+    for (const row of prior) {
+      const a = row.player_a.id, b = row.player_b.id;
+      for (const [player,opponent] of [[a,b],[b,a]]) {
+        ratings.set(player,0);
+        counts.set(player,(counts.get(player) || 0) + 1);
+        if (!opponents.has(player)) opponents.set(player,new Set());
+        opponents.get(player).add(opponent);
+      }
+    }
+    const sigmoid = x => 1 / (1 + Math.exp(-x));
+    const step = 1 / (1 + Math.max(0,...counts.values()) / 2);
+    for (let iteration = 0; iteration < 100; iteration++) {
+      const gradient = new Map([...ratings].map(([player,rating]) => [player,-rating]));
+      for (const row of prior) {
+        const a = row.player_a.id, b = row.player_b.id;
+        const residual = Number(row.winner_id === a) - sigmoid(ratings.get(a)-ratings.get(b));
+        gradient.set(a,gradient.get(a)+residual);
+        gradient.set(b,gradient.get(b)-residual);
+      }
+      for (const [player,value] of gradient) ratings.set(player,ratings.get(player)+step*value);
+    }
+    return (a,b) => {
+      const countsForPair = [counts.get(a) || 0,counts.get(b) || 0];
+      if (a === b || countsForPair.some(count => count < 8)) return {counts:countsForPair,probability:null};
+      const visited = new Set([a]), queue = [a];
+      for (const player of queue) for (const opponent of opponents.get(player)) {
+        if (!visited.has(opponent)) { visited.add(opponent); queue.push(opponent); }
+      }
+      return {counts:countsForPair,probability:visited.has(b) ? sigmoid(ratings.get(a)-ratings.get(b)) : null};
+    };
+  }
+
+  return Object.freeze({ forSelection, footballPaperPairs, scoreFootballPairs, racingPaperPair, dartsPaperModel });
 });
