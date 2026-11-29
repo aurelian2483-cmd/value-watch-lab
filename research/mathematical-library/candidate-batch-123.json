@@ -73,17 +73,17 @@
     "classification": "distinct-algorithm",
     "id": "booth-minimal-cyclic-rotation",
     "name": "Booth minimum cyclic rotation",
-    "definition": "Choose i minimizing s[i:n]+s[0:i] by failure-function elimination on the doubled word s+s; ties return the least start i",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
+    "definition": "For n=|s|≥1, define R_i=s[i:n]+s[0:i] for 0≤i<n; seek k with R_k≤R_i for every i, returning the least such start. Use Booth failure-function elimination on t=s+s, without the early-return shortcut.",
+    "variables": "s finite word over a totally ordered alphabet, n length, R_i cyclic rotation at zero-based index i, k least minimizing index.",
+    "assumptions": "Nonempty word, consistent total order on symbols. Empty input excluded. Independent admission review pending.",
     "limitations": "Provisional complexity and novelty review pending",
     "failure_conditions": [
       "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Provisional: use full doubled-word scan with failure table initialized to −1 and k=0. Omit the early-return shortcut in both published and subsequently corrected forms; verify tie behavior and invariants before admission.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Booth, K.S. (1980), Lexicographically least circular substrings, Information Processing Letters 10, 240–242; author errata and no-shortcut code, https://www.cs.ubc.ca/~ksbooth/PUB/LCS.shtml (accessed 2026-11-29). Full admission review pending."
     },
     "required_inputs": "Exact inputs and domain conditions specified above",
     "compatible_methods": [
