@@ -7789,3 +7789,67 @@ Limitations — Bounded loops require O(n log n) mark operations by harmonic-sum
 Mechanism — The identity 2(i+j+2ij)+1=(2i+1)(2j+1) characterizes odd composites in both directions. Minimum index at fixed i occurs at j=i; the outer bound follows. This is an odd-index composite-marking variant of prime sieving.
 
 Source — Eric W. Weisstein, Sundaram's Sieve, MathWorld, https://mathworld.wolfram.com/SundaramsSieve.html ; Julian Havil (2009), Plus, https://plus.maths.org/sundarams-sieve
+
+## Generalized Chinese remainder noncoprime merge (generalized-chinese-remainder-noncoprime-merge)
+
+> For x≡a mod m, x≡b mod n, let g=gcd(m,n); require g divides b−a, then t=((b−a)/g)(m/g)^(−1) mod (n/g), x=a+mt mod lcm(m,n); use t=0 if n/g=1.
+
+a,b residues; m,n positive moduli; g gcd; t merge coefficient.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact integer residues, positive integer moduli including 1; normalize the representative to [0,lcm(m,n)−1].
+
+Limitations — One gcd and modular inverse via extended Euclid, O(1+log min(m,n)) remainder steps for moduli greater than 1; bit costs depend on operand length; incompatible congruences have no solution.
+
+Mechanism — Substitution x=a+mt reduces the second congruence to a linear congruence; division by g leaves coprime coefficient and modulus. Two solutions differ by a multiple of both moduli and hence their lcm. Variant of CRT, not a new algorithm family.
+
+Source — Neil Donaldson, Math 180A Notes (Winter 2022), Corollary 4.16, p. 44; explicit two-modulus merge independently derived, https://www.math.uci.edu/~ndonalds/math180a/notes-full.pdf
+
+## Carmichael function prime-power lcm (carmichael-prime-power-lcm)
+
+> For n=∏p_i^e_i≥2, λ(n)=lcm_i λ(p_i^e_i), where λ(2^e)=2^(e−2) for e≥3 and λ(p^e)=p^(e−1)(p−1) otherwise; λ(1)=1.
+
+n positive integer; p_i distinct primes; e_i positive exponents; λ group exponent.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Positive integer n; for n>1 verify that distinct prime powers with positive integer exponents multiply exactly to n.
+
+Limitations — One prime-power evaluation and one lcm accumulation per distinct prime; powering and gcd bit costs depend on operand lengths; obtaining the factorization is excluded and may dominate.
+
+Mechanism — CRT gives a direct product of unit groups, whose exponent is the lcm of component exponents. Odd prime-power unit groups are cyclic; for 2^e with e≥3 the factors have orders 2 and 2^(e−2). This measures group exponent, not group size or a new factorization method.
+
+Source — GAP Reference Manual, §15.1 Lambda, University of Oklahoma mirror, https://math.ou.edu/~dmccullough/teaching/f06-6833/gap/htm/ref/CHAP015.htm
+
+## Kummer binomial prime valuation by carries (binomial-prime-valuation-kummer-carries)
+
+> For integers 0≤k≤n and verified prime p, v_p(binomial(n,k)) = the number of carries when adding k and n−k in base p.
+
+n,k integers; p prime; v_p valuation.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact nonnegative integer n, integer k in range, independently verified prime p≥2; binomial(n,k) is nonzero.
+
+Limitations — O(1+log_p n) digit steps for n≥1 and constant count of integer accumulators; excludes prime verification and variable-size integer bit costs; gives only a valuation.
+
+Mechanism — Subtracting the two denominator factorial valuations from the numerator valuation gives a sum of floor differences. For each p^j, the difference is one exactly when the lower j digits overflow into the next column. Diagnostic linked to Legendre valuation.
+
+Source — Andrew Granville, Introduction to Gauss's Number Theory: The Optional Sections, Kummer's Theorem, p. 112 (draft teaching notes), https://www.math.mcgill.ca/darmon/courses/10-11/nt/Granville-appendices.pdf
+
+## Polynomial Euclidean monic gcd (polynomial-euclidean-gcd)
+
+> For polynomials A,B over a field, repeat (A,B)←(B,A mod B) while B≠0; return A divided by its leading coefficient, with gcd(0,0)=0.
+
+A,B field polynomials; mod polynomial remainder.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Univariate polynomials over an exact field with effective equality and inverses; strip leading zeros; define the zero-pair result by convention.
+
+Limitations — At most D+2 remainder divisions for maximum nonzero input degree D; a conservative O((D+1)^3) field-operation bound with dense long division; coefficient growth and bit costs excluded.
+
+Mechanism — A=qB+r preserves common divisors in both directions. Strict decrease of nonzero remainder degree terminates; rescaling by a field unit gives the unique monic representative for a nonzero gcd. Variant of Euclidean remainder iteration.
+
+Source — John A. Beachy, Northern Illinois University, Polynomials, §4.2, definition 4.2.3 and example 4.2.3, https://faculty.niu.edu/math_beachy/aaol/polynomials.shtml

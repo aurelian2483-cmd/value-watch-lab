@@ -11191,5 +11191,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "The identity 2(i+j+2ij)+1=(2i+1)(2j+1) characterizes odd composites in both directions. Minimum index at fixed i occurs at j=i; the outer bound follows. This is an odd-index composite-marking variant of prime sieving."
+  },
+  {
+    "id": "generalized-chinese-remainder-noncoprime-merge",
+    "source": {
+      "kind": "literature",
+      "citation": "Neil Donaldson, Math 180A Notes (Winter 2022), Corollary 4.16, p. 44; explicit two-modulus merge independently derived, https://www.math.uci.edu/~ndonalds/math180a/notes-full.pdf",
+      "url": "https://www.math.uci.edu/~ndonalds/math180a/notes-full.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Substitution x=a+mt reduces the second congruence to a linear congruence; division by g leaves coprime coefficient and modulus. Two solutions differ by a multiple of both moduli and hence their lcm. Variant of CRT, not a new algorithm family."
+  },
+  {
+    "id": "carmichael-prime-power-lcm",
+    "source": {
+      "kind": "literature",
+      "citation": "GAP Reference Manual, §15.1 Lambda, University of Oklahoma mirror, https://math.ou.edu/~dmccullough/teaching/f06-6833/gap/htm/ref/CHAP015.htm",
+      "url": "https://math.ou.edu/~dmccullough/teaching/f06-6833/gap/htm/ref/CHAP015.htm"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "CRT gives a direct product of unit groups, whose exponent is the lcm of component exponents. Odd prime-power unit groups are cyclic; for 2^e with e≥3 the factors have orders 2 and 2^(e−2). This measures group exponent, not group size or a new factorization method."
+  },
+  {
+    "id": "binomial-prime-valuation-kummer-carries",
+    "source": {
+      "kind": "literature",
+      "citation": "Andrew Granville, Introduction to Gauss's Number Theory: The Optional Sections, Kummer's Theorem, p. 112 (draft teaching notes), https://www.math.mcgill.ca/darmon/courses/10-11/nt/Granville-appendices.pdf",
+      "url": "https://www.math.mcgill.ca/darmon/courses/10-11/nt/Granville-appendices.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Subtracting the two denominator factorial valuations from the numerator valuation gives a sum of floor differences. For each p^j, the difference is one exactly when the lower j digits overflow into the next column. Diagnostic linked to Legendre valuation."
+  },
+  {
+    "id": "polynomial-euclidean-gcd",
+    "source": {
+      "kind": "literature",
+      "citation": "John A. Beachy, Northern Illinois University, Polynomials, §4.2, definition 4.2.3 and example 4.2.3, https://faculty.niu.edu/math_beachy/aaol/polynomials.shtml",
+      "url": "https://faculty.niu.edu/math_beachy/aaol/polynomials.shtml"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "A=qB+r preserves common divisors in both directions. Strict decrease of nonzero remainder degree terminates; rescaling by a field unit gives the unique monic representative for a nonzero gcd. Variant of Euclidean remainder iteration."
   }
 ]
