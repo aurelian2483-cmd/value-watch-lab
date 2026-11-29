@@ -1469,7 +1469,7 @@
           return data;
         }).catch(bundled)
       : bundled();
-    published.then(data => { entry.data = data; })
+    entry.ready = published.then(data => { entry.data = data; })
       .catch(() => {})
       .finally(() => {
         entry.pending = false;
@@ -1777,6 +1777,44 @@
       make(scenario, 'p', 'Margin to break-even ' + (result.fragility * 100).toFixed(2) + ' pp · payoff variance ' + result.variance.toFixed(4) + ' · EV sensitivity ' + result.sensitivity.toFixed(4), 'small');
     }
   }
+  $('nuclear-slip').addEventListener('click', () => safely(async () => {
+    const control = $('nuclear-slip'), result = $('nuclear-result');
+    control.disabled = true;
+    $('engine-evidence').open = false;
+    write(result,'Checking football method agreement…');
+    try {
+      const benchmark = loadHybridEvidence();
+      await benchmark.ready;
+      const now = Date.now(), state = store.get();
+      const required = ['current','experimental','hybrid','reliability'];
+      const fixtures = state.events.filter(event => event.sport === 'football' &&
+        day(event.startUTC) >= state.plan.from && day(event.startUTC) <= state.plan.to &&
+        E.statusOf(event,now).selectable && !event.provisionalEntry);
+      const picks = [];
+      for (const event of fixtures) {
+        const leaders = E.modelLeaders(event).filter(leader => leader.rank === 1);
+        const signal = ValueWatchMethodStars.evaluate(event,{selected:required, now,
+          leaderId:leaders.length === 1 ? leaders[0].id : null,
+          reliability:currentHistoryStatus(event), hybrid:hybridResult(event,benchmark)});
+        const agreement = signal.overlaps.find(row => required.every(method => row.methods.includes(method)));
+        if (agreement) picks.push({event,choice:event.choices.find(choice => choice.id === agreement.choice)});
+      }
+      result.replaceChildren();
+      make(result,'h3','Nuclear paper slip');
+      make(result,'p',state.plan.from+' to '+state.plan.to+' UK · '+fixtures.length+' eligible football fixtures checked.','small');
+      if (picks.length) {
+        const list = make(result,'ul');
+        for (const {event,choice} of picks) make(list,'li',event.name+' · '+choice.label+' · '+dateText(event.startUTC));
+      } else {
+        make(result,'p','PASS · No outcome had all four football methods agree.');
+      }
+      make(result,'p','Requires Engine 2.5, Engine 3.0, Hybrid 3.1 and Historical Reliability to agree on the same outcome. Missing evidence means no pick. Other sports lack a comparable method set.','small');
+      make(result,'p','Paper research only · Agreement is not independent validation.','small');
+    } finally {
+      control.disabled = false;
+    }
+  }));
+
   function renderEngine(evaluation) {
     const picker = $('engine-methods');
     for (const tile of picker.querySelectorAll('button[data-method]')) {
@@ -1807,6 +1845,7 @@
     }
     root.hidden = selectedMethods.length === 0 ||
       (selectedMethods.length === 1 && selectedMethods[0] === 'current');
+    $('engine-evidence').hidden = root.hidden;
     root.replaceChildren();
     if (root.hidden) return;
     for (const view of selectedMethods) {

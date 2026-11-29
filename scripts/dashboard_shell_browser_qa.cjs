@@ -81,6 +81,8 @@ async function main() {
         if (width <= 680) await page.locator('.dashboard-slip-tools:not([open]) > summary').click();
         if (await tile('current').getAttribute('aria-pressed') === 'true') await tile('current').click();
         if (await tile('bottleneck').getAttribute('aria-pressed') !== 'true') await tile('bottleneck').click();
+        const disclosure = page.locator('#engine-evidence');
+        if (!(await disclosure.evaluate(node => node.open))) await disclosure.locator(':scope > summary').click();
         const readiness = page.locator('#engine-analysis details').filter({has:lanes.first()}).first();
         await readiness.waitFor();
         if (!(await readiness.evaluate(node => node.open))) await readiness.locator(':scope > summary').click();
