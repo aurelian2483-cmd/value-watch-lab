@@ -9,8 +9,24 @@ trap retain_cycle EXIT
 publish() {
   if ! git diff --cached --quiet; then
     git commit -m "$1"
-    git pull --rebase origin main
-    git push origin HEAD:main
+    for attempt in 1 2 3; do
+      git fetch origin main
+      if ! git rebase origin/main; then
+        mapfile -t conflicts < <(git diff --name-only --diff-filter=U)
+        if (( ${#conflicts[@]} == 0 )); then return 1; fi
+        for path in "${conflicts[@]}"; do
+          case "$path" in
+            racing-future-data.json|racing-future-coverage.json) ;;
+            *) return 1 ;;
+          esac
+        done
+        # Preserve the independently published schedule as a pair.
+        git restore --source=origin/main --staged --worktree -- racing-future-data.json racing-future-coverage.json
+        GIT_EDITOR=true git rebase --continue
+      fi
+      if git push origin HEAD:main; then return 0; fi
+    done
+    return 1
   fi
 }
 git config user.name "github-actions[bot]"
