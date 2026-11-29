@@ -7853,3 +7853,67 @@ Limitations — At most D+2 remainder divisions for maximum nonzero input degree
 Mechanism — A=qB+r preserves common divisors in both directions. Strict decrease of nonzero remainder degree terminates; rescaling by a field unit gives the unique monic representative for a nonzero gcd. Variant of Euclidean remainder iteration.
 
 Source — John A. Beachy, Northern Illinois University, Polynomials, §4.2, definition 4.2.3 and example 4.2.3, https://faculty.niu.edu/math_beachy/aaol/polynomials.shtml
+
+## Lucas digit product binomial residue (lucas-binomial-mod-prime)
+
+> For integers 0≤k≤n and prime p, binomial(n,k)≡∏_i binomial(n_i,k_i) mod p, with digit factors zero for k_i>n_i.
+
+n_i,k_i base-p digits; p prime.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact integers 0≤k≤n; independently verified prime p≥2; empty digit product is 1.
+
+Limitations — O(1+log_p n) digits for n≥1; at most O(p) modular multiplications per digit plus one modular inverse; bit costs and primality verification excluded.
+
+Mechanism — Over F_p, (1+x)^(p^i)=1+x^(p^i). Expansion of the digit factors has a unique base-p representation for the coefficient of x^k. Returns a residue rather than Kummer's valuation; diagnostic.
+
+Source — Andrew Granville, Binomial coefficients modulo prime powers, pp. 1–2, equation (1) and digit-product form, https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf
+
+## Wilson factorial prime congruence (wilson-factorial-prime-congruence)
+
+> For integer n≥2, n is prime iff (n−1)!≡−1 mod n.
+
+n candidate integer.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact integer n≥2; no prior primality assumption.
+
+Limitations — n−2 modular multiplications with a constant number of integer accumulators; bit costs excluded; impractical for large n and exponential in input bit length.
+
+Mechanism — For prime n, inverse pairs cancel except self-inverse residues 1 and −1 (n=2 directly). For composite n a proper divisor d>1 divides (n−1)! but cannot divide an integer congruent to −1 modulo n. Exact primality diagnostic, unrelated to the statistical Wilson interval.
+
+Source — Number Theory: In Context and Interactive, Gordon College, §7.5.1 Wilson's Theorem; converse independently derived, https://www.math.gordon.edu/ntic/ntic2023/section-wilson-flt.html
+
+## Polynomial squarefree derivative gcd test (polynomial-squarefree-derivative-gcd)
+
+> For nonzero polynomial f over a characteristic-zero field, f has no repeated irreducible factor iff gcd(f,f′)=1 in monic normalization.
+
+f polynomial; f′ formal derivative.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Nonzero univariate polynomial over an exact characteristic-zero field; constants are squarefree; monic gcd convention.
+
+Limitations — One formal derivative and one polynomial gcd; conservative dense long-division bound O((D+1)^3) field operations for degree D, excluding coefficient growth; not a complete factorization or general positive-characteristic criterion.
+
+Mechanism — For irreducible h with f=h^e g and h not dividing g, f′=h^(e−1)(e h′g+h g′). In characteristic zero e is nonzero and h does not divide h′, so the gcd contains exactly multiplicity e−1. Diagnostic built on polynomial Euclid.
+
+Source — Victor Adamchik, Carnegie Mellon University, 15-355 Modern Computer Algebra, Symbolic Integration, p. 2, squarefree lemma, https://www.andrew.cmu.edu/course/15-355/lectures/lecture18.pdf
+
+## Polynomial extended Euclidean Bezout recurrence (polynomial-extended-euclidean-bezout)
+
+> Set (r0,r1)=(A,B), (s0,s1)=(1,0), (t0,t1)=(0,1); apply quotient recurrence until r1=0, then scale r0,s0,t0 by inverse leading coefficient of r0 to obtain d=A s+B t.
+
+A,B field polynomials; r remainders; s,t coefficients.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Univariate polynomials over an exact field with effective equality and inverses; not both zero; strip leading zeros.
+
+Limitations — At most D+2 quotient iterations for maximum nonzero input degree D; conservative O((D+1)^3) field-operation bound with classical dense arithmetic; coefficient growth and bit costs excluded; Bézout pairs need not be unique.
+
+Mechanism — Invariant r_i=A s_i+B t_i survives each quotient update. Common divisors are preserved and nonzero remainder degree decreases. Final unit scaling gives monic d and matching coefficients. Variant of extended integer Euclid.
+
+Source — UC Davis MATH165, Extended Euclidean Algorithm (pseudocode version), p. 1; source scales each remainder, this variant scales only at termination, https://www.math.ucdavis.edu/~deloera/TEACHING/MATH165/extendedeuclid.pdf
