@@ -16,8 +16,8 @@
     },
     racing: {
       label: 'Horse racing', baseline: 'Context/form runner model',
-      bottleneck: 'Field-conditional runner research', status: 'BLOCKED_VALIDATION_DATA',
-      evidence: 'The prospective A/B endpoint has no scored pairs. The 76-race historical replay has already been inspected.',
+      bottleneck: 'Recent-form tiebreak within 0.5 percentage points', status: 'PAPER_PILOT',
+      evidence: 'The inspected November replay recorded 114/206 top-three finishes versus 109/206 for the context baseline. Prospective improvement remains unproven.',
       next: 'Build a field-matched, chronological experiment with confirmed runners and independently checked placings.'
     },
     tennis: {
@@ -150,5 +150,25 @@
     return {stats,rows};
   }
 
-  return Object.freeze({ forSelection, footballPaperPairs, scoreFootballPairs });
+  function racingPaperPair(forecast) {
+    const cutoff = [forecast.generated_at_utc,forecast.startUTC].map(value => value?.slice(0,10)).sort()[0];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cutoff || '') || !Array.isArray(forecast.runners)) return null;
+    const ranked = [...forecast.runners].sort((a,b) => b.model_probability - a.model_probability ||
+      (a.horse_id < b.horse_id ? -1 : a.horse_id > b.horse_id ? 1 : 0));
+    const baseline = ranked[0];
+    if (!baseline) return null;
+    const close = ranked.filter(runner => baseline.model_probability - runner.model_probability <= .005);
+    let challenger = null, best = -Infinity;
+    for (const runner of close) {
+      const prior = (runner.context_features?.history || []).filter(row =>
+        /^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.date < cutoff)
+        .sort((a,b) => b.date.localeCompare(a.date))[0];
+      const value = prior?.finish_percentile;
+      if (!Number.isFinite(value) || value < 0 || value > 1) return null;
+      if (value > best) { challenger = runner; best = value; }
+    }
+    return {baseline,challenger,contenders:close.length};
+  }
+
+  return Object.freeze({ forSelection, footballPaperPairs, scoreFootballPairs, racingPaperPair });
 });
