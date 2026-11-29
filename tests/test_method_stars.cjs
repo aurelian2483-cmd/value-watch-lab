@@ -56,7 +56,7 @@ for(const id of ids)assert(css.includes('data-method-star="'+id+'"'),id+' missin
 for(const path of ['index.html','paper-lab/index.html']){
   const html=fs.readFileSync(path,'utf8');
   assert(/method-stars\.js\?v=[\w-]+/.test(html));
-  assert(html.indexOf('method-stars.js?v=1')<html.indexOf('desk-compact-20261116.js'));
+  assert(html.indexOf('method-stars.js?v=')<html.indexOf('desk-compact-20261116.js'));
 }
 const desk=fs.readFileSync('paper-lab/desk-compact-20261116.js','utf8');
 assert(desk.includes('ValueWatchMethodStars.evaluate(event'));
