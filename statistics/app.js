@@ -297,6 +297,14 @@ function render() {
       add(summary,'strong',pct(leader.probability),'percentage');
       add(summary,'small',previous === undefined ? '—' : (shift > 0 ? '↑ ' : '↓ ') + Math.abs(shift).toFixed(1) + ' pp','movement');
       const body = add(detail,'div',undefined,'fixture-body');
+      if (sport === 'racing') {
+        const close = RaceCards.contextChoices(choices.map(choice => ({
+          ...choice, model_probability:choice.probability
+        })));
+        const ordinals = ['1st','2nd','3rd'];
+        for (const [index,choice] of close.entries())
+          add(body,'p',ordinals[index] + ' choice · ' + choice.label + ' · ' + pct(choice.probability) + ' model weight');
+      }
       const watch = add(document.createDocumentFragment(),'button',watched.has(event.id) ? 'Watching' : 'Watch');
       watch.type = 'button';
       watch.setAttribute('aria-label','Watch ' + event.name);
@@ -346,7 +354,8 @@ function render() {
           const item = add(list,'li');
           add(item,'span',event.name);
           add(item,'time',kickoffText.format(new Date(event.startUTC))).dateTime = event.startUTC;
-          add(item,'small',event.futureScheduleOnly || event.provisionalEntry ? 'Declarations unverified' : 'Estimate unavailable');
+          add(item,'small',event.futureScheduleOnly || event.provisionalEntry ? 'Declarations unverified' :
+            event.predictionStatus?.label || 'Estimate unavailable');
         }
       }
     }

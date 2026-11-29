@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""At most six collection cycles; normal triggers remain a single collection.
+"""At most six collection cycles; daytime scheduled triggers start a three-cycle session.
 A running session reduces cron dependence, but cannot guarantee source/CI uptime.
 """
 import datetime as dt
@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 MAX_CYCLES = 6
+DAYTIME_SCHEDULE = '53 9-20 * * *'
 INTERVAL_SECONDS = 1200
 MAX_SESSION_SECONDS = 110 * 60
 
@@ -17,6 +18,8 @@ MAX_SESSION_SECONDS = 110 * 60
 def requested_cycles(event_name, payload):
     if event_name == 'push' and '[active-racing-refresh]' in str(payload.get('head_commit', {}).get('message', '')):
         return MAX_CYCLES
+    if event_name == 'schedule' and payload.get('schedule') == DAYTIME_SCHEDULE:
+        return 3
     if event_name != 'workflow_dispatch':
         return 1
     raw = payload.get('inputs', {}).get('active_cycles', '1')
