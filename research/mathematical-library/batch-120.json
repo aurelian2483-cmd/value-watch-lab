@@ -1,0 +1,202 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "120",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "colex-combination-binomial-unranking",
+    "name": "Colexicographic combination binomial unranking",
+    "definition": "For 0≤r<binom(n,k), u=n; for i=k,…,1 choose maximal a_i∈[i−1,u−1] with binom(a_i,i)≤r; r←r−binom(a_i,i); u←a_i; output (a_1,…,a_k)",
+    "variables": "n universe size; k subset size; r residual zero-based colex rank; u exclusive upper bound; a_i selected index",
+    "assumptions": "Integers 0≤k≤n and 0≤r<binom(n,k); binom(i−1,i)=0; exact arithmetic; colex compares largest differing indices first; k=0 returns empty tuple at rank zero",
+    "limitations": "O(k log(n+1)) exact binomial evaluations using bounded binary search; coefficient arithmetic has nonconstant bit costs; O(k) output slots and constant search variables",
+    "failure_conditions": [
+      "Invalid cardinality or rank, inexact arithmetic or resource failure"
+    ],
+    "computation": "Binary-search the monotone coefficient on [i−1,u−1] for the last feasible index, subtract its coefficient, tighten u and repeat. Return ascending indices; residual is zero.",
+    "source": {
+      "kind": "literature",
+      "citation": "Kruchinin et al. (2022), Algorithms 15(2), 36, section 2.1, inequalities (3)–(4), zero-based adaptation with exact binary search. https://www.mdpi.com/1999-4893/15/2/36",
+      "url": "https://www.mdpi.com/1999-4893/15/2/36"
+    },
+    "required_inputs": "Nonnegative integer n, cardinality k and zero-based integer rank",
+    "compatible_methods": [
+      "lexicographic-combination-successor"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "lexicographic-combination-successor"
+      }
+    ],
+    "mechanism_note": "Subsets with maximum a form a block of binom(a,k−1) members preceded by binom(a,k) members; Pascal's identity bounds the residual for the next step. Direct fixed-cardinality subset access, distinct from successor enumeration and permutation unranking."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "120",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "restricted-growth-set-partition-enumeration",
+    "name": "Restricted growth set partition enumeration",
+    "definition": "Set max(empty)=−1; at prefix a of length i<n append x∈{0,…,1+max(a)}; emit a when i=n",
+    "variables": "n number of labelled elements 0,…,n−1; a label prefix; x next block label",
+    "assumptions": "n≥0 integer; unordered partitions of distinct indexed elements; zero-based block labels assigned by first occurrence; n=0 emits one empty partition",
+    "limitations": "Bell(n) outputs of n labels each; O(n) working prefix and recursion depth; O(n Bell(n)) upper bound on traversal and output work for n≥1",
+    "failure_conditions": [
+      "Negative or noninteger n, invalid prefix or resource failure"
+    ],
+    "computation": "Depth-first append each existing label and one new label, maintain maximum, recurse and undo; emit at depth n. Decode by grouping indices with equal labels.",
+    "source": {
+      "kind": "literature",
+      "citation": "Bean, Bell and Ollson (2026), The Insertion Encoding of Restricted Growth Functions, Annals of Combinatorics, section 1, zero-based adaptation. https://link.springer.com/article/10.1007/s00026-026-00832-y",
+      "url": "https://link.springer.com/article/10.1007/s00026-026-00832-y"
+    },
+    "required_inputs": "Nonnegative integer n",
+    "compatible_methods": [
+      "stirling-second-kind-set-partition-recurrence"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "stirling-second-kind-set-partition-recurrence"
+      }
+    ],
+    "mechanism_note": "Canonical block order by minimum member makes legal sequences bijective with unordered partitions. Generates objects rather than counting them with Bell or Stirling recurrences."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "120",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "model-variant",
+    "id": "multiset-lexicographic-permutation-successor",
+    "name": "Multiset lexicographic permutation successor",
+    "definition": "For a sorted initial multiset sequence, emit it; i=max{t:a_t<a_(t+1)}; j=max{t>i:a_t>a_i}; swap a_i,a_j; reverse a_(i+1)…a_(n−1); terminate when no i",
+    "variables": "a mutable array of n keys with multiplicities m_v; i pivot; j rightmost strictly greater successor",
+    "assumptions": "Total order with equal keys indistinguishable; ascending initial sequence; strict comparisons; empty or all-equal sequence emits once",
+    "limitations": "O(n) comparisons and moves per successor; O(1) auxiliary cells using in-place reversal; n! divided by product of m_v! unique outputs",
+    "failure_conditions": [
+      "Inconsistent order, unsorted initial state or resource failure"
+    ],
+    "computation": "Emit sorted array, find rightmost strict ascent and rightmost key strictly greater than pivot, swap, reverse weakly decreasing suffix and repeat until no ascent; do not wrap.",
+    "source": {
+      "kind": "literature",
+      "citation": "cppreference, std::next_permutation, ordering contract and repeated-symbol ABBA example; nonwrapping adaptation. https://www.cppreference.com/cpp/algorithm/next_permutation",
+      "url": "https://www.cppreference.com/cpp/algorithm/next_permutation"
+    },
+    "required_inputs": "Finite multiset of comparable keys",
+    "compatible_methods": [
+      "lexicographic-next-permutation"
+    ],
+    "relationships": [
+      {
+        "type": "variant-of",
+        "target": "lexicographic-next-permutation"
+      }
+    ],
+    "mechanism_note": "Same pivot rule as distinct-key parent, extended to multiplicities; equal labels indistinguishable and each distinct word visited once. Domain variant only."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "120",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "model-variant",
+    "id": "binary-gray-code-inverse-prefix-xor",
+    "name": "Binary Gray code inverse prefix XOR",
+    "definition": "For n≥1, b_(n−1)=g_(n−1); b_i←b_(i+1) XOR g_i for i=n−2,…,0; n=0 returns empty word",
+    "variables": "n fixed bit width; g Gray word; b decoded binary word; i bit index with zero least significant",
+    "assumptions": "Binary reflected convention g=b XOR (b>>1); exact binary digits; known width, leading zeros retained; empty word at width zero",
+    "limitations": "O(n) bit operations and O(n) output bits with constant auxiliary bit state; sequential dependency; not other Gray conventions or error correction",
+    "failure_conditions": [
+      "Nonbinary digits, wrong width or convention, resource failure"
+    ],
+    "computation": "Scan most significant to least significant, maintaining cumulative XOR of Gray digits; write each cumulative bit to corresponding binary position and preserve width.",
+    "source": {
+      "kind": "literature",
+      "citation": "Open Book Project, Computer System Architecture, chapter 4, Binary to Gray and Gray to binary, general n-bit expressions. https://open-book-project.github.io/courses/csa_course/adders-subtractors-and-code-converters.html",
+      "url": "https://open-book-project.github.io/courses/csa_course/adders-subtractors-and-code-converters.html"
+    },
+    "required_inputs": "Fixed-width binary reflected Gray word",
+    "compatible_methods": [
+      "binary-reflected-gray-code-enumeration"
+    ],
+    "relationships": [
+      {
+        "type": "variant-of",
+        "target": "binary-reflected-gray-code-enumeration"
+      }
+    ],
+    "mechanism_note": "Since g_i=b_(i+1) XOR b_i, XOR with already recovered higher binary bit isolates b_i. Inverse mapping of parent, not additional distinct enumeration."
+  }
+]

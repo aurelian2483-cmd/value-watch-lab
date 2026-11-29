@@ -8365,3 +8365,67 @@ Limitations — O(number of ones + number of columns) link storage plus recursio
 Mechanism — A reversible sparse representation of the same Algorithm X search. Reverse-order restoration recreates the precise prebranch residual incidence structure; no new solution class or empirical speedup asserted.
 
 Source — D. E. Knuth (2000), Dancing Links, arXiv:cs/0011047, pp. 1, 6–7, reversible list operations and column traversal. https://arxiv.org/abs/cs/0011047
+
+## Colexicographic combination binomial unranking (colex-combination-binomial-unranking)
+
+> For 0≤r<binom(n,k), u=n; for i=k,…,1 choose maximal a_i∈[i−1,u−1] with binom(a_i,i)≤r; r←r−binom(a_i,i); u←a_i; output (a_1,…,a_k)
+
+n universe size; k subset size; r residual zero-based colex rank; u exclusive upper bound; a_i selected index.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Integers 0≤k≤n and 0≤r<binom(n,k); binom(i−1,i)=0; exact arithmetic; colex compares largest differing indices first; k=0 returns empty tuple at rank zero.
+
+Limitations — O(k log(n+1)) exact binomial evaluations using bounded binary search; coefficient arithmetic has nonconstant bit costs; O(k) output slots and constant search variables.
+
+Mechanism — Subsets with maximum a form a block of binom(a,k−1) members preceded by binom(a,k) members; Pascal's identity bounds the residual for the next step. Direct fixed-cardinality subset access, distinct from successor enumeration and permutation unranking.
+
+Source — Kruchinin et al. (2022), Algorithms 15(2), 36, section 2.1, inequalities (3)–(4), zero-based adaptation with exact binary search. https://www.mdpi.com/1999-4893/15/2/36
+
+## Restricted growth set partition enumeration (restricted-growth-set-partition-enumeration)
+
+> Set max(empty)=−1; at prefix a of length i<n append x∈{0,…,1+max(a)}; emit a when i=n
+
+n number of labelled elements 0,…,n−1; a label prefix; x next block label.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — n≥0 integer; unordered partitions of distinct indexed elements; zero-based block labels assigned by first occurrence; n=0 emits one empty partition.
+
+Limitations — Bell(n) outputs of n labels each; O(n) working prefix and recursion depth; O(n Bell(n)) upper bound on traversal and output work for n≥1.
+
+Mechanism — Canonical block order by minimum member makes legal sequences bijective with unordered partitions. Generates objects rather than counting them with Bell or Stirling recurrences.
+
+Source — Bean, Bell and Ollson (2026), The Insertion Encoding of Restricted Growth Functions, Annals of Combinatorics, section 1, zero-based adaptation. https://link.springer.com/article/10.1007/s00026-026-00832-y
+
+## Multiset lexicographic permutation successor (multiset-lexicographic-permutation-successor)
+
+> For a sorted initial multiset sequence, emit it; i=max{t:a_t<a_(t+1)}; j=max{t>i:a_t>a_i}; swap a_i,a_j; reverse a_(i+1)…a_(n−1); terminate when no i
+
+a mutable array of n keys with multiplicities m_v; i pivot; j rightmost strictly greater successor.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Total order with equal keys indistinguishable; ascending initial sequence; strict comparisons; empty or all-equal sequence emits once.
+
+Limitations — O(n) comparisons and moves per successor; O(1) auxiliary cells using in-place reversal; n! divided by product of m_v! unique outputs.
+
+Mechanism — Same pivot rule as distinct-key parent, extended to multiplicities; equal labels indistinguishable and each distinct word visited once. Domain variant only.
+
+Source — cppreference, std::next_permutation, ordering contract and repeated-symbol ABBA example; nonwrapping adaptation. https://www.cppreference.com/cpp/algorithm/next_permutation
+
+## Binary Gray code inverse prefix XOR (binary-gray-code-inverse-prefix-xor)
+
+> For n≥1, b_(n−1)=g_(n−1); b_i←b_(i+1) XOR g_i for i=n−2,…,0; n=0 returns empty word
+
+n fixed bit width; g Gray word; b decoded binary word; i bit index with zero least significant.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Binary reflected convention g=b XOR (b>>1); exact binary digits; known width, leading zeros retained; empty word at width zero.
+
+Limitations — O(n) bit operations and O(n) output bits with constant auxiliary bit state; sequential dependency; not other Gray conventions or error correction.
+
+Mechanism — Since g_i=b_(i+1) XOR b_i, XOR with already recovered higher binary bit isolates b_i. Inverse mapping of parent, not additional distinct enumeration.
+
+Source — Open Book Project, Computer System Architecture, chapter 4, Binary to Gray and Gray to binary, general n-bit expressions. https://open-book-project.github.io/courses/csa_course/adders-subtractors-and-code-converters.html

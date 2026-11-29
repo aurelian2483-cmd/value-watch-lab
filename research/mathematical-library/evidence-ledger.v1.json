@@ -12019,5 +12019,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "A reversible sparse representation of the same Algorithm X search. Reverse-order restoration recreates the precise prebranch residual incidence structure; no new solution class or empirical speedup asserted."
+  },
+  {
+    "id": "colex-combination-binomial-unranking",
+    "source": {
+      "kind": "literature",
+      "citation": "Kruchinin et al. (2022), Algorithms 15(2), 36, section 2.1, inequalities (3)–(4), zero-based adaptation with exact binary search. https://www.mdpi.com/1999-4893/15/2/36",
+      "url": "https://www.mdpi.com/1999-4893/15/2/36"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Subsets with maximum a form a block of binom(a,k−1) members preceded by binom(a,k) members; Pascal's identity bounds the residual for the next step. Direct fixed-cardinality subset access, distinct from successor enumeration and permutation unranking."
+  },
+  {
+    "id": "restricted-growth-set-partition-enumeration",
+    "source": {
+      "kind": "literature",
+      "citation": "Bean, Bell and Ollson (2026), The Insertion Encoding of Restricted Growth Functions, Annals of Combinatorics, section 1, zero-based adaptation. https://link.springer.com/article/10.1007/s00026-026-00832-y",
+      "url": "https://link.springer.com/article/10.1007/s00026-026-00832-y"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Canonical block order by minimum member makes legal sequences bijective with unordered partitions. Generates objects rather than counting them with Bell or Stirling recurrences."
+  },
+  {
+    "id": "multiset-lexicographic-permutation-successor",
+    "source": {
+      "kind": "literature",
+      "citation": "cppreference, std::next_permutation, ordering contract and repeated-symbol ABBA example; nonwrapping adaptation. https://www.cppreference.com/cpp/algorithm/next_permutation",
+      "url": "https://www.cppreference.com/cpp/algorithm/next_permutation"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Same pivot rule as distinct-key parent, extended to multiplicities; equal labels indistinguishable and each distinct word visited once. Domain variant only."
+  },
+  {
+    "id": "binary-gray-code-inverse-prefix-xor",
+    "source": {
+      "kind": "literature",
+      "citation": "Open Book Project, Computer System Architecture, chapter 4, Binary to Gray and Gray to binary, general n-bit expressions. https://open-book-project.github.io/courses/csa_course/adders-subtractors-and-code-converters.html",
+      "url": "https://open-book-project.github.io/courses/csa_course/adders-subtractors-and-code-converters.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Since g_i=b_(i+1) XOR b_i, XOR with already recovered higher binary bit isolates b_i. Inverse mapping of parent, not additional distinct enumeration."
   }
 ]
