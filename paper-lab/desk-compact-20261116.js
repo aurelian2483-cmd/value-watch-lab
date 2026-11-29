@@ -912,7 +912,7 @@
     const fixtures = matchingFixtures(snapshot, state);
     const historyLabel = sport === 'rugby' ? ' official Pro D2 final scores loaded' : ' historical records in the connected feed';
     make(heading, 'p', fixtures.length + ' matches in this view · ' + (snapshot.historyCount || 0) + historyLabel);
-    if (snapshot.analysisHistoryCount !== null && snapshot.analysisHistoryCount !== undefined) make(heading, 'p', 'D1 analysis uses ' + snapshot.analysisHistoryCount + ' results from a fully paginated recent 28-day window. Experimental; recent results are delayed.', 'small');
+    if (snapshot.analysisHistoryCount !== null && snapshot.analysisHistoryCount !== undefined) make(heading, 'p', 'D1 analysis uses ' + snapshot.analysisHistoryCount + ' results from a fully paginated recent history window. Experimental; recent results are delayed.', 'small');
     if (snapshot.observedAt) make(heading, 'p', 'Provider snapshot: ' + dateText(snapshot.observedAt) + (snapshot.usable ? '' : ' · stale or unconfirmed'), 'small');
     if (!snapshot.usable) make(heading, 'p', 'Provider feed unavailable or stale. Any retained calendar records are shown with their source status.', 'small');
     if (!fixtures.length) make(heading, 'p', 'No collected matches match these dates, competition and search. This does not establish that no games are scheduled.');

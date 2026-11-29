@@ -14,12 +14,16 @@ ROOT='https://api.dartsapi.com'
 REQUEST_LIMIT=100
 REQUEST_COUNT=0
 LAST_REQUEST=0.0
+
+class RequestBudgetExhausted(RuntimeError):
+    pass
+
 def request(path, params, key):
     global REQUEST_COUNT, LAST_REQUEST
     url=ROOT+path+'?'+urllib.parse.urlencode(params)
     req=urllib.request.Request(url, headers={'Authorization':'Bearer '+key,'User-Agent':'ValueWatch-DartsResearch/1.0','Accept':'application/json'})
     for attempt in range(2):
-        if REQUEST_COUNT>=REQUEST_LIMIT:raise RuntimeError('Conservative request budget exhausted; partial feed withheld')
+        if REQUEST_COUNT>=REQUEST_LIMIT:raise RequestBudgetExhausted('Conservative request budget exhausted; partial feed withheld')
         delay=1.1-(time.monotonic()-LAST_REQUEST)
         if REQUEST_COUNT and delay>0:time.sleep(delay)
         REQUEST_COUNT+=1
@@ -53,7 +57,7 @@ def pages(endpoint, params, key, maxpages=20):
         if nxt:raise RuntimeError('Pagination exceeded safe page cap; partial feed withheld')
     return all_rows,receipts
 
-def collect(now, key):
+def collect(now, key, *, extra_days=0):
     # Strictly old completed results: the free tier does not provide current-day outcomes.
     day=now.date()
     end=day-timedelta(days=8)
@@ -62,15 +66,27 @@ def collect(now, key):
     # Exact-day queries match the verified provider filter behaviour. A weekly
     # query exceeded 20 pages on 19 Nov; never accept that partial archive.
     # Fully paginate each day within the existing overall 100-request budget.
-    for offset in range(28):
-        first=start+timedelta(days=offset)
-        last=first
-        batch,receipts=pages('/v1/results',{'from':first.isoformat(),'to':last.isoformat(),'limit':200},key,20)
-        if any(not isinstance(row,dict) or not isinstance(row.get('played_on'),str) or not first.isoformat()<=row['played_on']<=last.isoformat() for row in batch):
+    def day_results(first):
+        date = first.isoformat()
+        batch, receipts = pages('/v1/results', {'from':date,'to':date,'limit':200}, key, 20)
+        if any(not isinstance(row,dict) or row.get('played_on') != date for row in batch):
             raise RuntimeError('Provider returned results outside the requested history window; analysis withheld')
+        return batch, receipts
+
+    for offset in range(28):
+        batch, receipts = day_results(start + timedelta(days=offset))
         results.extend(batch)
         recs.extend(receipts)
     fixtures,frecs=pages('/v1/fixtures',{'from':day.isoformat(),'to':(day+timedelta(days=7)).isoformat(),'limit':500},key,10)
+    for _ in range(extra_days):
+        earlier = start - timedelta(days=1)
+        try:
+            batch, receipts = day_results(earlier)
+        except RequestBudgetExhausted:
+            break
+        results.extend(batch)
+        recs.extend(receipts)
+        start = earlier
     old,future=adapt(results,fixtures,now)
     future=[row for row in future if day.isoformat()<=row['start_utc'][:10]<=(day+timedelta(days=7)).isoformat()]
     rejected=Counter(issue for row in results if (issue:=result_issue(row,now)))
@@ -81,7 +97,7 @@ def collect(now, key):
     return {'schema_version':1,'research_only':True,'model_validation':'UNVALIDATED','publication_gate':'BLOCKED',
             'source_verification':'PROVIDER_OBSERVED_UNCORROBORATED','generated_at_utc':now.isoformat().replace('+00:00','Z'),
             'results':old,'fixtures':future,
-            'coverage':{'returned_result_rows':len(results),'usable_result_rows':len(old),'non_final_result_rows_excluded':non_final,'returned_fixture_rows':len(fixtures),'confirmed_upcoming_fixtures':len(future),'history_period':[start.isoformat(),end.isoformat()],'pagination_complete':True,'requests_this_run':REQUEST_COUNT,'diagnostic_window':'TWENTY_EIGHT_FULL_DAY_WINDOWS'},
+            'coverage':{'returned_result_rows':len(results),'usable_result_rows':len(old),'non_final_result_rows_excluded':non_final,'returned_fixture_rows':len(fixtures),'confirmed_upcoming_fixtures':len(future),'history_period':[start.isoformat(),end.isoformat()],'pagination_complete':True,'requests_this_run':REQUEST_COUNT,'diagnostic_window':'TWENTY_EIGHT_FULL_DAY_WINDOWS' if start==end-timedelta(days=27) else 'EXTENDED_FULL_DAY_WINDOWS'},
             'source_receipts':recs+frecs,'odds':None,'expected_value':None,'betting_eligible':False}
 
 def analysis_snapshot(now, key):
@@ -90,8 +106,8 @@ def analysis_snapshot(now, key):
     Raw results remain in this process and the model subprocess's stdin. Neither
     the public repository nor workflow artifacts receive the historical archive.
     """
-    collected=collect(now,key)
-    fixtures=sorted(collected['fixtures'],key=lambda row:(row['start_utc'],row['id']))[:12]
+    collected=collect(now,key,extra_days=7)
+    fixtures=sorted(collected['fixtures'],key=lambda row:(row['start_utc'],row['id']))[:100]
     model_path=Path(__file__).resolve().parents[1]/'darts/model.js'
     script="const fs=require('fs'),m=require(process.argv[1]),d=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(m.model(d.results,d.fixtures,d.generated_at_utc)));"
     process=subprocess.run(['node','-e',script,str(model_path)],
@@ -103,7 +119,7 @@ def analysis_snapshot(now, key):
         'coverage':collected['coverage'],'source_receipts':collected['source_receipts'],
         'history_latest_date':max((row['played_at'][:10] for row in collected['results']),default=None),
         'raw_history_published':False,
-        'limitations':['Recent 28-day source window only; not a complete career history.',
+        'limitations':['Recent complete-day source window only; not a complete career history.',
             'Only provider-final results train D1. The excluded non-final count is recorded in coverage.',
             'Free-tier history is delayed; provider observations are not independently corroborated.',
             'D1 is experimental and uncalibrated. No bookmaker odds or betting edge.']}
