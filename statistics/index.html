@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistics · Value Watch Lab</title>
+  <link rel="stylesheet" href="./style.css?v=schedule-coverage">
+  <script defer src="../racecards-core.js"></script>
+  <script defer src="../paper-lab/core.js"></script>
+  <script defer src="../research-audit-core.js"></script>
+  <script defer src="../paper-lab/engine.js"></script>
+  <script defer src="../darts/model.js"></script>
+  <script defer src="../paper-lab/fixture-evidence.js"></script>
+  <script defer src="../paper-lab/reliability-core.js?v=statistics-team-history"></script>
+  <script defer src="./app.js?v=racing-choices"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">Value Watch Lab</a>
+    <nav aria-label="Research navigation">
+      <h1>Statistics</h1>
+      <details><summary>Research Pages</summary><a href="../">Research desk</a><a href="../paper-lab/">Paper Lab</a></details>
+    </nav>
+  </header>
+  <main>
+    <div id="sports" class="tabs" role="group" aria-label="Sport"></div>
+    <div class="toolbar">
+      <div id="dates" class="tabs" role="group" aria-label="Date range">
+        <button type="button" data-range="0">Today</button>
+        <button type="button" data-range="1">Tomorrow</button>
+        <button type="button" data-range="6">Next 7 days</button>
+        <button type="button" data-range="custom" aria-controls="custom-dates">Custom dates</button>
+      </div>
+      <details class="filters"><summary>Filters</summary>
+        <label>Competition <select id="competition"><option value="">All competitions</option></select></label>
+        <label class="watch-filter"><input id="watched-only" type="checkbox"> Watched only</label>
+        <button id="refresh" type="button">Refresh data</button>
+      </details>
+    </div>
+    <div id="custom-dates" class="custom-dates" hidden>
+      <label>From <input id="from" type="date"></label>
+      <label>To <input id="to" type="date"></label>
+    </div>
+    <p id="period"></p>
+    <div class="sort-row"><label>Sort: <select id="sort"><option value="estimate">Highest estimate</option><option value="kickoff">Kickoff time</option></select></label></div>
+    <div id="charts"></div>
+    <p id="status" role="status">Loading published snapshots…</p>
+  </main>
+</body>
+</html>
