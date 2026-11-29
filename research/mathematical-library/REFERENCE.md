@@ -7981,3 +7981,67 @@ Limitations — For t=τ(n), sequential monic divisions for each divisor give co
 Mechanism — Each nth root of unity has a unique order dividing n, giving the factorization. Exact monic division preserves integer coefficients. Multiplicative divisor inversion is analogous to additive Möbius inversion; conservatively a variant
 
 Source — Romyar Sharifi, Abstract Algebra §6.6.5, cyclotomic divisor recurrence, https://math.ucla.edu/~sharifi/notes/algebra-ch06.html
+
+## Sturm polynomial sign variation root count (sturm-polynomial-sign-variation-count)
+
+> For nonconstant squarefree f∈Q[x], set s0=f, s1=f′, s_(j+1)=−rem(s_(j−1),s_j) until remainder zero; for rational a<b with f(a)f(b)≠0, N(a,b)=V(a)−V(b), where V omits zero evaluations.
+
+f polynomial; s_j signed remainder polynomials; a,b rational endpoints; V sign variations; N distinct real root count.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact rational arithmetic, positive degree, squarefree polynomial, finite ordered rational endpoints neither a root.
+
+Limitations — At most d+1 chain elements for degree d; conservative O(d³) rational operations and O(d²) coefficients with classical dense division and Horner evaluation; coefficient bit growth excluded; no roots returned.
+
+Mechanism — At an internal chain zero, neighbors have opposite signs by the remainder identity and cannot vanish simultaneously; at a simple root of f the first sign pair loses exactly one variation as x increases. Diagnostic uses Euclidean recurrence but returns a root count, not a GCD
+
+Source — Eric Weisstein, MathWorld, Sturm Function and Sturm Theorem; signed-chain identity and endpoint restriction, https://mathworld.wolfram.com/SturmFunction.html
+
+## Descartes polynomial positive root variation bound (descartes-polynomial-positive-root-bound)
+
+> For nonzero real polynomial f, let V be sign changes of descending nonzero coefficients; positive real root count N with multiplicity satisfies V−N=2k for integer k≥0.
+
+f nonzero real polynomial; V coefficient sign changes; N positive roots counted with multiplicity; k nonnegative integer.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact or certified coefficient signs, nonzero real polynomial; omit zero coefficients, including trailing zeros; count positive roots with multiplicity.
+
+Limitations — O(d+1) sign inspections and constant auxiliary storage for degree d; gives possible counts only, not their exact value except when V is zero or one.
+
+Mechanism — Factoring out a positive root lowers coefficient variation by at least one; parity follows from the signs near zero on the positive axis and at positive infinity after removing any zero-root factor. Multiple roots count with multiplicity. A diagnostic bound, not an exact solver
+
+Source — OpenStax, Precalculus 2e §3.6, Descartes’ Rule of Signs, https://openstax.org/books/precalculus-2e/pages/3-6-zeros-of-polynomial-functions
+
+## Cauchy polynomial complex root radius (cauchy-polynomial-complex-root-radius)
+
+> For degree d≥1 polynomial f=Σ a_j x^j, a_d≠0, each complex root z satisfies |z|≤1+max_(0≤j<d)|a_j/a_d|.
+
+a_j complex coefficients; d positive degree; z root; M maximum coefficient ratio modulus.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Nonconstant univariate complex polynomial with nonzero leading coefficient; exact moduli or certified upward bounds for the ratios.
+
+Limitations — O(d) magnitude comparisons and divisions, constant auxiliary storage; bit precision and certified rounding costs excluded; bound may be loose and gives no individual root.
+
+Mechanism — For a root of modulus r>1, r^d≤MΣ_(j=0)^(d−1)r^j<M r^d/(r−1) when M>0; hence r−1<M. If M=0 all roots are zero. Use the non-strict radius to include every edge case. Scalar bound, not a root solver
+
+Source — Francis J. Wright, Mathematics and Algorithms for Computer Algebra, §4 Proposition 6, p.21, 2003 notes; complex extension follows from modulus triangle inequality, https://people.eecs.berkeley.edu/~fateman/282/F%20Wright%20notes/week7.pdf
+
+## Integral polynomial pseudo-division (polynomial-integral-pseudo-division)
+
+> For nonzero integer polynomials A,B with m=deg A≥n=deg B≥0 and b=lc(B)≠0, compute Q,R with b^(m−n+1) A=BQ+R, R=0 or deg R<n.
+
+A,B integer polynomials; m,n degrees; b leading coefficient of B; Q,R pseudo-quotient and remainder; k scaling exponent.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact integer arithmetic, nonzero A and B, m≥n≥0; leading coefficient b may be negative; degree of zero treated as below every nonnegative degree.
+
+Limitations — Conservative O((m−n+1)(m+1)) integer coefficient operations and O(m+1) working coefficients, including final scaling; bit growth and exponentiation bit costs excluded; not a primitive or subresultant GCD.
+
+Mechanism — After j cancellation steps b^j A=BQ+R; each cancels the current leading term and lowers degree. Final unused scaling gives the fixed exponent m−n+1. Fraction-free division primitive related to Euclidean GCD, conservatively a variant
+
+Source — CGAL 5.2.2 PolynomialTraits_d::PseudoDivision concept, scaling identity; recurrence independently derived, https://doc.cgal.org/5.2.2/Polynomial/classPolynomialTraits__d_1_1PseudoDivision.html

@@ -11467,5 +11467,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Each nth root of unity has a unique order dividing n, giving the factorization. Exact monic division preserves integer coefficients. Multiplicative divisor inversion is analogous to additive Möbius inversion; conservatively a variant"
+  },
+  {
+    "id": "sturm-polynomial-sign-variation-count",
+    "source": {
+      "kind": "literature",
+      "citation": "Eric Weisstein, MathWorld, Sturm Function and Sturm Theorem; signed-chain identity and endpoint restriction, https://mathworld.wolfram.com/SturmFunction.html",
+      "url": "https://mathworld.wolfram.com/SturmFunction.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "At an internal chain zero, neighbors have opposite signs by the remainder identity and cannot vanish simultaneously; at a simple root of f the first sign pair loses exactly one variation as x increases. Diagnostic uses Euclidean recurrence but returns a root count, not a GCD"
+  },
+  {
+    "id": "descartes-polynomial-positive-root-bound",
+    "source": {
+      "kind": "literature",
+      "citation": "OpenStax, Precalculus 2e §3.6, Descartes’ Rule of Signs, https://openstax.org/books/precalculus-2e/pages/3-6-zeros-of-polynomial-functions",
+      "url": "https://openstax.org/books/precalculus-2e/pages/3-6-zeros-of-polynomial-functions"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Factoring out a positive root lowers coefficient variation by at least one; parity follows from the signs near zero on the positive axis and at positive infinity after removing any zero-root factor. Multiple roots count with multiplicity. A diagnostic bound, not an exact solver"
+  },
+  {
+    "id": "cauchy-polynomial-complex-root-radius",
+    "source": {
+      "kind": "literature",
+      "citation": "Francis J. Wright, Mathematics and Algorithms for Computer Algebra, §4 Proposition 6, p.21, 2003 notes; complex extension follows from modulus triangle inequality, https://people.eecs.berkeley.edu/~fateman/282/F%20Wright%20notes/week7.pdf",
+      "url": "https://people.eecs.berkeley.edu/~fateman/282/F%20Wright%20notes/week7.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "For a root of modulus r>1, r^d≤MΣ_(j=0)^(d−1)r^j<M r^d/(r−1) when M>0; hence r−1<M. If M=0 all roots are zero. Use the non-strict radius to include every edge case. Scalar bound, not a root solver"
+  },
+  {
+    "id": "polynomial-integral-pseudo-division",
+    "source": {
+      "kind": "literature",
+      "citation": "CGAL 5.2.2 PolynomialTraits_d::PseudoDivision concept, scaling identity; recurrence independently derived, https://doc.cgal.org/5.2.2/Polynomial/classPolynomialTraits__d_1_1PseudoDivision.html",
+      "url": "https://doc.cgal.org/5.2.2/Polynomial/classPolynomialTraits__d_1_1PseudoDivision.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "After j cancellation steps b^j A=BQ+R; each cancels the current leading term and lowers degree. Final unused scaling gives the fixed exponent m−n+1. Fraction-free division primitive related to Euclidean GCD, conservatively a variant"
   }
 ]
