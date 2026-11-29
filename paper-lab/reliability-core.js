@@ -23,7 +23,7 @@
     return side ? {status:'FORM_CANDIDATE',side,homeWins:hw,awayWins:aw,oddsStatus:'UNVERIFIED',valueStatus:'NOT_CALCULATED'} :
       {status:'PATTERN_FAILED',homeWins:hw,awayWins:aw};
   }
-  const api=Object.freeze({qualifyingEvidence,competitions});
+  const api=Object.freeze({qualifyingEvidence,competitions,teamKey:norm});
   if(typeof module==='object'&&module.exports)module.exports=api;
   else root.ValueWatchReliability=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
