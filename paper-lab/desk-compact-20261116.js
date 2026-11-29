@@ -880,15 +880,16 @@
     }
     return snapshot;
   }
-  function matchingFixtures(snapshot, state) {
-    return ResearchFixtureEvidence.matching(snapshot, state);
+  function matchingFixtures(snapshot, state, sport) {
+    const rows = ResearchFixtureEvidence.matching(snapshot, state);
+    return sport === 'darts' ? rows.filter(row => row.marketEvidence) : rows;
   }
   function renderFixtureCounts(state) {
     let total = 0;
     for (const sport of Object.keys(fixtureLabs)) {
       const snapshot = loadFixtureSnapshot(sport);
       const available = snapshot.usable || snapshot.hasOfficial;
-      const count = snapshot.loading ? '…' : available ? matchingFixtures(snapshot, state).length : '—';
+      const count = snapshot.loading ? '…' : available ? matchingFixtures(snapshot, state, sport).length : '—';
       if (Number.isInteger(count)) total += count;
       const status = snapshot.loading ? 'Loading fixtures' : available ? count + ' fixtures in selected view' : 'Fixture sources unavailable';
       document.querySelectorAll('[data-count="' + sport + '"]').forEach(badge => {
@@ -909,13 +910,15 @@
       make(heading, 'p', 'Loading ' + lab.name.toLowerCase() + ' sources…');
       return 0;
     }
-    const fixtures = matchingFixtures(snapshot, state);
+    const fixtures = matchingFixtures(snapshot, state, sport);
     const historyLabel = sport === 'rugby' ? ' official Pro D2 final scores loaded' : ' historical records in the connected feed';
     make(heading, 'p', fixtures.length + ' matches in this view · ' + (snapshot.historyCount || 0) + historyLabel);
     if (snapshot.analysisHistoryCount !== null && snapshot.analysisHistoryCount !== undefined) make(heading, 'p', 'D1 analysis uses ' + snapshot.analysisHistoryCount + ' results from a fully paginated recent history window. Experimental; recent results are delayed.', 'small');
     if (snapshot.observedAt) make(heading, 'p', 'Provider snapshot: ' + dateText(snapshot.observedAt) + (snapshot.usable ? '' : ' · stale or unconfirmed'), 'small');
     if (!snapshot.usable) make(heading, 'p', 'Provider feed unavailable or stale. Any retained calendar records are shown with their source status.', 'small');
-    if (!fixtures.length) make(heading, 'p', 'No collected matches match these dates, competition and search. This does not establish that no games are scheduled.');
+    if (!fixtures.length) make(heading, 'p', sport === 'darts'
+      ? 'No darts matches with matched bookmaker odds in this view. Unpriced fixtures remain available in the Darts Research Lab.'
+      : 'No collected matches match these dates, competition and search. This does not establish that no games are scheduled.');
     if (sport === 'rugby') {
       const calendar = make(heading, 'a', 'Open Rugby League calendar', 'text-link');
       calendar.href = new URL('rugby/?code=RL#league-calendar', fixtureBase).href;
@@ -1139,7 +1142,7 @@
       ? normalRows.filter(event => currentHistoryStatus(event).status === 'FORM_CANDIDATE')
       : normalRows;
     const activeLabs = Object.keys(fixtureLabs).filter(sport => state.sport === sport || (state.sport === 'all' && !isReliability));
-    const fixtureRowsPresent = activeLabs.some(sport => matchingFixtures(loadFixtureSnapshot(sport),state).length > 0);
+    const fixtureRowsPresent = activeLabs.some(sport => matchingFixtures(loadFixtureSnapshot(sport),state,sport).length > 0);
     const visible = rows.slice(0, state.limit), root = $('events');
     root.setAttribute('aria-busy', String(!state.snapshotState && !Object.hasOwn(discoveryOnly, state.sport)));
     if (!cards.size) root.replaceChildren(); root.querySelectorAll('.event-empty, .load-more, .fixture-events').forEach(element => element.remove());
@@ -1275,7 +1278,7 @@
       const count = filtered({ ...state, sport }).length;
       write(element, sport === 'all' ? count + fixtureCount : count);
     });
-    const fixtureCompetitions = Object.keys(fixtureLabs).filter(sport => state.sport === 'all' || state.sport === sport).flatMap(sport => matchingFixtures(loadFixtureSnapshot(sport), {...state,competition:'all'}).map(row => row.competition));
+    const fixtureCompetitions = Object.keys(fixtureLabs).filter(sport => state.sport === 'all' || state.sport === sport).flatMap(sport => matchingFixtures(loadFixtureSnapshot(sport), {...state,competition:'all'}, sport).map(row => row.competition));
     const competitions = [...new Set([...filtered({ ...state, competition: 'all' }).map(event => event.competition), ...fixtureCompetitions])].filter(Boolean).sort(), signature = JSON.stringify(competitions);
     const outside = state.competition !== 'all' && !competitions.includes(state.competition);
     if (outside) competitions.push(state.competition);
@@ -1373,7 +1376,7 @@
         store.update(state => ({...state, query:'', eventView:'all', limit:24}));
         const state = store.get();
         const index = leg.sport === 'rugby'
-          ? matchingFixtures(loadFixtureSnapshot('rugby'),state).findIndex(row =>
+          ? matchingFixtures(loadFixtureSnapshot('rugby'),state,'rugby').findIndex(row =>
             String(row.provider?.event_id) === liveEvent.providerEventId && row.start === liveEvent.startUTC && row.name === liveEvent.name)
           : filtered(state).findIndex(event => event.id === leg.eventId);
         if (index < 0) {
