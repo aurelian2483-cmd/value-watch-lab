@@ -12203,5 +12203,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Carries through lowest contiguous run of ones, then packs remaining ones at low positions, producing the smallest larger mask of the same weight. Fixed-cardinality successor variant using bit representation and a different enumeration order; not an additional distinct subset generator."
+  },
+  {
+    "id": "motzkin-path-convolution-count",
+    "source": {
+      "kind": "literature",
+      "citation": "Weisstein, Motzkin Number, MathWorld, equation (8) and path definition. https://mathworld.wolfram.com/MotzkinNumber.html",
+      "url": "https://mathworld.wolfram.com/MotzkinNumber.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "First-return decomposition with horizontal steps; related to Catalan convolution but counts a different class of paths. Diagnostic count, not a new general-purpose enumeration algorithm."
+  },
+  {
+    "id": "narayana-dyck-peak-count",
+    "source": {
+      "kind": "literature",
+      "citation": "Weisstein, Narayana Number, MathWorld, closed form and Catalan sum; Dyck Word for semilength convention. https://mathworld.wolfram.com/NarayanaNumber.html",
+      "url": "https://mathworld.wolfram.com/NarayanaNumber.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Refines Catalan counts by peak statistic rather than simply restating the total. Diagnostic closed-form count, not a distinct algorithm."
+  },
+  {
+    "id": "perfect-matching-least-vertex-enumeration",
+    "source": {
+      "kind": "literature",
+      "citation": "SageMath, Perfect matchings, definition as pair partitions and fixpoint-free involutions; least-vertex recursion independently derived as an exact-cover specialization, not attributed to Sage's implementation. https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/perfect_matching.html",
+      "url": "https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/perfect_matching.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Specialized exact-cover recursion on all two-element subsets, choosing the least uncovered vertex as the column. Conservatively classified as a variant of Algorithm X rather than adding to the distinct algorithm count."
+  },
+  {
+    "id": "bracelet-necklace-reflection-filter",
+    "source": {
+      "kind": "literature",
+      "citation": "Weisstein, Necklace, MathWorld, fixed versus free necklaces and equation (2); reflection filter independently derived from the equivalence definition. https://mathworld.wolfram.com/Necklace.html",
+      "url": "https://mathworld.wolfram.com/Necklace.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Reversal induces an involution on rotation classes. Selecting the lesser representative from each one- or two-element orbit yields a bracelet; variant of necklace enumeration, not a separate distinct algorithm."
   }
 ]

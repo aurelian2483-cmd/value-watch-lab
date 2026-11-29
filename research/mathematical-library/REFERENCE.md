@@ -8493,3 +8493,67 @@ Limitations — Constant number of word operations for fitting widths, not const
 Mechanism — Carries through lowest contiguous run of ones, then packs remaining ones at low positions, producing the smallest larger mask of the same weight. Fixed-cardinality successor variant using bit representation and a different enumeration order; not an additional distinct subset generator.
 
 Source — Eddie Kohler, Harvard CS 207 lecture 12 (2012), Gosper's hack proof and next_subset expression; bounded nonwrapping adaptation. https://read.seas.harvard.edu/~kohler/class/cs207-s12/lec12.html
+
+## Motzkin path convolution count (motzkin-path-convolution-count)
+
+> M_0=1, M_1=1; for n≥2, M_n=M_(n−1)+Σ_{i=0}^{n−2} M_i M_(n−2−i)
+
+n path length; M_j number of nonnegative paths of length j ending at height zero; i interior path length.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Integer n≥0; paths start and end at height zero, stay nonnegative, and use steps (1,0), (1,1), (1,−1); exact integer arithmetic.
+
+Limitations — O(n²) arithmetic operations and O(n) stored integers for all counts through n; bit costs grow with count magnitude; counts rather than generates paths.
+
+Mechanism — First-return decomposition with horizontal steps; related to Catalan convolution but counts a different class of paths. Diagnostic count, not a new general-purpose enumeration algorithm.
+
+Source — Weisstein, Motzkin Number, MathWorld, equation (8) and path definition. https://mathworld.wolfram.com/MotzkinNumber.html
+
+## Narayana Dyck peak count (narayana-dyck-peak-count)
+
+> N(n,k)=binom(n,k)binom(n,k−1)/n for 1≤k≤n, n≥1
+
+n Dyck semilength; k number of adjacent up-down peaks; binom integer binomial coefficient.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Integers n≥1 and 1≤k≤n; path has n up-steps and n down-steps, stays nonnegative and ends at zero; peak is one up-step immediately followed by one down-step; exact integer arithmetic.
+
+Limitations — O(n) arithmetic operations for multiplicative binomial computation, with growing integer sizes; formula excludes n=0 (the empty path has zero peaks); does not enumerate paths.
+
+Mechanism — Refines Catalan counts by peak statistic rather than simply restating the total. Diagnostic closed-form count, not a distinct algorithm.
+
+Source — Weisstein, Narayana Number, MathWorld, closed form and Catalan sum; Dyck Word for semilength convention. https://mathworld.wolfram.com/NarayanaNumber.html
+
+## Perfect matching least vertex enumeration (perfect-matching-least-vertex-enumeration)
+
+> If |S|=0 emit prefix; else u=min(S); for each v∈S−{u} recurse on S−{u,v} with pair {u,v} appended
+
+S remaining labelled vertices; u least remaining vertex; v partner; prefix disjoint unordered pairs.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Finite totally ordered set with even cardinality 2m; all pairs are allowed (complete undirected graph), distinct labels; empty set emits one empty matching.
+
+Limitations — There are (2m−1)!! outputs for m≥1, with one for m=0; at least O(m) copying per output; conservative O(m²(2m−1)!!) work with copied residual sets and O(m²) stack storage; not a maximum-matching algorithm.
+
+Mechanism — Specialized exact-cover recursion on all two-element subsets, choosing the least uncovered vertex as the column. Conservatively classified as a variant of Algorithm X rather than adding to the distinct algorithm count.
+
+Source — SageMath, Perfect matchings, definition as pair partitions and fixpoint-free involutions; least-vertex recursion independently derived as an exact-cover specialization, not attributed to Sage's implementation. https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/perfect_matching.html
+
+## Bracelet necklace reflection filter (bracelet-necklace-reflection-filter)
+
+> For each necklace w emit if w≤min_{0≤j<n} rotation_j(reverse(w))
+
+w lexicographically least rotation of an alphabet word; n length; rotation_j cyclic shift by j; reverse reverses the symbol order.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Positive integers n and alphabet size k; totally ordered alphabet; parent emits each length-n rotation class exactly once as its least representative; comparisons use symbols, not ambiguous concatenated encodings.
+
+Limitations — O(n²) symbol comparisons per input necklace with naive enumeration of reversed rotations, O(n) auxiliary space when streamed; parent enumeration cost is additional; no constant-amortized-time claim.
+
+Mechanism — Reversal induces an involution on rotation classes. Selecting the lesser representative from each one- or two-element orbit yields a bracelet; variant of necklace enumeration, not a separate distinct algorithm.
+
+Source — Weisstein, Necklace, MathWorld, fixed versus free necklaces and equation (2); reflection filter independently derived from the equivalence definition. https://mathworld.wolfram.com/Necklace.html
