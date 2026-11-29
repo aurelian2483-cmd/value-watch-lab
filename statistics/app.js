@@ -51,7 +51,7 @@ function dartsEvents(now) {
   const feed = documents['darts/feed.json'];
   const analysis = documents['darts/analysis.json'];
   const modelReady = analysis?.model === 'DARTS_ELO_K24_RESEARCH_V1' && analysis.odds === null &&
-    analysis.expected_value === null && analysis.betting_eligible === 0;
+    analysis.expected_value === null && analysis.betting_eligible === false;
   const forecasts = new Map((modelReady ? analysis.fixtures : []).map(row => [row.id,row]));
   return (feed?.fixtures || []).filter(row => row.start_utc && row.player_a?.name && row.player_b?.name).map(row => {
     const forecast = forecasts.get(row.id);
