@@ -1530,6 +1530,40 @@
   let bottleneckFootballMethod = 'challenger';
   let bottleneckArchiveRequest;
 
+  let nflPaperRequest;
+  function renderBottleneckNFL(root) {
+    const section = make(root,'section',undefined,'bottleneck-paper');
+    make(section,'h4','NFL paper comparison');
+    make(section,'p','Home Elo and margin-weighted Elo · Game result including overtime · Unvalidated paper research.','small');
+    const status = make(section,'p','Loading frozen NFL estimates…');
+    const local = () => fetchFixtureSource(new URL('research/bottleneck/nfl-paper-pairs.json',rootURL),'json');
+    const live = rootURL.hostname === 'aurelian2483-cmd.github.io' && rootURL.pathname === '/value-watch-lab/';
+    if (!nflPaperRequest || Date.now() - nflPaperRequest.at >= 60000) {
+      const request = live ? fetchFixtureSource(new URL('https://raw.githubusercontent.com/aurelian2483-cmd/value-watch-lab/main/research/bottleneck/nfl-paper-pairs.json'),'json').catch(local) : local();
+      nflPaperRequest = {at:Date.now(),request};
+    }
+    nflPaperRequest.request.then(data => {
+      if (!section.isConnected) return;
+      if (data?.schema_version !== 1 || data.research_only !== true || data.model_validation !== 'UNVALIDATED' ||
+          data.publication_gate !== 'BLOCKED' || data.market !== 'NFL game result including overtime')
+        throw Error('Invalid NFL paper feed');
+      const now = Date.now(), vector = row => Array.isArray(row) && row.length === 3 &&
+        row.every(p => Number.isFinite(p) && p > 0 && p < 1) && Math.abs(row.reduce((a,b) => a+b,0)-1) < 1e-8;
+      const rows = Object.values(data.records || {}).filter(row => {
+        const start = Date.parse(row.kickoff_utc), captured = Date.parse(row.captured_at_utc);
+        return start > now && captured <= now && start - captured >= 300000 &&
+          /^[a-f0-9]{64}$/.test(row.source_sha256 || '') && vector(row.home_elo) && vector(row.margin_weighted_elo);
+      }).sort((a,b) => Date.parse(a.kickoff_utc)-Date.parse(b.kickoff_utc));
+      write(status,rows.length ? rows.length + ' upcoming frozen comparisons' : 'No upcoming frozen NFL comparisons.');
+      for (const row of rows) {
+        const card = details(section,row.away+' at '+row.home+' · '+dateText(row.kickoff_utc)+' UK','bottleneck-paper-evidence');
+        make(card,'p','Captured '+dateText(row.captured_at_utc)+' UK · Home / tie / away');
+        make(card,'p','Home Elo · '+row.home_elo.map(pct).join(' / '));
+        make(card,'p','Margin-weighted Elo · '+row.margin_weighted_elo.map(pct).join(' / '));
+      }
+    }).catch(() => { if (section.isConnected) write(status,'NFL paper feed unavailable.'); });
+  }
+
   function renderBottleneckFootball(root, lab) {
     const section = make(root, 'section', undefined, 'bottleneck-paper');
     make(section, 'h4', 'Football paper comparison');
@@ -1654,6 +1688,7 @@
       if (lab && (state.sport === 'all' || state.sport === 'football')) {
         renderBottleneckFootball(root, lab);
       }
+      if (state.sport === 'all' || state.sport === 'nfl') renderBottleneckNFL(root);
       const rows = lab?.forSelection(state.sport, filtered(state), E.statusOf) || [];
       const readiness = details(root, 'Readiness and previous research', 'bottleneck-paper-evidence');
       readiness.open = state.sport !== 'all' && state.sport !== 'football';
@@ -1666,7 +1701,7 @@
         make(card, 'p', 'Baseline path: ' + row.baseline + (row.baselineEstimateCount ?
           ' · ' + row.baselineEstimateCount + ' fresh estimates in the filtered desk feed' :
           ' · no fresh estimate counted in the filtered desk feed'), 'small');
-        make(card, 'p', row.key === 'football' ? 'Premier League and Championship pilot estimates are isolated in the paper comparison. Second star withheld.' : 'Bottleneck estimate: unavailable for current events. Second star withheld.', 'small');
+        make(card, 'p', row.key === 'nfl' ? 'Frozen NFL comparisons are shown above. Second star withheld.' : row.key === 'football' ? 'Premier League and Championship pilot estimates are isolated in the paper comparison. Second star withheld.' : 'Bottleneck estimate: unavailable for current events. Second star withheld.', 'small');
         make(card, 'p', 'Research candidate: ' + row.bottleneck, 'small');
         make(card, 'p', row.evidence, 'small');
         make(card, 'p', 'Next: ' + row.next, 'small');
