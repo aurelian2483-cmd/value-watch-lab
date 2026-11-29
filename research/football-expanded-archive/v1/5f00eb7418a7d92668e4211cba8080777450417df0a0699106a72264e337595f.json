@@ -1,0 +1,74 @@
+{
+  "league": "I1",
+  "home": "AS Roma",
+  "away": "Juventus",
+  "kickoff_utc": "2026-12-19T19:45:00Z",
+  "espn_event_id": "401874813",
+  "league_name": "Serie A",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261219&limit=100",
+      "sha256": "68747ad2bda842bbf956c1e92c5f680f8f47b17d474a5dae4ebc076469ac3ed1",
+      "observed_at_utc": "2026-11-29T00:00:17.391669Z"
+    },
+    {
+      "url": "https://www.skysports.com/serie-a-scores-fixtures/2026-12-01",
+      "sha256": "cc1d372d42a4f993a3dd33aef2cd1b118f5b563cd97a55b269094f8cb1f78ecc",
+      "observed_at_utc": "2026-11-29T00:00:57.246081Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_I1_PRIOR_SEASON",
+  "prob_home": 0.4967801489287878,
+  "prob_draw": 0.28742014630541846,
+  "prob_away": 0.21579970476579374,
+  "training_basis": {
+    "mode": "PRIOR_SEASON",
+    "home_matches": 19,
+    "away_matches": 19,
+    "league_average_pseudo_matches": 5,
+    "small_sample": false,
+    "training_matches": 380,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
+        "sha256": "709ae279617d16af226312bcceac941e71241745ddaf950bdac2b83afad4fcbb",
+        "observed_at_utc": "2026-11-29T00:00:58.877887Z"
+      }
+    ],
+    "training_sha256": "adcae5dfff42bac72b18870f9adfa5b351f7c2fba1d6c096b746b642567cc0b3",
+    "lambda_home": 1.3060936746397782,
+    "lambda_away": 0.7549252717391305,
+    "home_venue_inputs": {
+      "hgf": 33,
+      "hga": 10,
+      "hn": 19,
+      "agf": 26,
+      "aga": 21,
+      "an": 19
+    },
+    "away_venue_inputs": {
+      "hgf": 35,
+      "hga": 16,
+      "hn": 19,
+      "agf": 26,
+      "aga": 18,
+      "an": 19
+    },
+    "league_home_mean": 1.2763157894736843,
+    "league_away_mean": 1.15
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-11-29T00:01:24.407893Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "record_sha256": "5f00eb7418a7d92668e4211cba8080777450417df0a0699106a72264e337595f"
+}
