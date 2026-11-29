@@ -260,6 +260,13 @@ function render() {
     const section = add(root,'section');
     const heading = add(section,'div',undefined,'section-heading');
     add(heading,'h2',label);
+    if (sport === 'racing' && selected === 'racing') {
+      const replay = add(section,'details',undefined,'evidence racing-replay');
+      add(replay,'summary','November replay · 76/118 top three (64.4%)');
+      add(replay,'p','One paper pick per race · 44 first, 11 second, 21 third.');
+      add(replay,'p','The 118-race sample was selected after reviewing November results, including the Southwell exclusion. The full November replay had 113 top-three finishes from 206 races (54.9%).');
+      add(replay,'p','Upcoming rows use the published racing context forecast. The November shortlist and filters still need to be reproduced before they can be applied to new races.');
+    }
     if (!rows.length) add(section,'p',upcoming.length ? upcoming.length + ' upcoming · Estimates unavailable' : 'No upcoming fixtures in these dates.');
     for (const row of rows.slice(0,selected === 'all' ? 5 : rows.length)) {
       const {event,leader,choices,stamp,model} = row;
