@@ -1530,6 +1530,35 @@
   let bottleneckFootballMethod = 'challenger';
   let bottleneckArchiveRequest;
 
+  function renderBottleneckRacing(root,lab,state) {
+    const section = make(root,'section',undefined,'bottleneck-paper');
+    make(section,'h4','Horse racing paper comparison');
+    make(section,'p','Context form versus recent-form tiebreak on the same frozen field. Unvalidated paper research.','small');
+    const snapshots = state.snapshotState?.snapshots || [];
+    const cards = snapshots.find(item => item.kind === 'racing')?.document?.races || [];
+    const context = snapshots.find(item => item.kind === 'racing-context')?.document;
+    const visible = new Set(filtered(state).filter(event => event.sport === 'racing' && !event.provisionalEntry &&
+      !event.futureScheduleOnly && E.statusOf(event).selectable).map(event =>
+      JSON.stringify([String(event.providerEventId),Date.parse(event.startUTC)])));
+    const now = Date.now();
+    let count = 0;
+    for (const race of cards) {
+      if (!visible.has(JSON.stringify([String(race.race_id),Date.parse(race.startUTC)]))) continue;
+      const checked = RaceCards.contextForecast(race,context,now);
+      if (!checked.fresh) continue;
+      const pair = lab.racingPaperPair(checked.record);
+      if (!pair) continue;
+      count++;
+      const card = details(section,race.racecourse+' · '+race.name+' · '+dateText(race.startUTC)+' UK','bottleneck-paper-evidence');
+      make(card,'p','Context form · '+pair.baseline.name+' · '+pct(pair.baseline.model_probability)+' context weight');
+      make(card,'p','Bottleneck recent form · '+pair.challenger.name);
+      make(card,'p',pair.contenders+' close contender'+(pair.contenders === 1 ? '' : 's')+
+        ' · Frozen context captured '+dateText(checked.record.generated_at_utc)+' UK','small');
+    }
+    if (!count) make(section,'p','No upcoming race has a fresh matching context forecast and usable prior form in these filters.');
+    make(section,'p','November replay · 114/206 top-three finishes versus 109/206 for context form. Historical research only.','small');
+  }
+
   let nflPaperRequest;
   function renderBottleneckNFL(root) {
     const section = make(root,'section',undefined,'bottleneck-paper');
@@ -1689,6 +1718,7 @@
         renderBottleneckFootball(root, lab);
       }
       if (state.sport === 'all' || state.sport === 'nfl') renderBottleneckNFL(root);
+      if (lab && (state.sport === 'all' || state.sport === 'racing')) renderBottleneckRacing(root,lab,state);
       const rows = lab?.forSelection(state.sport, filtered(state), E.statusOf) || [];
       const readiness = details(root, 'Readiness and previous research', 'bottleneck-paper-evidence');
       readiness.open = state.sport !== 'all' && state.sport !== 'football';
@@ -1701,7 +1731,7 @@
         make(card, 'p', 'Baseline path: ' + row.baseline + (row.baselineEstimateCount ?
           ' · ' + row.baselineEstimateCount + ' fresh estimates in the filtered desk feed' :
           ' · no fresh estimate counted in the filtered desk feed'), 'small');
-        make(card, 'p', row.key === 'nfl' ? 'Frozen NFL comparisons are shown above. Second star withheld.' : row.key === 'football' ? 'Premier League and Championship pilot estimates are isolated in the paper comparison. Second star withheld.' : 'Bottleneck estimate: unavailable for current events. Second star withheld.', 'small');
+        make(card, 'p', row.key === 'racing' ? 'Eligible races appear in the paper comparison above. Second star withheld.' : row.key === 'nfl' ? 'Frozen NFL comparisons are shown above. Second star withheld.' : row.key === 'football' ? 'Premier League and Championship pilot estimates are isolated in the paper comparison. Second star withheld.' : 'Bottleneck estimate: unavailable for current events. Second star withheld.', 'small');
         make(card, 'p', 'Research candidate: ' + row.bottleneck, 'small');
         make(card, 'p', row.evidence, 'small');
         make(card, 'p', 'Next: ' + row.next, 'small');
