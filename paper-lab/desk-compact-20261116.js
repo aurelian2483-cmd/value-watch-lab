@@ -1896,6 +1896,7 @@
     control.disabled = true;
     write(result, 'Checking model favourites…');
     try {
+      await (refreshInFlight || (!store.get().snapshotState && refresh()));
       const benchmark = loadHybridEvidence();
       const [football, nfl] = await Promise.all([
         loadFootballPaper(), loadNFLPaper().catch(() => null), benchmark.ready,
