@@ -180,7 +180,7 @@ async function main(){
        const button=card.locator('button[data-choice-id="'+side+'"]');
        const expected=matched.get(item)[0].prices[side].toFixed(2);
        await button.getByText(expected,{exact:true}).waitFor();
-       const comparison=side==='home'?'50.0% model · Fair 2.00':'25.0% model · Fair 4.00';
+       const comparison=side==='home'?'50.0% · Model estimate · Fair 2.00':'25.0% · Model estimate · Fair 4.00';
        await button.getByText(comparison,{exact:true}).waitFor();
        assert((await button.boundingBox()).height>=44);
       }

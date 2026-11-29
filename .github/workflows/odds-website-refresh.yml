@@ -112,4 +112,10 @@ jobs:
           fi
           git commit -m "Refresh bounded, expiring on-page market observations"
           # Never rebase a build over changed fixture inputs. Retry next scheduled cycle.
-          git push origin HEAD:main
+          if ! git push origin HEAD:main; then
+            git fetch origin main
+            if [ "$(git rev-parse origin/main)" = "$(git rev-parse HEAD^)" ]; then
+              exit 1
+            fi
+            echo "::notice::Main advanced during the price refresh. The next scheduled run will rebuild from current inputs."
+          fi
