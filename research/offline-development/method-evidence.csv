@@ -1,0 +1,28 @@
+catalogue_id,observed_role,offline_evidence
+poisson,Football score distribution,benchmark-audit/opponent_strength_results.json
+poisson-form-025,Recovered fixed football benchmark,benchmark-audit/results.json
+poisson-attack-defence,Joint attack and defence with venue effects,benchmark-audit/opponent_strength_results.json
+poisson-regression,Penalized joint count regression,benchmark-audit/opponent_strength_results.json
+exp-time-decay,180-day half-life in prior fixture weights,benchmark-audit/opponent_strength_results.json
+weighted-ensemble,Fixed arithmetic pool,benchmark-audit/opponent_strength_results.json
+online-log-weights,Date-batched prior-loss pool,benchmark-audit/opponent_strength_results.json
+dixon-coles,Fixed low-score correction,benchmark-audit/results.json
+bivariate-poisson,Fixed shared-goal component,benchmark-audit/results.json
+temperature,Fixed 1.30 and prior-season fitted temperature,benchmark-audit/results.json|benchmark-audit/prior_calibration_results.json
+calibration-in-large,Classwise signed error and forecast bias adjustment,benchmark-audit/prior_calibration_results.json
+vector-scaling,Class-specific slopes and biases,benchmark-audit/prior_calibration_results.json
+dirichlet-calibration,Multiclass affine transformation of log probabilities,benchmark-audit/prior_calibration_results.json
+elo,Player or team rating updates,tennis/set_ratings_results.json|nfl/rest_results.json
+elo-home,Home-adjusted strength in three-way forecasts,nfl/rest_results.json
+davidson-ties,Football three-way Elo challenger component,six-season-results.json
+dirichlet-update,Expanding smoothed league frequencies,results.json
+log-pool,Geometric pool on reconstructed benchmark rows,results.json
+jensen-shannon,Divergence in probability shrinkage,results.json
+probability-shrinkage,Divergence-weighted blend,results.json
+fixed-share,Date-batched share update,results.json
+plackett-luce,Exact top-four inclusion probabilities,racing/hong_kong_results.json
+softmax,Racing win probabilities,racing/hong_kong_results.json
+log-loss,Paired forecast score,benchmark-audit/opponent_strength_results.json
+brier,Multiclass and binary scores,benchmark-audit/opponent_strength_results.json|tennis/set_ratings_results.json
+ece,Binned calibration diagnostic,benchmark-audit/opponent_strength_results.json|tennis/set_ratings_results.json
+moving-block-bootstrap,Matched loss inference using consecutive weeks or race dates,benchmark-audit/opponent_strength_results.json|racing/sha_tin_sprints_results.json
