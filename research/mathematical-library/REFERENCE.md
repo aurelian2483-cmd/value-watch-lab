@@ -8557,3 +8557,67 @@ Limitations — O(n²) symbol comparisons per input necklace with naive enumerat
 Mechanism — Reversal induces an involution on rotation classes. Selecting the lesser representative from each one- or two-element orbit yields a bracelet; variant of necklace enumeration, not a separate distinct algorithm.
 
 Source — Weisstein, Necklace, MathWorld, fixed versus free necklaces and equation (2); reflection filter independently derived from the equivalence definition. https://mathworld.wolfram.com/Necklace.html
+
+## Duval Lyndon word factorization (duval-lyndon-factorization)
+
+> For i=0 while i<n, set j=i+1,k=i; while j<n and s_k≤s_j, set k=i if s_k<s_j else k=k+1, then j=j+1; while i≤k emit s[i:i+j−k] and advance i by j−k
+
+s finite word, n length, i next unprocessed start, j scan index, k comparison index; slices have exclusive upper bound.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Finite immutable word over a consistent total order with constant-cost comparisons and indexing; lexicographic order places a proper prefix before its extension; empty input returns no factors.
+
+Limitations — O(n) comparisons and O(1) auxiliary index space excluding output; returning copied factors stores O(n) symbols; no alphabet normalization or rotation enumeration implied.
+
+Mechanism — The scan recognizes repetitions of a Lyndon word followed by its prefix and emits maximal certified blocks. Unique nonincreasing Lyndon factorization differs from enumeration of necklace representatives and suffix sorting; linear-time mechanism, not a new mathematical invention.
+
+Source — Duval (1983), factorization algorithm as presented by Université de Rouen Lyndex project, LYNDEX0001; comparison with independently checked Lyndon factor conditions. https://litis-lyndex.univ-rouen.fr/algo.php
+
+## Booth minimum cyclic rotation (booth-minimal-cyclic-rotation)
+
+> For n=|s|≥1, define R_i=s[i:n]+s[0:i] for 0≤i<n; seek k with R_k≤R_i for every i, returning the least such start. Use Booth failure-function elimination on t=s+s, without the early-return shortcut.
+
+s finite ordered word, n length, R_i rotation at zero-based index i, t doubled word, k candidate start, f border failure array, j scan position, q failure index.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Nonempty immutable sequence, consistent total order, exact indices and constant-cost comparisons; ties resolved by retaining the least minimizing start.
+
+Limitations — O(n) comparisons and O(n) auxiliary space for failure table and doubled word; no early shortcut, empty input or Unicode normalization semantics.
+
+Mechanism — Border fallback eliminates losing rotation candidates after the first distinguishing comparison; strict replacement retains earlier ties. Reuses KMP failure links but changes candidate start and solves cyclic canonicalization rather than fixed-pattern matching. Both early-return forms are excluded per author errata.
+
+Source — Booth (1980), Lexicographically least circular substrings, Information Processing Letters 10(4), 240–242; author errata and IPL_VERSION=0 full-scan code, https://www.cs.ubc.ca/~ksbooth/PUB/LCS.shtml (accessed 2026-11-29).
+
+## Eulerian permutation descent count (eulerian-permutation-descent-count)
+
+> A(0,0)=1; A(n,k)=(k+1)A(n−1,k)+(n−k)A(n−1,k−1) for n≥1 and 0≤k<n; out-of-range terms zero
+
+n number of distinct ordered labels, k adjacent descent count, A(n,k) number of permutations with exactly k descents.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Nonnegative integer n; integer k; one empty permutation with zero descents, all other out-of-range bins zero; exact integers and distinct labels.
+
+Limitations — O(n²) arithmetic operations and O(n) stored integers for complete row; growing bit costs; not a probability without a specified permutation law.
+
+Mechanism — Refines permutation counts by adjacent descents, not the Dyck path peak count, and is a diagnostic recurrence rather than a new enumeration algorithm.
+
+Source — NIST DLMF §26.14(i), descent definition and Table 26.14.1; recurrence independently derived by largest-label insertion. https://dlmf.nist.gov/26.14
+
+## Delannoy grid path count (delannoy-grid-path-count)
+
+> D(i,0)=D(0,j)=1; D(i,j)=D(i−1,j)+D(i,j−1)+D(i−1,j−1) for i,j≥1
+
+i,j nonnegative grid displacements; D(i,j) number of monotone paths from origin to (i,j).
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Nonnegative integer coordinates, unrestricted rectangular grid, unit east, north and northeast steps only, exact integer arithmetic; the origin has one empty path.
+
+Limitations — O((i+1)(j+1)) arithmetic operations and O(min(i,j)+1) rolling storage; growing bit cost; does not model obstacles, weights or arbitrary walks.
+
+Mechanism — Three-predecessor grid counting recurrence; unlike Motzkin paths there is no nonnegative-height return constraint. Diagnostic path count, not a new generic dynamic programming algorithm.
+
+Source — Weisstein, Delannoy Number, MathWorld, equations (1) and (3), https://mathworld.wolfram.com/DelannoyNumber.html

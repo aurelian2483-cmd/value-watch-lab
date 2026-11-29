@@ -12295,5 +12295,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Reversal induces an involution on rotation classes. Selecting the lesser representative from each one- or two-element orbit yields a bracelet; variant of necklace enumeration, not a separate distinct algorithm."
+  },
+  {
+    "id": "duval-lyndon-factorization",
+    "source": {
+      "kind": "literature",
+      "citation": "Duval (1983), factorization algorithm as presented by Université de Rouen Lyndex project, LYNDEX0001; comparison with independently checked Lyndon factor conditions. https://litis-lyndex.univ-rouen.fr/algo.php",
+      "url": "https://litis-lyndex.univ-rouen.fr/algo.php"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "The scan recognizes repetitions of a Lyndon word followed by its prefix and emits maximal certified blocks. Unique nonincreasing Lyndon factorization differs from enumeration of necklace representatives and suffix sorting; linear-time mechanism, not a new mathematical invention."
+  },
+  {
+    "id": "booth-minimal-cyclic-rotation",
+    "source": {
+      "kind": "literature",
+      "citation": "Booth (1980), Lexicographically least circular substrings, Information Processing Letters 10(4), 240–242; author errata and IPL_VERSION=0 full-scan code, https://www.cs.ubc.ca/~ksbooth/PUB/LCS.shtml (accessed 2026-11-29).",
+      "url": "https://www.cs.ubc.ca/~ksbooth/PUB/LCS.shtml"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Border fallback eliminates losing rotation candidates after the first distinguishing comparison; strict replacement retains earlier ties. Reuses KMP failure links but changes candidate start and solves cyclic canonicalization rather than fixed-pattern matching. Both early-return forms are excluded per author errata."
+  },
+  {
+    "id": "eulerian-permutation-descent-count",
+    "source": {
+      "kind": "literature",
+      "citation": "NIST DLMF §26.14(i), descent definition and Table 26.14.1; recurrence independently derived by largest-label insertion. https://dlmf.nist.gov/26.14",
+      "url": "https://dlmf.nist.gov/26.14"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Refines permutation counts by adjacent descents, not the Dyck path peak count, and is a diagnostic recurrence rather than a new enumeration algorithm."
+  },
+  {
+    "id": "delannoy-grid-path-count",
+    "source": {
+      "kind": "literature",
+      "citation": "Weisstein, Delannoy Number, MathWorld, equations (1) and (3), https://mathworld.wolfram.com/DelannoyNumber.html",
+      "url": "https://mathworld.wolfram.com/DelannoyNumber.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Three-predecessor grid counting recurrence; unlike Motzkin paths there is no nonnegative-height return constraint. Diagnostic path count, not a new generic dynamic programming algorithm."
   }
 ]
