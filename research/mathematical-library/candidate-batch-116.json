@@ -24,19 +24,20 @@
     "classification": "diagnostic",
     "id": "kirchhoff-matrix-tree-cofactor",
     "name": "Kirchhoff matrix tree cofactor",
-    "definition": "For connected simple undirected graph with Laplacian L=D−A, spanning tree count τ=det L_(−i,−i), deleting any one row and matching column.",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "For finite simple undirected G with n≥1 vertices, L=D−A and τ(G)=det L_(−i,−i) for any vertex i; empty determinant is 1",
+    "variables": "D degree diagonal; A adjacency matrix; L Laplacian; i common deleted row and column; τ spanning tree count",
+    "assumptions": "Finite simple undirected graph with n≥1; exact integer arithmetic or exact determinant reconstruction; disconnected graph count zero",
+    "limitations": "Dense exact elimination uses O(n³) arithmetic operations and O(n²) matrix cells, excluding growing integer bit costs; counts trees without enumerating or optimizing them",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Empty graph outside domain, asymmetric adjacency, loops, duplicate edges or exact arithmetic resource failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Build L, delete matching row and column; use exact determinant via pivoted fraction-free elimination or other exact procedure. Return zero for disconnected graphs and one for singleton.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Steven Klee and Matthew T. Stamps, Linear Algebraic Techniques for Spanning Tree Enumeration (2019), §1 Kirchhoff’s Matrix-Tree Theorem, https://arxiv.org/abs/1903.04973",
+      "url": "https://arxiv.org/abs/1903.04973"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Explicit finite simple undirected graph including isolated vertices",
     "compatible_methods": [
       "prim-minimum-spanning-tree"
     ],
@@ -46,7 +47,7 @@
         "target": "prim-minimum-spanning-tree"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Orient edges arbitrarily to form incidence matrix M, so L=MMᵀ. Cauchy–Binet on row-deleted M sums squared minors; spanning-tree column sets contribute one, others zero. Counts all trees rather than minimizing weight or encoding one."
   },
   {
     "profile": "multifeature",
@@ -73,29 +74,35 @@
     "classification": "distinct-algorithm",
     "id": "chromatic-polynomial-deletion-contraction",
     "name": "Chromatic polynomial deletion contraction",
-    "definition": "For a non-loop edge e in simple graph G, P_G(q)=P_(G−e)(q)−P_(G/e)(q); an edgeless n-vertex graph has P_G(q)=q^n.",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "For simple undirected G and edge e, P_G(q)=P_(G−e)(q)−P_(G/e)(q); edgeless n-vertex graph has P_G(q)=q^n",
+    "variables": "G finite graph; e edge; G−e deletion; G/e contraction with parallel edges collapsed; q formal color variable",
+    "assumptions": "Simple undirected graph, exact integer coefficients; contraction removes e, identifies endpoints and collapses duplicate edges; empty graph polynomial is 1",
+    "limitations": "Naive recursion depth at most m and O(2^m) nodes for m edges, with polynomial graph-copy and coefficient work; coefficients may grow rapidly",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Invalid graph, contraction losing unrelated adjacency, wrong subtraction sign or exhausted recursion or exact arithmetic budget"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Return monomial for edgeless graph; otherwise choose edge, recursively compute deletion and contraction coefficient arrays and subtract with zero padding.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Bruce E. Sagan, Combinatorics: The Art of Counting, preliminary AMS version (2020), Lemma 3.8.2 and Theorem 3.8.3, p.101, https://users.math.msu.edu/users/bsagan/Books/Aoc/GSM210.pdf",
+      "url": "https://users.math.msu.edu/users/bsagan/Books/Aoc/GSM210.pdf"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Finite simple undirected graph with explicit vertex set",
     "compatible_methods": [
-      "prim-minimum-spanning-tree"
+      "prim-minimum-spanning-tree",
+      "finite-set-inclusion-exclusion-cardinality"
     ],
     "relationships": [
       {
         "type": "related",
         "target": "prim-minimum-spanning-tree"
+      },
+      {
+        "type": "related",
+        "target": "finite-set-inclusion-exclusion-cardinality"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Proper colorings after deletion split into unequal-endpoint colorings of G and equal-endpoint colorings in bijection with contracted graph colorings. Each branch strictly decreases edge count. Distinct graph-polynomial recursion, not a minimum spanning tree or generic finite-set cardinality formula."
   },
   {
     "profile": "multifeature",
@@ -122,19 +129,20 @@
     "classification": "diagnostic",
     "id": "stirling-second-kind-set-partition-recurrence",
     "name": "Stirling second kind set partition recurrence",
-    "definition": "S(n,k)=k S(n−1,k)+S(n−1,k−1), with S(0,0)=1 and S(n,k)=0 outside 0≤k≤n.",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "For n≥1 and 1≤k≤n, S(n,k)=k S(n−1,k)+S(n−1,k−1); S(0,0)=1, S(n,0)=0 for n>0 and S(n,k)=0 outside 0≤k≤n",
+    "variables": "n number of distinct elements; k number of nonempty unlabelled blocks; S(n,k) partition count",
+    "assumptions": "Nonnegative integer n, integer k, exact integer arithmetic; blocks nonempty, disjoint and unordered",
+    "limitations": "O(nk) arithmetic operations for 1≤k≤n and O(k+1) rolling integer cells; bit costs grow; counts rather than enumerates",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Negative n, nonintegral inputs, labelled or empty blocks under this convention, or exhausted integer budget"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Initialize row zero with S(0,0)=1 and all other cells zero; update rows using recurrence and zero boundaries, or update one row in descending k order.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "NIST Digital Library of Mathematical Functions, §26.8, equation 26.8.22, https://dlmf.nist.gov/26.8.E22",
+      "url": "https://dlmf.nist.gov/26.8.E22"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Nonnegative integer n and integer k",
     "compatible_methods": [
       "integer-partition-pentagonal-recurrence"
     ],
@@ -144,7 +152,7 @@
         "target": "integer-partition-pentagonal-recurrence"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Last element forms a singleton or joins one of k existing blocks. Set partitions differ from integer partitions; counting diagnostic, not a new general dynamic-programming algorithm."
   },
   {
     "profile": "multifeature",
@@ -171,28 +179,34 @@
     "classification": "diagnostic",
     "id": "bell-set-partition-binomial-recurrence",
     "name": "Bell set partition binomial recurrence",
-    "definition": "B_0=1; B_(n+1)=Σ_(k=0)^n C(n,k) B_k for n≥0.",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "B_0=1; B_(n+1)=Σ_(k=0)^n C(n,k) B_k for n≥0; equivalently B_n=Σ_(k=0)^n S(n,k)",
+    "variables": "n nonnegative integer; B_n partition count of labelled n-element set; C(n,k) binomial coefficient; S second-kind Stirling number",
+    "assumptions": "Distinct elements, unlabelled nonempty blocks, exact integers; empty set has one partition",
+    "limitations": "O(n²) arithmetic operations using successive binomial rows and O(n+1) integer cells, excluding bit costs; rapid growth; no sampling or enumeration",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Negative or nonintegral n, inconsistent block convention or exceeded integer resources"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Store B_0=1 and compute successive binomial-weighted sums using exact coefficients; optionally cross-check against Stirling row sum.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "NIST Digital Library of Mathematical Functions, §26.7, equations 26.7.1, 26.7.2 and corrected 26.7.6, https://dlmf.nist.gov/26.7",
+      "url": "https://dlmf.nist.gov/26.7"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Nonnegative integer n",
     "compatible_methods": [
-      "integer-partition-pentagonal-recurrence"
+      "integer-partition-pentagonal-recurrence",
+      "stirling-second-kind-set-partition-recurrence"
     ],
     "relationships": [
       {
         "type": "related",
         "target": "integer-partition-pentagonal-recurrence"
+      },
+      {
+        "type": "related",
+        "target": "stirling-second-kind-set-partition-recurrence"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Distinguish one element and choose k elements outside its block, then partition those k arbitrarily. Counts all set partitions rather than fixed block count; related to Stirling diagnostic and not counted as distinct algorithm."
   }
 ]

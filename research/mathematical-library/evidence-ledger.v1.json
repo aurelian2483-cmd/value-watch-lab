@@ -11651,5 +11651,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Choose image j≠1 in n−1 ways. If j maps back to 1 remove the two-cycle, otherwise remove 1 from its cycle and reconnect its predecessor to j, giving a derangement on n−1 labels; the constructions are reversible. Counting recurrence, not a distinct algorithm."
+  },
+  {
+    "id": "kirchhoff-matrix-tree-cofactor",
+    "source": {
+      "kind": "literature",
+      "citation": "Steven Klee and Matthew T. Stamps, Linear Algebraic Techniques for Spanning Tree Enumeration (2019), §1 Kirchhoff’s Matrix-Tree Theorem, https://arxiv.org/abs/1903.04973",
+      "url": "https://arxiv.org/abs/1903.04973"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Orient edges arbitrarily to form incidence matrix M, so L=MMᵀ. Cauchy–Binet on row-deleted M sums squared minors; spanning-tree column sets contribute one, others zero. Counts all trees rather than minimizing weight or encoding one."
+  },
+  {
+    "id": "chromatic-polynomial-deletion-contraction",
+    "source": {
+      "kind": "literature",
+      "citation": "Bruce E. Sagan, Combinatorics: The Art of Counting, preliminary AMS version (2020), Lemma 3.8.2 and Theorem 3.8.3, p.101, https://users.math.msu.edu/users/bsagan/Books/Aoc/GSM210.pdf",
+      "url": "https://users.math.msu.edu/users/bsagan/Books/Aoc/GSM210.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Proper colorings after deletion split into unequal-endpoint colorings of G and equal-endpoint colorings in bijection with contracted graph colorings. Each branch strictly decreases edge count. Distinct graph-polynomial recursion, not a minimum spanning tree or generic finite-set cardinality formula."
+  },
+  {
+    "id": "stirling-second-kind-set-partition-recurrence",
+    "source": {
+      "kind": "literature",
+      "citation": "NIST Digital Library of Mathematical Functions, §26.8, equation 26.8.22, https://dlmf.nist.gov/26.8.E22",
+      "url": "https://dlmf.nist.gov/26.8.E22"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Last element forms a singleton or joins one of k existing blocks. Set partitions differ from integer partitions; counting diagnostic, not a new general dynamic-programming algorithm."
+  },
+  {
+    "id": "bell-set-partition-binomial-recurrence",
+    "source": {
+      "kind": "literature",
+      "citation": "NIST Digital Library of Mathematical Functions, §26.7, equations 26.7.1, 26.7.2 and corrected 26.7.6, https://dlmf.nist.gov/26.7",
+      "url": "https://dlmf.nist.gov/26.7"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Distinguish one element and choose k elements outside its block, then partition those k arbitrarily. Counts all set partitions rather than fixed block count; related to Stirling diagnostic and not counted as distinct algorithm."
   }
 ]

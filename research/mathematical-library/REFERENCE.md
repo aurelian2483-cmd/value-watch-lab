@@ -8109,3 +8109,67 @@ Limitations — O(n) integer arithmetic operations and O(1) rolling integer regi
 Mechanism — Choose image j≠1 in n−1 ways. If j maps back to 1 remove the two-cycle, otherwise remove 1 from its cycle and reconnect its predecessor to j, giving a derangement on n−1 labels; the constructions are reversible. Counting recurrence, not a distinct algorithm.
 
 Source — MIT 18.211 Combinatorial Analysis, Alexander Postnikov, Problem Set 3, 18 October 2019, problem 5, https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf
+
+## Kirchhoff matrix tree cofactor (kirchhoff-matrix-tree-cofactor)
+
+> For finite simple undirected G with n≥1 vertices, L=D−A and τ(G)=det L_(−i,−i) for any vertex i; empty determinant is 1
+
+D degree diagonal; A adjacency matrix; L Laplacian; i common deleted row and column; τ spanning tree count.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Finite simple undirected graph with n≥1; exact integer arithmetic or exact determinant reconstruction; disconnected graph count zero.
+
+Limitations — Dense exact elimination uses O(n³) arithmetic operations and O(n²) matrix cells, excluding growing integer bit costs; counts trees without enumerating or optimizing them.
+
+Mechanism — Orient edges arbitrarily to form incidence matrix M, so L=MMᵀ. Cauchy–Binet on row-deleted M sums squared minors; spanning-tree column sets contribute one, others zero. Counts all trees rather than minimizing weight or encoding one.
+
+Source — Steven Klee and Matthew T. Stamps, Linear Algebraic Techniques for Spanning Tree Enumeration (2019), §1 Kirchhoff’s Matrix-Tree Theorem, https://arxiv.org/abs/1903.04973
+
+## Chromatic polynomial deletion contraction (chromatic-polynomial-deletion-contraction)
+
+> For simple undirected G and edge e, P_G(q)=P_(G−e)(q)−P_(G/e)(q); edgeless n-vertex graph has P_G(q)=q^n
+
+G finite graph; e edge; G−e deletion; G/e contraction with parallel edges collapsed; q formal color variable.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Simple undirected graph, exact integer coefficients; contraction removes e, identifies endpoints and collapses duplicate edges; empty graph polynomial is 1.
+
+Limitations — Naive recursion depth at most m and O(2^m) nodes for m edges, with polynomial graph-copy and coefficient work; coefficients may grow rapidly.
+
+Mechanism — Proper colorings after deletion split into unequal-endpoint colorings of G and equal-endpoint colorings in bijection with contracted graph colorings. Each branch strictly decreases edge count. Distinct graph-polynomial recursion, not a minimum spanning tree or generic finite-set cardinality formula.
+
+Source — Bruce E. Sagan, Combinatorics: The Art of Counting, preliminary AMS version (2020), Lemma 3.8.2 and Theorem 3.8.3, p.101, https://users.math.msu.edu/users/bsagan/Books/Aoc/GSM210.pdf
+
+## Stirling second kind set partition recurrence (stirling-second-kind-set-partition-recurrence)
+
+> For n≥1 and 1≤k≤n, S(n,k)=k S(n−1,k)+S(n−1,k−1); S(0,0)=1, S(n,0)=0 for n>0 and S(n,k)=0 outside 0≤k≤n
+
+n number of distinct elements; k number of nonempty unlabelled blocks; S(n,k) partition count.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Nonnegative integer n, integer k, exact integer arithmetic; blocks nonempty, disjoint and unordered.
+
+Limitations — O(nk) arithmetic operations for 1≤k≤n and O(k+1) rolling integer cells; bit costs grow; counts rather than enumerates.
+
+Mechanism — Last element forms a singleton or joins one of k existing blocks. Set partitions differ from integer partitions; counting diagnostic, not a new general dynamic-programming algorithm.
+
+Source — NIST Digital Library of Mathematical Functions, §26.8, equation 26.8.22, https://dlmf.nist.gov/26.8.E22
+
+## Bell set partition binomial recurrence (bell-set-partition-binomial-recurrence)
+
+> B_0=1; B_(n+1)=Σ_(k=0)^n C(n,k) B_k for n≥0; equivalently B_n=Σ_(k=0)^n S(n,k)
+
+n nonnegative integer; B_n partition count of labelled n-element set; C(n,k) binomial coefficient; S second-kind Stirling number.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Distinct elements, unlabelled nonempty blocks, exact integers; empty set has one partition.
+
+Limitations — O(n²) arithmetic operations using successive binomial rows and O(n+1) integer cells, excluding bit costs; rapid growth; no sampling or enumeration.
+
+Mechanism — Distinguish one element and choose k elements outside its block, then partition those k arbitrarily. Counts all set partitions rather than fixed block count; related to Stirling diagnostic and not counted as distinct algorithm.
+
+Source — NIST Digital Library of Mathematical Functions, §26.7, equations 26.7.1, 26.7.2 and corrected 26.7.6, https://dlmf.nist.gov/26.7
