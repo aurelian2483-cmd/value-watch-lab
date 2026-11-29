@@ -11927,5 +11927,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Every exact cover contains precisely one row covering the chosen column. Disjoint residual covers partition solutions by that choice. Exact-cover branching differs from subset counting, flow and continuous line search; no DLX implementation claim."
+  },
+  {
+    "id": "factoradic-permutation-unranking",
+    "source": {
+      "kind": "literature",
+      "citation": "Lexicographic Unranking of Combinations Revisited (2021), Algorithms 14(3), 97, section 2.1, Fact 1 and Algorithm 1. https://www.mdpi.com/1999-4893/14/3/97",
+      "url": "https://www.mdpi.com/1999-4893/14/3/97"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Lexicographic blocks share a prefix and have (k−1)! completions each. Quotient selects the block; remainder identifies a permutation within it. Direct access without enumerating earlier permutations is distinct from successor enumeration."
+  },
+  {
+    "id": "lexicographic-combination-successor",
+    "source": {
+      "kind": "literature",
+      "citation": "Python standard library documentation, itertools.combinations, equivalent index successor procedure. https://docs.python.org/3/library/itertools.html#itertools.combinations",
+      "url": "https://docs.python.org/3/library/itertools.html#itertools.combinations"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "The rightmost feasible increment preserves the longest possible prefix, and consecutive suffix indices are the smallest feasible completion. Generates fixed-cardinality subsets rather than permutations or all binary subsets."
+  },
+  {
+    "id": "steinhaus-johnson-trotter-adjacent-permutation",
+    "source": {
+      "kind": "literature",
+      "citation": "University of Northern Iowa, CS 3530 Session 14, Johnson–Trotter mobile-element rule; R. Sedgewick (1977), Permutation Generation Methods, p. 144, adjacent exchange construction. https://www.cs.uni.edu/~wallingf/teaching/cs3530/sessions/14.html",
+      "url": "https://www.cs.uni.edu/~wallingf/teaching/cs3530/sessions/14.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Largest key sweeps all positions alternately for each smaller-key permutation, yielding adjacent exchanges only. Conservatively classified as a single-exchange permutation enumeration variant related to Heap, not an additional distinct-algorithm count."
+  },
+  {
+    "id": "dancing-links-exact-cover",
+    "source": {
+      "kind": "literature",
+      "citation": "D. E. Knuth (2000), Dancing Links, arXiv:cs/0011047, pp. 1, 6–7, reversible list operations and column traversal. https://arxiv.org/abs/cs/0011047",
+      "url": "https://arxiv.org/abs/cs/0011047"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "A reversible sparse representation of the same Algorithm X search. Reverse-order restoration recreates the precise prebranch residual incidence structure; no new solution class or empirical speedup asserted."
   }
 ]

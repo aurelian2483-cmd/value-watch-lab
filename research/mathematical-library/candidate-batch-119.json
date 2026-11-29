@@ -25,18 +25,19 @@
     "id": "factoradic-permutation-unranking",
     "name": "Factoradic permutation unranking",
     "definition": "r∈[0,n!); q=⌊r/(k−1)!⌋; emit remaining[q], remove it, r←r mod (k−1)! for k=n,…,1",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "variables": "n number of distinct ordered keys; r zero-based residual rank; k remaining key count; q zero-based index",
+    "assumptions": "Exact nonnegative integers, sorted initial key list, 0≤r<n!, n≥0; n=0 and r=0 returns empty permutation",
+    "limitations": "O(n²) list moves, O(n) exact arithmetic steps using precomputed factorials, O(n) integer or key slots; factorial-size ranks incur nonconstant bit costs",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Rank outside range, unsorted or duplicate keys, noninteger rank or arithmetic/resource failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Initialize remaining keys in ascending order. Divide residual rank by (k−1)!, remove the indexed key, append it to output and retain remainder. Repeat until no keys remain.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Lexicographic Unranking of Combinations Revisited (2021), Algorithms 14(3), 97, section 2.1, Fact 1 and Algorithm 1. https://www.mdpi.com/1999-4893/14/3/97",
+      "url": "https://www.mdpi.com/1999-4893/14/3/97"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Sorted distinct keys and exact integer rank",
     "compatible_methods": [
       "lexicographic-next-permutation"
     ],
@@ -46,7 +47,7 @@
         "target": "lexicographic-next-permutation"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Lexicographic blocks share a prefix and have (k−1)! completions each. Quotient selects the block; remainder identifies a permutation within it. Direct access without enumerating earlier permutations is distinct from successor enumeration."
   },
   {
     "profile": "multifeature",
@@ -74,18 +75,19 @@
     "id": "lexicographic-combination-successor",
     "name": "Lexicographic combination successor",
     "definition": "For 0≤a_0<…<a_(k−1)<n, i=max{j:a_j<n−k+j}; a_i←a_i+1; a_j←a_(j−1)+1 for j>i; END if no i",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "variables": "n universe size; k selected cardinality; a sorted zero-based indices; i rightmost incrementable position; END terminal sentinel",
+    "assumptions": "Integers 0≤k≤n; indices strictly increasing in [0,n); empty combination or full universe each has no successor",
+    "limitations": "O(k) worst-case operations per successor, O(1) auxiliary cells for in-place update; enumerating all outputs requires binomial(n,k) emissions",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Invalid cardinality or non-increasing/out-of-range indices"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Start at indices 0,…,k−1. Find the rightmost index below its maximum, increment it, and rebuild the suffix with consecutive increasing integers. If none exists stop without wrapping.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Python standard library documentation, itertools.combinations, equivalent index successor procedure. https://docs.python.org/3/library/itertools.html#itertools.combinations",
+      "url": "https://docs.python.org/3/library/itertools.html#itertools.combinations"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Universe size and valid sorted index combination",
     "compatible_methods": [
       "lexicographic-next-permutation"
     ],
@@ -95,7 +97,7 @@
         "target": "lexicographic-next-permutation"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "The rightmost feasible increment preserves the longest possible prefix, and consecutive suffix indices are the smallest feasible completion. Generates fixed-cardinality subsets rather than permutations or all binary subsets."
   },
   {
     "profile": "multifeature",
@@ -122,19 +124,20 @@
     "classification": "model-variant",
     "id": "steinhaus-johnson-trotter-adjacent-permutation",
     "name": "Steinhaus Johnson Trotter adjacent permutation",
-    "definition": "Choose largest mobile key x; exchange it with adjacent smaller key in its direction; reverse directions of all y>x; a←next permutation",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "Start a=(0,…,n−1), d_x=−1; mobile iff 0≤i+d_(a_i)<n and a_i>a_(i+d_(a_i)); exchange largest mobile key x with its directed neighbor; d_y←−d_y for y>x; stop if none",
+    "variables": "a permutation of n distinct integer keys; d_x direction attached to key x; i position; x largest mobile key",
+    "assumptions": "n≥0; keys 0,…,n−1; initial ascending order and all directions left; emit initial state including the empty permutation",
+    "limitations": "O(n) scanning and direction updates per emitted successor for this implementation; O(n) state; n! outputs; not a loopless complexity claim",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Repeated or missing keys, invalid direction state or resource exhaustion"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Find the maximum key whose directed adjacent neighbor exists and is smaller. Swap just that pair, reverse directions of keys larger than the moved key, then emit. End when no key is mobile.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "University of Northern Iowa, CS 3530 Session 14, Johnson–Trotter mobile-element rule; R. Sedgewick (1977), Permutation Generation Methods, p. 144, adjacent exchange construction. https://www.cs.uni.edu/~wallingf/teaching/cs3530/sessions/14.html",
+      "url": "https://www.cs.uni.edu/~wallingf/teaching/cs3530/sessions/14.html"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Nonnegative integer n",
     "compatible_methods": [
       "heap-permutation-generation"
     ],
@@ -144,7 +147,7 @@
         "target": "heap-permutation-generation"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Largest key sweeps all positions alternately for each smaller-key permutation, yielding adjacent exchanges only. Conservatively classified as a single-exchange permutation enumeration variant related to Heap, not an additional distinct-algorithm count."
   },
   {
     "profile": "multifeature",
@@ -171,19 +174,20 @@
     "classification": "model-variant",
     "id": "dancing-links-exact-cover",
     "name": "Dancing links exact cover",
-    "definition": "For node x in circular list, R[L[x]]←R[x], L[R[x]]←L[x]; restore by R[L[x]]←x, L[R[x]]←x; use reversible column cover/uncover in Algorithm X",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "For active node x unlink via R[L[x]]←R[x], L[R[x]]←L[x]; relink via R[L[x]]←x, L[R[x]]←x; analogous D[U[x]]←D[x], U[D[x]]←U[x] and inverse; cover columns and uncover in reverse order",
+    "variables": "L,R,U,D circular link arrays; x incidence node or header; C[x] column header; S[c] active column size; h root header",
+    "assumptions": "Finite binary matrix with unique labelled nonempty row supports (identical supports may carry different labels); all columns primary; stable node identities; no overwriting removed-node neighbor fields; reversible updates in reverse traversal order",
+    "limitations": "O(number of ones + number of columns) link storage plus recursion and emitted solutions; each cover proportional to affected incidence links; worst-case exponential search remains",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Invalid matrix, empty row outside scope, corrupted links, incorrect restoration order or resource exhaustion"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Create circular horizontal header and row lists and vertical incidence lists. Cover c by unlinking header then walking rows downward and other nodes rightward, unlinking vertically and decrementing column sizes. Branch on rows in c, cover other columns rightward, recurse, uncover leftward. Uncover c by traversing rows upward and nodes leftward, restoring sizes and links, then header. Emit selected row labels when header list is empty.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "D. E. Knuth (2000), Dancing Links, arXiv:cs/0011047, pp. 1, 6–7, reversible list operations and column traversal. https://arxiv.org/abs/cs/0011047",
+      "url": "https://arxiv.org/abs/cs/0011047"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Finite labelled binary incidence matrix with nonempty rows",
     "compatible_methods": [
       "knuth-algorithm-x-exact-cover"
     ],
@@ -193,6 +197,6 @@
         "target": "knuth-algorithm-x-exact-cover"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "A reversible sparse representation of the same Algorithm X search. Reverse-order restoration recreates the precise prebranch residual incidence structure; no new solution class or empirical speedup asserted."
   }
 ]

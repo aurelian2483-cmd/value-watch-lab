@@ -8301,3 +8301,67 @@ Limitations — Exponential worst-case search with at most 2^m partial row subse
 Mechanism — Every exact cover contains precisely one row covering the chosen column. Disjoint residual covers partition solutions by that choice. Exact-cover branching differs from subset counting, flow and continuous line search; no DLX implementation claim.
 
 Source — D. E. Knuth (2000), Dancing Links, arXiv:cs/0011047, p. 4, Algorithm X. https://arxiv.org/abs/cs/0011047
+
+## Factoradic permutation unranking (factoradic-permutation-unranking)
+
+> r∈[0,n!); q=⌊r/(k−1)!⌋; emit remaining[q], remove it, r←r mod (k−1)! for k=n,…,1
+
+n number of distinct ordered keys; r zero-based residual rank; k remaining key count; q zero-based index.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact nonnegative integers, sorted initial key list, 0≤r<n!, n≥0; n=0 and r=0 returns empty permutation.
+
+Limitations — O(n²) list moves, O(n) exact arithmetic steps using precomputed factorials, O(n) integer or key slots; factorial-size ranks incur nonconstant bit costs.
+
+Mechanism — Lexicographic blocks share a prefix and have (k−1)! completions each. Quotient selects the block; remainder identifies a permutation within it. Direct access without enumerating earlier permutations is distinct from successor enumeration.
+
+Source — Lexicographic Unranking of Combinations Revisited (2021), Algorithms 14(3), 97, section 2.1, Fact 1 and Algorithm 1. https://www.mdpi.com/1999-4893/14/3/97
+
+## Lexicographic combination successor (lexicographic-combination-successor)
+
+> For 0≤a_0<…<a_(k−1)<n, i=max{j:a_j<n−k+j}; a_i←a_i+1; a_j←a_(j−1)+1 for j>i; END if no i
+
+n universe size; k selected cardinality; a sorted zero-based indices; i rightmost incrementable position; END terminal sentinel.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Integers 0≤k≤n; indices strictly increasing in [0,n); empty combination or full universe each has no successor.
+
+Limitations — O(k) worst-case operations per successor, O(1) auxiliary cells for in-place update; enumerating all outputs requires binomial(n,k) emissions.
+
+Mechanism — The rightmost feasible increment preserves the longest possible prefix, and consecutive suffix indices are the smallest feasible completion. Generates fixed-cardinality subsets rather than permutations or all binary subsets.
+
+Source — Python standard library documentation, itertools.combinations, equivalent index successor procedure. https://docs.python.org/3/library/itertools.html#itertools.combinations
+
+## Steinhaus Johnson Trotter adjacent permutation (steinhaus-johnson-trotter-adjacent-permutation)
+
+> Start a=(0,…,n−1), d_x=−1; mobile iff 0≤i+d_(a_i)<n and a_i>a_(i+d_(a_i)); exchange largest mobile key x with its directed neighbor; d_y←−d_y for y>x; stop if none
+
+a permutation of n distinct integer keys; d_x direction attached to key x; i position; x largest mobile key.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — n≥0; keys 0,…,n−1; initial ascending order and all directions left; emit initial state including the empty permutation.
+
+Limitations — O(n) scanning and direction updates per emitted successor for this implementation; O(n) state; n! outputs; not a loopless complexity claim.
+
+Mechanism — Largest key sweeps all positions alternately for each smaller-key permutation, yielding adjacent exchanges only. Conservatively classified as a single-exchange permutation enumeration variant related to Heap, not an additional distinct-algorithm count.
+
+Source — University of Northern Iowa, CS 3530 Session 14, Johnson–Trotter mobile-element rule; R. Sedgewick (1977), Permutation Generation Methods, p. 144, adjacent exchange construction. https://www.cs.uni.edu/~wallingf/teaching/cs3530/sessions/14.html
+
+## Dancing links exact cover (dancing-links-exact-cover)
+
+> For active node x unlink via R[L[x]]←R[x], L[R[x]]←L[x]; relink via R[L[x]]←x, L[R[x]]←x; analogous D[U[x]]←D[x], U[D[x]]←U[x] and inverse; cover columns and uncover in reverse order
+
+L,R,U,D circular link arrays; x incidence node or header; C[x] column header; S[c] active column size; h root header.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Finite binary matrix with unique labelled nonempty row supports (identical supports may carry different labels); all columns primary; stable node identities; no overwriting removed-node neighbor fields; reversible updates in reverse traversal order.
+
+Limitations — O(number of ones + number of columns) link storage plus recursion and emitted solutions; each cover proportional to affected incidence links; worst-case exponential search remains.
+
+Mechanism — A reversible sparse representation of the same Algorithm X search. Reverse-order restoration recreates the precise prebranch residual incidence structure; no new solution class or empirical speedup asserted.
+
+Source — D. E. Knuth (2000), Dancing Links, arXiv:cs/0011047, pp. 1, 6–7, reversible list operations and column traversal. https://arxiv.org/abs/cs/0011047
