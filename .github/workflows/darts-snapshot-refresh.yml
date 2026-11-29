@@ -34,7 +34,7 @@ jobs:
       - run: node --check darts/app.js
       - run: node tests/test_darts_model.cjs
   publish-limited-feed:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: offline-tests
     runs-on: ubuntu-24.04
     permissions:
@@ -62,7 +62,7 @@ jobs:
           d=json.loads(p.read_text(encoding='utf-8'))
           assert d['research_only'] is True and d['model_validation']=='UNVALIDATED'
           assert d['publication_gate']=='BLOCKED' and d['source_verification']=='PROVIDER_OBSERVED_UNCORROBORATED'
-          assert len(d['results'])<=80 and len(d['fixtures'])<=12
+          assert len(d['results'])<=80 and len(d['fixtures'])<=100 and len(d['tentative_fixtures'])<=100
           assert d['coverage']['sample_only'] is True and len(d['source_receipts'])==4
           assert not set(d).intersection({'odds','expected_value','betting_eligible'})
           print('Safe research sample:',len(d['results']),'results and',len(d['fixtures']),'fixtures')

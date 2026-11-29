@@ -177,7 +177,7 @@ def bounded_public_snapshot(now, key):
     fixtures=[]; fixture_ids=set()
     for row in fixtures_raw:
         converted=normalise_fixture(row,now)
-        if converted and converted['id'] not in fixture_ids and len(fixtures)<12:
+        if converted and converted['id'] not in fixture_ids and len(fixtures)<100:
             fixture_ids.add(converted['id']);fixtures.append(converted)
     tentative=[];tentative_ids=set()
     from darts_api_adapter import player as normalise_player
@@ -199,7 +199,9 @@ def bounded_public_snapshot(now, key):
         tentative.append({'id':fid,'date_utc':day.isoformat(),'competition':name.strip(),
                           'player_a':a,'player_b':b,'status':'DATE_ONLY_UNCONFIRMED'})
         tentative_ids.add(fid)
-        if len(tentative)>=12:break
+        if len(tentative)>=100:break
+    fixtures.sort(key=lambda row:(row['start_utc'],row['id']))
+    tentative.sort(key=lambda row:(row['date_utc'],row['id']))
     return {'schema_version':1,'research_only':True,'model_validation':'UNVALIDATED',
             'publication_gate':'BLOCKED','source_verification':'PROVIDER_OBSERVED_UNCORROBORATED',
             'generated_at_utc':now.isoformat().replace('+00:00','Z'),

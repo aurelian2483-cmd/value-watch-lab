@@ -19,6 +19,8 @@ const darts={...base,schema_version:1,source_verification:'PROVIDER_OBSERVED_UNC
  tentative_fixtures:[{id:'dart-3',date_utc:'2026-11-13'}]};
 const dartsFeed=S.inspect('darts',darts,now);
 assert.equal(dartsFeed.records.length,1,'Only timed Darts fixtures enter the upcoming list');
+const fullDartsPage=Array.from({length:36},(_,i)=>({...timed,id:'dart-fixture-'+i,player_a:{...timed.player_a,id:'player-'+i}}));
+assert.equal(S.inspect('darts',{...darts,fixtures:fullDartsPage},now).records.length,36);
 assert.equal(S.inspect('darts',{...darts,source_verification:'NOT_CONFIGURED'},now).fresh,false);
 const history={...base,entries:[],metrics_status:'INSUFFICIENT_SAMPLE'};
 const football=S.inspect('football',f,now);

@@ -94,6 +94,19 @@ class CoverageProbe(unittest.TestCase):
   self.assertEqual(report['audits'][-1]['sample_has_confirmed_time'],0)
 
 class BoundedDartsPublication(unittest.TestCase):
+ def test_complete_fixture_page_preserved_with_same_request_count(self):
+  fixtures=[{**FIX,'fixture_id':f'fx_test{i:04}'} for i in range(30)]
+  tentative=[{**row,'fixture_id':row['fixture_id']+'_date','date_confirmed':False,
+              'date':'2026-11-17','starts_at':None} for row in fixtures]
+  def fake_request(endpoint,params,key):
+   rows=fixtures+tentative if endpoint=='/v1/fixtures' else []
+   return {'data':rows,'meta':{'next_cursor':None}},'a'*64
+  with patch.object(collector,'request',side_effect=fake_request) as request:
+   snapshot=collector.bounded_public_snapshot(NOW,'synthetic')
+  self.assertEqual(request.call_count,4)
+  self.assertEqual(len(snapshot['fixtures']),30)
+  self.assertEqual(len(snapshot['tentative_fixtures']),30)
+  self.assertTrue(all(row['status']=='DATE_ONLY_UNCONFIRMED' for row in snapshot['tentative_fixtures']))
  def test_source_sample_is_research_only_and_date_only_is_not_a_prediction(self):
   calls=[]
   def fake_request(endpoint,params,key):
