@@ -179,7 +179,7 @@ async function audit(page,label){const result=await new AxeBuilder({page}).withT
   await dailyPage.goto(base+'/',{waitUntil:'networkidle'});
   await waitBoard(dailyPage);
   await dailyPage.locator('#slip-refresh-health').waitFor();
-  assert((await dailyPage.locator('#slip-refresh-health').textContent()).includes('eligible now'),
+  assert((await dailyPage.locator('#slip-refresh-health').textContent()).includes('events eligible for research now'),
     'Paper panel explains current eligibility');
   assert.equal(await dailyPage.locator('#fresh-daily-slips-panel').count(),1);
   // Browser-level reproduction of the live failure: an active racing choice
@@ -240,7 +240,7 @@ async function audit(page,label){const result=await new AxeBuilder({page}).withT
   await dailyPage.waitForFunction(()=>{
     const current=JSON.parse(localStorage.getItem('value-watch-research-desk-v4')||'{}');
     return document.querySelector('#slip-count')?.textContent === current.plan.slots[0].legs.length + ' / 15' &&
-      document.querySelector('#slip-refresh-health')?.textContent.includes('saved selections');
+      document.querySelector('#slip-refresh-health')?.textContent.includes('picks saved across your slips');
   });
   report.checks.push('paper panel refreshes rendered selection state and eligibility immediately');
   assert((await dailyPage.locator('#slip-refresh-outcome').textContent()).includes('Fresh feeds checked'),
