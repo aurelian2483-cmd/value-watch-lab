@@ -25,18 +25,20 @@
     "id": "prufer-leaf-deletion-tree-encoding",
     "name": "Prüfer leaf deletion tree encoding",
     "definition": "For a labelled tree T on n≥2 vertices, repeat n−2 times: v=min{leaf labels}, output its unique neighbor u and delete v; code length=n−2.",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "variables": "T simple undirected labelled tree; n number of vertices; v removed leaf; u its sole remaining neighbor; code ordered sequence of labels",
+    "assumptions": "Labels 1 through n are unique, n≥2, edges form one connected acyclic simple graph; fixed ascending label order",
+    "limitations": "With mutable adjacency sets and a min-heap of leaves, O(n log n) time and O(n) storage under constant-time set operations; only encodes tree topology, not weights or attributes",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Invalid labels, loops, duplicate edges, disconnected or cyclic graph",
+      "Heap or adjacency invariant violation; resource exhaustion"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Validate connectivity, edge uniqueness and n−1 edges; construct adjacency sets and heap of degree-one vertices. Pop minimum leaf v, append its unique neighbor u, remove v and its edge, insert u when its degree becomes one; stop after n−2 removals. For n=2 return empty sequence.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "MIT 18.212 Algebraic Combinatorics, Andrew Lin notes for Alexander Postnikov, lecture 23, 5 April 2019, p.2, https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/f6113618a3e085ba86b799f65934886d_MIT18_212S19_lec23.pdf",
+      "url": "https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/f6113618a3e085ba86b799f65934886d_MIT18_212S19_lec23.pdf"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Vertex labels and undirected edge list",
     "compatible_methods": [
       "kahn-topological-sort"
     ],
@@ -46,7 +48,7 @@
         "target": "kahn-topological-sort"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Removing a leaf preserves the tree on remaining vertices. Each label occurs degree minus one times; the inverse repeatedly connects the smallest label absent from the remaining code to its first entry, then joins the final two vertices. Distinct reversible encoding, not a topological ordering."
   },
   {
     "profile": "multifeature",
@@ -65,7 +67,7 @@
     "test_evidence": null,
     "legacy_id": null,
     "batch": "115",
-    "family": "number-theory",
+    "family": "combinatorics",
     "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
     "incompatible_methods": [
       "Treating a mathematical specification as an implemented or validated algorithm"
@@ -74,18 +76,20 @@
     "id": "burnside-finite-group-orbit-count",
     "name": "Burnside finite group orbit count",
     "definition": "For finite group G acting on finite set X, number of orbits = (1/|G|) Σ_(g∈G)|{x∈X:g·x=x}|.",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "variables": "G finite group; X finite set; g·x action; Fix(g) set of elements fixed by g; X/G orbit set",
+    "assumptions": "A valid group action on a finite set, including identity and composition laws; enumerate every group element once, including kernel elements; empty X permitted",
+    "limitations": "Direct enumeration uses O(|G||X|) action evaluations and constant extra counters if elements can be streamed; excludes group/action construction and arithmetic costs; gives counts rather than representatives",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Invalid group or action, incomplete enumeration, noninteger quotient",
+      "Unverified fixed-point counts or resource exhaustion"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "For each group element count x with g·x=x, sum exact counts and divide by |G|; check integer divisibility. Verify supplied group/action laws independently when not guaranteed by construction.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Klaus Sutner, Carnegie Mellon University, Group Actions and Counting, Fall 2025, slide 62, https://www.cs.cmu.edu/~cdm/pdf/24-actions.pdf",
+      "url": "https://www.cs.cmu.edu/~cdm/pdf/24-actions.pdf"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Finite group and finite set with a verified action or fixed-point counts for every group element",
     "compatible_methods": [
       "divisor-sum-mobius-inversion"
     ],
@@ -95,7 +99,7 @@
         "target": "divisor-sum-mobius-inversion"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Count fixed pairs by group element or by point stabilizer. Every orbit contributes exactly |G| fixed pairs by orbit-stabilizer. Nonfaithful actions are permitted; diagnostic count rather than a new general group algorithm."
   },
   {
     "profile": "multifeature",
@@ -114,7 +118,7 @@
     "test_evidence": null,
     "legacy_id": null,
     "batch": "115",
-    "family": "number-theory",
+    "family": "combinatorics",
     "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
     "incompatible_methods": [
       "Treating a mathematical specification as an implemented or validated algorithm"
@@ -123,18 +127,20 @@
     "id": "finite-set-inclusion-exclusion-cardinality",
     "name": "Finite set inclusion-exclusion cardinality",
     "definition": "For finite sets A_1,…,A_n, |∪ A_i|=Σ_(∅≠J⊆{1,…,n})(−1)^(|J|+1)|∩_(j∈J) A_j|.",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "variables": "A_i finite sets; n number of sets; J nonempty subset of indices; |·| cardinality",
+    "assumptions": "Finite sets with consistent equality semantics and exact intersection cardinalities; empty family has union size zero; repeated sets allowed",
+    "limitations": "Direct sum has 2^n−1 intersection terms; with membership table on finite universe U, O(n 2^n |U|) worst-case membership checks; exact integer cancellation; no independence assumption",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Missing or inconsistent cardinalities, invalid equality semantics",
+      "Exponential enumeration exceeds resources or arithmetic overflows"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Enumerate each nonempty index subset, compute its intersection size, add for odd subset size and subtract for even; return zero for n=0. Use exact integers.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "David Guichard, Combinatorics and Graph Theory, §2.1 inclusion-exclusion corollary, https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Combinatorics_and_Graph_Theory_(Guichard)/02:_Inclusion-Exclusion/2.01:_The_Inclusion-Exclusion_Formula",
+      "url": "https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Combinatorics_and_Graph_Theory_(Guichard)/02:_Inclusion-Exclusion/2.01:_The_Inclusion-Exclusion_Formula"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Finite sets or exact intersection sizes for every nonempty subset",
     "compatible_methods": [
       "divisor-sum-mobius-inversion"
     ],
@@ -144,7 +150,7 @@
         "target": "divisor-sum-mobius-inversion"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "An element present in k≥1 sets contributes Σ_(j=1)^k (−1)^(j+1) C(k,j)=1, while absent elements contribute zero. Related to Boolean-lattice Möbius inversion, not counted as a distinct algorithm."
   },
   {
     "profile": "multifeature",
@@ -163,7 +169,7 @@
     "test_evidence": null,
     "legacy_id": null,
     "batch": "115",
-    "family": "number-theory",
+    "family": "combinatorics",
     "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
     "incompatible_methods": [
       "Treating a mathematical specification as an implemented or validated algorithm"
@@ -172,18 +178,20 @@
     "id": "derangement-factorial-recurrence",
     "name": "Derangement factorial recurrence",
     "definition": "For n≥2, D_n=(n−1)(D_(n−1)+D_(n−2)), with D_0=1,D_1=0.",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "variables": "n nonnegative integer; D_n count of permutations of n distinct labels with no fixed point",
+    "assumptions": "Distinct labels, exact integer arithmetic, n≥0; empty permutation is counted once",
+    "limitations": "O(n) integer arithmetic operations and O(1) rolling integer registers; values grow factorially so bit costs and storage are not constant; counts only, does not sample permutations",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Negative or noninteger n",
+      "Arithmetic overflow or resource exhaustion"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Return D_0=1 or D_1=0 for base cases; iterate recurrence for k=2,…,n using two rolling values and exact integers.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "MIT 18.211 Combinatorial Analysis, Alexander Postnikov, Problem Set 3, 18 October 2019, problem 5, https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf",
+      "url": "https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Nonnegative integer n",
     "compatible_methods": [
       "integer-partition-pentagonal-recurrence"
     ],
@@ -193,6 +201,6 @@
         "target": "integer-partition-pentagonal-recurrence"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Choose image j≠1 in n−1 ways. If j maps back to 1 remove the two-cycle, otherwise remove 1 from its cycle and reconnect its predecessor to j, giving a derangement on n−1 labels; the constructions are reversible. Counting recurrence, not a distinct algorithm."
   }
 ]

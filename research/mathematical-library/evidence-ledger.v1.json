@@ -11559,5 +11559,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "After j cancellation steps b^j A=BQ+R; each cancels the current leading term and lowers degree. Final unused scaling gives the fixed exponent m−n+1. Fraction-free division primitive related to Euclidean GCD, conservatively a variant"
+  },
+  {
+    "id": "prufer-leaf-deletion-tree-encoding",
+    "source": {
+      "kind": "literature",
+      "citation": "MIT 18.212 Algebraic Combinatorics, Andrew Lin notes for Alexander Postnikov, lecture 23, 5 April 2019, p.2, https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/f6113618a3e085ba86b799f65934886d_MIT18_212S19_lec23.pdf",
+      "url": "https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/f6113618a3e085ba86b799f65934886d_MIT18_212S19_lec23.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Removing a leaf preserves the tree on remaining vertices. Each label occurs degree minus one times; the inverse repeatedly connects the smallest label absent from the remaining code to its first entry, then joins the final two vertices. Distinct reversible encoding, not a topological ordering."
+  },
+  {
+    "id": "burnside-finite-group-orbit-count",
+    "source": {
+      "kind": "literature",
+      "citation": "Klaus Sutner, Carnegie Mellon University, Group Actions and Counting, Fall 2025, slide 62, https://www.cs.cmu.edu/~cdm/pdf/24-actions.pdf",
+      "url": "https://www.cs.cmu.edu/~cdm/pdf/24-actions.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Count fixed pairs by group element or by point stabilizer. Every orbit contributes exactly |G| fixed pairs by orbit-stabilizer. Nonfaithful actions are permitted; diagnostic count rather than a new general group algorithm."
+  },
+  {
+    "id": "finite-set-inclusion-exclusion-cardinality",
+    "source": {
+      "kind": "literature",
+      "citation": "David Guichard, Combinatorics and Graph Theory, §2.1 inclusion-exclusion corollary, https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Combinatorics_and_Graph_Theory_(Guichard)/02:_Inclusion-Exclusion/2.01:_The_Inclusion-Exclusion_Formula",
+      "url": "https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Combinatorics_and_Graph_Theory_(Guichard)/02:_Inclusion-Exclusion/2.01:_The_Inclusion-Exclusion_Formula"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "An element present in k≥1 sets contributes Σ_(j=1)^k (−1)^(j+1) C(k,j)=1, while absent elements contribute zero. Related to Boolean-lattice Möbius inversion, not counted as a distinct algorithm."
+  },
+  {
+    "id": "derangement-factorial-recurrence",
+    "source": {
+      "kind": "literature",
+      "citation": "MIT 18.211 Combinatorial Analysis, Alexander Postnikov, Problem Set 3, 18 October 2019, problem 5, https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf",
+      "url": "https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Choose image j≠1 in n−1 ways. If j maps back to 1 remove the two-cycle, otherwise remove 1 from its cycle and reconnect its predecessor to j, giving a derangement on n−1 labels; the constructions are reversible. Counting recurrence, not a distinct algorithm."
   }
 ]

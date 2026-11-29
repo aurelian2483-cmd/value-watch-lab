@@ -8045,3 +8045,67 @@ Limitations — Conservative O((m−n+1)(m+1)) integer coefficient operations an
 Mechanism — After j cancellation steps b^j A=BQ+R; each cancels the current leading term and lowers degree. Final unused scaling gives the fixed exponent m−n+1. Fraction-free division primitive related to Euclidean GCD, conservatively a variant
 
 Source — CGAL 5.2.2 PolynomialTraits_d::PseudoDivision concept, scaling identity; recurrence independently derived, https://doc.cgal.org/5.2.2/Polynomial/classPolynomialTraits__d_1_1PseudoDivision.html
+
+## Prüfer leaf deletion tree encoding (prufer-leaf-deletion-tree-encoding)
+
+> For a labelled tree T on n≥2 vertices, repeat n−2 times: v=min{leaf labels}, output its unique neighbor u and delete v; code length=n−2.
+
+T simple undirected labelled tree; n number of vertices; v removed leaf; u its sole remaining neighbor; code ordered sequence of labels.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Labels 1 through n are unique, n≥2, edges form one connected acyclic simple graph; fixed ascending label order.
+
+Limitations — With mutable adjacency sets and a min-heap of leaves, O(n log n) time and O(n) storage under constant-time set operations; only encodes tree topology, not weights or attributes.
+
+Mechanism — Removing a leaf preserves the tree on remaining vertices. Each label occurs degree minus one times; the inverse repeatedly connects the smallest label absent from the remaining code to its first entry, then joins the final two vertices. Distinct reversible encoding, not a topological ordering.
+
+Source — MIT 18.212 Algebraic Combinatorics, Andrew Lin notes for Alexander Postnikov, lecture 23, 5 April 2019, p.2, https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/f6113618a3e085ba86b799f65934886d_MIT18_212S19_lec23.pdf
+
+## Burnside finite group orbit count (burnside-finite-group-orbit-count)
+
+> For finite group G acting on finite set X, number of orbits = (1/|G|) Σ_(g∈G)|{x∈X:g·x=x}|.
+
+G finite group; X finite set; g·x action; Fix(g) set of elements fixed by g; X/G orbit set.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — A valid group action on a finite set, including identity and composition laws; enumerate every group element once, including kernel elements; empty X permitted.
+
+Limitations — Direct enumeration uses O(|G||X|) action evaluations and constant extra counters if elements can be streamed; excludes group/action construction and arithmetic costs; gives counts rather than representatives.
+
+Mechanism — Count fixed pairs by group element or by point stabilizer. Every orbit contributes exactly |G| fixed pairs by orbit-stabilizer. Nonfaithful actions are permitted; diagnostic count rather than a new general group algorithm.
+
+Source — Klaus Sutner, Carnegie Mellon University, Group Actions and Counting, Fall 2025, slide 62, https://www.cs.cmu.edu/~cdm/pdf/24-actions.pdf
+
+## Finite set inclusion-exclusion cardinality (finite-set-inclusion-exclusion-cardinality)
+
+> For finite sets A_1,…,A_n, |∪ A_i|=Σ_(∅≠J⊆{1,…,n})(−1)^(|J|+1)|∩_(j∈J) A_j|.
+
+A_i finite sets; n number of sets; J nonempty subset of indices; |·| cardinality.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Finite sets with consistent equality semantics and exact intersection cardinalities; empty family has union size zero; repeated sets allowed.
+
+Limitations — Direct sum has 2^n−1 intersection terms; with membership table on finite universe U, O(n 2^n |U|) worst-case membership checks; exact integer cancellation; no independence assumption.
+
+Mechanism — An element present in k≥1 sets contributes Σ_(j=1)^k (−1)^(j+1) C(k,j)=1, while absent elements contribute zero. Related to Boolean-lattice Möbius inversion, not counted as a distinct algorithm.
+
+Source — David Guichard, Combinatorics and Graph Theory, §2.1 inclusion-exclusion corollary, https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Combinatorics_and_Graph_Theory_(Guichard)/02:_Inclusion-Exclusion/2.01:_The_Inclusion-Exclusion_Formula
+
+## Derangement factorial recurrence (derangement-factorial-recurrence)
+
+> For n≥2, D_n=(n−1)(D_(n−1)+D_(n−2)), with D_0=1,D_1=0.
+
+n nonnegative integer; D_n count of permutations of n distinct labels with no fixed point.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Distinct labels, exact integer arithmetic, n≥0; empty permutation is counted once.
+
+Limitations — O(n) integer arithmetic operations and O(1) rolling integer registers; values grow factorially so bit costs and storage are not constant; counts only, does not sample permutations.
+
+Mechanism — Choose image j≠1 in n−1 ways. If j maps back to 1 remove the two-cycle, otherwise remove 1 from its cycle and reconnect its predecessor to j, giving a derangement on n−1 labels; the constructions are reversible. Counting recurrence, not a distinct algorithm.
+
+Source — MIT 18.211 Combinatorial Analysis, Alexander Postnikov, Problem Set 3, 18 October 2019, problem 5, https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf
