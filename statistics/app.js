@@ -100,6 +100,17 @@ function recordChanges(rows) {
   try { localStorage.setItem(key,JSON.stringify(next)); } catch {}
 }
 
+const historyAliases = new Map(Object.entries({
+  bayerleverkusen:'bayer04leverkusen', leverkusen:'bayer04leverkusen',
+  mainz:'1fsvmainz05', mainz05:'1fsvmainz05', leipzig:'rbleipzig',
+  hoffenheim:'tsghoffenheim', espanyol:'rcdespanyoldebarcelona'
+}));
+
+function footballHistoryKey(name) {
+  const key = ValueWatchReliability.teamKey(name);
+  return historyAliases.get(key) || key;
+}
+
 function renderHistory(panel, event, choice) {
   add(panel,'h3',choice.label + ' · Recent results');
   const history = add(panel,'ol');
@@ -113,13 +124,14 @@ function renderHistory(panel, event, choice) {
   } else if (event.sport === 'football' || event.sport === 'rugby') {
     const football = event.sport === 'football';
     const source = documents[football ? 'historical-reliability-data.json' : 'rugby/pro-d2-results.json'];
-    const team = choice.label.trim().toLowerCase();
+    const teamKey = football ? footballHistoryKey : name => name?.trim().toLowerCase();
+    const team = teamKey(choice.label);
     const matches = (source?.results || []).flatMap(match => {
       const date = match.kickoff_utc || match.date;
-      const home = match.home?.trim().toLowerCase() === team;
-      const away = match.away?.trim().toLowerCase() === team;
+      const home = teamKey(match.home) === team;
+      const away = teamKey(match.away) === team;
       const h = football ? match.score_home : match.home_points, a = football ? match.score_away : match.away_points;
-      if (!(home || away) || !(Date.parse(date) < Date.now()) || !Number.isInteger(h) || !Number.isInteger(a)) return [];
+      if (!team || home === away || !(Date.parse(date) < Date.now()) || !Number.isInteger(h) || !Number.isInteger(a)) return [];
       const diff = home ? h-a : a-h;
       return [{date,venue:home ? 'Home' : 'Away',outcome:diff > 0 ? 'Win' : diff < 0 ? 'Loss' : 'Draw',
         label:match.home + ' ' + h + '–' + a + ' ' + match.away}];
