@@ -24,19 +24,20 @@
     "classification": "diagnostic",
     "id": "catalan-convolution-count",
     "name": "Catalan convolution count",
-    "definition": "C_0=1; C_(n+1)=Σ_(k=0)^n C_k C_(n−k)",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "C_0=1; C_(n+1)=Σ_(k=0)^n C_k C_(n−k) for n≥0; C_n=binom(2n,n)/(n+1)",
+    "variables": "n nonnegative integer; C_n counts Dyck paths of semilength n; k split index",
+    "assumptions": "Exact nonnegative integer arithmetic; empty path counted once",
+    "limitations": "O(n²) arithmetic operations and O(n) integer cells through n, excluding bit costs; closed form is cheaper for one count",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Negative or noninteger n; arithmetic or resource failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Initialize C_0=1; fill counts in order by convolution of previous values. Compare with the closed binomial expression.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "NIST Digital Library of Mathematical Functions, §26.5, equations 26.5.1 and 26.5.3, https://dlmf.nist.gov/26.5",
+      "url": "https://dlmf.nist.gov/26.5"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Nonnegative integer n",
     "compatible_methods": [
       "stirling-second-kind-set-partition-recurrence"
     ],
@@ -46,7 +47,7 @@
         "target": "stirling-second-kind-set-partition-recurrence"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Split a nonempty Dyck path at its first return to height zero; the enclosed and remaining paths have semilengths k and n−k. Counting diagnostic rather than a novel convolution algorithm."
   },
   {
     "profile": "multifeature",
@@ -73,19 +74,20 @@
     "classification": "distinct-algorithm",
     "id": "ryser-subset-permanent",
     "name": "Ryser subset permanent",
-    "definition": "per(A)=Σ_(S⊆{1,…,n})(−1)^(n−|S|) ∏_(i=1)^n Σ_(j∈S) A_ij",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "per(A)=Σ_(S⊆{1,…,n})(−1)^(n−|S|) ∏_(i=1)^n Σ_(j∈S) A_ij; per(empty)=1",
+    "variables": "A square n×n integer matrix; S subset of columns; per unsigned permutation-product sum",
+    "assumptions": "Square matrix including size zero; exact signed integer arithmetic; empty sum zero and empty product one",
+    "limitations": "O(n2^n) arithmetic operations with Gray-order row-sum updates and O(n) auxiliary integer cells beyond input; exponential scaling and growing bit costs; floating-point cancellation not addressed",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Nonsquare matrix, noninteger entries or resource exhaustion"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Visit each subset in binary reflected Gray order; add or subtract the changed column from maintained row sums, multiply them, and accumulate with parity sign. Return one for n=0.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Eric W. Weisstein, Ryser Formula, Wolfram MathWorld, https://mathworld.wolfram.com/RyserFormula.html",
+      "url": "https://mathworld.wolfram.com/RyserFormula.html"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Square integer matrix with explicit dimensions",
     "compatible_methods": [
       "finite-set-inclusion-exclusion-cardinality"
     ],
@@ -95,7 +97,7 @@
         "target": "finite-set-inclusion-exclusion-cardinality"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Expanding row products counts functions from rows to columns. Inclusion-exclusion cancels those missing any column, leaving bijections. Unlike determinant elimination, permutation signs are absent; specialized subset algorithm related to general inclusion-exclusion."
   },
   {
     "profile": "multifeature",
@@ -122,19 +124,20 @@
     "classification": "distinct-algorithm",
     "id": "robinson-schensted-row-insertion",
     "name": "Robinson Schensted row insertion",
-    "definition": "For distinct input x, replace first y>x in a row by x and insert y in next row; if none append; P,Q←insertion and recording tableaux",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "For permutation x_1,…,x_n of 1,…,n, P,Q←empty; insert x_t by replacing the first row entry y>x_t and inserting y in the next row, or append if none; Q(new cell)=t",
+    "variables": "P insertion tableau; Q recording tableau; t input position; y displaced value",
+    "assumptions": "Permutation of distinct integers 1,…,n; left justified rows of nonincreasing lengths, strictly increasing rows and columns; empty permutation allowed",
+    "limitations": "Linear row scans visit O(t) occupied cells per insertion, O(n²) comparisons total and O(n) tableau cells; repeated keys require another convention",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Input not a permutation of 1,…,n; invalid tableau shape or ordering; resource failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Start two empty tableaux. For each value, scan a row for the smallest larger entry; replace it and carry it down, or append and record position in Q at the new cell. Invert by removing Q labels in decreasing order and reverse-bumping the rightmost smaller entry in each preceding row.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "C. Schensted, Longest increasing and decreasing subsequences (1961), Canadian Journal of Mathematics 13, pp. 180–182, https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf",
+      "url": "https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Permutation of integers 1 through n",
     "compatible_methods": [
       "prufer-leaf-deletion-tree-encoding"
     ],
@@ -144,7 +147,7 @@
         "target": "prufer-leaf-deletion-tree-encoding"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Row bumping preserves ordering and grows the shape by one cell; Q records growth order and reverse bumping recovers the sequence. Distinct reversible permutation-to-tableau encoding, not a tree encoding."
   },
   {
     "profile": "multifeature",
@@ -171,28 +174,34 @@
     "classification": "diagnostic",
     "id": "young-tableau-hook-length-count",
     "name": "Young tableau hook length count",
-    "definition": "For partition λ of n, f^λ=n!/∏_(cells c of λ) h(c)",
-    "variables": "Quantities defined in the formula; independent domain review pending",
-    "assumptions": "Provisional domain conditions; independently review before admission",
-    "limitations": "Provisional complexity and novelty review pending",
+    "definition": "For partition λ=(λ_1,…,λ_r) of n, h(i,j)=λ_i−j+λ'_j−i+1; f^λ=n!/∏_(1≤i≤r,1≤j≤λ_i) h(i,j); f^empty=1",
+    "variables": "λ nonincreasing positive row lengths; λ'_j number of rows with length at least j; h hook length; f standard tableau count",
+    "assumptions": "Ordinary straight Young diagram, distinct labels 1,…,n, strictly increasing rows and columns; exact integers",
+    "limitations": "O(n) arithmetic operations and O(n) auxiliary cells with precomputed column heights, excluding integer bit costs; not applicable to arbitrary skew shapes or repeated labels",
     "failure_conditions": [
-      "Invalid inputs or unverified assumptions; stop on arithmetic or resource failure"
+      "Invalid partition, inconsistent size, nonintegral quotient or resource failure"
     ],
-    "computation": "Provisional construction; independently verify references, bounds, invariants and edge cases before admission.",
+    "computation": "Precompute column heights, multiply hook lengths and divide n! exactly by their product. Empty shape count is one; independently check small shapes by removing outer corners.",
     "source": {
-      "kind": "original-derivation",
-      "citation": "Original derivation: provisional construction; independent literature and correctness review pending."
+      "kind": "literature",
+      "citation": "Frame–Robinson–Thrall hook-length theorem, as stated in C. Schensted, Longest increasing and decreasing subsequences (1961), p. 180, equation (1), https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf",
+      "url": "https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf"
     },
-    "required_inputs": "Exact inputs and domain conditions specified above",
+    "required_inputs": "Nonincreasing list of positive row lengths or empty list",
     "compatible_methods": [
-      "stirling-second-kind-set-partition-recurrence"
+      "robinson-schensted-row-insertion",
+      "integer-partition-pentagonal-recurrence"
     ],
     "relationships": [
       {
         "type": "related",
-        "target": "stirling-second-kind-set-partition-recurrence"
+        "target": "robinson-schensted-row-insertion"
+      },
+      {
+        "type": "related",
+        "target": "integer-partition-pentagonal-recurrence"
       }
     ],
-    "mechanism_note": "Provisional classification; independent review pending."
+    "mechanism_note": "Counts standard fillings for a fixed shape rather than partitions or constructing a tableau. Independent finite-shape check uses the recurrence from removing the cell occupied by n."
   }
 ]

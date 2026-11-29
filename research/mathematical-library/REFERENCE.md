@@ -8173,3 +8173,67 @@ Limitations — O(n²) arithmetic operations using successive binomial rows and 
 Mechanism — Distinguish one element and choose k elements outside its block, then partition those k arbitrarily. Counts all set partitions rather than fixed block count; related to Stirling diagnostic and not counted as distinct algorithm.
 
 Source — NIST Digital Library of Mathematical Functions, §26.7, equations 26.7.1, 26.7.2 and corrected 26.7.6, https://dlmf.nist.gov/26.7
+
+## Catalan convolution count (catalan-convolution-count)
+
+> C_0=1; C_(n+1)=Σ_(k=0)^n C_k C_(n−k) for n≥0; C_n=binom(2n,n)/(n+1)
+
+n nonnegative integer; C_n counts Dyck paths of semilength n; k split index.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Exact nonnegative integer arithmetic; empty path counted once.
+
+Limitations — O(n²) arithmetic operations and O(n) integer cells through n, excluding bit costs; closed form is cheaper for one count.
+
+Mechanism — Split a nonempty Dyck path at its first return to height zero; the enclosed and remaining paths have semilengths k and n−k. Counting diagnostic rather than a novel convolution algorithm.
+
+Source — NIST Digital Library of Mathematical Functions, §26.5, equations 26.5.1 and 26.5.3, https://dlmf.nist.gov/26.5
+
+## Ryser subset permanent (ryser-subset-permanent)
+
+> per(A)=Σ_(S⊆{1,…,n})(−1)^(n−|S|) ∏_(i=1)^n Σ_(j∈S) A_ij; per(empty)=1
+
+A square n×n integer matrix; S subset of columns; per unsigned permutation-product sum.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Square matrix including size zero; exact signed integer arithmetic; empty sum zero and empty product one.
+
+Limitations — O(n2^n) arithmetic operations with Gray-order row-sum updates and O(n) auxiliary integer cells beyond input; exponential scaling and growing bit costs; floating-point cancellation not addressed.
+
+Mechanism — Expanding row products counts functions from rows to columns. Inclusion-exclusion cancels those missing any column, leaving bijections. Unlike determinant elimination, permutation signs are absent; specialized subset algorithm related to general inclusion-exclusion.
+
+Source — Eric W. Weisstein, Ryser Formula, Wolfram MathWorld, https://mathworld.wolfram.com/RyserFormula.html
+
+## Robinson Schensted row insertion (robinson-schensted-row-insertion)
+
+> For permutation x_1,…,x_n of 1,…,n, P,Q←empty; insert x_t by replacing the first row entry y>x_t and inserting y in the next row, or append if none; Q(new cell)=t
+
+P insertion tableau; Q recording tableau; t input position; y displaced value.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Permutation of distinct integers 1,…,n; left justified rows of nonincreasing lengths, strictly increasing rows and columns; empty permutation allowed.
+
+Limitations — Linear row scans visit O(t) occupied cells per insertion, O(n²) comparisons total and O(n) tableau cells; repeated keys require another convention.
+
+Mechanism — Row bumping preserves ordering and grows the shape by one cell; Q records growth order and reverse bumping recovers the sequence. Distinct reversible permutation-to-tableau encoding, not a tree encoding.
+
+Source — C. Schensted, Longest increasing and decreasing subsequences (1961), Canadian Journal of Mathematics 13, pp. 180–182, https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf
+
+## Young tableau hook length count (young-tableau-hook-length-count)
+
+> For partition λ=(λ_1,…,λ_r) of n, h(i,j)=λ_i−j+λ'_j−i+1; f^λ=n!/∏_(1≤i≤r,1≤j≤λ_i) h(i,j); f^empty=1
+
+λ nonincreasing positive row lengths; λ'_j number of rows with length at least j; h hook length; f standard tableau count.
+
+General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.
+
+Assumptions — Ordinary straight Young diagram, distinct labels 1,…,n, strictly increasing rows and columns; exact integers.
+
+Limitations — O(n) arithmetic operations and O(n) auxiliary cells with precomputed column heights, excluding integer bit costs; not applicable to arbitrary skew shapes or repeated labels.
+
+Mechanism — Counts standard fillings for a fixed shape rather than partitions or constructing a tableau. Independent finite-shape check uses the recurrence from removing the cell occupied by n.
+
+Source — Frame–Robinson–Thrall hook-length theorem, as stated in C. Schensted, Longest increasing and decreasing subsequences (1961), p. 180, equation (1), https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf

@@ -11743,5 +11743,97 @@
     ],
     "applicability_profile": "multifeature",
     "mechanism_note": "Distinguish one element and choose k elements outside its block, then partition those k arbitrarily. Counts all set partitions rather than fixed block count; related to Stirling diagnostic and not counted as distinct algorithm."
+  },
+  {
+    "id": "catalan-convolution-count",
+    "source": {
+      "kind": "literature",
+      "citation": "NIST Digital Library of Mathematical Functions, §26.5, equations 26.5.1 and 26.5.3, https://dlmf.nist.gov/26.5",
+      "url": "https://dlmf.nist.gov/26.5"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Split a nonempty Dyck path at its first return to height zero; the enclosed and remaining paths have semilengths k and n−k. Counting diagnostic rather than a novel convolution algorithm."
+  },
+  {
+    "id": "ryser-subset-permanent",
+    "source": {
+      "kind": "literature",
+      "citation": "Eric W. Weisstein, Ryser Formula, Wolfram MathWorld, https://mathworld.wolfram.com/RyserFormula.html",
+      "url": "https://mathworld.wolfram.com/RyserFormula.html"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Expanding row products counts functions from rows to columns. Inclusion-exclusion cancels those missing any column, leaving bijections. Unlike determinant elimination, permutation signs are absent; specialized subset algorithm related to general inclusion-exclusion."
+  },
+  {
+    "id": "robinson-schensted-row-insertion",
+    "source": {
+      "kind": "literature",
+      "citation": "C. Schensted, Longest increasing and decreasing subsequences (1961), Canadian Journal of Mathematics 13, pp. 180–182, https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf",
+      "url": "https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Row bumping preserves ordering and grows the shape by one cell; Q records growth order and reverse bumping recovers the sequence. Distinct reversible permutation-to-tableau encoding, not a tree encoding."
+  },
+  {
+    "id": "young-tableau-hook-length-count",
+    "source": {
+      "kind": "literature",
+      "citation": "Frame–Robinson–Thrall hook-length theorem, as stated in C. Schensted, Longest increasing and decreasing subsequences (1961), p. 180, equation (1), https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf",
+      "url": "https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/schensted.1961.pdf"
+    },
+    "status": "SPECIFIED",
+    "legacy_id": null,
+    "implementation_ref": null,
+    "test_evidence": null,
+    "input_timing": "as-of-cutoff",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "applicability_profile": "multifeature",
+    "mechanism_note": "Counts standard fillings for a fixed shape rather than partitions or constructing a tableau. Independent finite-shape check uses the recurrence from removing the cell occupied by n."
   }
 ]
