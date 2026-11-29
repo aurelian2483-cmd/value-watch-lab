@@ -690,3 +690,11 @@
 .nuclear-chart-nav { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-block: .6rem; }
 .nuclear-chart-nav [aria-disabled="true"] { opacity: .5; cursor: default; }
 .nuclear-workspace { margin-block: .65rem; padding: .65rem .9rem; }
+.engine-switch > #engine-details { grid-column: 1 / -1; min-width: 0; }
+#engine-details > summary {
+  min-height: 44px;
+  padding: .65rem .3rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+#engine-details[open] > summary { margin-bottom: .65rem; }

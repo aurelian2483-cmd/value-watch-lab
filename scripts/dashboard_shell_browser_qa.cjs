@@ -79,6 +79,8 @@ async function main() {
       const activate = async (sport, expected) => {
         await sportsRail.locator(`button[data-sport="${sport}"]`).click();
         if (width <= 680) await page.locator('.dashboard-slip-tools:not([open]) > summary').click();
+        const disclosure = page.locator('#engine-details:not([open]) > summary');
+        if (await disclosure.count()) await disclosure.click();
         if (await tile('current').getAttribute('aria-pressed') === 'true') await tile('current').click();
         if (await tile('bottleneck').getAttribute('aria-pressed') !== 'true') await tile('bottleneck').click();
         const readiness = page.locator('#engine-analysis details').filter({has:lanes.first()}).first();
