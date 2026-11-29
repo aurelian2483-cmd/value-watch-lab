@@ -469,6 +469,19 @@
     const model = comparisonModel?.cutoff > Date.now() ? comparisonModel : null;
     const quickSignals = record.signals;
     quickSignals.replaceChildren(record.status);
+    if(event.sport==='racing' && Date.parse(event.startUTC)>Date.now()+300000){
+      const choices=event.model?.probabilityKind==='EXPERIMENTAL_CONTEXT_WEIGHT'
+        ? window.RaceCards.contextChoices(event.choices.map(choice=>({name:choice.label,model_probability:choice.probability})))
+        : [];
+      if(choices.length){
+        const ranks=['1st choice','2nd choice','3rd choice'];
+        const list=make(quickSignals,'div',undefined,'compact-evidence-note');
+        if(choices.length>1)make(list,'strong','Close call · '+choices.length+' contenders');
+        for(const [i,horse] of choices.entries())
+          make(list,'div',ranks[i]+' · '+horse.name+' · '+(horse.model_probability*100).toFixed(1)+'% context weight');
+      }else make(quickSignals,'span','Ranked choices unavailable · '+(event.predictionStatus?.label||'waiting for a fresh matching context forecast'),'compact-evidence-note');
+    }
+
     const displaySeason = event.apiSeasonComparison ?? event.seasonComparison;
     if (event.sport === 'football' && !event.international && (displaySeason || model || hasModelEstimate)) {
       if (displaySeason) {
