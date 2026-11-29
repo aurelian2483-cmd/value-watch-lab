@@ -1,30 +1,48 @@
-:root { color-scheme: dark; font-family: system-ui, sans-serif; background:#08111f; color:#eff6ff }
+:root { color-scheme:dark; font-family:system-ui,sans-serif; background:#08111f; color:#eff6ff }
 * { box-sizing:border-box }
 body { margin:0 }
-header { display:flex; justify-content:space-between; gap:1rem; padding:1rem max(1rem, calc((100vw - 1100px)/2)); background:#121f2c; border-bottom:1px solid #293b4d }
+header { display:flex; justify-content:space-between; gap:1rem; padding:.85rem max(1rem, calc((100vw - 960px)/2)); border-bottom:1px solid #293b4d }
 a { color:#c9f68b }
-main { max-width:1100px; margin:auto; padding:1.25rem }
-h1 { font-size:clamp(2rem,5vw,3.25rem); margin:.3rem 0 }
-h2,h3,p { margin:.4rem 0 .65rem }
-p,small { color:#b8c9dc }
-.controls { display:flex; flex-wrap:wrap; align-items:end; gap:.75rem; margin:1.5rem 0 .8rem }
-label { display:grid; gap:.3rem }
-button,select,input { font:inherit; border:1px solid #49637b; border-radius:.5rem; background:#142235; color:inherit; padding:.55rem .65rem }
+main { max-width:992px; margin:auto; padding:1rem }
+h1 { font-size:clamp(1.7rem,4vw,2.4rem); margin:.25rem 0 1rem }
+h2 { font-size:1.1rem; margin:0 }
+h3,p { margin:.4rem 0 .65rem }
+p,small,time { color:#b8c9dc }
+button,select,input { font:inherit; border:1px solid #49637b; border-radius:.4rem; background:#142235; color:inherit; padding:.4rem .6rem; max-width:100% }
 button,summary { cursor:pointer }
-:focus-visible { outline:2px solid #cef594; outline-offset:3px }
-section { background:#101c2b; border:1px solid #34485e; border-radius:.8rem; padding:1rem; margin:1rem 0 }
-.fixture { border-top:1px solid #34485e; padding:.85rem 0 }
-.fixture summary { overflow-wrap:anywhere }
-.meter-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.75rem; align-items:center; margin:.55rem 0 }
-meter { width:100%; height:1rem; accent-color:#b9ed79 }
+:focus-visible { outline:2px solid #cef594; outline-offset:2px }
+.tabs,.toolbar,.custom-dates:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem }
+.tabs button { background:transparent; border-color:transparent; white-space:nowrap }
+.tabs button[aria-pressed="true"],button[aria-pressed="true"] { background:#233827; border-color:#598054; color:#d3f5a6 }
+#sports { border-bottom:1px solid #34485e; padding-bottom:.45rem }
+.toolbar { justify-content:space-between; margin:.6rem 0 }
+.filters { font-size:.9rem; max-width:100% }
+.filters label { display:block; margin:.4rem 0 }
+.custom-dates label { display:grid; gap:.25rem }
+#period,#status { font-size:.82rem }
+#status { margin-bottom:1.1rem }
+section { margin:1rem 0 1.4rem }
+.section-heading { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid #34485e; padding-bottom:.5rem }
+section > p { font-size:.85rem }
+.fixture { border-bottom:1px solid #293b4d; padding:.55rem .2rem }
+.fixture-summary { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(4rem,8rem) 4rem 4.25rem; align-items:center; gap:.25rem .65rem }
+.fixture-name { grid-column:1/3; font-weight:650 }
+.kickoff { grid-column:3/-1; font-size:.78rem; text-align:right }
+.leader { font-size:.9rem; overflow-wrap:anywhere }
+.leader::before { content:'▸ '; color:#b9ed79 }
+details[open] > summary .leader::before { content:'▾ ' }
+meter { width:100%; height:.85rem }
 meter::-webkit-meter-optimum-value { background:#b9ed79 }
-.form { background:#17283a; margin:.75rem 0; padding:.8rem; border-radius:.6rem }
+.percentage,.movement { text-align:right; font-variant-numeric:tabular-nums }
+.fixture-body { padding:.45rem 0 }
+.fixture-body > button { float:right; margin:.4rem .4rem 0 .5rem }
+.form { border:1px solid #34485e; background:#101c2b; padding:.75rem; border-radius:.5rem; margin:.35rem 0 .65rem }
 .form ol { padding-left:1.4rem; margin:.5rem 0 }
+.form li,.fixture p { overflow-wrap:anywhere }
 .form li { margin:.25rem 0 }
-.controls label { max-width:100%; min-width:0 }
-.controls select, .controls input { max-width:100%; min-width:0 }
-.controls select { width: min(100%, 16rem) }
-.fixture p, .form li { overflow-wrap:anywhere }
-.watch-filter { display:flex; align-items:center; align-self:center; gap:.45rem }
-.fixture > button { margin-top:.6rem }
-.fixture > button[aria-pressed="true"] { border-color:#b9ed79 }
+.evidence { clear:both; font-size:.9rem; color:#b8c9dc }
+@media (max-width:520px) {
+  .fixture-summary { grid-template-columns:minmax(0,1fr) minmax(2.75rem,4.5rem) 3.3rem 3.4rem; gap:.25rem .4rem }
+  .fixture-name,.kickoff { grid-column:1/-1; text-align:left }
+  .tabs button { font-size:.85rem; padding:.35rem .45rem }
+}

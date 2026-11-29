@@ -15,10 +15,11 @@ const dateText = new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'
 const pct = value => new Intl.NumberFormat('en-GB',{style:'percent',maximumFractionDigits:1}).format(value);
 const filterKey = 'value-watch-statistics-filters-v1';
 const probability = value => Number.isFinite(value) && value >= 0 && value <= 1;
-const formatTime = value => Number.isFinite(Date.parse(value)) ? dateText.format(new Date(value)) + ' UK' : 'Time unavailable';
+const formatTime = value => Number.isFinite(new Date(value).getTime()) ? dateText.format(new Date(value)) + ' UK' : 'Time unavailable';
 const watchKey = 'value-watch-statistics-watch-v1';
 const quoteKey = 'value-watch-statistics-quotes-v1';
 let events = [], documents = {}, changes = new Map(), quotes = new Map();
+let sportSelection = 'all', rangeSelection = '6';
 const watched = new Set(readStorage(watchKey, []).filter(value => typeof value === 'string'));
 
 function readStorage(key, fallback) {
@@ -39,7 +40,7 @@ function add(parent, tag, text, className) {
 
 function dateRange() {
   const today = engine.day(new Date().toISOString());
-  const offset = Number($('range').value);
+  const offset = Number(rangeSelection);
   const shift = days => new Date(Date.parse(today + 'T12:00Z') + days * 86400000).toISOString().slice(0,10);
   $('from').value = offset === 1 ? shift(1) : today;
   $('to').value = shift(offset);
@@ -229,12 +230,14 @@ function render() {
   const root = $('charts');
   root.replaceChildren();
   const from = $('from').value, to = $('to').value, now = Date.now();
+  $('period').textContent = [from,to].filter((value,index) => value && (index === 0 || value !== from))
+    .map(value => new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(value))).join(' – ') + ' · UK time';
   if (!from || !to || from > to) {
     add(root,'p','Choose a valid date range.');
     return;
   }
-  const selected = $('sport').value, competition = $('competition').value;
-  try { localStorage.setItem(filterKey,JSON.stringify({sport:selected,range:$('range').value,from,to})); } catch {}
+  const selected = sportSelection, competition = $('competition').value;
+  try { localStorage.setItem(filterKey,JSON.stringify({sport:selected,range:rangeSelection,from,to})); } catch {}
   for (const [sport,label] of Object.entries(sportNames)) {
     if (sport === 'all' || (selected !== 'all' && sport !== selected)) continue;
     const upcoming = events.filter(event => event.sport === sport && (!$('watched-only').checked || watched.has(event.id)) && (!competition || event.competition === competition) && Date.parse(event.startUTC) > now &&
@@ -243,28 +246,29 @@ function render() {
     const rows = upcoming.map(event => estimate(event,now)).filter(Boolean)
       .sort((a,b) => b.leader.probability - a.leader.probability || Date.parse(a.event.startUTC) - Date.parse(b.event.startUTC));
     const section = add(root,'section');
-    add(section,'h2',label);
-    add(section,'p',upcoming.length + ' upcoming · ' + rows.length + ' with usable estimates');
-    if (!rows.length) add(section,'p',upcoming.length ? 'Estimates unavailable for these fixtures.' : 'No upcoming fixtures in these dates.');
+    const heading = add(section,'div',undefined,'section-heading');
+    add(heading,'h2',label);
+    add(heading,'small','Highest estimate');
+    add(section,'p',rows.length ? rows.length + ' with estimates · ' + upcoming.length + ' upcoming' :
+      upcoming.length ? upcoming.length + ' upcoming · Estimates unavailable' : 'No upcoming fixtures in these dates.');
     for (const row of rows.slice(0,selected === 'all' ? 5 : rows.length)) {
       const {event,leader,choices,stamp,model} = row;
       const fixture = add(section,'article',undefined,'fixture');
       const detail = add(fixture,'details');
       const previous = changes.get(JSON.stringify([event.id,leader.id,leader.market,model]));
-      const movement = previous === undefined ? '' : ' · ' + ((leader.probability-previous)*100).toFixed(1) + ' pp';
-      add(detail,'summary',leader.label + ' · ' + pct(leader.probability) + movement + ' · ' + event.name + ' · ' + formatTime(event.startUTC));
-      const bar = add(fixture,'div',undefined,'meter-row');
-      // Keep a visual scale visible on the chart even when details are collapsed.
-      fixture.prepend(bar);
-      const meter = add(bar,'meter');
-      meter.max = 1;
-      meter.value = leader.probability;
-      meter.setAttribute('aria-label',leader.label + ' model estimate');
-      add(bar,'span',pct(leader.probability));
-      const basis = event.model?.probabilityKind === 'EXPERIMENTAL_CONTEXT_WEIGHT' ? 'Research ranking weight' : leader.market;
-      add(detail,'p',basis + ' · ' + (model || 'Current-season comparison') + ' · ' + formatTime(stamp));
-      add(detail,'p',choices.map(choice => choice.label + ' ' + pct(choice.probability)).join(' · '));
-      const watch = add(fixture,'button',watched.has(event.id) ? 'Watching' : 'Watch');
+      const shift = (leader.probability - previous) * 100;
+      const summary = add(detail,'summary',undefined,'fixture-summary');
+      add(summary,'span',event.name,'fixture-name');
+      add(summary,'time',formatTime(event.startUTC),'kickoff').dateTime = event.startUTC;
+      add(summary,'span',leader.label,'leader');
+      const bar = add(summary,'meter');
+      bar.max = 1;
+      bar.value = leader.probability;
+      bar.setAttribute('aria-label',leader.label + ' model estimate');
+      add(summary,'strong',pct(leader.probability),'percentage');
+      add(summary,'small',previous === undefined ? '—' : (shift > 0 ? '↑ ' : '↓ ') + Math.abs(shift).toFixed(1) + ' pp','movement');
+      const body = add(detail,'div',undefined,'fixture-body');
+      const watch = add(body,'button',watched.has(event.id) ? 'Watching' : 'Watch');
       watch.type = 'button';
       watch.setAttribute('aria-label','Watch ' + event.name);
       watch.setAttribute('aria-pressed',String(watched.has(event.id)));
@@ -276,18 +280,28 @@ function render() {
         watch.setAttribute('aria-pressed',String(watched.has(event.id)));
         if ($('watched-only').checked) render();
       });
-      const market = add(detail,'div',undefined,'form');
-      renderMarket(market,event,leader,stamp,model);
-      add(detail,'h3','What changed?');
-      add(detail,'p',previous === undefined ? 'No previous comparable estimate captured on this device.' :
-        pct(previous) + ' → ' + pct(leader.probability) + ' · Reason unavailable.');
-      for (const choice of choices.filter(choice => !['draw','tie'].includes(choice.id))) {
-        const form = add(detail,'details',undefined,'form');
-        add(form,'summary',choice.label + ' · Show history');
-        form.addEventListener('toggle', () => {
-          if (form.open && form.childElementCount === 1) renderHistory(form,event,choice);
+      const participants = choices.filter(choice => !['draw','tie'].includes(choice.id));
+      if (participants.length) {
+        const form = add(body,'div',undefined,'form');
+        const select = add(add(form,'label','Recent results for '),'select');
+        for (const choice of participants) add(select,'option',choice.label).value = choice.id;
+        const history = add(form,'div');
+        const show = () => {
+          history.replaceChildren();
+          renderHistory(history,event,participants.find(choice => choice.id === select.value));
+        };
+        select.addEventListener('change',show);
+        detail.addEventListener('toggle',() => {
+          if (detail.open && !history.childElementCount) show();
         });
       }
+      const evidence = add(body,'details',undefined,'evidence');
+      add(evidence,'summary','Model & market');
+      const market = add(evidence,'div');
+      renderMarket(market,event,leader,stamp,model);
+      add(evidence,'p',choices.map(choice => choice.label + ' ' + pct(choice.probability)).join(' · '));
+      if (previous !== undefined) add(body,'p','Estimate moved ' + pct(previous) + ' → ' + pct(leader.probability) + ' · Reason unavailable.');
+
     }
   }
 }
@@ -322,7 +336,7 @@ async function refresh() {
 
 function updateCompetitions() {
   const menu = $('competition'), previous = menu.value;
-  const sport = $('sport').value;
+  const sport = sportSelection;
   const values = [...new Set(events.filter(event => sport === 'all' || event.sport === sport)
     .map(event => event.competition).filter(Boolean))].sort();
   menu.replaceChildren();
@@ -331,26 +345,41 @@ function updateCompetitions() {
   menu.value = values.includes(previous) ? previous : '';
 }
 
-for (const [value,label] of Object.entries(sportNames)) add($('sport'),'option',label).value = value;
 dateRange();
-try {
-  const filter = JSON.parse(localStorage.getItem(filterKey));
-  if (filter && Object.hasOwn(sportNames,filter.sport)) $('sport').value = filter.sport;
-  if (['0','1','6','custom'].includes(filter?.range)) {
-    $('range').value = filter.range;
-    if (filter.range === 'custom') {
-      $('from').value = filter.from;
-      $('to').value = filter.to;
-    } else dateRange();
-  }
-} catch {}
-$('sport').addEventListener('change',() => { updateCompetitions(); render(); });
-$('competition').addEventListener('change',render);
-$('watched-only').addEventListener('change',render);
-$('range').addEventListener('change',() => {
-  if ($('range').value !== 'custom') dateRange();
+const filter = readStorage(filterKey,{});
+if (Object.hasOwn(sportNames,filter.sport)) sportSelection = filter.sport;
+if (['0','1','6','custom'].includes(filter.range)) {
+  rangeSelection = filter.range;
+  if (rangeSelection === 'custom') {
+    $('from').value = filter.from;
+    $('to').value = filter.to;
+  } else dateRange();
+}
+function syncControls() {
+  for (const button of $('sports').children) button.setAttribute('aria-pressed',String(button.dataset.sport === sportSelection));
+  for (const button of $('dates').children) button.setAttribute('aria-pressed',String(button.dataset.range === rangeSelection));
+  $('custom-dates').hidden = rangeSelection !== 'custom';
+}
+for (const [value,label] of Object.entries(sportNames)) {
+  const button = add($('sports'),'button',label);
+  button.type = 'button';
+  button.dataset.sport = value;
+  button.addEventListener('click',() => {
+    sportSelection = value;
+    syncControls();
+    updateCompetitions();
+    render();
+  });
+}
+for (const button of $('dates').children) button.addEventListener('click',() => {
+  rangeSelection = button.dataset.range;
+  syncControls();
+  if (rangeSelection !== 'custom') dateRange();
   render();
 });
-for (const id of ['from','to']) $(id).addEventListener('change',() => { $('range').value = 'custom'; render(); });
+$('competition').addEventListener('change',render);
+$('watched-only').addEventListener('change',render);
+for (const id of ['from','to']) $(id).addEventListener('change',render);
 $('refresh').addEventListener('click',refresh);
+syncControls();
 refresh();
