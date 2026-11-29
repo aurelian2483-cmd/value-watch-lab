@@ -108,7 +108,7 @@ const FEATURE_PAGE_SIZE=6;
 const feedLabels={football:'Football',racing:'Horse racing',other:'Tennis/NFL',darts:'Darts',rugby:'Rugby'};
 const stateLabels={UNAVAILABLE:'unavailable',STALE_OR_UNDATED:'stale or undated',PARTIAL_RECORDS:'partial coverage',
  GATE_UNVERIFIED:'safeguards unverified',SCHEMA_UNVERIFIED:'format unverified'};
-let featured=[],page=0,loading=false,football,racing,publishedPrices,quoteExpiry;
+let featured=[],page=0,loading=false,football,racing,racingContext,publishedPrices,quoteExpiry;
 let featureClock=Date.now();
 const ukDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',dateStyle:'short'});
 function visibleFeatured(){
@@ -211,6 +211,20 @@ function evidenceCell(tr,item,index){
   const p=document.createElement('p');p.textContent=text;parent.append(p);
  };
  const pct=p=>(p*100).toFixed(1)+'%';
+ if(item.sport==='racing'){
+  const card=racingContext?.cards.get(String(item.detail?.id));
+  const checked=card&&Date.parse(card.startUTC)===item.startMs&&window.RaceCards?.contextForecast(card,racingContext.feed,now);
+  const choices=checked?.fresh?window.RaceCards.contextChoices(checked.record.runners):[];
+  const block=document.createElement('div');
+  block.className='pro-racing-context-choices';
+  if(choices.length){
+   line(block,choices.length>1?'Close call · '+choices.length+' contenders':'Experimental context choice');
+   const labels=['1st choice','2nd choice','3rd choice'];
+   for(const [i,horse] of choices.entries())line(block,labels[i]+' · '+horse.name+' · '+pct(horse.model_probability));
+   line(block,'Model preference order · experimental context weights');
+  }else line(block,'Ranked choices unavailable · '+(checked?.label||'waiting for a fresh matching context forecast'));
+  cell.append(block);
+ }
  const hasEvidence=evidence.models.length||evidence.unverified.length||evidence.quotes.length||hasCurrent;
  const compact=document.documentElement.classList.contains('visual-preview');
  if(!hasEvidence&&(compact||!(item.fixtureKey||Sources.detailKey(item)))){
@@ -386,9 +400,9 @@ async function showFeatured(){
  const now=Date.now();featureClock=now;
  const ids=Sources.SOURCES.filter(source=>source.id!=='history').map(source=>source.id);
  try{
-  const [feeds,expanded,prices,horseModels]=await Promise.all([
+  const [feeds,expanded,prices,horseModels,contextFeed]=await Promise.all([
    Promise.all(ids.map(id=>Sources.load(id,'./',window.fetch.bind(window),now))),
-   optionalEvidence('./football-expanded-data.json'),optionalEvidence('./paper-lab/hybrid-market-data.json'),optionalEvidence('./horse-model-data.json')
+   optionalEvidence('./football-expanded-data.json'),optionalEvidence('./paper-lab/hybrid-market-data.json'),optionalEvidence('./horse-model-data.json'),optionalEvidence('./horse-context-data.json')
   ]);
   const core=window.FootballMatchEvidence;
   football=core?Sources.footballEvidence([feeds.find(feed=>feed.id==='football')?.data,expanded],prices,core,now):null;
@@ -398,6 +412,7 @@ async function showFeatured(){
   publishFootballMarketModels(now);
   publishCardPrices(now);
   schedulePriceExpiry();
+  racingContext={feed:contextFeed,cards:new Map((feeds.find(feed=>feed.id==='racing')?.data?.races||[]).filter(Boolean).map(card=>[String(card.race_id),card]))};
   racing=Sources.racingEvidence(summary.upcoming,feeds.find(feed=>feed.id==='racing'),horseModels,now);
   const all=document.querySelector('[data-pro-count="all"]');if(all)all.textContent=summary.available.length?String(summary.totalAvailable):'—';
   featured=Sources.featuredOrder(summary.upcoming);page=0;
