@@ -2156,7 +2156,21 @@
         make(historic,'small','Past, absent from current feeds or no longer selectable. Nothing is deleted.');
       }
     }
-    if (!slot.legs.length) empty(root, 'No paper selections', 'An empty slip is valid. Review current evidence and add an eligible research outcome, or leave the slip empty.').classList.add('slip-empty');
+    if (!slot.legs.length) {
+      const panel = empty(root, 'No paper selections', 'Build this slip from eligible events in the current plan dates, or add choices from the fixture board.');
+      panel.classList.add('slip-empty');
+      button(panel, 'Build this slip', () => {
+        const current = store.get();
+        const slotId = current.plan.slots[current.slot].id;
+        const next = E.generateResearch(current.plan, current.events, Date.now(), {slotId});
+        if (!next.slots[current.slot].legs.length) {
+          write($('slip-refresh-outcome'), next.slots[current.slot].generation?.reason || 'No eligible paper choices for this slip.');
+          return;
+        }
+        saveEnvelope({plan:next,replacing:null});
+        write($('slip-refresh-outcome'), next.slots[current.slot].legs.length + ' paper selections added to this slip.');
+      }, 'button button-secondary');
+    }
     if (slot.generation) make(root, 'p', slot.generation.reason, 'generation-note small');
     const metrics = $('slip-metrics'); metrics.replaceChildren();
     const metric = (label, value, primary = false) => { const row = make(metrics, 'div', undefined, primary ? 'metric-primary' : 'metric-row'); make(row, 'span', label); make(row, 'strong', value); };
@@ -2329,7 +2343,7 @@
     store.update(state => ({...state, events:state.events.map(event => ({...event,communityTips:matchCommunity(event)})), eventVersion:state.eventVersion+1}));
     // Community data arrives asynchronously after the initial racecard snapshot.
     // Fill only empty paper slips; never replace user choices or historical legs.
-    if (!persistence.failed && store.get().autoFill !== false) {
+    if (!persistence.failed && store.get().autoFill !== false && !freshDailyBusy && !wildcardBusy) {
       const state = store.get();
       const eligible = state.events.filter(event => day(event.startUTC) >= state.plan.from && day(event.startUTC) <= state.plan.to);
       if (eligible.length && state.plan.slots.some(slot => !slot.legs.length)) {
