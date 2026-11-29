@@ -129,3 +129,25 @@ Release of the readiness UI requires review of this stacked draft and PR #148. E
 a Bottleneck estimate or second star requires a separate sport-specific release review
 with predeclared out-of-sample results, independent outcome evidence, time-safe inputs,
 calibration and incremental-value evidence. **UNVALIDATED / BLOCKED.**
+
+## NFL, darts and racing candidates
+
+`challengers.py` contains offline candidates. The NFL prototype moves
+probability between the two teams without changing the Elo tie prior. The
+darts prototype uses normalized leg margins from comparable formats.
+Their caps are research parameters awaiting paired chronological evaluation.
+
+- NFL has 19 matching primary and secondary outcome observations in the
+  current repository extracts. Agreement in those files leaves the rows
+  provisionally labelled and does not supply a complete season of dated score
+  margins with cutoff-safe receipts.
+- The public darts feed has 80 date-only historical results and no leg
+  scores in those rows. The challenger requires eight comparable, timestamped
+  prior finals for each player.
+- The horse candidate breaks close calls using the most recent available
+  form percentile. The already inspected November replay recorded 114/206
+  top-three finishes against 109/206 for its context baseline. This is a
+  different comparison from the filtered 76/118 replay. A new frozen trial
+  needs matched pre-race fields and independent results.
+
+Existing web evidence gates continue to apply to all three candidates.

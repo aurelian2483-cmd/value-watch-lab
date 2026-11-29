@@ -16,8 +16,8 @@
     },
     racing: {
       label: 'Horse racing', baseline: 'Context/form runner model',
-      bottleneck: 'Field-conditional runner research', status: 'BLOCKED_VALIDATION_DATA',
-      evidence: 'The prospective A/B endpoint has no scored pairs. The 76-race historical replay has already been inspected.',
+      bottleneck: 'Recent-form tiebreak within 0.5 percentage points', status: 'RETROSPECTIVE_ONLY',
+      evidence: 'The offline November replay recorded 114 top-three finishes from 206 races for this candidate and 109 for its context baseline. The sample has already been inspected.',
       next: 'Build a field-matched, chronological experiment with confirmed runners and independently checked placings.'
     },
     tennis: {
@@ -28,13 +28,13 @@
     },
     nfl: {
       label: 'NFL', baseline: 'K24 Elo with tie prior',
-      bottleneck: 'Recent scoring-margin adjustment', status: 'NOT_IMPLEMENTED',
+      bottleneck: 'Capped recent scoring-margin adjustment', status: 'BLOCKED_VALIDATION_DATA',
       evidence: 'Experimental estimates exist for a regular-season scoreboard sample; full-slate, injury, quarterback and independent settlement inputs are missing.',
       next: 'Use a complete season archive with cutoff-safe team and availability features, then evaluate by season.'
     },
     darts: {
       label: 'Darts', baseline: 'D1 Elo',
-      bottleneck: 'Leg-difference and form adjustment', status: 'NOT_IMPLEMENTED',
+      bottleneck: 'Capped recent leg-margin adjustment', status: 'BLOCKED_VALIDATION_DATA',
       evidence: 'An experimental rating path exists, but many result times are delayed or uncorroborated and the timed fixture crosswalk is limited.',
       next: 'Establish exact match IDs, format and pre-event result histories before comparing a challenger.'
     },
