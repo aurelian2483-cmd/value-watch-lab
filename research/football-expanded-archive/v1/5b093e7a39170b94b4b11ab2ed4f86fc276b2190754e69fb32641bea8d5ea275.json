@@ -1,0 +1,74 @@
+{
+  "league": "I1",
+  "home": "Venezia",
+  "away": "Monza",
+  "kickoff_utc": "2026-12-20T14:00:00Z",
+  "espn_event_id": "401875118",
+  "league_name": "Serie A",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261220&limit=100",
+      "sha256": "89e0fda28a9c3e395424b6ee3e3a42e749f911ad4e792e04d5cfd3ad05a0d7b4",
+      "observed_at_utc": "2026-11-29T17:09:39.286015Z"
+    },
+    {
+      "url": "https://www.skysports.com/serie-a-scores-fixtures/2026-12-01",
+      "sha256": "4a47c8b957e33740654ac5a727fde556181bbb0ffc9d2330d436fa4e8be23682",
+      "observed_at_utc": "2026-11-29T17:10:05.313402Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_I1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.3886408635422095,
+  "prob_draw": 0.23467205886809037,
+  "prob_away": 0.3766870775897001,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 6,
+    "away_matches": 6,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 120,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+        "sha256": "e9e3989f88836484bb76067f2e6a4467698952e567c2fd6f1ecb3c9fb4234fca",
+        "observed_at_utc": "2026-11-29T17:10:10.339385Z"
+      }
+    ],
+    "training_sha256": "5626de1709200b6838cfa5c70108bcb9747652d8090b58d4d733a419b8d7c6e2",
+    "lambda_home": 1.6088154269972454,
+    "lambda_away": 1.5808766948304787,
+    "home_venue_inputs": {
+      "hgf": 5,
+      "hga": 11,
+      "hn": 6,
+      "agf": 3,
+      "aga": 14,
+      "an": 6
+    },
+    "away_venue_inputs": {
+      "hgf": 12,
+      "hga": 9,
+      "hn": 6,
+      "agf": 8,
+      "aga": 16,
+      "an": 6
+    },
+    "league_home_mean": 1.6666666666666667,
+    "league_away_mean": 1.4916666666666667
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-11-29T17:10:20.071897Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "record_sha256": "5b093e7a39170b94b4b11ab2ed4f86fc276b2190754e69fb32641bea8d5ea275"
+}
