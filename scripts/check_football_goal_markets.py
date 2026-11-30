@@ -50,9 +50,10 @@ def quote_status(books, bookmaker, market, checked, benchmark=None):
         return 'incomplete_or_invalid_prices'
     if benchmark is not None:
         implied = {row['name']: 1 / row['price'] for row in outcomes}
+        target = 'Yes' if market == 'btts' else 'Over'
         benchmark[bookmaker] = {
             'observed_at_utc': observed.isoformat(),
-            'probability_yes': implied['Yes'] / sum(implied.values()),
+            f'probability_{target.lower()}': implied[target] / sum(implied.values()),
         }
     return 'complete'
 
@@ -86,12 +87,12 @@ def check(key, sport, event_id, home, away, kickoff, request=request_json,
     coverage = {}
     benchmark = {}
     for market in markets:
-        statuses = {book: quote_status(event['bookmakers'], book, market, checked, benchmark if market == 'btts' else None) for book in books}
+        statuses = {book: quote_status(event['bookmakers'], book, market, checked, benchmark if market in ('btts', 'alternate_totals') else None) for book in books}
         coverage[market] = {
             'statuses': statuses,
             'source': next((book for book in books if statuses[book] == 'complete'), None),
         }
-    return {'checked_at_utc': checked.isoformat(), 'credits': cost, 'coverage': coverage, 'btts_market_benchmarks': benchmark,
+    return {'checked_at_utc': checked.isoformat(), 'credits': cost, 'coverage': coverage, ('totals_2_5_market_benchmarks' if alternate else 'btts_market_benchmarks'): benchmark,
             'publication_gate': 'BLOCKED'}
 
 
@@ -180,6 +181,30 @@ def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(tim
     }
 
 
+def totals_baseline(snapshot, checked):
+    generated = instant(snapshot.get('generated_at_utc'))
+    if generated is None or generated > checked:
+        return None
+    fixtures = {}
+    for row in snapshot['results']:
+        start = instant(row.get('kickoff_utc'))
+        scores = row.get('score_home'), row.get('score_away')
+        if (row.get('competition') == 'Premier League' and start is not None
+                and start.date() < generated.date() and start.date() < checked.date()
+                and all(type(score) is int and score >= 0 for score in scores)):
+            identity = (start.date(), row['home'], row['away'])
+            fixtures.setdefault(identity, set()).add(scores)
+    finals = [next(iter(scores)) for scores in fixtures.values() if len(scores) == 1]
+    if len(finals) < 30:
+        return None
+    return {
+        'model_version': 'rolling-pl-over-2.5-v1',
+        'results_snapshot_utc': snapshot['generated_at_utc'],
+        'prior_matches': len(finals),
+        'probability_over': (1 + sum(home + away >= 3 for home, away in finals)) / (len(finals) + 2),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--slate', type=int, metavar='LIMIT', help='Sample up to five upcoming Premier League fixtures')
@@ -203,7 +228,7 @@ def main():
     try:
         options = {'alternate': True} if alternate else {}
         report = check_slate(key, limit, **options) if limit is not None else check(key, **vars(args), **options)
-        if limit is not None and not alternate:
+        if limit is not None:
             snapshot_path = Path(__file__).resolve().parents[1] / 'historical-reliability-data.json'
             snapshot = json.loads(snapshot_path.read_text())
             aliases = {'Coventry City': 'Coventry', 'Hull City': 'Hull', 'Ipswich Town': 'Ipswich',
@@ -216,6 +241,15 @@ def main():
                 if 'coverage' not in fixture:
                     continue
                 checked = datetime.fromisoformat(fixture['checked_at_utc'])
+                if alternate:
+                    baseline = totals_baseline(snapshot, checked)
+                    fixture['totals_2_5_paper_trial'] = {
+                        'market': 'REGULATION_TIME_TOTAL_GOALS_2_5',
+                        'baseline': baseline,
+                        'status': ('ready' if baseline and fixture['totals_2_5_market_benchmarks']
+                                   else 'missing_baseline_or_market'),
+                    }
+                    continue
                 teams = [aliases.get(fixture[side], fixture[side]) for side in ('home', 'away')]
                 # Date-only results need a full day before admission to the forward trial.
                 date_cutoff = min(checked.date(), instant(fixture['kickoff']).date())

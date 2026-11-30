@@ -38,7 +38,16 @@ jobs:
           ALTERNATE_TOTALS: ${{ inputs.alternate_totals }}
         run: |
           if [ "$ALTERNATE_TOTALS" = true ]; then
-            python scripts/check_football_goal_markets.py --slate 3 --alternate-totals
+            python scripts/check_football_goal_markets.py --slate 3 --alternate-totals | tee totals-paper-capture.json
           else
             python scripts/check_football_goal_markets.py --slate 3
           fi
+
+      - name: Retain totals paper capture
+        if: github.event_name == 'workflow_dispatch' && github.repository == 'aurelian2483-cmd/value-watch-lab' && github.ref == 'refs/heads/main' && inputs.alternate_totals
+        uses: actions/upload-artifact@v4
+        with:
+          name: totals-paper-capture
+          path: totals-paper-capture.json
+          retention-days: 90
+          if-no-files-found: error
