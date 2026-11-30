@@ -158,12 +158,22 @@ def compare_embedded_form_baseline(records,entries,corroborated_results=None):
   if digest in frozen and frozen[digest]!=record:
    raise ValueError('Conflicting frozen records share an archive identity')
   frozen[digest]=record
+ latest={}
+ for record in frozen.values():
+  key=(record['model'],str(record['race_id']),_instant(record['startUTC']))
+  current=latest.get(key)
+  if current is not None and _instant(record['generated_at_utc'])==_instant(current['generated_at_utc']) and record!=current:
+   raise ValueError('Ambiguous latest forecast: conflicting records have the same capture time')
+  if current is None or _instant(record['generated_at_utc'])>_instant(current['generated_at_utc']):
+   latest[key]=record
  corroborated=_corroborated_outcomes(corroborated_results)
  seen=set();rows=[]
  for entry in entries:
   record=frozen.get(entry['record_sha256'])
   if record is None:raise ValueError('Scored outcome lacks a frozen forecast')
-  key=(record['model'],str(record['race_id']),record['startUTC'])
+  key=(record['model'],str(record['race_id']),_instant(record['startUTC']))
+  if latest[key]['record_sha256']!=record['record_sha256']:
+   raise ValueError('Scored outcome does not reference the latest frozen revision')
   if key in seen:raise ValueError('More than one scored revision per race/model')
   seen.add(key)
   ids,winner,challenger_brier,challenger_loss=_validated_score(record,entry)

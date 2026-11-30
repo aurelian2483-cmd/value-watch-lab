@@ -309,3 +309,28 @@ class EmbeddedFormBaselineComparison(unittest.TestCase):
         record,entry=self.challenger_fixture()
         with self.assertRaisesRegex(ValueError,'More than one scored revision'):
             compare_embedded_form_baseline([record],[entry,dict(entry)])
+
+    def test_older_scored_revision_cannot_be_used_when_latest_is_unscored(self):
+        record,entry=self.challenger_fixture()
+        later={**record,'record_sha256':'d'*64,
+               'generated_at_utc':'2026-11-04T14:00:00Z',
+               'revision_of':record['record_sha256']}
+        for records in ([record,later],[later,record]):
+            with self.assertRaisesRegex(ValueError,'latest frozen revision'):
+                compare_embedded_form_baseline(records,[entry])
+
+    def test_latest_scored_revision_is_used_and_capture_ties_fail_closed(self):
+        record,entry=self.challenger_fixture()
+        later={**record,'record_sha256':'d'*64,
+               'generated_at_utc':'2026-11-04T14:00:00Z',
+               'revision_of':record['record_sha256']}
+        latest_entry={**entry,'record_sha256':later['record_sha256']}
+        result=compare_embedded_form_baseline([record,later],[latest_entry])
+        self.assertEqual(result['matched_races'],1)
+        self.assertEqual(result['pairs'][0]['record_sha256'],later['record_sha256'])
+
+        tied={**later,'record_sha256':'e'*64,
+              'revision_of':later['record_sha256']}
+        for records in ([later,tied],[tied,later]):
+            with self.assertRaisesRegex(ValueError,'Ambiguous latest forecast'):
+                compare_embedded_form_baseline(records,[latest_entry])
