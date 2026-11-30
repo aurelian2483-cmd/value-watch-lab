@@ -1,0 +1,75 @@
+{
+  "league": "F1",
+  "home": "Troyes",
+  "away": "Lyon",
+  "kickoff_utc": "2026-12-06T14:00:00Z",
+  "espn_event_id": "401876377",
+  "league_name": "Ligue 1",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261206&limit=100",
+      "sha256": "8a28b0850b8aa1df6812151f26e9cb33d22658340f1ffa60a292891a4f03ea90",
+      "observed_at_utc": "2026-11-30T21:40:22.016441Z"
+    },
+    {
+      "url": "https://www.skysports.com/ligue-1-scores-fixtures/2026-12-01",
+      "sha256": "3cdefbaa43e2d7d511d4e69aaaeed54195e033bb906af159d1e5c76f753b8431",
+      "observed_at_utc": "2026-11-30T21:40:51.946666Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_F1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.3434577743516952,
+  "prob_draw": 0.27686165166688814,
+  "prob_away": 0.37968057398141664,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 6,
+    "away_matches": 6,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 108,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+        "sha256": "a7c43bb18d77933e77cdb38b248626908ae1080212dd85d09a8123eb6364f0e7",
+        "observed_at_utc": "2026-11-30T21:40:56.701168Z"
+      }
+    ],
+    "training_sha256": "977dc3f85955c8ada890f63b3a776c4fbff1864f44ef9d43f7391bd5b7bc3384",
+    "lambda_home": 1.159176510871426,
+    "lambda_away": 1.233770961043688,
+    "home_venue_inputs": {
+      "hgf": 8,
+      "hga": 12,
+      "hn": 6,
+      "agf": 3,
+      "aga": 10,
+      "an": 6
+    },
+    "away_venue_inputs": {
+      "hgf": 13,
+      "hga": 6,
+      "hn": 6,
+      "agf": 4,
+      "aga": 6,
+      "an": 6
+    },
+    "league_home_mean": 1.6388888888888888,
+    "league_away_mean": 1.3703703703703705
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-11-30T21:40:57.825511Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "fc27ba43597cf996695818122fa81f385ee00e94f496e75085b237b0ef0d31bb",
+  "record_sha256": "519ed6d4dd2bd434e569bcd88897a0e8e1cd94f01762b5d41175617e231542fb"
+}

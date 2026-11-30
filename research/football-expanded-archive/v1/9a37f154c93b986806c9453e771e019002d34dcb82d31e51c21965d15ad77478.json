@@ -1,0 +1,75 @@
+{
+  "league": "D1",
+  "home": "Hamburg SV",
+  "away": "Schalke 04",
+  "kickoff_utc": "2026-12-11T19:30:00Z",
+  "espn_event_id": "401884704",
+  "league_name": "Bundesliga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=20261211&limit=100",
+      "sha256": "45a71f0f5d2f1917aea1f4e597029c9a8f566f14853823481954e9da9a539080",
+      "observed_at_utc": "2026-11-30T21:40:20.849058Z"
+    },
+    {
+      "url": "https://www.skysports.com/bundesliga-scores-fixtures/2026-12-01",
+      "sha256": "e993b6c16bbe663c37d2c282faeb2cf962cbda73d009f6cf783c330de5e37d08",
+      "observed_at_utc": "2026-11-30T21:40:39.468411Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_D1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.540072672557637,
+  "prob_draw": 0.22390388056962784,
+  "prob_away": 0.23602344687273513,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 5,
+    "away_matches": 6,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 99,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+        "sha256": "d60cd350e9fede6878951e710f14ee9bb6c26f3e8958e90dfdc63ad7254ea348",
+        "observed_at_utc": "2026-11-30T21:40:44.371616Z"
+      }
+    ],
+    "training_sha256": "1318805aaf969037342836b832abe0f29d4c523574ebf001832ffc4713372cbc",
+    "lambda_home": 1.8931951089845829,
+    "lambda_away": 1.180620314405932,
+    "home_venue_inputs": {
+      "hgf": 6,
+      "hga": 7,
+      "hn": 5,
+      "agf": 4,
+      "aga": 17,
+      "an": 6
+    },
+    "away_venue_inputs": {
+      "hgf": 0,
+      "hga": 3,
+      "hn": 5,
+      "agf": 6,
+      "aga": 16,
+      "an": 6
+    },
+    "league_home_mean": 2.111111111111111,
+    "league_away_mean": 1.3535353535353536
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-11-30T21:40:57.825511Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "da9b497c41b78280c8fe65bcef991e7d1f3dafcc1204fea76253e5b54d5336b5",
+  "record_sha256": "9a37f154c93b986806c9453e771e019002d34dcb82d31e51c21965d15ad77478"
+}

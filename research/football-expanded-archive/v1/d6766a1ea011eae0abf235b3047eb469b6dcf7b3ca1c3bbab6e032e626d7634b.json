@@ -1,0 +1,74 @@
+{
+  "league": "SP1",
+  "home": "Celta Vigo",
+  "away": "Atl\u00e9tico Madrid",
+  "kickoff_utc": "2026-12-20T15:15:00Z",
+  "espn_event_id": "401882764",
+  "league_name": "La Liga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261220&limit=100",
+      "sha256": "e54418d861d095f15085ec234241fae357078aa61c5dbabb19558a1c7b8b8f0a",
+      "observed_at_utc": "2026-11-30T21:40:20.327059Z"
+    },
+    {
+      "url": "https://www.skysports.com/la-liga-scores-fixtures/2026-12-01",
+      "sha256": "c5cbd547392841edf31697d2b3f99b5e71feafcbce253240a6cff5888d74e10f",
+      "observed_at_utc": "2026-11-30T21:40:32.591896Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_SP1_PRIOR_SEASON",
+  "prob_home": 0.3606642093380768,
+  "prob_draw": 0.24724783942134368,
+  "prob_away": 0.3920879512405795,
+  "training_basis": {
+    "mode": "PRIOR_SEASON",
+    "home_matches": 19,
+    "away_matches": 19,
+    "league_average_pseudo_matches": 5,
+    "small_sample": false,
+    "training_matches": 380,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
+        "sha256": "4ca2e285f3ee0702f6bc55fcaa4f5a15cb3aef6220735a1d15398131e21d63f5",
+        "observed_at_utc": "2026-11-30T21:40:33.706734Z"
+      }
+    ],
+    "training_sha256": "a769dedf32c99d6f114b60c0f88ca74f509e688c38c4abdd362998a44dad9791",
+    "lambda_home": 1.4182302668250892,
+    "lambda_away": 1.4886916834829642,
+    "home_venue_inputs": {
+      "hgf": 29,
+      "hga": 28,
+      "hn": 19,
+      "agf": 24,
+      "aga": 20,
+      "an": 19
+    },
+    "away_venue_inputs": {
+      "hgf": 39,
+      "hga": 17,
+      "hn": 19,
+      "agf": 23,
+      "aga": 27,
+      "an": 19
+    },
+    "league_home_mean": 1.5736842105263158,
+    "league_away_mean": 1.1210526315789473
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-11-30T21:40:57.825511Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "record_sha256": "d6766a1ea011eae0abf235b3047eb469b6dcf7b3ca1c3bbab6e032e626d7634b"
+}

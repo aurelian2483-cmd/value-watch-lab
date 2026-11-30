@@ -1,0 +1,75 @@
+{
+  "league": "D1",
+  "home": "Schalke 04",
+  "away": "Borussia M\u00f6nchengladbach",
+  "kickoff_utc": "2026-12-20T18:30:00Z",
+  "espn_event_id": "401884693",
+  "league_name": "Bundesliga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=20261220&limit=100",
+      "sha256": "10e9725aa47b9f51506e0f2260f1047dbeebc89010f3f0ae736369a533092f02",
+      "observed_at_utc": "2026-11-30T21:40:21.115287Z"
+    },
+    {
+      "url": "https://www.skysports.com/bundesliga-scores-fixtures/2026-12-01",
+      "sha256": "e993b6c16bbe663c37d2c282faeb2cf962cbda73d009f6cf783c330de5e37d08",
+      "observed_at_utc": "2026-11-30T21:40:39.468411Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_D1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.44082987546337216,
+  "prob_draw": 0.28114779299489523,
+  "prob_away": 0.27802233154173267,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 5,
+    "away_matches": 6,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 99,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+        "sha256": "d60cd350e9fede6878951e710f14ee9bb6c26f3e8958e90dfdc63ad7254ea348",
+        "observed_at_utc": "2026-11-30T21:40:44.371616Z"
+      }
+    ],
+    "training_sha256": "1318805aaf969037342836b832abe0f29d4c523574ebf001832ffc4713372cbc",
+    "lambda_home": 1.297979797979798,
+    "lambda_away": 0.9688157011087811,
+    "home_venue_inputs": {
+      "hgf": 0,
+      "hga": 3,
+      "hn": 5,
+      "agf": 6,
+      "aga": 16,
+      "an": 6
+    },
+    "away_venue_inputs": {
+      "hgf": 7,
+      "hga": 11,
+      "hn": 5,
+      "agf": 8,
+      "aga": 18,
+      "an": 6
+    },
+    "league_home_mean": 2.111111111111111,
+    "league_away_mean": 1.3535353535353536
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-11-30T21:40:57.825511Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "d154e6d57c8bd082eda1883e334b474c646910038f79d6175c6db34c2f91ec65",
+  "record_sha256": "9a5aeac557f3f99b09ddda230315072fcc5211b5e5c45927137b0e6d57868937"
+}
