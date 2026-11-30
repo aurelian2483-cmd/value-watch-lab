@@ -34,7 +34,7 @@ for(let i=0;i<games.length;){
     const dc=[p[0]+c,p[1]-2*c,p[2]+c];
     // In a bivariate Poisson with common shock, the shared count cancels in the margin.
     const shared=.1*Math.min(h,a);
-    output.push({id,y,p,unclipped:probs(rawH,rawA),dc,bivariate:probs(h-shared,a-shared),clamped:h!==rawH||a!==rawA});
+    output.push({id,y,p,rates:[h,a],unclipped:probs(rawH,rawA),dc,bivariate:probs(h-shared,a-shared),clamped:h!==rawH||a!==rawA});
   }
   for(const g of day){
     for(const [team,delta] of [[g.home,g.hg-g.ag],[g.away,g.ag-g.hg]]){
