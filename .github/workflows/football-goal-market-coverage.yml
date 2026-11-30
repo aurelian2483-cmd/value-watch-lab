@@ -6,11 +6,15 @@ on:
       - scripts/check_football_goal_markets.py
       - tests/test_football_goal_markets.py
       - scripts/replay_btts.py
+      - scripts/score_btts_trial.cjs
+      - research/btts-first-capture.json
   workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * *'
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.event_name == 'workflow_dispatch' && 'sky-bet-free-quota' || github.run_id }}
+  group: ${{ github.event_name != 'pull_request' && 'sky-bet-free-quota' || github.run_id }}
   cancel-in-progress: false
 jobs:
   coverage:
@@ -26,8 +30,20 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_*odds.py'
       - run: python -m unittest discover -s tests -p test_football_goal_markets.py
       - run: python scripts/replay_btts.py
+      - name: Score the first frozen BTTS cohort
+        run: node scripts/score_btts_trial.cjs
       - name: Check coverage on the next three Premier League fixtures
-        if: github.event_name == 'workflow_dispatch' && github.repository == 'aurelian2483-cmd/value-watch-lab' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.repository == 'aurelian2483-cmd/value-watch-lab' && github.ref == 'refs/heads/main'
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
-        run: python scripts/check_football_goal_markets.py --slate 3
+        run: |
+          set -o pipefail
+          python scripts/check_football_goal_markets.py --slate 3 | tee btts-capture.json
+      - name: Retain timestamped paper capture
+        if: github.event_name != 'pull_request' && github.repository == 'aurelian2483-cmd/value-watch-lab' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: btts-capture
+          path: btts-capture.json
+          retention-days: 90
+          if-no-files-found: error

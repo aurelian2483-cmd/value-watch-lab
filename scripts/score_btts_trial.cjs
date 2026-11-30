@@ -9,7 +9,10 @@ const fixtureKey = (home, away, kickoff) =>
 
 function score(capture, finals, now = Date.now()) {
   const totals = Object.fromEntries(methods.map(method => [method, {correct: 0, brier: 0, log_loss: 0}]));
-  const rows = capture.fixtures.map(fixture => {
+  const ordered = [...capture.fixtures].sort((a, b) =>
+    Date.parse(a.checked_at_utc) - Date.parse(b.checked_at_utc));
+  const accepted = new Set();
+  const rows = ordered.flatMap(fixture => {
     const {home, away, kickoff, event_id} = fixture;
     const row = {home, away, kickoff, event_id};
     const start = Date.parse(kickoff);
@@ -22,14 +25,17 @@ function score(capture, finals, now = Date.now()) {
         !methods.every(method => Number.isFinite(probabilities[method]) &&
           probabilities[method] > 0 && probabilities[method] < 1) ||
         !methods.slice(2).every(book => Date.parse(markets[book].observed_at_utc) <= captured)) {
-      return {...row, status: 'ineligible_capture'};
+      return [{...row, status: 'ineligible_capture'}];
     }
-    if (start >= now) return {...row, status: 'pending_kickoff'};
+    const captureKey = JSON.stringify([event_id, start]);
+    if (accepted.has(captureKey)) return [];
+    accepted.add(captureKey);
+    if (start >= now) return [{...row, status: 'pending_kickoff'}];
     const key = fixtureKey(home, away, kickoff);
     const matches = finals.filter(final => final.league === 'PL' &&
       fixtureKey(final.home, final.away, final.startUTC) === key);
     const scores = new Set(matches.map(final => JSON.stringify([final.score_home, final.score_away])));
-    if (scores.size !== 1) return {...row, status: scores.size ? 'conflicting_final' : 'awaiting_verified_final'};
+    if (scores.size !== 1) return [{...row, status: scores.size ? 'conflicting_final' : 'awaiting_verified_final'}];
     const final = matches[0];
     const actual = Number(final.score_home > 0 && final.score_away > 0);
     for (const method of methods) {
@@ -38,8 +44,8 @@ function score(capture, finals, now = Date.now()) {
       totals[method].brier += (p - actual) ** 2;
       totals[method].log_loss -= Math.log(actual ? p : 1 - p);
     }
-    return {...row, status: 'scored', actual_btts: Boolean(actual),
-      score: [final.score_home, final.score_away], evidence: final.source_receipts};
+    return [{...row, status: 'scored', actual_btts: Boolean(actual),
+      score: [final.score_home, final.score_away], evidence: final.source_receipts}];
   });
   const scored = rows.filter(row => row.status === 'scored').length;
   return {workflow_run: capture.workflow_run, scored, rows,
@@ -54,6 +60,11 @@ if (require.main === module) {
   const now = Date.now();
   const finals = [...audit.normalizeFootballHistory(json('research-history.json'), now),
     ...audit.normalizeFootballResults(json('football-expanded-data.json'), now)];
-  console.log(JSON.stringify(score(json('research/btts-first-capture.json'), finals, now), null, 2));
+  const capture = json('research/btts-first-capture.json');
+  for (const file of process.argv.slice(2)) {
+    const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+    capture.fixtures.push(...report.fixtures);
+  }
+  console.log(JSON.stringify(score(capture, finals, now), null, 2));
 }
 module.exports = {score};
