@@ -50,7 +50,7 @@ def quote_status(books, bookmaker, market, checked, benchmark=None):
     if benchmark is not None:
         implied = {row['name']: 1 / row['price'] for row in outcomes}
         benchmark[bookmaker] = {
-            'observed_at_utc': observed,
+            'observed_at_utc': observed.isoformat(),
             'probability_yes': implied['Yes'] / sum(implied.values()),
         }
     return 'complete'

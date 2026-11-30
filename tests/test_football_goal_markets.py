@@ -1,4 +1,8 @@
+from contextlib import redirect_stdout
+from io import StringIO
+import json
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timezone
 
 from scripts import check_football_goal_markets as goals
@@ -51,3 +55,46 @@ class GoalCoverageTest(unittest.TestCase):
         self.assertEqual(slate['coverage']['btts'], {'skybet': 0, 'betfair_sb_uk': 1})
         self.assertEqual(slate['league_endpoint_totals'][event_id]['betfair_sb_uk'],
                          'incomplete_or_invalid_prices')
+
+    def test_slate_command_keeps_btts_when_totals_probe_fails(self):
+        checked = datetime(2026, 11, 30, 20, tzinfo=timezone.utc)
+        kickoff = '2026-12-01T20:00:00Z'
+        event = {
+            'sport_key': 'soccer_epl', 'id': 'a' * 32, 'home_team': 'Coventry City',
+            'away_team': 'Ipswich Town', 'commence_time': kickoff,
+            'bookmakers': [{
+                'key': 'skybet', 'last_update': '2026-11-30T19:59:00Z',
+                'markets': [{'key': 'btts', 'outcomes': [
+                    {'name': 'Yes', 'price': 1.5}, {'name': 'No', 'price': 3.0},
+                ]}],
+            }],
+        }
+
+        def request(path, params, key):
+            if path == '/soccer_epl/odds':
+                raise goals.CollectionError('Provider HTTP status 503.')
+            discovery = path.endswith('/events')
+            cost = 0 if discovery else 1
+            return ([event] if discovery else event), {
+                'x-requests-used': cost, 'x-requests-remaining': 50 - cost, 'x-requests-last': cost,
+            }, None
+
+        check_slate = goals.check_slate
+        stdout = StringIO()
+        with (
+            patch.object(goals.sys, 'argv', ['check_football_goal_markets.py', '--slate', '3']),
+            patch.dict(goals.os.environ, {'THE_ODDS_API_KEY': 'mock-key-unpublished'}),
+            patch.object(goals, 'check_slate', side_effect=lambda key, limit: check_slate(
+                key, limit, request=request, clock=lambda: checked)),
+            redirect_stdout(stdout),
+        ):
+            self.assertEqual(goals.main(), 0)
+        report = json.loads(stdout.getvalue())
+        self.assertEqual(report['league_endpoint_totals_error'], 'Provider HTTP status 503.')
+        self.assertEqual(report['fixtures_checked'], 1)
+        fixture = report['fixtures'][0]
+        self.assertAlmostEqual(fixture['btts_market_benchmarks']['skybet']['probability_yes'], 2 / 3)
+        self.assertEqual(fixture['btts_market_benchmarks']['skybet']['observed_at_utc'],
+                         '2026-11-30T19:59:00+00:00')
+        self.assertIsNotNone(fixture['btts_paper_trial']['model_estimates'])
+        self.assertNotIn('mock-key-unpublished', stdout.getvalue())
