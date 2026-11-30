@@ -1,0 +1,171 @@
+"""Check private paper coverage for regulation football goal markets."""
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+import os
+import re
+import sys
+
+if __package__:
+    from . import collect_current_odds as odds
+else:
+    import collect_current_odds as odds
+
+CollectionError = odds.CollectionError
+MAX_AGE, MAX_USED, RESERVE = odds.MAX_AGE, odds.MAX_USED, odds.RESERVE
+SPORTS, instant, quota, request_json = odds.SPORTS, odds.instant, odds.quota, odds.request_json
+
+BOOKMAKERS = ('skybet', 'betfair_sb_uk')
+MARKETS = {'totals': {'Over', 'Under'}, 'btts': {'Yes', 'No'}}
+FOOTBALL = tuple(sport for sport in SPORTS if sport.startswith('soccer_'))
+
+
+def quote_status(books, bookmaker, market, checked):
+    matches = [book for book in books if isinstance(book, dict) and book.get('key') == bookmaker]
+    if not matches:
+        return 'bookmaker_missing'
+    if len(matches) != 1 or not isinstance(matches[0].get('markets'), list):
+        return 'invalid_bookmaker'
+    book = matches[0]
+    offers = [offer for offer in book['markets'] if isinstance(offer, dict) and offer.get('key') == market]
+    if not offers:
+        return 'market_missing'
+    if len(offers) != 1 or not isinstance(offers[0].get('outcomes'), list):
+        return 'invalid_market'
+    offer = offers[0]
+    observed = instant(offer.get('last_update', book.get('last_update')))
+    if observed is None or observed > checked or (checked - observed).total_seconds() > MAX_AGE:
+        return 'stale_or_invalid_timestamp'
+    outcomes = [row for row in offer['outcomes'] if isinstance(row, dict)]
+    if market == 'totals':
+        outcomes = [row for row in outcomes if row.get('point') == 2.5]
+    if (len(outcomes) != 2 or {str(row.get('name')) for row in outcomes} != MARKETS[market]
+            or any(type(row.get('price')) not in (int, float) or not 1 < row['price'] <= 10000
+                   for row in outcomes)
+            or (market == 'btts' and any('point' in row for row in outcomes))):
+        return 'incomplete_or_invalid_prices'
+    return 'complete'
+
+
+def check(key, sport, event_id, home, away, kickoff, request=request_json,
+          clock=lambda: datetime.now(timezone.utc)):
+    start = instant(kickoff)
+    if (sport not in FOOTBALL or re.fullmatch(r'[a-z0-9]{16,64}', event_id) is None
+            or not home.strip() or not away.strip() or home == away or start is None or start <= clock()):
+        raise CollectionError('Invalid or already started football fixture.')
+    _, headers, _ = request(f'/{sport}/events', {}, key)
+    used, remaining, cost = quota(headers)
+    budget = len(MARKETS)
+    if cost or used + budget > MAX_USED or remaining - budget < RESERVE:
+        raise CollectionError('Insufficient quota for both markets.')
+    event, headers, _ = request(f'/{sport}/events/{event_id}/odds', {
+        'bookmakers': ','.join(BOOKMAKERS), 'markets': ','.join(MARKETS),
+        'oddsFormat': 'decimal', 'dateFormat': 'iso',
+    }, key)
+    checked = clock()
+    new_used, new_remaining, cost = quota(headers)
+    if cost > budget or new_used - used != cost or remaining - new_remaining != cost:
+        raise CollectionError('Unexpected provider quota movement.')
+    if (not isinstance(event, dict)
+            or (event.get('sport_key'), event.get('id'), event.get('home_team'), event.get('away_team'),
+                instant(event.get('commence_time'))) != (sport, event_id, home, away, start)
+            or not isinstance(event.get('bookmakers'), list) or checked >= start):
+        raise CollectionError('Provider reply does not match the requested upcoming fixture.')
+    coverage = {}
+    for market in MARKETS:
+        statuses = {book: quote_status(event['bookmakers'], book, market, checked) for book in BOOKMAKERS}
+        coverage[market] = {
+            'statuses': statuses,
+            'source': next((book for book in BOOKMAKERS if statuses[book] == 'complete'), None),
+        }
+    return {'checked_at_utc': checked.isoformat(), 'credits': cost, 'coverage': coverage,
+            'publication_gate': 'BLOCKED'}
+
+
+def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(timezone.utc)):
+    if not 1 <= limit <= 5:
+        raise CollectionError('The slate limit must be between one and five.')
+    sport = 'soccer_epl'
+    now = clock()
+    events, headers, _ = request(f'/{sport}/events', {}, key)
+    used, remaining, cost = quota(headers)
+    if cost or not isinstance(events, list) or len(events) > odds.MAX_EVENTS:
+        raise CollectionError('Unexpected fixture discovery response.')
+    candidates = []
+    for event in events:
+        if not isinstance(event, dict) or event.get('sport_key') != sport:
+            continue
+        start = instant(event.get('commence_time'))
+        identity = event.get('id')
+        home, away = event.get('home_team'), event.get('away_team')
+        if (start is not None and now < start <= now + timedelta(days=7)
+                and isinstance(identity, str) and re.fullmatch(r'[a-z0-9]{16,64}', identity)
+                and all(isinstance(team, str) and team.strip() for team in (home, away))
+                and home != away):
+            candidates.append((start, identity, home, away, event['commence_time']))
+    counts = odds.Counter(row[1] for row in candidates)
+    candidates = sorted(row for row in candidates if counts[row[1]] == 1)
+    budgeted = min(limit, max(0, min(MAX_USED - used, remaining - RESERVE)) // len(MARKETS))
+    reports = []
+    for _, identity, home, away, kickoff in candidates[:budgeted]:
+        report = {'event_id': identity, 'home': home, 'away': away, 'kickoff': kickoff}
+        try:
+            report.update(check(key, sport, identity, home, away, kickoff, request=request, clock=clock))
+        except CollectionError as exc:
+            report['error'] = str(exc)
+            reports.append(report)
+            break
+        reports.append(report)
+    return {
+        'provider_fixtures_next_7_days': len(candidates),
+        'duplicate_fixture_ids': sum(count > 1 for count in counts.values()),
+        'sample_limit': limit,
+        'fixtures_attempted': len(reports),
+        'fixtures_checked': sum('coverage' in report for report in reports),
+        'coverage': {
+            market: {book: sum(report.get('coverage', {}).get(market, {}).get('source') == book
+                               for report in reports) for book in BOOKMAKERS}
+            for market in MARKETS
+        },
+        'fixtures': reports,
+        'publication_gate': 'BLOCKED',
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--slate', type=int, metavar='LIMIT', help='Sample up to five upcoming Premier League fixtures')
+    parser.add_argument('sport', choices=FOOTBALL, nargs='?')
+    parser.add_argument('event_id', nargs='?')
+    parser.add_argument('home', nargs='?')
+    parser.add_argument('away', nargs='?')
+    parser.add_argument('kickoff', nargs='?')
+    args = parser.parse_args()
+    limit = args.slate
+    del args.slate
+    if limit is not None and any(vars(args).values()) or limit is None and not all(vars(args).values()):
+        parser.error('Supply --slate LIMIT or all five fixture arguments.')
+    key = os.environ.get('THE_ODDS_API_KEY')
+    if not key:
+        print('THE_ODDS_API_KEY is unavailable. No provider requests were made.', file=sys.stderr)
+        return 2
+    try:
+        report = check_slate(key, limit) if limit is not None else check(key, **vars(args))
+        serialized = json.dumps(report)
+        if key in serialized:
+            raise CollectionError('A response matched sensitive input. Report discarded.')
+        print(serialized)
+        if limit is not None and (not report['fixtures_checked'] or
+                                  report['fixtures_checked'] != report['fixtures_attempted']):
+            return 1
+    except CollectionError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    except Exception:
+        print('Coverage check failed. No provider details were logged.', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
