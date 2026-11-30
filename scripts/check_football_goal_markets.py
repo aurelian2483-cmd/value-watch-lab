@@ -116,6 +116,33 @@ def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(tim
             reports.append(report)
             break
         reports.append(report)
+    league_totals = {}
+    if reports and all('coverage' in report for report in reports):
+        _, headers, _ = request(f'/{sport}/events', {}, key)
+        used, remaining, cost = quota(headers)
+        if cost == 0 and used < MAX_USED and remaining > RESERVE:
+            batch, headers, _ = request(f'/{sport}/odds', {
+                'bookmakers': ','.join(BOOKMAKERS), 'markets': 'totals',
+                'oddsFormat': 'decimal', 'dateFormat': 'iso',
+            }, key)
+            checked = clock()
+            updated, left, cost = quota(headers)
+            if (cost > 1 or updated - used != cost or remaining - left != cost
+                    or not isinstance(batch, list) or len(batch) > odds.MAX_EVENTS):
+                raise CollectionError('Unexpected league totals response or quota movement.')
+            for report in reports:
+                matches = [row for row in batch if isinstance(row, dict)
+                           and row.get('id') == report['event_id']]
+                match = matches[0] if len(matches) == 1 else {}
+                start = instant(report['kickoff'])
+                books = match.get('bookmakers')
+                exact = (match.get('sport_key'), match.get('home_team'), match.get('away_team'),
+                         instant(match.get('commence_time'))) == (sport, report['home'], report['away'], start)
+                league_totals[report['event_id']] = {
+                    book: quote_status(books, book, 'totals', checked)
+                    if exact and checked < start and isinstance(books, list) else 'fixture_unavailable'
+                    for book in BOOKMAKERS
+                }
     return {
         'provider_fixtures_next_7_days': len(candidates),
         'duplicate_fixture_ids': sum(count > 1 for count in counts.values()),
@@ -128,6 +155,7 @@ def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(tim
             for market in MARKETS
         },
         'fixtures': reports,
+        'league_endpoint_totals': league_totals,
         'publication_gate': 'BLOCKED',
     }
 
