@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "policy": "NUKE_PAPER_V1",
-  "generated_at_utc": "2026-11-30T14:55:57.668Z",
+  "generated_at_utc": "2026-11-30T15:21:43.984Z",
   "research_only": true,
   "publication_gate": "BLOCKED",
   "roi": null,
   "closing_line_value": null,
   "coverage": {
-    "receipts": 3,
-    "unique_picks": 40,
+    "receipts": 4,
+    "unique_picks": 41,
     "elapsed": 0,
     "settled": 0,
-    "pending": 40,
+    "pending": 41,
     "disputed": 0,
     "void": 0,
-    "with_decision_price": 0,
+    "with_decision_price": 1,
     "with_late_price": 0,
     "with_both_prices": 0
   },
@@ -28,14 +28,15 @@
   "first_20_elapsed": [],
   "racing_near_off": {
     "window_minutes": "5–30",
-    "sampled_races": 3,
+    "sampled_races": 5,
     "forecast_rejection_observations": {
       "CURRENT_GOING_UNAVAILABLE": 1,
-      "INSUFFICIENT_SAME_DISCIPLINE_HISTORY": 1
+      "INSUFFICIENT_SAME_DISCIPLINE_HISTORY": 2,
+      "NOT_PRE_EVENT_WITH_BUFFER": 1
     },
-    "races_with_fresh_field": 3,
+    "races_with_fresh_field": 5,
     "races_with_fresh_forecast": 0,
-    "observations": 5
+    "observations": 7
   },
   "notes": [
     "First captured pick per exact event, start and market. No historical backfill.",
@@ -45,6 +46,40 @@
     "Near-off freshness is a count among sampled races. It does not measure unsampled pre-off minutes."
   ],
   "rows": [
+    {
+      "sport": "racing",
+      "fixture": "Kempton · Try Unibet's New Smartview Racecards Handicap",
+      "event_id": "[\"racing\",\"950930\",\"2026-11-30T17:45:00+00:00\"]",
+      "market": "WIN",
+      "start_utc": "2026-11-30T17:45:00+00:00",
+      "pick": "1144245",
+      "receipt_sha256": "6b4ea2a1d9de4ef57745c12dedd82a52b47766aec2bc5439619023c673b76a04",
+      "decision_price": {
+        "bookmaker": "Sky Bet",
+        "source": "https://www.sportinglife.com/racing/racecards/2026-11-30/kempton/racecard/950930/try-unibet-s-new-smartview-racecards-handicap",
+        "observed_at_utc": "2026-11-30T15:17:41.079723+00:00",
+        "source_sha256": "fec48a3bd3fd615ab8b5350985c043b888151798fc38499f6325b827cdab52dd",
+        "prices": {
+          "951392": 23,
+          "1011565": 11,
+          "1075377": 17,
+          "1106315": 7,
+          "1109757": 7,
+          "1143415": 15,
+          "1144245": 3.25,
+          "1161977": 8,
+          "1165390": 21,
+          "1187247": 7,
+          "1189710": 10,
+          "1199644": 17
+        },
+        "place_terms": null,
+        "basis": "SOURCE_OBSERVED"
+      },
+      "latest_pre_start_price": null,
+      "state": "pending",
+      "reason": "EVENT_NOT_STARTED"
+    },
     {
       "sport": "racing",
       "fixture": "Wolverhampton · AWC Season 14 Has Begun Handicap",
