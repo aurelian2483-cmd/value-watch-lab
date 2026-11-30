@@ -14,9 +14,12 @@ const server=http.createServer((req,res)=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const browser=await chromium.launch({headless:true,...(process.env.COVERAGE_BROWSER_EXECUTABLE?{executablePath:process.env.COVERAGE_BROWSER_EXECUTABLE}:{})});
   try{
-    const expected=report(from,to),results=[];
+    const observedAt=Date.now();
+    const expected=report(from,to,observedAt),results=[];
     for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
-      const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+      const page=await browser.newPage({viewport});
+      await page.clock.setFixedTime(new Date(observedAt));
+      const errors=[];page.on('pageerror',e=>errors.push(e.message));
       await page.goto('http://127.0.0.1:'+server.address().port+'/');
       await page.waitForFunction(()=>document.querySelector('#events')?.getAttribute('aria-busy')==='false');
       await page.evaluate(({from,to})=>{for(const [id,value] of [['date-to',to],['date-from',from]]){const e=document.getElementById(id);e.value=value;e.dispatchEvent(new Event('change',{bubbles:true}));}},{from,to});

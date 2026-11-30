@@ -10,7 +10,7 @@ const evidenceContext={window:{},URL,Date};vm.runInNewContext(fs.readFileSync(pa
 const evidence=evidenceContext.window.ValueWatchEvidenceV3;
 const specs = [['football','research-dashboard-data.json'], ['football','football-expanded-data.json'],
   ['football','international-football-data.json'], ['racing','racing-research-data.json'],
-  ['racing-future','racing-future-data.json'], ['other','other-sports-data.json']];
+  ['racing-future','racing-future-data.json'], ['racing-context','horse-predictions-data.json'], ['other','other-sports-data.json']];
 function report(from, to, now = Date.now()) {
   E.range(from, to);
   const snapshots = specs.filter(([,p]) => fs.existsSync(path.join(root,p))).map(([kind,p]) => ({kind,path:p,data:JSON.parse(fs.readFileSync(path.join(root,p),'utf8'))}));
@@ -23,7 +23,7 @@ function report(from, to, now = Date.now()) {
   ).map(entry=>({choiceId:event.choices.find(c=>c.label.trim().toLowerCase()===String(entry.horse).trim().toLowerCase()).id,
     type:entry.group,sourceUrl:entry.url,observedAt:entry.observed_at_utc,publishedAt:entry.published_at_utc||entry.publication_date,
     author:entry.author,publisher:entry.publisher,sourceIdentity:entry.source_identity,sourceSelectionObserved:entry.extraction_method==='RANKED_RACECARD_VERDICT_V1'?false:entry.verification!=='PRIMARY_POST_CAPTURED',...evidence.selectionAvailability(entry,event,now),...evidence.communityEvidence(entry,event,now)}));
-  const saved = snapshots.flatMap(s => s.kind === 'other' ? Object.entries(s.data.sports).flatMap(([sport,p]) => p.events.map(e=>({sport,start:e.startUTC}))) : s.kind === 'football' ? s.data.upcoming_fixtures.map(e=>({sport:'football',start:e.kickoff_utc})) : s.data.races.map(e=>({sport:'racing',start:e.startUTC})));
+  const saved = snapshots.flatMap(s => s.kind === 'other' ? Object.entries(s.data.sports).flatMap(([sport,p]) => p.events.map(e=>({sport,start:e.startUTC}))) : s.kind === 'football' ? s.data.upcoming_fixtures.map(e=>({sport:'football',start:e.kickoff_utc})) : (s.kind === 'racing' || s.kind === 'racing-future') ? s.data.races.map(e=>({sport:'racing',start:e.startUTC})) : []);
   const future = snapshots.find(s=>s.kind==='racing-future')?.data;
   const other = snapshots.find(s=>s.kind==='other')?.data;
   const days=[];
@@ -33,7 +33,7 @@ function report(from, to, now = Date.now()) {
       const normalized=events.filter(e=>e.sport===sport&&E.day(e.startUTC)===d);
       const upcoming=normalized.filter(e=>Date.parse(e.startUTC)>now+300000);
       row[sport]={saved:saved.filter(e=>e.sport===sport&&E.day(e.start)===d).length,normalized:normalized.length,
-        upcoming:upcoming.length,first_page:Math.min(24,upcoming.length),selectable:upcoming.filter(e=>E.statusOf(e,now).selectable).length};
+        upcoming:upcoming.length,modeled:upcoming.filter(e=>e.model && e.choices.some(c=>Number.isFinite(c.probability))).length,first_page:Math.min(24,upcoming.length),selectable:upcoming.filter(e=>E.statusOf(e,now).selectable).length};
     }
     row.racing.meeting_fixtures=(future?.fixture_meetings||[]).filter(m=>m.date===d).length;
     const greens=events.filter(e=>e.sport==='racing'&&E.day(e.startUTC)===d).flatMap(e=>e.choices.map(c=>evidence.evaluate(e,c,now))).filter(g=>g.green==='PROVISIONAL');
