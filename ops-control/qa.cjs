@@ -25,6 +25,7 @@ const data={...extra,
  '../research-dashboard-data.json':{...gate,upcoming_fixtures:[],experimental_model_forecasts:[],official_challenge:{completed:0}},
  '../racing-research-data.json':{...gate,races:[],candidate_selections:[],qualified_selections:[],coverage_verified:true},
  '../other-sports-data.json':{...gate,sports:{tennis:{events:[],collection_status:'OK',schedule_conflicts:[]},nfl:{events:[],collection_status:'OK'}},collection_errors:{}},
+ '../horse-research-status.json':{...gate},
  '../horse-model-data.json':{...gate,form_forecasts:[]}
 };
 async function run(denied){
@@ -41,7 +42,7 @@ async function run(denied){
  const val=id=>nodes.get(id)?.textContent;
  assert.equal(nodes.get('sports').children.length,6,'Six independent sport manager cards required');
  assert.equal(val('m-approved'),'0','No fabricated betting approval');
- assert.equal(nodes.get('source-table').children.length,11);
+ assert.equal(nodes.get('source-table').children.length,12);
  assert(nodes.get('history-board').children.length>0,'Browser-local incident history rendered');
  assert.match(val('history-summary'),/saved on this device/);
  assert.match(val('briefing-title'),/NO CURRENT SOURCE EXCEPTIONS|URGENT REVIEW/);
@@ -52,9 +53,9 @@ async function run(denied){
  assert.match(val('action-summary'),/recommended action/);
 
  assert.equal(nodes.get('export').disabled,false,'Report export should become available');
- assert(requests.length===11&&requests.every(r=>r.opts.cache==='no-store'),'Only read the eleven configured sources');
+ assert(requests.length===12&&requests.every(r=>r.opts.cache==='no-store'),'Only read the twelve configured sources');
  assert(requests.every(r=>r.opts.method===undefined||r.opts.method==='GET'),'No writes');
- if(denied){assert.equal(val('m-feeds'),'10 / 11');assert.match(val('decision-title'),/ESCALATE/);assert(nodes.get('action-board').children.some(n=>n.children.some(h=>h.children?.some(c=>c.textContent==='P1'))),'Feed failure must produce P1 action')}
- else{assert.equal(val('m-feeds'),'11 / 11');assert.match(val('decision-title'),/DATA CHECKS PASSED/);assert.equal(val('m-alerts'),'0')}
+ if(denied){assert.equal(val('m-feeds'),'11 / 12');assert.match(val('decision-title'),/ESCALATE/);assert(nodes.get('action-board').children.some(n=>n.children.some(h=>h.children?.some(c=>c.textContent==='P1'))),'Feed failure must produce P1 action')}
+ else{assert.equal(val('m-feeds'),'12 / 12');assert.match(val('decision-title'),/DATA CHECKS PASSED/);assert.equal(val('m-alerts'),'0')}
 }
 (async()=>{await run(false);await run(true);console.log('PASS: standalone operations dashboard, six desks, read-only requests, gate protection, failure escalation, export controls and responsive markup')})().catch(error=>{console.error(error);process.exitCode=1});
