@@ -5,6 +5,7 @@ on:
       - .github/workflows/football-goal-market-coverage.yml
       - scripts/check_football_goal_markets.py
       - tests/test_football_goal_markets.py
+      - scripts/replay_btts.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +25,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_*odds.py'
       - run: python -m unittest discover -s tests -p test_football_goal_markets.py
+      - run: python scripts/replay_btts.py
       - name: Check coverage on the next three Premier League fixtures
         if: github.event_name == 'workflow_dispatch' && github.repository == 'aurelian2483-cmd/value-watch-lab' && github.ref == 'refs/heads/main'
         env:

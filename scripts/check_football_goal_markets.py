@@ -5,11 +5,14 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 if __package__:
     from . import collect_current_odds as odds
+    from .replay_btts import replay
 else:
     import collect_current_odds as odds
+    from replay_btts import replay
 
 CollectionError = odds.CollectionError
 MAX_AGE, MAX_USED, RESERVE = odds.MAX_AGE, odds.MAX_USED, odds.RESERVE
@@ -20,7 +23,7 @@ MARKETS = {'totals': {'Over', 'Under'}, 'btts': {'Yes', 'No'}}
 FOOTBALL = tuple(sport for sport in SPORTS if sport.startswith('soccer_'))
 
 
-def quote_status(books, bookmaker, market, checked):
+def quote_status(books, bookmaker, market, checked, benchmark=None):
     matches = [book for book in books if isinstance(book, dict) and book.get('key') == bookmaker]
     if not matches:
         return 'bookmaker_missing'
@@ -44,6 +47,12 @@ def quote_status(books, bookmaker, market, checked):
                    for row in outcomes)
             or (market == 'btts' and any('point' in row for row in outcomes))):
         return 'incomplete_or_invalid_prices'
+    if benchmark is not None:
+        implied = {row['name']: 1 / row['price'] for row in outcomes}
+        benchmark[bookmaker] = {
+            'observed_at_utc': observed,
+            'probability_yes': implied['Yes'] / sum(implied.values()),
+        }
     return 'complete'
 
 
@@ -72,13 +81,14 @@ def check(key, sport, event_id, home, away, kickoff, request=request_json,
             or not isinstance(event.get('bookmakers'), list) or checked >= start):
         raise CollectionError('Provider reply does not match the requested upcoming fixture.')
     coverage = {}
+    benchmark = {}
     for market in MARKETS:
-        statuses = {book: quote_status(event['bookmakers'], book, market, checked) for book in BOOKMAKERS}
+        statuses = {book: quote_status(event['bookmakers'], book, market, checked, benchmark if market == 'btts' else None) for book in BOOKMAKERS}
         coverage[market] = {
             'statuses': statuses,
             'source': next((book for book in BOOKMAKERS if statuses[book] == 'complete'), None),
         }
-    return {'checked_at_utc': checked.isoformat(), 'credits': cost, 'coverage': coverage,
+    return {'checked_at_utc': checked.isoformat(), 'credits': cost, 'coverage': coverage, 'btts_market_benchmarks': benchmark,
             'publication_gate': 'BLOCKED'}
 
 
@@ -116,6 +126,33 @@ def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(tim
             reports.append(report)
             break
         reports.append(report)
+    league_totals = {}
+    if reports and all('coverage' in report for report in reports):
+        _, headers, _ = request(f'/{sport}/events', {}, key)
+        used, remaining, cost = quota(headers)
+        if cost == 0 and used < MAX_USED and remaining > RESERVE:
+            batch, headers, _ = request(f'/{sport}/odds', {
+                'bookmakers': ','.join(BOOKMAKERS), 'markets': 'totals',
+                'oddsFormat': 'decimal', 'dateFormat': 'iso',
+            }, key)
+            checked = clock()
+            updated, left, cost = quota(headers)
+            if (cost > 1 or updated - used != cost or remaining - left != cost
+                    or not isinstance(batch, list) or len(batch) > odds.MAX_EVENTS):
+                raise CollectionError('Unexpected league totals response or quota movement.')
+            for report in reports:
+                matches = [row for row in batch if isinstance(row, dict)
+                           and row.get('id') == report['event_id']]
+                match = matches[0] if len(matches) == 1 else {}
+                start = instant(report['kickoff'])
+                books = match.get('bookmakers')
+                exact = (match.get('sport_key'), match.get('home_team'), match.get('away_team'),
+                         instant(match.get('commence_time'))) == (sport, report['home'], report['away'], start)
+                league_totals[report['event_id']] = {
+                    book: quote_status(books, book, 'totals', checked)
+                    if exact and checked < start and isinstance(books, list) else 'fixture_unavailable'
+                    for book in BOOKMAKERS
+                }
     return {
         'provider_fixtures_next_7_days': len(candidates),
         'duplicate_fixture_ids': sum(count > 1 for count in counts.values()),
@@ -128,6 +165,7 @@ def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(tim
             for market in MARKETS
         },
         'fixtures': reports,
+        'league_endpoint_totals': league_totals,
         'publication_gate': 'BLOCKED',
     }
 
@@ -151,6 +189,30 @@ def main():
         return 2
     try:
         report = check_slate(key, limit) if limit is not None else check(key, **vars(args))
+        if limit is not None:
+            snapshot_path = Path(__file__).resolve().parents[1] / 'historical-reliability-data.json'
+            snapshot = json.loads(snapshot_path.read_text())
+            aliases = {'Coventry City': 'Coventry', 'Hull City': 'Hull', 'Ipswich Town': 'Ipswich',
+                       'Leeds United': 'Leeds', 'Manchester City': 'Man City',
+                       'Manchester United': 'Man Utd', 'Newcastle United': 'Newcastle',
+                       'Nottingham Forest': "Nott'm Forest", 'Tottenham Hotspur': 'Spurs',
+                       'Brighton and Hove Albion': 'Brighton'}
+            generated = instant(snapshot.get('generated_at_utc'))
+            for fixture in report['fixtures']:
+                if 'coverage' not in fixture:
+                    continue
+                checked = datetime.fromisoformat(fixture['checked_at_utc'])
+                teams = [aliases.get(fixture[side], fixture[side]) for side in ('home', 'away')]
+                # Date-only results need a full day before admission to the forward trial.
+                date_cutoff = min(checked.date(), instant(fixture['kickoff']).date())
+                estimates = (replay(snapshot, (date_cutoff.isoformat(), *teams))
+                             if generated and generated <= checked else None)
+                fixture['btts_paper_trial'] = {
+                    'model_version': 'venue-poisson-v1',
+                    'results_snapshot_utc': snapshot.get('generated_at_utc'),
+                    'model_estimates': estimates,
+                    'model_status': 'available' if estimates else 'snapshot_or_venue_history_unavailable',
+                }
         serialized = json.dumps(report)
         if key in serialized:
             raise CollectionError('A response matched sensitive input. Report discarded.')

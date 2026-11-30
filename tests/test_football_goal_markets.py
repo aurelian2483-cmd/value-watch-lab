@@ -39,6 +39,9 @@ class GoalCoverageTest(unittest.TestCase):
                 return [event, *duplicates], {
                     'x-requests-used': 0, 'x-requests-remaining': 50, 'x-requests-last': 0,
                 }, None
+            if path == '/soccer_epl/odds':
+                return [event], {'x-requests-used': 1, 'x-requests-remaining': 49,
+                                 'x-requests-last': 1}, None
             return request(path, params, key)
 
         slate = goals.check_slate('test', 3, request=slate_request, clock=lambda: checked)
@@ -46,3 +49,5 @@ class GoalCoverageTest(unittest.TestCase):
         self.assertEqual(slate['duplicate_fixture_ids'], 1)
         self.assertEqual(slate['fixtures_checked'], 1)
         self.assertEqual(slate['coverage']['btts'], {'skybet': 0, 'betfair_sb_uk': 1})
+        self.assertEqual(slate['league_endpoint_totals'][event_id]['betfair_sb_uk'],
+                         'incomplete_or_invalid_prices')
