@@ -98,3 +98,55 @@ class GoalCoverageTest(unittest.TestCase):
                          '2026-11-30T19:59:00+00:00')
         self.assertIsNotNone(fixture['btts_paper_trial']['model_estimates'])
         self.assertNotIn('mock-key-unpublished', stdout.getvalue())
+
+    def test_alternate_totals_checks_exact_line_and_extra_bookmakers(self):
+        checked = datetime(2026, 11, 30, 20, tzinfo=timezone.utc)
+        event = {
+            'sport_key': 'soccer_epl', 'id': 'a' * 32, 'home_team': 'Home',
+            'away_team': 'Away', 'commence_time': '2026-12-01T20:00:00Z',
+            'bookmakers': [{
+                'key': 'paddypower',
+                'markets': [{'key': 'alternate_totals', 'last_update': '2026-11-30T19:59:00Z',
+                             'outcomes': [
+                                 {'name': 'Over', 'point': 2.5, 'price': 2},
+                                 {'name': 'Under', 'point': 2.5, 'price': 2},
+                                 {'name': 'Under', 'point': 3.5, 'price': 2},
+                             ]}],
+            }],
+        }
+
+        def request(path, params, key):
+            discovery = path.endswith('/events')
+            cost = 0 if discovery else 1
+            if not discovery:
+                self.assertTrue(path.endswith('/events/' + event['id'] + '/odds'))
+                self.assertEqual(params['markets'], 'alternate_totals')
+                self.assertIn('paddypower', params['bookmakers'].split(','))
+            return ([event] if discovery else event), {
+                'x-requests-used': cost, 'x-requests-remaining': 50 - cost, 'x-requests-last': cost,
+            }, None
+
+        report = goals.check_slate('test', 3, request=request, clock=lambda: checked, alternate=True)
+        self.assertEqual(report['coverage']['alternate_totals']['paddypower'], 1)
+        self.assertEqual(report['fixtures'][0]['credits'], 1)
+        self.assertEqual(report['fixtures'][0]['totals_2_5_market_benchmarks']['paddypower'], {
+            'observed_at_utc': '2026-11-30T19:59:00+00:00', 'probability_over': 0.5,
+        })
+        event['bookmakers'][0]['markets'][0]['outcomes'].pop(1)
+        report = goals.check_slate('test', 3, request=request, clock=lambda: checked, alternate=True)
+        self.assertEqual(report['coverage']['alternate_totals']['paddypower'], 0)
+
+    def test_corners_requires_both_sides_at_nine_and_a_half(self):
+        checked = datetime(2026, 11, 30, 20, tzinfo=timezone.utc)
+        outcomes = [
+            {'name': 'Over', 'point': 9.5, 'price': 2},
+            {'name': 'Under', 'point': 8.5, 'price': 2},
+        ]
+        books = [{'key': 'skybet', 'markets': [
+            {'key': goals.CORNERS_MARKET, 'last_update': '2026-11-30T19:59:00Z',
+             'outcomes': outcomes},
+        ]}]
+        self.assertEqual(goals.quote_status(books, 'skybet', goals.CORNERS_MARKET, checked),
+                         'incomplete_or_invalid_prices')
+        outcomes[1]['point'] = 9.5
+        self.assertEqual(goals.quote_status(books, 'skybet', goals.CORNERS_MARKET, checked), 'complete')
