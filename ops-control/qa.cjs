@@ -4,7 +4,7 @@ const js=fs.readFileSync(__dirname+'/app.js','utf8'),html=fs.readFileSync(__dirn
 const css=fs.readFileSync(__dirname+'/style.css','utf8');
 const historyJS=fs.readFileSync(__dirname+'/history.js','utf8');
 const briefingJS=fs.readFileSync(__dirname+'/briefing.js','utf8');
-assert(html.includes('./history.js?v=4')&&html.includes('./briefing.js?v=4')&&html.includes('./app.js?v=7')&&html.includes('./style.css?v=5'));
+assert(html.includes('./history.js?v=4')&&html.includes('./briefing.js?v=4')&&/\.\/app\.js\?v=[\w-]+"/.test(html)&&html.includes('./style.css?v=5'));
 for(const id of ['briefing-title','briefing-date','briefing-risk','b-p1','b-new','b-degraded','b-aged','b-repeated','b-cleared','briefing-notes','briefing-step','briefing-warning'])assert(html.includes('id="'+id+'"'), 'Missing daily briefing element: '+id);
 assert(html.includes('id="history-board"')&&html.includes('id="history-summary"')&&html.includes('id="history-warning"'));
 assert(html.includes('READ-ONLY RESEARCH OVERSIGHT'));
@@ -25,6 +25,7 @@ const data={...extra,
  '../research-dashboard-data.json':{...gate,upcoming_fixtures:[],experimental_model_forecasts:[],official_challenge:{completed:0}},
  '../racing-research-data.json':{...gate,races:[],candidate_selections:[],qualified_selections:[],coverage_verified:true},
  '../other-sports-data.json':{...gate,sports:{tennis:{events:[],collection_status:'OK',schedule_conflicts:[]},nfl:{events:[],collection_status:'OK'}},collection_errors:{}},
+ '../horse-research-status.json':{...gate},
  '../horse-model-data.json':{...gate,form_forecasts:[]}
 };
 async function run(denied){
@@ -41,7 +42,7 @@ async function run(denied){
  const val=id=>nodes.get(id)?.textContent;
  assert.equal(nodes.get('sports').children.length,6,'Six independent sport manager cards required');
  assert.equal(val('m-approved'),'0','No fabricated betting approval');
- assert.equal(nodes.get('source-table').children.length,11);
+ assert.equal(nodes.get('source-table').children.length,12);
  assert(nodes.get('history-board').children.length>0,'Browser-local incident history rendered');
  assert.match(val('history-summary'),/saved on this device/);
  assert.match(val('briefing-title'),/NO CURRENT SOURCE EXCEPTIONS|URGENT REVIEW/);
@@ -52,9 +53,9 @@ async function run(denied){
  assert.match(val('action-summary'),/recommended action/);
 
  assert.equal(nodes.get('export').disabled,false,'Report export should become available');
- assert(requests.length===11&&requests.every(r=>r.opts.cache==='no-store'),'Only read the eleven configured sources');
+ assert(requests.length===12&&requests.every(r=>r.opts.cache==='no-store'),'Only read the twelve configured sources');
  assert(requests.every(r=>r.opts.method===undefined||r.opts.method==='GET'),'No writes');
- if(denied){assert.equal(val('m-feeds'),'10 / 11');assert.match(val('decision-title'),/ESCALATE/);assert(nodes.get('action-board').children.some(n=>n.children.some(h=>h.children?.some(c=>c.textContent==='P1'))),'Feed failure must produce P1 action')}
- else{assert.equal(val('m-feeds'),'11 / 11');assert.match(val('decision-title'),/DATA CHECKS PASSED/);assert.equal(val('m-alerts'),'0')}
+ if(denied){assert.equal(val('m-feeds'),'11 / 12');assert.match(val('decision-title'),/ESCALATE/);assert(nodes.get('action-board').children.some(n=>n.children.some(h=>h.children?.some(c=>c.textContent==='P1'))),'Feed failure must produce P1 action')}
+ else{assert.equal(val('m-feeds'),'12 / 12');assert.match(val('decision-title'),/DATA CHECKS PASSED/);assert.equal(val('m-alerts'),'0')}
 }
 (async()=>{await run(false);await run(true);console.log('PASS: standalone operations dashboard, six desks, read-only requests, gate protection, failure escalation, export controls and responsive markup')})().catch(error=>{console.error(error);process.exitCode=1});

@@ -13,7 +13,7 @@ const time = (label,ms) => {
  return '<p>'+label+' <time datetime="'+iso+'">'+iso+'</time></p>';
 };
 
-function renderCurrentOdds(html,snapshot,{dashboard,expanded,other},now){
+function renderCurrentOdds(html,snapshot,{dashboard,expanded,other},now,{auditReceipts=false}={}){
  if([...html.matchAll(slot)].length!==1)throw Error('Missing or repeated price template.');
  const football=sources.footballEvidence([dashboard,expanded],null,core,now);
  const fixtures=sources.summarize([sources.inspect('football',dashboard,now,core),
@@ -26,7 +26,8 @@ function renderCurrentOdds(html,snapshot,{dashboard,expanded,other},now){
   const expires=Math.min(fixture.startMs,quote.observed+30*60000);
   const prices=Object.entries(quote.prices).map(([side,price])=>
    '<li>'+side[0].toUpperCase()+side.slice(1)+' '+escaped(price.toFixed(2))+'</li>').join('');
-  sections.push('<section data-fixture="'+escaped(key)+'" data-expires="'+expires+'" data-source-sha256="'+escaped(quote.hash)+'">'+
+  const receipt = auditReceipts ? ' data-source-sha256="'+escaped(quote.hash)+'"' : '';
+  sections.push('<section data-fixture="'+escaped(key)+'" data-expires="'+expires+'"'+receipt+'>'+
    '<p><a href="https://the-odds-api.com/">Sky Bet via The Odds API</a> · '+escaped(quote.marketLabel)+'</p>'+
    time('Observed',quote.observed)+time('Checked',quote.captured)+time('Expires',expires)+
    '<ul>'+prices+'</ul><p>'+escaped(quote.comparisonReason)+'</p></section>');
@@ -40,7 +41,7 @@ async function main(){
   fs.readFile('index.html','utf8'),read('work/current-odds.json'),read('research-dashboard-data.json'),
   read('football-expanded-data.json'),read('other-sports-data.json')
  ]);
- const result=renderCurrentOdds(html,snapshot,{dashboard,expanded,other},Date.now());
+ const result=renderCurrentOdds(html,snapshot,{dashboard,expanded,other},Date.now(),{auditReceipts:process.argv.includes('--audit-receipts')});
  const output='work/public-price-preview/index.html';
  await fs.mkdir(path.dirname(output),{recursive:true});
  await fs.writeFile(output+'.tmp',result.html);

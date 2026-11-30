@@ -48,7 +48,7 @@ jobs:
           then
             echo "No Premier League kickoff within the pilot window."
           elif python scripts/collect_current_odds.py --sports soccer_epl --max-requests 1; then
-            node scripts/render_current_odds.cjs
+            node scripts/render_current_odds.cjs --audit-receipts
             echo "NUKE_PRICE_PREVIEW=work/public-price-preview/index.html" >> "$GITHUB_ENV"
           else
             echo "::warning::Pilot prices unavailable. Capture continues using published observations."

@@ -93,6 +93,10 @@ async function main(){
  assert.equal(servedHTML,published.html,'The built page must still match the current accepted receipts.');
  assert.equal(published.count,matched.size);
  if(!live){
+  const auditPreview=renderCurrentOdds(template,document,{dashboard,expanded,other},now,{auditReceipts:true});
+  assert.equal(auditPreview.count,published.count);
+  assert(auditPreview.html.includes('data-source-sha256='));
+  assert(!published.html.includes('data-source-sha256='));
   assert.equal(renderCurrentOdds(template,document,{dashboard,expanded,other},now+31*60000).count,0);
   assert(!published.html.includes('api.the-odds-api.com/v4/sports'));
   assert(!published.html.includes('receipt_sha256'));
