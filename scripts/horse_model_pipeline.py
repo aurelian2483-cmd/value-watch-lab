@@ -116,7 +116,7 @@ def archive_forecasts(data,now,directory):
  return current,existing+new,{'model':MODEL,'generated_forecasts':len(current),'new_archived_records':len(new),
   'archived_records':len(existing)+len(new),'skipped':skipped,'publication_gate':'BLOCKED','model_validation':'UNVALIDATED'}
 
-def parse_final(raw,record):
+def final_race_rides(raw,record):
  p=PageData();p.feed(raw.decode('utf-8'))
  if p.blocks!=1:raise ValueError('Structured final result missing/ambiguous')
  props=json.loads(''.join(p.parts))['props']['pageProps']
@@ -129,6 +129,11 @@ def parse_final(raw,record):
  rides=card['rides'];ids=[str(r['horse']['horse_reference']['id']) for r in rides]
  if len(set(ids))!=len(ids):raise ValueError('Duplicate final horse identity')
  if any(r['ride_status'] not in ('RUNNER','NONRUNNER','WITHDRAWN') for r in rides):raise ValueError('Unknown final runner status')
+ return rides,None
+
+def parse_final(raw,record):
+ rides,reason=final_race_rides(raw,record)
+ if reason:return None,reason
  final_field={str(r['horse']['horse_reference']['id']) for r in rides if r['ride_status']=='RUNNER'}
  frozen_field={r['horse_id'] for r in record['runners']}
  if final_field!=frozen_field:return None,'VOID_FIELD_CHANGED_AFTER_CAPTURE'

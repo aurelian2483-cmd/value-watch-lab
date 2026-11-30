@@ -44,11 +44,12 @@ function matchingPrice(row, observation, captured) {
     field(row)===field(observation) && Number.isFinite(price.prices[row.pick]) && price.prices[row.pick]>1;
 }
 
-function build(records, football, horses, now, nfl = []) {
+function build(records, football, horses, now, nfl = [], fields = []) {
   const first = new Map(), observations = new Map(), racing = new Map();
   const racingReasons = {};
   const footballResults = resultIndex(football,row=>footballKey(row.league,row.home,row.away,row.startUTC));
   const horseResults = resultIndex(horses,row=>row.record_sha256);
+  const fieldResults = resultIndex(fields,row=>JSON.stringify([row.event_id,Date.parse(row.start_utc),row.forecast_hash]));
   const nflResults = resultIndex(nfl,row=>JSON.stringify([row.event_id,Date.parse(row.start_utc)]));
   for (const receipt of records) for (const row of receipt.decisions) {
     const id = identity(row), start = Date.parse(row.start_utc);
@@ -87,6 +88,10 @@ function build(records, football, horses, now, nfl = []) {
       }
     } else if (start<now && row.sport==='racing' && row.market==='WIN') {
       const digest = row.methods.find(method=>method.name==='Context form')?.forecast_hash;
+      const snapshots = (fieldResults.get(JSON.stringify([row.event_id,start,digest])) || [])
+        .filter(field=>JSON.stringify([...field.frozen_field].sort())===
+          JSON.stringify(row.outcomes.map(outcome=>outcome.id).sort()));
+      const field = snapshots.sort((a,b)=>Date.parse(b.source.observed_at_utc)-Date.parse(a.source.observed_at_utc))[0];
       const finals = (horseResults.get(digest)||[]).filter(r=>Date.parse(r.startUTC)===start &&
         r.cross_source_evidence?.verification==='TWO_PUBLISHER_RESULT_CORROBORATED' &&
         r.cross_source_evidence.record_sha256===digest &&
@@ -95,6 +100,13 @@ function build(records, football, horses, now, nfl = []) {
       const winners = new Set(finals.map(r=>String(r.winner_horse_id)));
       if (winners.size>1) result={state:'disputed',reason:'CORROBORATED_WINNER_CONFLICT'};
       if (winners.size===1) result={state:'settled',actual:[...winners][0],evidence:finals[0].cross_source_evidence};
+      if (field) {
+        const finish = Number.isInteger(field.observed_finish) && field.observed_finish>0 ? field.observed_finish : null;
+        result.field_observation={...field,observed_finish:finish,
+          win_hit:finish===null?null:finish===1,top_three_hit:finish===null?null:finish<=3};
+        if (field.field_changed) result={...result,state:'void',reason:'FROZEN_FIELD_CHANGED',
+          evidence:result.field_observation};
+      }
     } else if (start<now && row.sport==='nfl' && row.market==='GAME_RESULT_INCLUDING_OVERTIME') {
       const matching = (nflResults.get(JSON.stringify([row.event_id,start])) || []).filter(observation=>
         observation.market===row.market && ['home','away'].every(side=>
@@ -142,7 +154,7 @@ function build(records, football, horses, now, nfl = []) {
       observations:samples.reduce((a,s)=>a+s.observations,0)},
     notes:['First captured pick per exact event, start and market. No historical backfill.',
       'Settled refers to an exact join to a corroborated result already present in the research archives.',
-      'No supported void feed is joined. Missing results stay pending. Darts awaits a corroborated adapter.',
+      'A weighed-in primary racecard with a changed field voids the frozen racing trial pick. Finishing position remains an observation. Darts awaits a corroborated adapter.',
       'Prices are source observations. Late prices are the latest eligible archived sample, not certified closing odds. Place terms are unavailable.',
       'Near-off freshness is a count among sampled races. It does not measure unsampled pre-off minutes.'], rows};
 }
@@ -159,11 +171,31 @@ if (require.main===module) {
     return entry.market==='GAME_RESULT_INCLUDING_OVERTIME' ? [entry.result] : [];
   }) : [];
   const nfl=process.argv[2] ? json(process.argv[2]) : [];
-  const report=build(archive(path.join(root,'research/nuke-decision-archive'),now),football,horses,now,[...nfl,...retainedNFL]);
+  const records=archive(path.join(root,'research/nuke-decision-archive'),now);
+  const fields=process.argv[3] ? json(process.argv[3]) : [];
+  const retainedFields=fs.existsSync(evidenceDirectory) ? fs.readdirSync(evidenceDirectory).flatMap(name=>{
+    const entry=json(path.join(evidenceDirectory,name));
+    return entry.market==='WIN' && entry.result?.frozen_field ? [entry.result] : [];
+  }) : [];
+  const report=build(records,football,horses,now,[...nfl,...retainedNFL],[...fields,...retainedFields]);
+  report.last_capture_at_utc=records.length?new Date(records.at(-1).captured).toISOString():null;
+  const priceCandidates=new Set();
+  const pilot=records.map(receipt=>({...receipt,decisions:receipt.decisions.filter(row=>
+    row.sport==='football' && JSON.parse(JSON.parse(row.event_id)[1])[0]==='PL').map(row=>{
+      const lead=Date.parse(row.start_utc)-receipt.captured;
+      if (row.pick!==null && lead>300000 && lead<=7200000) priceCandidates.add(identity(row));
+      const eligible=row.pick!==null && lead<=7200000 && /^[a-f0-9]{64}$/i.test(row.price?.source_sha256 || '') &&
+        matchingPrice(row,row,receipt.captured);
+      return eligible ? row : {...row,pick:null};
+    })}));
+  const priced=build(pilot,football,[],now);
+  report.priced_premier_league_trial={decision_window_minutes:'5–120',candidates:priceCandidates.size,
+    without_usable_price:[...priceCandidates].filter(id=>!priced.rows.some(row=>identity(row)===id)).length,coverage:priced.coverage,rows:priced.rows,
+    note:'Separate first priced paper decision. Original NUKE receipts are preserved.'};
   const evidencePath=path.join(root,'research/nuke-result-evidence');
   fs.mkdirSync(evidencePath,{recursive:true});
-  for (const row of report.rows.filter(row=>row.state==='settled')) {
-    const evidence={event_id:row.event_id,market:row.market,start_utc:row.start_utc,actual:row.actual,result:row.evidence};
+  for (const row of report.rows.filter(row=>row.state==='settled' || row.state==='void')) {
+    const evidence={event_id:row.event_id,market:row.market,start_utc:row.start_utc,actual:row.actual ?? null,result:row.evidence};
     const digest=sha(evidence), file=path.join(evidencePath,digest+'.json');
     if (fs.existsSync(file)) {
       if (sha(json(file))!==digest) throw Error('Result evidence archive integrity failure');

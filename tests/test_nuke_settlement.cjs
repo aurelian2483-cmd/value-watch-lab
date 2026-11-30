@@ -38,3 +38,15 @@ assert.equal(build(nflArchive,[],[],now,[corroboration]).rows[0].hit,true);
 assert.equal(build(nflArchive,[],[],now,[{...corroboration,espn_score:[21,24]}]).coverage.disputed,1);
 assert.equal(build(nflArchive,[],[],now,[{...corroboration,away:'OTHER'}]).coverage.pending,1);
 console.log('PASS corroborated NFL tie, conflicting final and wrong opponent safeguards');
+const racePick = {...race,pick:'horse-1',outcomes:[{id:'horse-1'},{id:'horse-2'}],
+  methods:[{name:'Context form',forecast_hash:'context'}]};
+const raceArchive = [{captured:archive[0].captured,sha256:'race-first',decisions:[racePick]}];
+const changedField = {event_id:racePick.event_id,start_utc:start,forecast_hash:'context',
+  frozen_field:['horse-1','horse-2'],final_starters:['horse-1'],withdrawals:[{id:'horse-2'}],
+  field_changed:true,observed_finish:3,source:{observed_at_utc:'2026-11-30T21:00:00Z'}};
+const voided = build(raceArchive,[],[],now,[],[changedField]);
+assert.equal(voided.coverage.void,1);
+assert.equal(voided.rows[0].field_observation.top_three_hit,true);
+assert.equal(voided.rows[0].hit,undefined);
+assert.equal(build(raceArchive,[],[],now,[],[{...changedField,forecast_hash:'different'}]).coverage.pending,1);
+console.log('PASS final field change voids original paper pick and preserves observed finish');
