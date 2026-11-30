@@ -135,3 +135,18 @@ class GoalCoverageTest(unittest.TestCase):
         event['bookmakers'][0]['markets'][0]['outcomes'].pop(1)
         report = goals.check_slate('test', 3, request=request, clock=lambda: checked, alternate=True)
         self.assertEqual(report['coverage']['alternate_totals']['paddypower'], 0)
+
+    def test_corners_requires_both_sides_at_nine_and_a_half(self):
+        checked = datetime(2026, 11, 30, 20, tzinfo=timezone.utc)
+        outcomes = [
+            {'name': 'Over', 'point': 9.5, 'price': 2},
+            {'name': 'Under', 'point': 8.5, 'price': 2},
+        ]
+        books = [{'key': 'skybet', 'markets': [
+            {'key': goals.CORNERS_MARKET, 'last_update': '2026-11-30T19:59:00Z',
+             'outcomes': outcomes},
+        ]}]
+        self.assertEqual(goals.quote_status(books, 'skybet', goals.CORNERS_MARKET, checked),
+                         'incomplete_or_invalid_prices')
+        outcomes[1]['point'] = 9.5
+        self.assertEqual(goals.quote_status(books, 'skybet', goals.CORNERS_MARKET, checked), 'complete')
