@@ -2090,7 +2090,15 @@
         decisions:[...decisions.values()]};
       const exportButton = button(result,'Download NUKE audit receipt',() => exportJSON(receipt,'nuke-paper-audit.json'));
       exportButton.id = 'nuclear-audit-export';
-      link(result,'NUKE settlement and coverage report',new URL('research/nuke-settlement-report.json',rootURL).href);
+      const reportURL = new URL('research/nuke-settlement-report.json',rootURL);
+      link(result,'NUKE settlement and coverage report',reportURL.href);
+      const freshness = make(result,'p','Checking settlement freshness…','small');
+      fetchFixtureSource(reportURL,'json').then(report=>{
+        const capturedAt = Date.parse(report.last_capture_at_utc), checkedAt = Date.parse(report.generated_at_utc);
+        if (!Number.isFinite(checkedAt)) throw Error('Settlement timestamp unavailable');
+        write(freshness,(Number.isFinite(capturedAt) ? 'Last archived capture '+dateText(report.last_capture_at_utc)+' UK · ' : '')+
+          'Last settlement check '+dateText(report.generated_at_utc)+' UK'+(Date.now()-checkedAt>3600000?' · Settlement check overdue':''));
+      }).catch(()=>write(freshness,'Settlement freshness unavailable.'));
       const counts = ['football','racing','nfl','darts'].map(sport => {
         const unavailable = (sport === 'nfl' && nfl === null) || (sport === 'darts' && !compare);
         return sports[sport]+' '+(unavailable ? 'feed unavailable' : picks.filter(row => row.sport === sport).length);

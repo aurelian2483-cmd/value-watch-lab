@@ -108,7 +108,7 @@ def outcome(past):
         return (count-position)/(count-1),'NUMERIC_FINISH'
     return None
 
-def context_features(runner,race,cutoff):
+def context_features(runner,race,cutoff,diagnostics=None):
     target_family = family(race['run_type'])
     target_distance,target_class,target_going = yards(race.get('distance')),number(race.get('race_class')),going(race.get('going'))
     rows,seen,unknown = [],set(),0
@@ -154,6 +154,9 @@ def context_features(runner,race,cutoff):
         except (ValueError,KeyError,TypeError,OverflowError):
             return None,'UNRESOLVED_HISTORY_OUTCOME'
     if len(rows)<PARAMETERS['minimum_form_runs']:
+        if diagnostics is not None:
+            diagnostics.append({'horse_id':runner['horse_id'],'name':runner['name'],'usable_runs':len(rows),
+                                'required_runs':PARAMETERS['minimum_form_runs']})
         return None,'INSUFFICIENT_SAME_DISCIPLINE_HISTORY'
     total=sum(r['context_weight'] for r in rows)
     mean=sum(r['context_weight']*r['finish_percentile'] for r in rows)/total
@@ -169,7 +172,7 @@ def context_features(runner,race,cutoff):
             'comparable_class_runs':sum((r['similarities']['class'] or 0)>=.5 for r in rows),
             'effective_recency_runs':effective,'history':rows},None
 
-def forecast(race,now):
+def forecast(race,now,diagnostics=None):
     if race.get('going_conflict') is True:
         return None,'CONFLICTING_GOING_SOURCES'
     target,basis=discipline(race)
@@ -202,11 +205,15 @@ def forecast(race,now):
         return None,'INVALID_ACTIVE_FIELD'
     cutoff=min(now.astimezone(ZoneInfo('Europe/London')).date(),kickoff.astimezone(ZoneInfo('Europe/London')).date())
     rows=[]
+    first_reason=None
     for runner in active:
-        features,reason=context_features(runner,{**race,'run_type':target},cutoff)
+        features,reason=context_features(runner,{**race,'run_type':target},cutoff,diagnostics)
         if reason:
-            return None,reason
+            if diagnostics is None:return None,reason
+            first_reason=first_reason or reason
+            continue
         rows.append({'horse_id':runner['horse_id'],'name':runner['name'],'context_features':features})
+    if first_reason:return None,first_reason
     logits=[PARAMETERS['softmax_temperature_inverse']*r['context_features']['shrunk_context_strength'] for r in rows]
     top=max(logits);weights=[math.exp(v-top) for v in logits];total=sum(weights)
     for row,weight in zip(rows,weights):
@@ -249,9 +256,10 @@ def archive_forecasts(data,now,directory):
     seen,current,skipped,new=set(),[],[],[]
     for race in data['races']:
         if race['race_id'] in seen:raise ValueError('Duplicate context source race')
-        seen.add(race['race_id']);record,reason=forecast(race,now)
+        short_form=[]
+        seen.add(race['race_id']);record,reason=forecast(race,now,short_form)
         if reason:
-            skipped.append({'race_id':race['race_id'],'reason':reason,'run_type':race.get('run_type'),'surface':race.get('surface')});continue
+            skipped.append({'race_id':race['race_id'],'reason':reason,'run_type':race.get('run_type'),'surface':race.get('surface'),'runner_form_shortages':short_form});continue
         previous=latest.get((record['race_id'],record['startUTC']))
         if previous and signature(previous)==signature(record):
             current.append(previous);continue

@@ -1,0 +1,47 @@
+name: Refresh NUKE paper settlements
+on:
+  schedule:
+    - cron: '5,35 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nuke-settlement-refresh.yml']
+permissions:
+  contents: write
+concurrency:
+  group: nuke-settlement-only
+  cancel-in-progress: false
+jobs:
+  settle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Match frozen paper picks to result evidence
+        run: |
+          set -euo pipefail
+          node tests/test_nuke_settlement.cjs
+          python scripts/collect_nuke_nfl_finals.py research/nuke-decision-archive /tmp/nuke-finals.json
+          python scripts/collect_nuke_racing_fields.py research/nuke-decision-archive /tmp/nuke-fields.json
+          node scripts/build_nuke_settlement.cjs /tmp/nuke-finals.json /tmp/nuke-fields.json
+      - name: Publish settlement and evidence report
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- research/nuke-settlement-report.json
+          if [ -n "$(ls -A research/nuke-result-evidence)" ]; then git add -- research/nuke-result-evidence; fi
+          git commit -m 'Refresh NUKE paper settlements and field evidence'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
