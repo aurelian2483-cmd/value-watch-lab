@@ -8,6 +8,10 @@ on:
       - scripts/replay_btts.py
   workflow_dispatch:
     inputs:
+      corners:
+        description: Probe exact 9.5 full-match corners
+        type: boolean
+        default: false
       alternate_totals:
         description: Probe exact 2.5 goals across additional UK bookmakers
         type: boolean
@@ -35,9 +39,16 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && github.repository == 'aurelian2483-cmd/value-watch-lab' && github.ref == 'refs/heads/main'
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          CORNERS: ${{ inputs.corners }}
           ALTERNATE_TOTALS: ${{ inputs.alternate_totals }}
         run: |
-          if [ "$ALTERNATE_TOTALS" = true ]; then
+          set -o pipefail
+          if [ "$CORNERS" = true ] && [ "$ALTERNATE_TOTALS" = true ]; then
+            echo 'Choose one market probe per run.'
+            exit 2
+          elif [ "$CORNERS" = true ]; then
+            python scripts/check_football_goal_markets.py --slate 3 --corners
+          elif [ "$ALTERNATE_TOTALS" = true ]; then
             python scripts/check_football_goal_markets.py --slate 3 --alternate-totals | tee totals-paper-capture.json
           else
             python scripts/check_football_goal_markets.py --slate 3

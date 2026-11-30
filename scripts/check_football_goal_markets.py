@@ -20,6 +20,8 @@ SPORTS, instant, quota, request_json = odds.SPORTS, odds.instant, odds.quota, od
 
 BOOKMAKERS = ('skybet', 'betfair_sb_uk')
 ALTERNATE_BOOKMAKERS = (*BOOKMAKERS, 'paddypower', 'williamhill', 'unibet_uk')
+CORNERS_MARKET = 'alternate_totals_corners'
+TOTAL_LINES = {'totals': 2.5, 'alternate_totals': 2.5, CORNERS_MARKET: 9.5}
 MARKETS = {'totals': {'Over', 'Under'}, 'btts': {'Yes', 'No'}}
 FOOTBALL = tuple(sport for sport in SPORTS if sport.startswith('soccer_'))
 
@@ -41,9 +43,9 @@ def quote_status(books, bookmaker, market, checked, benchmark=None):
     if observed is None or observed > checked or (checked - observed).total_seconds() > MAX_AGE:
         return 'stale_or_invalid_timestamp'
     outcomes = [row for row in offer['outcomes'] if isinstance(row, dict)]
-    if market in ('totals', 'alternate_totals'):
-        outcomes = [row for row in outcomes if row.get('point') == 2.5]
-    if (len(outcomes) != 2 or {str(row.get('name')) for row in outcomes} != MARKETS['totals' if market == 'alternate_totals' else market]
+    if market in TOTAL_LINES:
+        outcomes = [row for row in outcomes if row.get('point') == TOTAL_LINES[market]]
+    if (len(outcomes) != 2 or {str(row.get('name')) for row in outcomes} != MARKETS['totals' if market in TOTAL_LINES else market]
             or any(type(row.get('price')) not in (int, float) or not 1 < row['price'] <= 10000
                    for row in outcomes)
             or (market == 'btts' and any('point' in row for row in outcomes))):
@@ -59,15 +61,15 @@ def quote_status(books, bookmaker, market, checked, benchmark=None):
 
 
 def check(key, sport, event_id, home, away, kickoff, request=request_json,
-          clock=lambda: datetime.now(timezone.utc), *, alternate=False):
+          clock=lambda: datetime.now(timezone.utc), *, alternate=False, corners=False):
     start = instant(kickoff)
     if (sport not in FOOTBALL or re.fullmatch(r'[a-z0-9]{16,64}', event_id) is None
             or not home.strip() or not away.strip() or home == away or start is None or start <= clock()):
         raise CollectionError('Invalid or already started football fixture.')
     _, headers, _ = request(f'/{sport}/events', {}, key)
     used, remaining, cost = quota(headers)
-    books = ALTERNATE_BOOKMAKERS if alternate else BOOKMAKERS
-    markets = ('alternate_totals',) if alternate else tuple(MARKETS)
+    books = ALTERNATE_BOOKMAKERS if alternate or corners else BOOKMAKERS
+    markets = (CORNERS_MARKET,) if corners else ('alternate_totals',) if alternate else tuple(MARKETS)
     budget = len(markets)
     if cost or used + budget > MAX_USED or remaining - budget < RESERVE:
         raise CollectionError('Insufficient quota for both markets.')
@@ -96,7 +98,7 @@ def check(key, sport, event_id, home, away, kickoff, request=request_json,
             'publication_gate': 'BLOCKED'}
 
 
-def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(timezone.utc), *, alternate=False):
+def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(timezone.utc), *, alternate=False, corners=False):
     if not 1 <= limit <= 5:
         raise CollectionError('The slate limit must be between one and five.')
     sport = 'soccer_epl'
@@ -119,12 +121,12 @@ def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(tim
             candidates.append((start, identity, home, away, event['commence_time']))
     counts = odds.Counter(row[1] for row in candidates)
     candidates = sorted(row for row in candidates if counts[row[1]] == 1)
-    budgeted = min(limit, max(0, min(MAX_USED - used, remaining - RESERVE)) // (1 if alternate else len(MARKETS)))
+    budgeted = min(limit, max(0, min(MAX_USED - used, remaining - RESERVE)) // (1 if alternate or corners else len(MARKETS)))
     reports = []
     for _, identity, home, away, kickoff in candidates[:budgeted]:
         report = {'event_id': identity, 'home': home, 'away': away, 'kickoff': kickoff}
         try:
-            report.update(check(key, sport, identity, home, away, kickoff, request=request, clock=clock, alternate=alternate))
+            report.update(check(key, sport, identity, home, away, kickoff, request=request, clock=clock, alternate=alternate, corners=corners))
         except CollectionError as exc:
             report['error'] = str(exc)
             reports.append(report)
@@ -133,7 +135,7 @@ def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(tim
     league_totals = {}
     league_totals_error = None
     try:
-        if not alternate and reports and all('coverage' in report for report in reports):
+        if not (alternate or corners) and reports and all('coverage' in report for report in reports):
             _, headers, _ = request(f'/{sport}/events', {}, key)
             used, remaining, cost = quota(headers)
             if cost == 0 and used < MAX_USED and remaining > RESERVE:
@@ -171,8 +173,8 @@ def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(tim
         'fixtures_checked': sum('coverage' in report for report in reports),
         'coverage': {
             market: {book: sum(report.get('coverage', {}).get(market, {}).get('source') == book
-                               for report in reports) for book in (ALTERNATE_BOOKMAKERS if alternate else BOOKMAKERS)}
-            for market in (('alternate_totals',) if alternate else MARKETS)
+                               for report in reports) for book in (ALTERNATE_BOOKMAKERS if alternate or corners else BOOKMAKERS)}
+            for market in ((CORNERS_MARKET,) if corners else ('alternate_totals',) if alternate else MARKETS)
         },
         'fixtures': reports,
         'league_endpoint_totals': league_totals,
@@ -213,8 +215,12 @@ def main():
     parser.add_argument('home', nargs='?')
     parser.add_argument('away', nargs='?')
     parser.add_argument('kickoff', nargs='?')
-    parser.add_argument('--alternate-totals', action='store_true', help='Probe alternate totals at additional UK books')
+    probes = parser.add_mutually_exclusive_group()
+    probes.add_argument('--corners', action='store_true', help='Probe exact 9.5 full-match corners')
+    probes.add_argument('--alternate-totals', action='store_true', help='Probe alternate totals at additional UK books')
     args = parser.parse_args()
+    corners = args.corners
+    del args.corners
     alternate = args.alternate_totals
     del args.alternate_totals
     limit = args.slate
@@ -226,9 +232,9 @@ def main():
         print('THE_ODDS_API_KEY is unavailable. No provider requests were made.', file=sys.stderr)
         return 2
     try:
-        options = {'alternate': True} if alternate else {}
+        options = {'corners': True} if corners else {'alternate': True} if alternate else {}
         report = check_slate(key, limit, **options) if limit is not None else check(key, **vars(args), **options)
-        if limit is not None:
+        if limit is not None and not corners:
             snapshot_path = Path(__file__).resolve().parents[1] / 'historical-reliability-data.json'
             snapshot = json.loads(snapshot_path.read_text())
             aliases = {'Coventry City': 'Coventry', 'Hull City': 'Hull', 'Ipswich Town': 'Ipswich',
