@@ -44,11 +44,12 @@ function matchingPrice(row, observation, captured) {
     field(row)===field(observation) && Number.isFinite(price.prices[row.pick]) && price.prices[row.pick]>1;
 }
 
-function build(records, football, horses, now) {
+function build(records, football, horses, now, nfl = []) {
   const first = new Map(), observations = new Map(), racing = new Map();
   const racingReasons = {};
   const footballResults = resultIndex(football,row=>footballKey(row.league,row.home,row.away,row.startUTC));
   const horseResults = resultIndex(horses,row=>row.record_sha256);
+  const nflResults = resultIndex(nfl,row=>JSON.stringify([row.event_id,Date.parse(row.start_utc)]));
   for (const receipt of records) for (const row of receipt.decisions) {
     const id = identity(row), start = Date.parse(row.start_utc);
     if (!(start>receipt.captured+300000)) continue;
@@ -94,6 +95,16 @@ function build(records, football, horses, now) {
       const winners = new Set(finals.map(r=>String(r.winner_horse_id)));
       if (winners.size>1) result={state:'disputed',reason:'CORROBORATED_WINNER_CONFLICT'};
       if (winners.size===1) result={state:'settled',actual:[...winners][0],evidence:finals[0].cross_source_evidence};
+    } else if (start<now && row.sport==='nfl' && row.market==='GAME_RESULT_INCLUDING_OVERTIME') {
+      const matching = (nflResults.get(JSON.stringify([row.event_id,start])) || []).filter(observation=>
+        observation.market===row.market && ['home','away'].every(side=>
+          row.outcomes.find(outcome=>outcome.id===side)?.label===observation[side]));
+      const scores = new Set(matching.flatMap(o=>[JSON.stringify(o.nflverse_score),JSON.stringify(o.espn_score)]));
+      if (scores.size>1) result={state:'disputed',reason:'NFL_RESULT_SOURCE_CONFLICT'};
+      if (scores.size===1) {
+        const [home,away]=matching[0].nflverse_score;
+        result={state:'settled',actual:home===away?'draw':home>away?'home':'away',evidence:matching[0]};
+      }
     } else if (start<now) {
       result={state:'pending',reason:'NO_CORROBORATED_RESULT_ADAPTER'};
     }
@@ -131,7 +142,7 @@ function build(records, football, horses, now) {
       observations:samples.reduce((a,s)=>a+s.observations,0)},
     notes:['First captured pick per exact event, start and market. No historical backfill.',
       'Settled refers to an exact join to a corroborated result already present in the research archives.',
-      'No supported void feed is joined. Missing results stay pending. NFL and darts await a corroborated adapter.',
+      'No supported void feed is joined. Missing results stay pending. Darts awaits a corroborated adapter.',
       'Prices are source observations. Late prices are the latest eligible archived sample, not certified closing odds. Place terms are unavailable.',
       'Near-off freshness is a count among sampled races. It does not measure unsampled pre-off minutes.'], rows};
 }
@@ -141,7 +152,14 @@ if (require.main===module) {
   const football=[...A.normalizeFootballHistory(json(path.join(root,'research-history.json')),now),
     ...A.normalizeFootballResults(json(path.join(root,'football-expanded-data.json')),now)];
   const horses=json(path.join(root,'horse-context-data.json')).performance?.cross_source_entries||[];
-  const report=build(archive(path.join(root,'research/nuke-decision-archive'),now),football,horses,now);
+  const evidenceDirectory=path.join(root,'research/nuke-result-evidence');
+  const retainedNFL=fs.existsSync(evidenceDirectory) ? fs.readdirSync(evidenceDirectory).flatMap(name=>{
+    const entry=json(path.join(evidenceDirectory,name));
+    if (sha(entry)!==name.replace(/\.json$/,'')) throw Error('Result evidence archive integrity failure');
+    return entry.market==='GAME_RESULT_INCLUDING_OVERTIME' ? [entry.result] : [];
+  }) : [];
+  const nfl=process.argv[2] ? json(process.argv[2]) : [];
+  const report=build(archive(path.join(root,'research/nuke-decision-archive'),now),football,horses,now,[...nfl,...retainedNFL]);
   const evidencePath=path.join(root,'research/nuke-result-evidence');
   fs.mkdirSync(evidencePath,{recursive:true});
   for (const row of report.rows.filter(row=>row.state==='settled')) {

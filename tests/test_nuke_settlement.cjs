@@ -29,3 +29,12 @@ assert.equal(build(archive,[final,{...final,score_away:1}],[],now).coverage.disp
 assert.equal(build(archive,[{...final,startUTC:'2026-11-30T20:15:00Z'}],[],now).coverage.pending,1);
 assert.equal(build(archive,[final],[],Date.parse('2026-11-30T19:50:00Z')).coverage.with_late_price,0);
 console.log('PASS frozen first pick, exact kickoff, conflict, price timing and near-off field coverage');
+const nflPick = {...match,sport:'nfl',event_id:'2026_12_AWAY_HOME',market:'GAME_RESULT_INCLUDING_OVERTIME',
+  pick:'draw',outcomes:[{id:'home',label:'HOME'},{id:'draw',label:'Tie'},{id:'away',label:'AWAY'}]};
+const nflArchive = [{captured:archive[0].captured,sha256:'nfl-first',decisions:[nflPick]}];
+const corroboration = {event_id:nflPick.event_id,start_utc:start,market:nflPick.market,home:'HOME',away:'AWAY',
+  nflverse_score:[21,21],espn_score:[21,21]};
+assert.equal(build(nflArchive,[],[],now,[corroboration]).rows[0].hit,true);
+assert.equal(build(nflArchive,[],[],now,[{...corroboration,espn_score:[21,24]}]).coverage.disputed,1);
+assert.equal(build(nflArchive,[],[],now,[{...corroboration,away:'OTHER'}]).coverage.pending,1);
+console.log('PASS corroborated NFL tie, conflicting final and wrong opponent safeguards');

@@ -62,7 +62,8 @@ jobs:
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8177/ -o /dev/null
           node scripts/capture_nuke_decisions.cjs
           python scripts/build_result_review_batch.py
-          node scripts/build_nuke_settlement.cjs
+          python scripts/collect_nuke_nfl_finals.py research/nuke-decision-archive /tmp/nuke-nfl-finals.json
+          node scripts/build_nuke_settlement.cjs /tmp/nuke-nfl-finals.json
       - name: Commit paper receipts
         run: |
           set -euo pipefail
