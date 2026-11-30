@@ -1,0 +1,48 @@
+name: Capture NUKE paper decisions
+on:
+  schedule:
+    - cron: '18,48 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nuke-decision-capture.yml'
+concurrency:
+  group: nuke-decision-capture
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Capture using the same desk that renders the paper slip
+        run: |
+          set -euo pipefail
+          python -m http.server 8177 --bind 127.0.0.1 >/tmp/nuke-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8177/ -o /dev/null
+          node scripts/capture_nuke_decisions.cjs
+          python scripts/build_result_review_batch.py
+      - name: Commit paper receipts
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- research/nuke-decision-archive research/result-review-batch.json
+          git commit -m 'Archive prospective NUKE paper decisions and result review packet'
+          git pull --rebase origin main
+          git push origin HEAD:main
