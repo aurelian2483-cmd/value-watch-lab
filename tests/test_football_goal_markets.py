@@ -129,6 +129,9 @@ class GoalCoverageTest(unittest.TestCase):
         report = goals.check_slate('test', 3, request=request, clock=lambda: checked, alternate=True)
         self.assertEqual(report['coverage']['alternate_totals']['paddypower'], 1)
         self.assertEqual(report['fixtures'][0]['credits'], 1)
+        self.assertEqual(report['fixtures'][0]['totals_2_5_market_benchmarks']['paddypower'], {
+            'observed_at_utc': '2026-11-30T19:59:00+00:00', 'probability_over': 0.5,
+        })
         event['bookmakers'][0]['markets'][0]['outcomes'].pop(1)
         report = goals.check_slate('test', 3, request=request, clock=lambda: checked, alternate=True)
         self.assertEqual(report['coverage']['alternate_totals']['paddypower'], 0)
