@@ -7,7 +7,23 @@ from math import exp, log
 from pathlib import Path
 
 
-def replay(snapshot):
+def predictions(league, home, away):
+    if league['n'] < 30 or min(home['n'], away['n']) < 3:
+        return None
+    avg_h, avg_a = (league[k] / league['n'] for k in ('home', 'away'))
+    if min(avg_h, avg_a) <= 0:
+        return None
+
+    def rate(goals, count, prior):
+        return (goals + 5 * prior) / (count + 5)
+
+    expected_h = rate(home['for'], home['n'], avg_h) * rate(away['against'], away['n'], avg_h) / avg_h
+    expected_a = rate(away['for'], away['n'], avg_a) * rate(home['against'], home['n'], avg_a) / avg_a
+    return {'league': (league['yes'] + 1) / (league['n'] + 2),
+            'venue_poisson': (1 - exp(-expected_h)) * (1 - exp(-expected_a))}
+
+
+def replay(snapshot, upcoming=None):
     fixtures = defaultdict(set)
     for row in snapshot['results']:
         if row['competition'] != 'Premier League':
@@ -23,23 +39,15 @@ def replay(snapshot):
     paired = Counter()
     scored = 0
 
-    def rate(goals, count, prior):
-        return (goals + 5 * prior) / (count + 5)
-
-    for _, group in groupby(ordered, key=lambda row: row[0]):
+    for date, group in groupby(ordered, key=lambda row: row[0]):
+        if upcoming and date >= upcoming[0]:
+            break
         day = list(group)
         for _, home, away, hg, ag in day:
-            h, a = home_form[home], away_form[away]
-            if league['n'] < 30 or min(h['n'], a['n']) < 3:
+            probabilities = predictions(league, home_form[home], away_form[away])
+            if probabilities is None:
                 continue
-            avg_h, avg_a = (league[k] / league['n'] for k in ('home', 'away'))
-            if min(avg_h, avg_a) <= 0:
-                continue
-            expected_h = rate(h['for'], h['n'], avg_h) * rate(a['against'], a['n'], avg_h) / avg_h
-            expected_a = rate(a['for'], a['n'], avg_a) * rate(h['against'], h['n'], avg_a) / avg_a
             actual = int(hg > 0 and ag > 0)
-            probabilities = {'league': (league['yes'] + 1) / (league['n'] + 2),
-                             'venue_poisson': (1 - exp(-expected_h)) * (1 - exp(-expected_a))}
             correct = {}
             for name, p in probabilities.items():
                 p = min(1 - 1e-12, max(1e-12, p))
@@ -53,6 +61,9 @@ def replay(snapshot):
             league.update(n=1, home=hg, away=ag, yes=int(hg > 0 and ag > 0))
             home_form[home].update(n=1, **{'for': hg, 'against': ag})
             away_form[away].update(n=1, **{'for': ag, 'against': hg})
+    if upcoming:
+        _, home, away = upcoming
+        return predictions(league, home_form[home], away_form[away])
     return {'results_source': snapshot['source_verification'], 'fixtures': len(ordered),
             'conflicting_fixtures': sum(len(scores) > 1 for scores in fixtures.values()),
             'scored': scored, 'skipped': len(ordered) - scored, 'paired': dict(paired),
