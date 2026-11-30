@@ -345,7 +345,7 @@ function publishCardPrices(now){
      stamps.length<2||!stamps.slice(0,2).every(Number.isFinite)||stamps[0]>stamps[1]||stamps[1]>now||now-stamps[0]>30*60000)continue;
   const identity=item.sport==='football'?football?.events.get(item.fixtureKey)?.identity:null;
   rows.push({sport:item.sport,name:item.name,home:identity?.[1]||null,away:identity?.[2]||null,
-   startMs:item.startMs,expires:entry.expires,observed:stamps[0],checked:stamps[1],market:entry.markup.querySelector('p')?.textContent||'1X2',
+   startMs:item.startMs,expires:entry.expires,observed:stamps[0],checked:stamps[1],source_sha256:entry.markup.dataset.sourceSha256 || null,market:entry.markup.querySelector('p')?.textContent||'1X2',
    prices,bookmaker:'Sky Bet'});
  }
  window.ValueWatchCurrentOddsForCards=rows;

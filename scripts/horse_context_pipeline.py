@@ -50,6 +50,8 @@ def yards(value):
 
 def going(value):
     s = str(value or '').casefold()
+    if re.fullmatch(r'standard\s*/\s*slow',s.strip()):
+        return ('AW', 0)
     if re.search(r'[:;/]|\b(?:hurdle|chase|nhf)\b', s):
         return None
     # Broad bins deliberately do not claim exact surface/rail/track equivalence.

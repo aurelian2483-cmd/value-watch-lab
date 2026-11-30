@@ -78,6 +78,7 @@ def primary_going_interval(value):
  if direct:return direct[1]
  if not isinstance(value,str) or len(value)>300:return None
  normalized=re.sub(r'[-_\s]+',' ',value.casefold()).strip(' .')
+ if re.fullmatch(r'standard\s*/\s*slow',normalized):return GOING_CONDITIONS['standard to slow']
  if re.search(r'[:;/]|\b(?:hurdle|chase|flat|nhf)\b',normalized):return None
  # Parenthesised/local qualifiers are useful provenance but not distinct
  # standardised observations. Restrict the whole string to recognised phrases.

@@ -28,6 +28,31 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
+      - name: Collect one Premier League price sample near kickoff
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = schedule ] && ! python - <<'PY_GATE'
+          import json
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          now = datetime.now(timezone.utc)
+          fixtures = json.loads(Path('research-dashboard-data.json').read_text())['upcoming_fixtures']
+          eligible = any(row.get('league') == 'PL' and
+                         timedelta(minutes=5) < datetime.fromisoformat(row['kickoff_utc']) - now <= timedelta(hours=2)
+                         for row in fixtures)
+          raise SystemExit(0 if eligible else 1)
+          PY_GATE
+          then
+            echo "No Premier League kickoff within the pilot window."
+          elif python scripts/collect_current_odds.py --sports soccer_epl --max-requests 1; then
+            node scripts/render_current_odds.cjs
+            echo "NUKE_PRICE_PREVIEW=work/public-price-preview/index.html" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Pilot prices unavailable. Capture continues using published observations."
+          fi
       - name: Capture using the same desk that renders the paper slip
         run: |
           set -euo pipefail

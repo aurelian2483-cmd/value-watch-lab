@@ -8,7 +8,7 @@ const match = {
   outcomes:['home','draw','away'].map(id=>({id}))
 };
 const observed = at=>({basis:'SOURCE_OBSERVED',source:'https://example.com/',bookmaker:'Sample',
-  prices:{home:2,draw:3,away:4},observed_at_utc:at});
+  prices:{home:2,draw:3,away:4},source_sha256:'a'.repeat(64),observed_at_utc:at});
 const race = {sport:'racing',event_id:'r1',start_utc:start,market:'WIN',pick:null,field_fresh:true,forecast_fresh:false};
 const archive = [
   {captured:Date.parse('2026-11-30T18:00:00Z'),sha256:'first',decisions:[{...match,price:observed('2026-11-30T17:59:00Z')}]},
@@ -22,6 +22,7 @@ assert.equal(report.coverage.settled,1);
 assert.equal(report.first_20_elapsed[0].pick,'home');
 assert.equal(report.first_20_elapsed[0].hit,true);
 assert.equal(report.first_20_elapsed[0].latest_pre_start_price.receipt_sha256,'second');
+assert.deepEqual(report.premier_league_price_pilot,{picks:1,elapsed:1,decision_time:1,late_pre_kickoff:1,both:1});
 assert.equal(report.racing_near_off.races_with_fresh_field,1);
 assert.equal(report.racing_near_off.races_with_fresh_forecast,0);
 assert.equal(build(archive,[final,{...final,score_away:1}],[],now).coverage.disputed,1);

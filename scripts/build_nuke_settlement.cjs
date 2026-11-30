@@ -46,6 +46,7 @@ function matchingPrice(row, observation, captured) {
 
 function build(records, football, horses, now) {
   const first = new Map(), observations = new Map(), racing = new Map();
+  const racingReasons = {};
   const footballResults = resultIndex(football,row=>footballKey(row.league,row.home,row.away,row.startUTC));
   const horseResults = resultIndex(horses,row=>row.record_sha256);
   for (const receipt of records) for (const row of receipt.decisions) {
@@ -59,6 +60,7 @@ function build(records, football, horses, now) {
     if (row.sport==='racing' && typeof row.field_fresh==='boolean' && start-receipt.captured<=1800000) {
       const stat = racing.get(id) || {observations:0,fresh_field_observations:0,fresh_forecast_observations:0};
       stat.observations++;
+      if (row.forecast_reason) racingReasons[row.forecast_reason]=(racingReasons[row.forecast_reason]||0)+1;
       stat.fresh_field_observations+=Number(row.field_fresh);
       stat.fresh_forecast_observations+=Number(row.forecast_fresh===true);
       racing.set(id,stat);
@@ -98,7 +100,7 @@ function build(records, football, horses, now) {
     if (result.state==='settled') result.hit=result.actual===row.pick;
     const decisionPrice = matchingPrice(row,row,receipt.captured) ? row.price : null;
     const late = (observations.get(id)||[]).filter(item=>item.captured>=receipt.captured &&
-      item.row.price.bookmaker===decisionPrice?.bookmaker && item.row.price.source===decisionPrice?.source &&
+      (!decisionPrice || (item.row.price.bookmaker===decisionPrice.bookmaker && item.row.price.source===decisionPrice.source)) &&
       start-Date.parse(item.row.price.observed_at_utc)<=1800000 && matchingPrice(row,item.row,item.captured))
       .sort((a,b)=>Date.parse(b.row.price.observed_at_utc)-Date.parse(a.row.price.observed_at_utc))[0];
     rows.push({sport:row.sport,fixture:row.fixture,event_id:row.event_id,market:row.market,
@@ -110,13 +112,20 @@ function build(records, football, horses, now) {
   const samples = [...racing.values()];
   const elapsed = rows.filter(row=>Date.parse(row.start_utc)<now);
   const first20 = elapsed.slice(0,20);
+  const premier = rows.filter(row=>row.sport==='football' && JSON.parse(JSON.parse(row.event_id)[1])[0]==='PL');
+  const attested = price => /^[a-f0-9]{64}$/i.test(price?.source_sha256 || '');
   return {schema_version:1,policy:'NUKE_PAPER_V1',generated_at_utc:new Date(now).toISOString(),
     research_only:true,publication_gate:'BLOCKED',roi:null,closing_line_value:null,
     coverage:{receipts:records.length,unique_picks:rows.length,elapsed:elapsed.length,
       settled:rows.filter(row=>row.state==='settled').length,pending:rows.filter(row=>row.state==='pending').length,
       disputed:rows.filter(row=>row.state==='disputed').length,void:rows.filter(row=>row.state==='void').length,
-      with_decision_price:rows.filter(row=>row.decision_price).length,with_late_price:rows.filter(row=>row.latest_pre_start_price).length},
-    first_20_elapsed:first20,racing_near_off:{window_minutes:'5–30',sampled_races:samples.length,
+      with_decision_price:rows.filter(row=>row.decision_price).length,with_late_price:rows.filter(row=>row.latest_pre_start_price).length,
+      with_both_prices:rows.filter(row=>row.decision_price && row.latest_pre_start_price).length},
+    premier_league_price_pilot:{picks:premier.length,elapsed:premier.filter(row=>Date.parse(row.start_utc)<now).length,
+      decision_time:premier.filter(row=>attested(row.decision_price)).length,
+      late_pre_kickoff:premier.filter(row=>attested(row.latest_pre_start_price?.price)).length,
+      both:premier.filter(row=>attested(row.decision_price) && attested(row.latest_pre_start_price?.price)).length},
+    first_20_elapsed:first20,racing_near_off:{window_minutes:'5–30',sampled_races:samples.length,forecast_rejection_observations:racingReasons,
       races_with_fresh_field:samples.filter(s=>s.fresh_field_observations>0).length,
       races_with_fresh_forecast:samples.filter(s=>s.fresh_forecast_observations>0).length,
       observations:samples.reduce((a,s)=>a+s.observations,0)},
