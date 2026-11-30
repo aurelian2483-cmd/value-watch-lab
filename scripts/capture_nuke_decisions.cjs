@@ -13,6 +13,12 @@ async function capture(base, directory) {
     ? {executablePath:process.env.COVERAGE_BROWSER_EXECUTABLE} : {});
   try {
     const page = await browser.newPage({viewport:{width:1440,height:900}});
+    if (process.env.NUKE_PRICE_PREVIEW) {
+      const address = new URL(base);
+      assert.equal(address.hostname,'127.0.0.1');
+      const html = await fs.readFile(process.env.NUKE_PRICE_PREVIEW,'utf8');
+      await page.route(address.href,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:html}),{times:1});
+    }
     await page.goto(base,{waitUntil:'domcontentloaded'});
     await page.locator('#nuclear-slip').click();
     const button = page.locator('#nuclear-audit-export');

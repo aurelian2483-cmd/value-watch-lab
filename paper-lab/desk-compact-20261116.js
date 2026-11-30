@@ -2019,7 +2019,7 @@
         }
         const quote = publishedOddsForEvent(event);
         const price = quote && quote.observed <= now && now - quote.observed <= 1800000 ? {
-          bookmaker:'Sky Bet',source:'https://the-odds-api.com/',observed_at_utc:new Date(quote.observed).toISOString(),
+          bookmaker:'Sky Bet',source:'https://the-odds-api.com/',observed_at_utc:new Date(quote.observed).toISOString(),source_sha256:quote.source_sha256 || null,
           prices:Object.fromEntries(threeWay.map(id=>[id,quote.prices[id]])),place_terms:null,basis:'SOURCE_OBSERVED'
         } : null;
         consider('football',event.id,event.name,event.startUTC,threeWay,choices.map(choice => choice.label),votes,null,{price});
@@ -2039,6 +2039,8 @@
           place_terms:null,basis:'SOURCE_OBSERVED'
         } : null;
         const runnerAge = now - Date.parse(card?.runner_observed_at_utc);
+        const context = state.snapshotState?.snapshots.find(item=>item.kind==='racing-context')?.document;
+        const forecastReason = card ? RaceCards.contextForecast(card,context,now).reason : 'RACECARD_UNAVAILABLE';
         const fieldFresh = event.fieldConfirmed === true && !event.provisionalEntry && runnerAge >= 0 && runnerAge <= 1800000;
         const pair = entry?.pair;
         const ids = event.choices.map(choice => String(choice.id));
@@ -2049,7 +2051,8 @@
         ] : [];
         consider('racing',event.id,event.name,event.startUTC,ids,labels,votes,
           !pair ? 'NO_FRESH_RACING_PAIR' : pair.contenders < 2 ? 'FEWER_THAN_TWO_CLOSE_CONTENDERS' : null,
-          {price,field_fresh:fieldFresh,forecast_fresh:Boolean(entry)});
+          {price,field_fresh:fieldFresh,forecast_fresh:Boolean(entry),
+            forecast_reason:forecastReason,race_stage:card?.race_stage || null});
       }
       for (const row of nfl || []) {
         consider('nfl',row.event_id,row.away+' at '+row.home,row.kickoff_utc,threeWay,[row.home,'Tie',row.away],
