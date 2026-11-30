@@ -1962,7 +1962,7 @@
         darts:['D1 Elo','Bradley–Terry']
       };
       const markets = {football:'FOOTBALL_90_MINUTE_1X2',racing:'WIN',nfl:'GAME_RESULT_INCLUDING_OVERTIME',darts:'MATCH_WINNER'};
-      function consider(sport, eventId, name, start, ids, labels, votes, blocker = null) {
+      function consider(sport, eventId, name, start, ids, labels, votes, blocker = null, evidence = {}) {
         if (!(Date.parse(start) > now + 300000) || day(start) < state.plan.from || day(start) > state.plan.to) return;
         const active = votes.filter(vote => vote != null);
         const winner = active[0]?.choice;
@@ -1973,7 +1973,7 @@
         decisions.set(key,{sport,event_id:String(eventId),fixture:name,start_utc:start,market:markets[sport],
           outcomes:ids.map((id,i) => ({id,label:labels[i]})),
           methods:expected[sport].map(name => active.find(vote => vote.name === name) || {name,status:'NO_USABLE_DIRECTION'}),
-          pick:reason ? null : winner,skip_reason:reason});
+          pick:reason ? null : winner,skip_reason:reason,...evidence});
         if (reason) return;
         const probabilities = active.map(vote => vote.probability).filter(Number.isFinite);
         rows.set(JSON.stringify([sport,name,Date.parse(start)]), {sport,name,start,choice:labels[index],active,
@@ -2017,13 +2017,29 @@
           votes.push(vote('Frozen venue form',matches[0].baseline,threeWay,matches[0].baseline_model),
             vote('Bottleneck football',matches[0].challenger,threeWay,matches[0].challenger_model));
         }
-        consider('football',event.id,event.name,event.startUTC,threeWay,choices.map(choice => choice.label),votes);
+        const quote = publishedOddsForEvent(event);
+        const price = quote && quote.observed <= now && now - quote.observed <= 1800000 ? {
+          bookmaker:'Sky Bet',source:'https://the-odds-api.com/',observed_at_utc:new Date(quote.observed).toISOString(),
+          prices:Object.fromEntries(threeWay.map(id=>[id,quote.prices[id]])),place_terms:null,basis:'SOURCE_OBSERVED'
+        } : null;
+        consider('football',event.id,event.name,event.startUTC,threeWay,choices.map(choice => choice.label),votes,null,{price});
       }
       const racingState = {...state,sport:'racing',competition:'all',query:'',eventView:'upcoming'};
       const racing = new Map(racingPaperRows(lab,racingState).map(entry =>
         [JSON.stringify([String(entry.race.race_id),Date.parse(entry.race.startUTC)]),entry]));
+      const raceCards = new Map((state.snapshotState?.snapshots.find(item=>item.kind==='racing')?.document.races || [])
+        .map(row=>[JSON.stringify([String(row.race_id),Date.parse(row.startUTC)]),row]));
       for (const event of filtered(racingState)) {
-        const entry = racing.get(JSON.stringify([String(event.providerEventId),Date.parse(event.startUTC)]));
+        const raceKey = JSON.stringify([String(event.providerEventId),Date.parse(event.startUTC)]);
+        const entry = racing.get(raceKey), card = raceCards.get(raceKey);
+        const quote = card && RaceCards.market(card,now);
+        const price = quote?.fresh && Date.parse(quote.observed)<=now ? {
+          bookmaker:'Sky Bet',source:quote.source,observed_at_utc:quote.observed,source_sha256:card.runner_source_sha256,
+          prices:Object.fromEntries(quote.quotes.map(row=>[String(row.horse_id),row.decimal])),
+          place_terms:null,basis:'SOURCE_OBSERVED'
+        } : null;
+        const runnerAge = now - Date.parse(card?.runner_observed_at_utc);
+        const fieldFresh = event.fieldConfirmed === true && !event.provisionalEntry && runnerAge >= 0 && runnerAge <= 1800000;
         const pair = entry?.pair;
         const ids = event.choices.map(choice => String(choice.id));
         const labels = event.choices.map(choice => choice.label);
@@ -2032,7 +2048,8 @@
           {name:'Bottleneck recent form',choice:String(pair.challenger.horse_id),version:'recent-form-tiebreak-v1'}
         ] : [];
         consider('racing',event.id,event.name,event.startUTC,ids,labels,votes,
-          !pair ? 'NO_FRESH_RACING_PAIR' : pair.contenders < 2 ? 'FEWER_THAN_TWO_CLOSE_CONTENDERS' : null);
+          !pair ? 'NO_FRESH_RACING_PAIR' : pair.contenders < 2 ? 'FEWER_THAN_TWO_CLOSE_CONTENDERS' : null,
+          {price,field_fresh:fieldFresh,forecast_fresh:Boolean(entry)});
       }
       for (const row of nfl || []) {
         consider('nfl',row.event_id,row.away+' at '+row.home,row.kickoff_utc,threeWay,[row.home,'Tie',row.away],
@@ -2070,6 +2087,7 @@
         decisions:[...decisions.values()]};
       const exportButton = button(result,'Download NUKE audit receipt',() => exportJSON(receipt,'nuke-paper-audit.json'));
       exportButton.id = 'nuclear-audit-export';
+      link(result,'NUKE settlement and coverage report',new URL('research/nuke-settlement-report.json',rootURL).href);
       const counts = ['football','racing','nfl','darts'].map(sport => {
         const unavailable = (sport === 'nfl' && nfl === null) || (sport === 'darts' && !compare);
         return sports[sport]+' '+(unavailable ? 'feed unavailable' : picks.filter(row => row.sport === sport).length);

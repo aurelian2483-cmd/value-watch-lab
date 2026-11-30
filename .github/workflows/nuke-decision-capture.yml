@@ -37,12 +37,14 @@ jobs:
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8177/ -o /dev/null
           node scripts/capture_nuke_decisions.cjs
           python scripts/build_result_review_batch.py
+          node scripts/build_nuke_settlement.cjs
       - name: Commit paper receipts
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- research/nuke-decision-archive research/result-review-batch.json
+          git add -- research/nuke-decision-archive research/result-review-batch.json research/nuke-settlement-report.json
+          if [ -n "$(ls -A research/nuke-result-evidence)" ]; then git add -- research/nuke-result-evidence; fi
           git commit -m 'Archive prospective NUKE paper decisions and result review packet'
           git pull --rebase origin main
           git push origin HEAD:main
