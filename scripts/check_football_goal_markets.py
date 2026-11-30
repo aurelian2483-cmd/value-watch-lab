@@ -50,7 +50,7 @@ def quote_status(books, bookmaker, market, checked, benchmark=None):
     if benchmark is not None:
         implied = {row['name']: 1 / row['price'] for row in outcomes}
         benchmark[bookmaker] = {
-            'observed_at_utc': observed,
+            'observed_at_utc': observed.isoformat(),
             'probability_yes': implied['Yes'] / sum(implied.values()),
         }
     return 'complete'
@@ -127,32 +127,38 @@ def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(tim
             break
         reports.append(report)
     league_totals = {}
-    if reports and all('coverage' in report for report in reports):
-        _, headers, _ = request(f'/{sport}/events', {}, key)
-        used, remaining, cost = quota(headers)
-        if cost == 0 and used < MAX_USED and remaining > RESERVE:
-            batch, headers, _ = request(f'/{sport}/odds', {
-                'bookmakers': ','.join(BOOKMAKERS), 'markets': 'totals',
-                'oddsFormat': 'decimal', 'dateFormat': 'iso',
-            }, key)
-            checked = clock()
-            updated, left, cost = quota(headers)
-            if (cost > 1 or updated - used != cost or remaining - left != cost
-                    or not isinstance(batch, list) or len(batch) > odds.MAX_EVENTS):
-                raise CollectionError('Unexpected league totals response or quota movement.')
-            for report in reports:
-                matches = [row for row in batch if isinstance(row, dict)
-                           and row.get('id') == report['event_id']]
-                match = matches[0] if len(matches) == 1 else {}
-                start = instant(report['kickoff'])
-                books = match.get('bookmakers')
-                exact = (match.get('sport_key'), match.get('home_team'), match.get('away_team'),
-                         instant(match.get('commence_time'))) == (sport, report['home'], report['away'], start)
-                league_totals[report['event_id']] = {
-                    book: quote_status(books, book, 'totals', checked)
-                    if exact and checked < start and isinstance(books, list) else 'fixture_unavailable'
-                    for book in BOOKMAKERS
-                }
+    league_totals_error = None
+    try:
+        if reports and all('coverage' in report for report in reports):
+            _, headers, _ = request(f'/{sport}/events', {}, key)
+            used, remaining, cost = quota(headers)
+            if cost == 0 and used < MAX_USED and remaining > RESERVE:
+                batch, headers, _ = request(f'/{sport}/odds', {
+                    'bookmakers': ','.join(BOOKMAKERS), 'markets': 'totals',
+                    'oddsFormat': 'decimal', 'dateFormat': 'iso',
+                }, key)
+                checked = clock()
+                updated, left, cost = quota(headers)
+                if (cost > 1 or updated - used != cost or remaining - left != cost
+                        or not isinstance(batch, list) or len(batch) > odds.MAX_EVENTS):
+                    raise CollectionError('Unexpected league totals response or quota movement.')
+                for report in reports:
+                    matches = [row for row in batch if isinstance(row, dict)
+                               and row.get('id') == report['event_id']]
+                    match = matches[0] if len(matches) == 1 else {}
+                    start = instant(report['kickoff'])
+                    books = match.get('bookmakers')
+                    exact = (match.get('sport_key'), match.get('home_team'), match.get('away_team'),
+                             instant(match.get('commence_time'))) == (sport, report['home'], report['away'], start)
+                    league_totals[report['event_id']] = {
+                        book: quote_status(books, book, 'totals', checked)
+                        if exact and checked < start and isinstance(books, list) else 'fixture_unavailable'
+                        for book in BOOKMAKERS
+                    }
+    except CollectionError as exc:
+        league_totals_error = str(exc)
+    except Exception as exc:
+        league_totals_error = f'Unexpected league endpoint error ({type(exc).__name__}).'
     return {
         'provider_fixtures_next_7_days': len(candidates),
         'duplicate_fixture_ids': sum(count > 1 for count in counts.values()),
@@ -166,6 +172,7 @@ def check_slate(key, limit, request=request_json, clock=lambda: datetime.now(tim
         },
         'fixtures': reports,
         'league_endpoint_totals': league_totals,
+        'league_endpoint_totals_error': league_totals_error,
         'publication_gate': 'BLOCKED',
     }
 
@@ -223,8 +230,8 @@ def main():
     except CollectionError as exc:
         print(str(exc), file=sys.stderr)
         return 1
-    except Exception:
-        print('Coverage check failed. No provider details were logged.', file=sys.stderr)
+    except Exception as exc:
+        print(f'Coverage check failed ({type(exc).__name__}). No provider details were logged.', file=sys.stderr)
         return 1
     return 0
 
