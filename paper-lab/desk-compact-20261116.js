@@ -1954,29 +1954,49 @@
       ]);
       const state = store.get(), now = Date.now(), lab = window.ValueWatchBottleneckLab;
       const directions = ValueWatchMethodStars;
-      const rows = new Map();
-      function consider(sport, name, start, ids, labels, votes) {
-        if (Date.parse(start) <= now + 300000 || day(start) < state.plan.from || day(start) > state.plan.to) return;
+      const rows = new Map(), decisions = new Map();
+      const expected = {
+        football:['Engine 2.5','Engine 3.0','Hybrid 3.1','Historical Reliability','Frozen venue form','Bottleneck football'],
+        racing:['Context form','Bottleneck recent form'],
+        nfl:['Home Elo','Margin-weighted Elo'],
+        darts:['D1 Elo','Bradley–Terry']
+      };
+      const markets = {football:'FOOTBALL_90_MINUTE_1X2',racing:'WIN',nfl:'GAME_RESULT_INCLUDING_OVERTIME',darts:'MATCH_WINNER'};
+      function consider(sport, eventId, name, start, ids, labels, votes, blocker = null) {
+        if (!(Date.parse(start) > now + 300000) || day(start) < state.plan.from || day(start) > state.plan.to) return;
         const active = votes.filter(vote => vote != null);
         const winner = active[0]?.choice;
-        if (active.length < 2 || !winner || active.some(vote => vote.choice !== winner)) return;
         const index = ids.indexOf(winner);
-        if (index < 0) return;
+        const reason = blocker || (active.length < 2 ? 'INSUFFICIENT_METHODS' : !winner || active.some(vote => vote.choice !== winner)
+          ? 'DISAGREEMENT_OR_TIE' : index < 0 ? 'OUTCOME_UNAVAILABLE' : null);
+        const key = JSON.stringify([sport,eventId,Date.parse(start)]);
+        decisions.set(key,{sport,event_id:String(eventId),fixture:name,start_utc:start,market:markets[sport],
+          outcomes:ids.map((id,i) => ({id,label:labels[i]})),
+          methods:expected[sport].map(name => active.find(vote => vote.name === name) || {name,status:'NO_USABLE_DIRECTION'}),
+          pick:reason ? null : winner,skip_reason:reason});
+        if (reason) return;
         const probabilities = active.map(vote => vote.probability).filter(Number.isFinite);
         rows.set(JSON.stringify([sport,name,Date.parse(start)]), {sport,name,start,choice:labels[index],active,
           floor: probabilities.length ? Math.min(...probabilities) : null});
       }
-      function vote(name, vector, ids) {
+      function vote(name, vector, ids, version) {
         const choice = directions.directionFromVector(vector,ids);
-        return {name, choice, probability:choice ? vector[ids.indexOf(choice)] : null};
+        return {name, choice, version, vector, probability:choice ? vector[ids.indexOf(choice)] : null};
       }
       const threeWay = ['home','draw','away'];
       const pairs = lab.footballPaperPairs({...football[0],...football[1]});
       const team = name => String(name ?? '').trim().toLowerCase();
       for (const event of filtered({...state,sport:'all',competition:'all',query:'',eventView:'upcoming'})) {
-        if (event.sport !== 'football' || event.provisionalEntry || !E.statusOf(event,now).selectable) continue;
+        if (event.sport !== 'football') continue;
+        if (event.provisionalEntry || !E.statusOf(event,now).selectable) {
+          consider('football',event.id,event.name,event.startUTC,[],[],[],'FIXTURE_NOT_SELECTABLE');
+          continue;
+        }
         const choices = threeWay.map(id => event.choices.find(choice => choice.id === id));
-        if (choices.some(choice => !choice)) continue;
+        if (choices.some(choice => !choice)) {
+          consider('football',event.id,event.name,event.startUTC,[],[],[],'INCOMPLETE_OUTCOMES');
+          continue;
+        }
         const leader = E.modelLeaders(event).filter(row => row.rank === 1);
         const hybrid = hybridResult(event,benchmark);
         const signal = directions.evaluate(event,{selected:['current','experimental','hybrid','reliability'],now,
@@ -1986,26 +2006,37 @@
           team(row.home) === team(event.participants[0]?.name) && team(row.away) === team(event.participants[1]?.name));
         const experimental = directions.experimentalVector(event,now);
         const votes = Object.entries(signal.byChoice).flatMap(([choice,methods]) => methods.map(method => ({
-          name:method.name,choice,probability:method.id === 'current' ? choices[threeWay.indexOf(choice)].probability :
+          name:method.name,choice,version:method.id === 'current' ? event.model?.name : method.name,
+          vector:method.id === 'current' ? choices.map(item => item.probability) :
+            method.id === 'hybrid' ? hybrid.probabilities : method.id === 'experimental' ? experimental : null,
+          probability:method.id === 'current' ? choices[threeWay.indexOf(choice)].probability :
             method.id === 'hybrid' ? hybrid.probabilities[threeWay.indexOf(choice)] :
               method.id === 'experimental' ? experimental?.[threeWay.indexOf(choice)] : null
         })));
         if (matches.length === 1) {
-          votes.push(vote('Frozen venue form',matches[0].baseline,threeWay),
-            vote('Bottleneck football',matches[0].challenger,threeWay));
+          votes.push(vote('Frozen venue form',matches[0].baseline,threeWay,matches[0].baseline_model),
+            vote('Bottleneck football',matches[0].challenger,threeWay,matches[0].challenger_model));
         }
-        consider('football',event.name,event.startUTC,threeWay,choices.map(choice => choice.label),votes);
+        consider('football',event.id,event.name,event.startUTC,threeWay,choices.map(choice => choice.label),votes);
       }
       const racingState = {...state,sport:'racing',competition:'all',query:'',eventView:'upcoming'};
-      for (const {race,pair} of racingPaperRows(lab,racingState)) {
-        if (pair.contenders < 2) continue;
-        const choice = String(pair.baseline.horse_id);
-        consider('racing',race.racecourse+' · '+race.name,race.startUTC,[choice],[pair.baseline.name],
-          [{name:'Context form',choice},{name:'Bottleneck recent form',choice:String(pair.challenger.horse_id)}]);
+      const racing = new Map(racingPaperRows(lab,racingState).map(entry =>
+        [JSON.stringify([String(entry.race.race_id),Date.parse(entry.race.startUTC)]),entry]));
+      for (const event of filtered(racingState)) {
+        const entry = racing.get(JSON.stringify([String(event.providerEventId),Date.parse(event.startUTC)]));
+        const pair = entry?.pair;
+        const ids = event.choices.map(choice => String(choice.id));
+        const labels = event.choices.map(choice => choice.label);
+        const votes = pair ? [
+          {name:'Context form',choice:String(pair.baseline.horse_id),version:entry.checked.record.model,forecast_hash:entry.checked.record.record_sha256},
+          {name:'Bottleneck recent form',choice:String(pair.challenger.horse_id),version:'recent-form-tiebreak-v1'}
+        ] : [];
+        consider('racing',event.id,event.name,event.startUTC,ids,labels,votes,
+          !pair ? 'NO_FRESH_RACING_PAIR' : pair.contenders < 2 ? 'FEWER_THAN_TWO_CLOSE_CONTENDERS' : null);
       }
       for (const row of nfl || []) {
-        consider('nfl',row.away+' at '+row.home,row.kickoff_utc,threeWay,[row.home,'Tie',row.away],
-          [vote('Home Elo',row.home_elo,threeWay),vote('Margin-weighted Elo',row.margin_weighted_elo,threeWay)]);
+        consider('nfl',row.event_id,row.away+' at '+row.home,row.kickoff_utc,threeWay,[row.home,'Tie',row.away],
+          [vote('Home Elo',row.home_elo,threeWay,'nfl-home-elo-v1'),vote('Margin-weighted Elo',row.margin_weighted_elo,threeWay,'nfl-margin-elo-v1')]);
       }
       const darts = loadFixtureSnapshot('darts');
       let compare = null;
@@ -2013,16 +2044,19 @@
         try { compare = lab.dartsPaperModel(ValueWatchDarts.validateResults(darts.dartsResults),darts.observedAt); }
         catch { /* Preserve selections from the other sports if this source is invalid. */ }
       }
-      if (compare) {
+      if (darts.usable) {
         const scope = {...state,competition:'all',query:'',eventView:'upcoming'};
         for (const row of ResearchFixtureEvidence.matching(darts,scope,now)) {
           const model = row.model;
-          if (!model?.player_a || !model.player_b || !row.start || row.timeConflict) continue;
-          const {probability} = compare(model.player_a.id,model.player_b.id);
-          if (probability === null) continue;
+          if (!model?.player_a || !model.player_b || !row.start || row.timeConflict) {
+            consider('darts',row.provider?.id || row.name,row.name,row.start,[],[],[],'D1_ESTIMATE_OR_EXACT_TIME_UNAVAILABLE');
+            continue;
+          }
+          const {probability} = compare ? compare(model.player_a.id,model.player_b.id) : {probability:null};
           const ids = [model.player_a.id,model.player_b.id].map(String);
-          consider('darts',row.name,row.start,ids,[model.player_a.name,model.player_b.name],
-            [vote('D1 Elo',[model.prob_a,model.prob_b],ids),vote('Bradley–Terry',[probability,1-probability],ids)]);
+          consider('darts',row.provider?.id || row.name,row.name,row.start,ids,[model.player_a.name,model.player_b.name],
+            [vote('D1 Elo',[model.prob_a,model.prob_b],ids,ValueWatchDarts.VERSION),
+             ...(probability === null ? [] : [vote('Bradley–Terry',[probability,1-probability],ids,'darts-bradley-terry-v1')])]);
         }
       }
       result.replaceChildren();
@@ -2030,6 +2064,12 @@
       make(result,'p',state.plan.from+' to '+state.plan.to+' UK · All supported sports · '+rows.size+' selections','small');
       const picks = [...rows.values()].sort((a,b) =>
         (b.floor ?? -1)-(a.floor ?? -1) || Date.parse(a.start)-Date.parse(b.start));
+      const receipt = {schema_version:1,policy:'NUKE_PAPER_V1',captured_at_utc:new Date(now).toISOString(),
+        from:state.plan.from,to:state.plan.to,research_only:true,publication_gate:'BLOCKED',
+        source_status:{nfl:nfl !== null,darts:darts.usable,football_pairs:football.slice(0,2).map(Boolean)},
+        decisions:[...decisions.values()]};
+      const exportButton = button(result,'Download NUKE audit receipt',() => exportJSON(receipt,'nuke-paper-audit.json'));
+      exportButton.id = 'nuclear-audit-export';
       const counts = ['football','racing','nfl','darts'].map(sport => {
         const unavailable = (sport === 'nfl' && nfl === null) || (sport === 'darts' && !compare);
         return sports[sport]+' '+(unavailable ? 'feed unavailable' : picks.filter(row => row.sport === sport).length);
