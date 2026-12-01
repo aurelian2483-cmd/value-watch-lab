@@ -11,7 +11,24 @@
   if (!overview) {
     const sports = $('sport-nav');
     const railHeading = sports.parentElement;
-    $('dashboard-sports').append(sports);
+    const sportStrip = $('dashboard-sports');
+    sportStrip.append(sports);
+    const scrollHint = document.createElement('p');
+    scrollHint.className = 'sport-scroll-hint';
+    scrollHint.textContent = 'Swipe or scroll for more sports';
+    scrollHint.hidden = true;
+    sportStrip.append(scrollHint);
+    const updateSportOverflow = () => {
+      const overflowing = sports.scrollWidth > sports.clientWidth + 1;
+      scrollHint.hidden = !overflowing;
+      sportStrip.dataset.overflowEnd = String(overflowing &&
+        sports.scrollLeft + sports.clientWidth < sports.scrollWidth - 1);
+    };
+    sports.addEventListener('scroll', updateSportOverflow, { passive: true });
+    const observer = new ResizeObserver(updateSportOverflow);
+    observer.observe(sports);
+    for (const item of sports.children) observer.observe(item);
+    updateSportOverflow();
     railHeading.remove();
     $('desk-page-group').prepend($('app-tabs'));
     document.querySelector('.competition-rail').before(document.querySelector('.filter-panel'));
@@ -50,13 +67,18 @@
     const scope = document.querySelector('#events-view .build-scope');
     const slipTools = responsiveDisclosure(scope, 'Research tools', 'dashboard-slip-tools', scope,
       $('find-racing'), $('generate'), $('fresh-daily-slips'));
+    const coverageAnchor = document.createComment('Desktop coverage disclosure');
+    disclosure.before(coverageAnchor);
+    const toolbar = scope.closest('.content-toolbar');
     const arrange = () => {
       if (phone.matches) {
         filterTools.insertBefore(datePresets, filters);
         slipTools.append(engine);
+        toolbar.append(disclosure);
       } else {
         filterTools.before(datePresets);
         status.before(engine);
+        coverageAnchor.after(disclosure);
       }
     };
     phone.addEventListener('change', arrange);
