@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "policy": "NUKE_PAPER_V1",
-  "generated_at_utc": "2026-11-30T21:40:22.680Z",
+  "generated_at_utc": "2026-12-01T09:03:29.799Z",
   "research_only": true,
   "publication_gate": "BLOCKED",
   "roi": null,
   "closing_line_value": null,
   "coverage": {
-    "receipts": 6,
-    "unique_picks": 41,
-    "elapsed": 3,
-    "settled": 0,
-    "pending": 40,
+    "receipts": 7,
+    "unique_picks": 42,
+    "elapsed": 4,
+    "settled": 2,
+    "pending": 39,
     "disputed": 0,
     "void": 1,
     "with_decision_price": 1,
@@ -101,8 +101,8 @@
         "observed_finish": 3,
         "source": {
           "url": "https://www.sportinglife.com/racing/racecards/2026-11-30/kempton/racecard/950930/try-unibet-s-new-smartview-racecards-handicap",
-          "sha256": "4e0411ba044d4ea3778716cb8d61f13042d24970348041be8b9f7f904743fd38",
-          "observed_at_utc": "2026-11-30T21:40:22.647839+00:00"
+          "sha256": "ee4ce82d694ac3660f1de7f1a8adf5bdde295a36a2f9cdf177554828e7b59626",
+          "observed_at_utc": "2026-12-01T09:03:29.766822+00:00"
         },
         "win_hit": false,
         "top_three_hit": true
@@ -149,13 +149,13 @@
         "observed_finish": 3,
         "source": {
           "url": "https://www.sportinglife.com/racing/racecards/2026-11-30/kempton/racecard/950930/try-unibet-s-new-smartview-racecards-handicap",
-          "sha256": "4e0411ba044d4ea3778716cb8d61f13042d24970348041be8b9f7f904743fd38",
-          "observed_at_utc": "2026-11-30T21:40:22.647839+00:00"
+          "sha256": "ee4ce82d694ac3660f1de7f1a8adf5bdde295a36a2f9cdf177554828e7b59626",
+          "observed_at_utc": "2026-12-01T09:03:29.766822+00:00"
         },
         "win_hit": false,
         "top_three_hit": true
       },
-      "result_evidence_sha256": "a2a49db442d6702a520cb6dd4466bd42ffcdbc29fef30763e769b638725607ad"
+      "result_evidence_sha256": "1b0b02973575dab93f32f5fa49f156ff14ecd81a6b08be0628623e180f383f85"
     },
     {
       "sport": "racing",
@@ -206,8 +206,8 @@
         "observed_finish": 1,
         "source": {
           "url": "https://www.sportinglife.com/racing/racecards/2026-11-30/wolverhampton/racecard/950943/awc-season-14-has-begun-handicap",
-          "sha256": "1c54aac568e8861c09c4c0f414a7e3e2abff5c69e23733f177b3910e0a81624a",
-          "observed_at_utc": "2026-11-30T21:40:21.896335+00:00"
+          "sha256": "8fb1269acdcab45ea1896170cfe54adbcd997044d0683d389d320dbd7f8106a6",
+          "observed_at_utc": "2026-12-01T09:03:28.933872+00:00"
         },
         "win_hit": true,
         "top_three_hit": true
@@ -223,8 +223,71 @@
       "receipt_sha256": "41af4f11b8c68b9ced9f3830d6606c37761a11eb9a0a2a6849f4c9da5dba02ca",
       "decision_price": null,
       "latest_pre_start_price": null,
-      "state": "pending",
-      "reason": "NO_CORROBORATED_FINAL"
+      "state": "settled",
+      "actual": "away",
+      "evidence": {
+        "score": [
+          0,
+          1
+        ],
+        "sources": [
+          {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130&limit=100",
+            "sha256": "fa540141e7b154888a81569840338cef0f054a09274005d48198889aadbf6220",
+            "observed_at_utc": "2026-12-01T08:44:57.257590Z"
+          },
+          {
+            "url": "https://www.skysports.com/serie-a-scores-fixtures/2026-11-01",
+            "sha256": "126cec0e9219285357c3691b8a764f14f8ea76e66efd0855180f0ccceaffe8a2",
+            "observed_at_utc": "2026-12-01T08:44:58.305946Z"
+          }
+        ],
+        "source_record_sha256": "93d41684937d1993fc05d3740895d88df2eb3ef1b88e638b463b530a5e790fb8"
+      },
+      "hit": true,
+      "result_evidence_sha256": "f0112a1847d40dbfb0dd86530de8c4d99356e4eafa3473a0ace46462a797d4e0"
+    },
+    {
+      "sport": "nfl",
+      "fixture": "CAR at TB",
+      "event_id": "2026_12_CAR_TB",
+      "market": "GAME_RESULT_INCLUDING_OVERTIME",
+      "start_utc": "2026-12-01T01:15:00+00:00",
+      "pick": "home",
+      "receipt_sha256": "41af4f11b8c68b9ced9f3830d6606c37761a11eb9a0a2a6849f4c9da5dba02ca",
+      "decision_price": null,
+      "latest_pre_start_price": null,
+      "state": "settled",
+      "actual": "away",
+      "evidence": {
+        "event_id": "2026_12_CAR_TB",
+        "start_utc": "2026-12-01T01:15:00+00:00",
+        "home": "TB",
+        "away": "CAR",
+        "market": "GAME_RESULT_INCLUDING_OVERTIME",
+        "nflverse_score": [
+          20,
+          38
+        ],
+        "espn_score": [
+          20,
+          38
+        ],
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+            "sha256": "c412b19abab072748c8941f0f70a0747acf58ca6c55afa2b0da8dde65078e88e",
+            "observed_at_utc": "2026-12-01T09:03:27.101548+00:00"
+          },
+          {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261130",
+            "sha256": "f95bc9b31a455a1a2a6fdf78265e98c0146a32677a9fad3395d3e7e3e6eb3fdb",
+            "observed_at_utc": "2026-12-01T09:03:27.236096+00:00"
+          }
+        ]
+      },
+      "hit": false,
+      "result_evidence_sha256": "7c7e616bc045492e34f5fc936bb824c20489237d5fc9bada0d51ba29f4557557"
     }
   ],
   "racing_near_off": {
@@ -322,8 +385,8 @@
         "observed_finish": 3,
         "source": {
           "url": "https://www.sportinglife.com/racing/racecards/2026-11-30/kempton/racecard/950930/try-unibet-s-new-smartview-racecards-handicap",
-          "sha256": "4e0411ba044d4ea3778716cb8d61f13042d24970348041be8b9f7f904743fd38",
-          "observed_at_utc": "2026-11-30T21:40:22.647839+00:00"
+          "sha256": "ee4ce82d694ac3660f1de7f1a8adf5bdde295a36a2f9cdf177554828e7b59626",
+          "observed_at_utc": "2026-12-01T09:03:29.766822+00:00"
         },
         "win_hit": false,
         "top_three_hit": true
@@ -370,13 +433,13 @@
         "observed_finish": 3,
         "source": {
           "url": "https://www.sportinglife.com/racing/racecards/2026-11-30/kempton/racecard/950930/try-unibet-s-new-smartview-racecards-handicap",
-          "sha256": "4e0411ba044d4ea3778716cb8d61f13042d24970348041be8b9f7f904743fd38",
-          "observed_at_utc": "2026-11-30T21:40:22.647839+00:00"
+          "sha256": "ee4ce82d694ac3660f1de7f1a8adf5bdde295a36a2f9cdf177554828e7b59626",
+          "observed_at_utc": "2026-12-01T09:03:29.766822+00:00"
         },
         "win_hit": false,
         "top_three_hit": true
       },
-      "result_evidence_sha256": "a2a49db442d6702a520cb6dd4466bd42ffcdbc29fef30763e769b638725607ad"
+      "result_evidence_sha256": "1b0b02973575dab93f32f5fa49f156ff14ecd81a6b08be0628623e180f383f85"
     },
     {
       "sport": "racing",
@@ -427,8 +490,8 @@
         "observed_finish": 1,
         "source": {
           "url": "https://www.sportinglife.com/racing/racecards/2026-11-30/wolverhampton/racecard/950943/awc-season-14-has-begun-handicap",
-          "sha256": "1c54aac568e8861c09c4c0f414a7e3e2abff5c69e23733f177b3910e0a81624a",
-          "observed_at_utc": "2026-11-30T21:40:21.896335+00:00"
+          "sha256": "8fb1269acdcab45ea1896170cfe54adbcd997044d0683d389d320dbd7f8106a6",
+          "observed_at_utc": "2026-12-01T09:03:28.933872+00:00"
         },
         "win_hit": true,
         "top_three_hit": true
@@ -444,8 +507,29 @@
       "receipt_sha256": "41af4f11b8c68b9ced9f3830d6606c37761a11eb9a0a2a6849f4c9da5dba02ca",
       "decision_price": null,
       "latest_pre_start_price": null,
-      "state": "pending",
-      "reason": "NO_CORROBORATED_FINAL"
+      "state": "settled",
+      "actual": "away",
+      "evidence": {
+        "score": [
+          0,
+          1
+        ],
+        "sources": [
+          {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130&limit=100",
+            "sha256": "fa540141e7b154888a81569840338cef0f054a09274005d48198889aadbf6220",
+            "observed_at_utc": "2026-12-01T08:44:57.257590Z"
+          },
+          {
+            "url": "https://www.skysports.com/serie-a-scores-fixtures/2026-11-01",
+            "sha256": "126cec0e9219285357c3691b8a764f14f8ea76e66efd0855180f0ccceaffe8a2",
+            "observed_at_utc": "2026-12-01T08:44:58.305946Z"
+          }
+        ],
+        "source_record_sha256": "93d41684937d1993fc05d3740895d88df2eb3ef1b88e638b463b530a5e790fb8"
+      },
+      "hit": true,
+      "result_evidence_sha256": "f0112a1847d40dbfb0dd86530de8c4d99356e4eafa3473a0ace46462a797d4e0"
     },
     {
       "sport": "nfl",
@@ -457,8 +541,37 @@
       "receipt_sha256": "41af4f11b8c68b9ced9f3830d6606c37761a11eb9a0a2a6849f4c9da5dba02ca",
       "decision_price": null,
       "latest_pre_start_price": null,
-      "state": "pending",
-      "reason": "EVENT_NOT_STARTED"
+      "state": "settled",
+      "actual": "away",
+      "evidence": {
+        "event_id": "2026_12_CAR_TB",
+        "start_utc": "2026-12-01T01:15:00+00:00",
+        "home": "TB",
+        "away": "CAR",
+        "market": "GAME_RESULT_INCLUDING_OVERTIME",
+        "nflverse_score": [
+          20,
+          38
+        ],
+        "espn_score": [
+          20,
+          38
+        ],
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+            "sha256": "c412b19abab072748c8941f0f70a0747acf58ca6c55afa2b0da8dde65078e88e",
+            "observed_at_utc": "2026-12-01T09:03:27.101548+00:00"
+          },
+          {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261130",
+            "sha256": "f95bc9b31a455a1a2a6fdf78265e98c0146a32677a9fad3395d3e7e3e6eb3fdb",
+            "observed_at_utc": "2026-12-01T09:03:27.236096+00:00"
+          }
+        ]
+      },
+      "hit": false,
+      "result_evidence_sha256": "7c7e616bc045492e34f5fc936bb824c20489237d5fc9bada0d51ba29f4557557"
     },
     {
       "sport": "racing",
@@ -940,15 +1053,28 @@
       "latest_pre_start_price": null,
       "state": "pending",
       "reason": "EVENT_NOT_STARTED"
+    },
+    {
+      "sport": "nfl",
+      "fixture": "HOU at PIT",
+      "event_id": "2026_13_HOU_PIT",
+      "market": "GAME_RESULT_INCLUDING_OVERTIME",
+      "start_utc": "2026-12-07T01:20:00+00:00",
+      "pick": "home",
+      "receipt_sha256": "0271323e9c3fe5bb5a77c4018091e8401eea4a9fa0f97a10a35e675f3130389f",
+      "decision_price": null,
+      "latest_pre_start_price": null,
+      "state": "pending",
+      "reason": "EVENT_NOT_STARTED"
     }
   ],
-  "last_capture_at_utc": "2026-11-30T19:25:45.244Z",
+  "last_capture_at_utc": "2026-12-01T05:14:00.364Z",
   "priced_premier_league_trial": {
     "decision_window_minutes": "5–120",
     "candidates": 0,
     "without_usable_price": 0,
     "coverage": {
-      "receipts": 6,
+      "receipts": 7,
       "unique_picks": 0,
       "elapsed": 0,
       "settled": 0,
