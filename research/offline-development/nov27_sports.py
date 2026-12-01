@@ -11,7 +11,7 @@ from nov27_sensitivity import metrics
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"rugby-league"))
 import replay_nrl as nrl
 
-def rugby(path):
+def rugby(path, observe=None):
     assert hashlib.sha256(path.read_bytes()).hexdigest()=="9dae5279597ce91263be9c93e20fb8927efdf2ee089e2f3b7b722b0fbfe95b8c"
     games=nrl.load_matches(path)
     check=nrl.replay(games)
@@ -31,6 +31,8 @@ def rugby(path):
             elo=np.array([p*(1-freq[1]),freq[1],(1-p)*(1-freq[1])])
             if day.year>=nrl.FIRST_TEST_YEAR:
                 years[day.year].append((day,y,[elo,.75*elo+.25*freq]))
+                if observe is not None:
+                    observe(day,h,a,y,elo)
             delta=nrl.RATING_STEP*((1-y/2)-p)
             changes[h]+=delta
             changes[a]-=delta
