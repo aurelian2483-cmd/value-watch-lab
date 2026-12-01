@@ -53,9 +53,27 @@ async function main() {
       assert.equal(await sportsRail.evaluate(rail => getComputedStyle(rail).flexDirection), 'row');
       assert.equal(await page.locator('#slip-panel').isVisible(), width > 1020);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-      // The persistent multi-select tile panel intentionally occupies more
-      // vertical space than the old dropdown; verify the first fixture stays
-      // accessible by scrolling, rather than requiring it above the fold.
+      if (width < 680) {
+        assert.equal(await page.evaluate(() => {
+          const brand = document.querySelector('.brand').getBoundingClientRect();
+          const actions = document.querySelector('.dashboard-actions').getBoundingClientRect();
+          return brand.width > 0 && brand.bottom <= actions.top && actions.right <= innerWidth;
+        }), true, 'Mobile header controls fit without overlap');
+        const counts = await sportsRail.locator('[data-count]').evaluateAll(badges => {
+          const bySport = Object.fromEntries(badges.map(badge => [badge.dataset.count, Number(badge.textContent) || 0]));
+          const {all, ...sports} = bySport;
+          return [all, Object.values(sports).reduce((sum, count) => sum + count, 0)];
+        });
+        assert.equal(counts[0], counts[1], 'All sports equals the sum of the sport badges');
+        assert.equal(await first.evaluate(node => node.getBoundingClientRect().top <
+          document.querySelector('.mobile-slip-bar').getBoundingClientRect().top), true,
+          'First fixture starts above the dock');
+        const toggle = first.getByRole('button', {name:'Show market details'});
+        assert.equal(await first.locator('.market-grid').isVisible(), false);
+        await toggle.click();
+        assert.equal(await first.locator('.market-grid').isVisible(), true);
+        await first.getByRole('button', {name:'Hide market details'}).click();
+      }
       await first.scrollIntoViewIfNeeded();
       assert.equal(await first.evaluate(node => {
         const rect=node.getBoundingClientRect();

@@ -1,0 +1,132 @@
+.mobile-market-toggle { display: none; }
+#snapshot-telemetry { margin: 0; }
+#notice:empty { display: none; }
+
+/* Load after tennis-desk.css. Scope changes to the compact desk. */
+@media (max-width: 680px) {
+  html.unified-desk {
+    --vw-base: #0c151c;
+    --vw-surface-1: #14222b;
+    --vw-surface-2: #1a2b35;
+    --vw-fg: #e4edf3;
+    --vw-muted: #aabecb;
+    --vw-line: #405462;
+    --vw-safe: env(safe-area-inset-bottom, 0px);
+    --vw-dock-space: 108px;
+    --vw-base: oklch(19% .024 240);
+    --vw-surface-1: oklch(24% .028 240);
+    --vw-surface-2: oklch(29% .030 240);
+    --vw-line: oklch(44% .030 240);
+    scroll-padding-bottom: calc(var(--vw-dock-space) + var(--vw-safe));
+  }
+  .unified-desk .header-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    padding: 4px 12px;
+  }
+  .unified-desk .brand {
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .unified-desk .header-main .dashboard-actions {
+    grid-column: 1;
+    grid-row: auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 2px 5px;
+  }
+  .unified-desk .header-main .header-search { grid-column: 1; grid-row: auto; }
+  .unified-desk .app-shell { background: var(--vw-base); }
+  .unified-desk .dashboard-actions > :is(a, button), .unified-desk summary,
+  .unified-desk #refresh, .unified-desk #paper-open, .unified-desk #sport-nav button {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+  .unified-desk .research-page-groups {
+    top: 100%;
+    inset-inline: 12px;
+    inline-size: auto;
+    max-block-size: max(140px, calc(100dvh - 260px - var(--vw-safe)));
+    overscroll-behavior: contain;
+  }
+  .unified-desk .app-header { z-index: 40; background: var(--vw-surface-1); }
+  .unified-desk #dashboard-sports { position: relative; min-width: 0; }
+  .unified-desk #sport-nav { scrollbar-width: thin; scroll-padding-inline: 12px; }
+  .unified-desk .sport-scroll-hint:not([hidden]) {
+    margin: 0 12px 3px;
+    color: var(--vw-muted);
+    font-size: .75rem;
+  }
+  .unified-desk #events .desk-market-row .mobile-market-toggle {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .unified-desk #events .desk-market-row:has(.mobile-market-toggle[aria-expanded="false"])
+      > :is(.market-grid, .desk-row-disclosures, .method-agreement-summary) {
+    display: none;
+  }
+  .unified-desk #events .desk-market-row .event-title { line-height: 1.25; }
+  .unified-desk #events .desk-market-row { padding-block: 6px; row-gap: 4px; }
+  .unified-desk .status-strip #snapshot-telemetry { font-size: .75rem; }
+  .unified-desk #dashboard-sports[data-overflow-end="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 22px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--vw-base));
+  }
+  .unified-desk :is(.sport-count,.status-strip,.mobile-slip-bar,.percentage) {
+    font-variant-numeric: tabular-nums;
+  }
+  .unified-desk :is(.status-strip,.heading-caption,#event-summary) { color: var(--vw-muted); }
+  .unified-desk .desk-heading { margin-block: 4px; gap: 6px; }
+  .unified-desk .desk-heading :is(h1,.eyebrow,.heading-caption) { margin-block: 0 3px; }
+  .unified-desk .status-strip { margin-block: 2px; }
+  .unified-desk .nuclear-workspace { margin-block: 4px; padding: 3px 6px; background: var(--vw-surface-1); }
+  .unified-desk .nuclear-trigger {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 44px;
+    padding: 3px 8px;
+    color: var(--vw-fg);
+  }
+  .unified-desk .nuclear-trigger-cap {
+    width: auto; height: auto; inline-size: auto; block-size: auto;
+    border-radius: 4px; font-size: .72rem; padding: 3px 5px;
+    background: var(--vw-surface-2); color: #f0baad;
+    border: 1px solid var(--vw-line); box-shadow: none; text-shadow: none;
+    word-break: normal;
+  }
+  .unified-desk .mobile-slip-bar {
+    padding: 5px 12px;
+    padding-block-end: calc(16px + var(--vw-safe));
+    background: var(--vw-surface-1); color: var(--vw-fg); z-index: 35;
+  }
+  .unified-desk .research-main { padding-bottom: calc(var(--vw-dock-space) + var(--vw-safe)); }
+  .unified-desk :is(button,a,summary,input,select):focus-visible {
+    scroll-margin-block-end: calc(var(--vw-dock-space) + var(--vw-safe));
+  }
+  .unified-desk #paper-open { background: #b6cf87; color: #182310; }
+}
+
+@media (max-width: 680px) {
+  .unified-desk #events-view .content-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 8px;
+  }
+  .unified-desk #events-view .content-toolbar > :first-child,
+  .unified-desk #events-view .content-toolbar > details[open] { grid-column: 1 / -1; }
+  .unified-desk #events-view .content-toolbar > details { margin: 0; min-width: 0; }
+  .unified-desk #events-view .content-toolbar > details > summary { display: flex; align-items: center; gap: 5px; }
+  .unified-desk #events-view .content-toolbar > details > summary::before { content: "▸"; }
+  .unified-desk #events-view .content-toolbar > details[open] > summary::before { content: "▾"; }
+  .unified-desk #events .desk-market-row:has(.mobile-market-toggle[aria-expanded="false"])
+    .compact-event-signals > :not(.event-status) { display: none; }
+}

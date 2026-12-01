@@ -216,9 +216,9 @@
     document.querySelectorAll('[data-range]').forEach(element => { const active = element.dataset.range === preset; element.classList.toggle('active', active); element.setAttribute('aria-pressed', String(active)); });
   }
   function preset(value) { const from = value === 'tomorrow' ? plusDays(today(), 1) : today(); setRange(from, plusDays(from, ['today', 'tomorrow'].includes(value) ? 0 : Number(value) - 1), value); }
-  function filtered(state, includePast = false) {
+  function filtered(state, includePast = false, now = Date.now()) {
     return state.events.filter(event => {
-      const date = day(event.startUTC), started = Date.parse(event.startUTC) <= Date.now() + 300000;
+      const date = day(event.startUTC), started = Date.parse(event.startUTC) <= now + 300000;
       return date >= state.plan.from && date <= state.plan.to && (state.sport === 'all' || event.sport === state.sport) && (state.competition === 'all' || event.competition === state.competition) && (!state.query || (event.name + ' ' + event.competition + ' ' + event.participants.map(p => p.name).join(' ')).toLocaleLowerCase('en-GB').includes(state.query)) && (includePast || state.eventView === 'all' || (state.eventView === 'history' ? started : !started));
     });
   }
@@ -308,6 +308,20 @@
     const advancedGroup = details(disclosures, 'Advanced Analysis', 'research-main-disclosure');
     researchGroup.append(conditions, explanation, racingDisclosure, choiceDisclosure, evidence, tools);
     advancedGroup.append(prediction, seasonDisclosure, estimates, notes, matchView);
+    if ($('snapshot-telemetry')) {
+      const compact = button(header, 'Show market details', () => {
+        const expanded = compact.getAttribute('aria-expanded') === 'true';
+        compact.setAttribute('aria-expanded', String(!expanded));
+        write(compact, expanded ? 'Show market details' : 'Hide market details');
+      }, 'button button-quiet mobile-market-toggle');
+      compact.setAttribute('aria-expanded', 'false');
+      const controlId = 'mobile-market-' + encodeURIComponent(id);
+      market.id = controlId;
+      disclosures.id = controlId + '-evidence';
+      methodConsensus.id = controlId + '-agreement';
+      signals.id = controlId + '-signals';
+      compact.setAttribute('aria-controls', [market.id, disclosures.id, methodConsensus.id, signals.id].join(' '));
+    }
     return { node: article, watch, signals, meta, time, date, clock, title, status, conditions, prediction, methodConsensus, market, racingPanel, racingDisclosure, researchGroup, advancedGroup, seasonPanel, seasonDisclosure, choiceInformation, explanation, evidence, panel, buttons, check, modelPanel, notes, notesPanel, matchView, matchPanel, choices: new Map(), structural: '' };
   }
   function preferredStats(event) { return event?.stats?.h2h ? 'h2h' : Array.isArray(event?.stats?.recent) && event.stats.recent.length ? 'recent' : event?.stats?.rankings ? 'rankings' : 'sources'; }
@@ -882,17 +896,24 @@
     }
     return snapshot;
   }
-  function matchingFixtures(snapshot, state, sport) {
-    const rows = ResearchFixtureEvidence.matching(snapshot, state);
+  function matchingFixtures(snapshot, state, sport, now = Date.now()) {
+    const rows = ResearchFixtureEvidence.matching(snapshot, state, now);
     return sport === 'darts' ? rows.filter(row => row.marketEvidence) : rows;
   }
   function renderFixtureCounts(state) {
-    let total = 0;
+    const now = Date.now();
+    const counts = new Map(Object.keys(sports).filter(sport => sport !== 'all').map(sport => [sport, 0]));
+    const events = filtered({ ...state, sport: 'all' }, false, now);
+    for (const event of events) {
+      if (counts.has(event.sport) && !Object.hasOwn(fixtureLabs, event.sport)) {
+        counts.set(event.sport, counts.get(event.sport) + 1);
+      }
+    }
     for (const sport of Object.keys(fixtureLabs)) {
       const snapshot = loadFixtureSnapshot(sport);
       const available = snapshot.usable || snapshot.hasOfficial;
-      const count = snapshot.loading ? '…' : available ? matchingFixtures(snapshot, state, sport).length : '—';
-      if (Number.isInteger(count)) total += count;
+      const count = snapshot.loading ? '…' : available ? matchingFixtures(snapshot, state, sport, now).length : '—';
+      counts.set(sport, count);
       const status = snapshot.loading ? 'Loading fixtures' : available ? count + ' fixtures in selected view' : 'Fixture sources unavailable';
       document.querySelectorAll('[data-count="' + sport + '"]').forEach(badge => {
         write(badge, count);
@@ -900,7 +921,27 @@
         badge.setAttribute('aria-label', status);
       });
     }
-    return total;
+    const sum = [...counts.values()].reduce((total, count) => total + (Number.isInteger(count) ? count : 0), 0);
+    for (const badge of document.querySelectorAll('[data-count]')) {
+      const sport = badge.dataset.count;
+      if (!Object.hasOwn(fixtureLabs, sport)) write(badge, sport === 'all' ? sum : counts.get(sport) ?? '—');
+    }
+    for (const badge of document.querySelectorAll('[data-count="all"]')) {
+      badge.title = [...counts.values()].some(count => !Number.isInteger(count))
+        ? 'Known events matching filters · one or more sport feeds pending or unavailable'
+        : 'Total of sport counts matching the current filters';
+    }
+    const telemetry = $('snapshot-telemetry');
+    if (telemetry && state.snapshotState) {
+      const inWindow = state.events.filter(event => {
+        const date = day(event.startUTC);
+        return date >= state.plan.from && date <= state.plan.to;
+      }).length;
+      write(telemetry, state.events.length + ' desk records across dates · ' + inWindow +
+        ' in date range · ' + (state.events.length - inWindow) + ' outside · checked ' +
+        dateText(state.snapshotState.checkedAt));
+      telemetry.hidden = false;
+    }
   }
   function renderFixtureLab(root, state, sport = state.sport) {
     const lab = fixtureLabs[sport], snapshot = loadFixtureSnapshot(sport);
@@ -1273,13 +1314,7 @@
       element.classList.toggle('active', active);
       element.setAttribute('aria-pressed', String(active));
     });
-    const fixtureCount = renderFixtureCounts(state);
-    document.querySelectorAll('[data-count]').forEach(element => {
-      const sport = element.dataset.count;
-      if (fixtureLabs[sport]) return;
-      const count = filtered({ ...state, sport }).length;
-      write(element, sport === 'all' ? count + fixtureCount : count);
-    });
+    renderFixtureCounts(state);
     const fixtureCompetitions = Object.keys(fixtureLabs).filter(sport => state.sport === 'all' || state.sport === sport).flatMap(sport => matchingFixtures(loadFixtureSnapshot(sport), {...state,competition:'all'}, sport).map(row => row.competition));
     const competitions = [...new Set([...filtered({ ...state, competition: 'all' }).map(event => event.competition), ...fixtureCompetitions])].filter(Boolean).sort(), signature = JSON.stringify(competitions);
     const outside = state.competition !== 'all' && !competitions.includes(state.competition);
@@ -2465,7 +2500,7 @@
       const next={version:1,entries:[...data.entries.filter(row=>row.week!==week),entry].slice(-16)};
       storage.setItem(wildcardStorageKey,JSON.stringify(next));
       renderWildcard();
-      notice('Weekly Wildcard research snapshot saved on this device. No paper slips, prices or stakes were changed.');
+      if (!prefetchedResult) notice('Weekly Wildcard research snapshot saved on this device. No paper slips, prices or stakes were changed.');
     }catch(error){
       renderWildcard();
       make($('wildcard-result'),'p','Weekly review was not saved: '+(error?.message||'Unknown error')+'. Existing paper research was not changed.','wildcard-note');
@@ -2662,7 +2697,7 @@
   function renderSources(result) {
     $('feeds').replaceChildren();
     for (const spec of specs) { const file = new URL(spec.path, rootURL).pathname.split('/').pop(), snapshot = result.snapshots.find(item => item.path === spec.path), error = result.errors.find(item => item.path === spec.path), row = make($('feeds'), 'div', undefined, 'source-row'); make(row, 'strong', spec.label, 'source-name'); make(row, 'span', error ? error.retained ? 'Refresh failed · last good snapshot retained' : 'Unavailable' : 'Snapshot ' + dateText(snapshot?.document.generated_at_utc), 'source-status'); const technical = details(row, 'Technical details', 'source-debug'); make(technical, 'code', file); if (snapshot) make(technical, 'p', snapshot.document.generated_at_utc, 'small'); if (error) make(technical, 'p', error.message, 'warning-line'); }
-    write($('source-summary'), result.errors.length ? 'Sources · ' + result.errors.length + ' need attention' : 'Sources · ' + result.snapshots.length + ' snapshots');
+    write($('source-summary'), result.errors.length ? 'Sources · ' + result.snapshots.length + '/' + specs.length + ' loaded · ' + result.errors.length + ' need attention' : 'Sources · ' + result.snapshots.length + '/' + specs.length + ' snapshots');
   }
   // Curated, auditable community observations. The public browser never scrapes third-party sites.
   // Match exact provider race ID, start time, runner name and publication chronology.
@@ -2743,7 +2778,10 @@
           if (generated.slots.some((slot, index) => slot.legs.length !== current.slots[index].legs.length)) savePlan(generated);
         }
       }
-      renderSources(result); notice((result.errors.length ? 'Some sources need attention · ' : '') + events.length + ' total records loaded across all dates · snapshot files checked ' + dateText(result.checkedAt)); }); } });
+      renderSources(result);
+      const recordNotice = events.length + ' total records loaded across all dates · snapshot files checked ' + dateText(result.checkedAt);
+      notice($('snapshot-telemetry') ? (result.errors.length ? 'Some sources need attention' : '') :
+        (result.errors.length ? 'Some sources need attention · ' : '') + recordNotice); }); } });
   let refreshInFlight=null;
   const refresh = () => {
     if(refreshInFlight)return refreshInFlight;
