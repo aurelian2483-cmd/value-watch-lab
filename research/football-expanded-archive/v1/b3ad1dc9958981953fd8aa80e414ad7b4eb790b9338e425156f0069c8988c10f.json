@@ -1,0 +1,75 @@
+{
+  "league": "SP1",
+  "home": "Rayo Vallecano",
+  "away": "M\u00e1laga",
+  "kickoff_utc": "2026-12-20T13:00:00Z",
+  "espn_event_id": "401882759",
+  "league_name": "La Liga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261220&limit=100",
+      "sha256": "e5ec8167e3fa0d005e54a0573c9c6be90e06a7562c51e4ace7d18e062f59c256",
+      "observed_at_utc": "2026-12-01T11:16:26.948006Z"
+    },
+    {
+      "url": "https://www.skysports.com/la-liga-scores-fixtures/2026-12-01",
+      "sha256": "8e6f1bda2d74e70bf76299c640335bed666fe2e6b62caa0d7900816156aa72b6",
+      "observed_at_utc": "2026-12-01T11:16:43.713602Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_SP1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.5650460915517652,
+  "prob_draw": 0.2481307257707392,
+  "prob_away": 0.18682318267749554,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 6,
+    "away_matches": 7,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 139,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+        "sha256": "1f980d19845c12d34b1cd96ff69f417373c34fca216e4a407e35b4a85eed3c55",
+        "observed_at_utc": "2026-12-01T11:16:52.068991Z"
+      }
+    ],
+    "training_sha256": "562e514f309237892066d63c6a69f53f721b8065d2e16ad189bc4a790211035e",
+    "lambda_home": 1.6141743819289853,
+    "lambda_away": 0.8085648227829221,
+    "home_venue_inputs": {
+      "hgf": 9,
+      "hga": 8,
+      "hn": 6,
+      "agf": 7,
+      "aga": 14,
+      "an": 7
+    },
+    "away_venue_inputs": {
+      "hgf": 9,
+      "hga": 16,
+      "hn": 7,
+      "agf": 3,
+      "aga": 12,
+      "an": 7
+    },
+    "league_home_mean": 1.5683453237410072,
+    "league_away_mean": 1.3669064748201438
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-01T11:17:22.828424Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "39ec64cb2b4b65b69b0eb91e2870f3c4cfea5b8eba117b94369434cea6376382",
+  "record_sha256": "b3ad1dc9958981953fd8aa80e414ad7b4eb790b9338e425156f0069c8988c10f"
+}
