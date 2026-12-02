@@ -33,7 +33,7 @@ def fit(history):
         raise ValueError(result.message)
     return result.x
 
-def run(folder):
+def run(folder, observe=None):
     graph,history,results = Colley(),[],{}
     previous_goals = []
     checked = json.loads((HERE/"opponent_strength_results.json").read_text())
@@ -81,6 +81,8 @@ def run(folder):
             results[season] = dict(fixture_sha256=digest,paired=len(keys),source=len(fixtures),prior_n=train_n,
                 coefficients=theta.tolist(),metrics=scores,paired_blocks_pct={
                     name:blocks(p[:,[0,i]],y,weeks,30) for i,name in enumerate(NAMES) if i})
+            if observe is not None:
+                observe(season,fixtures,keys,p,y,weeks)
     return results
 
 if __name__=="__main__":
