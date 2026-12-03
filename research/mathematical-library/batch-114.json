@@ -1,0 +1,202 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "114",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "sturm-polynomial-sign-variation-count",
+    "name": "Sturm polynomial sign variation root count",
+    "definition": "For nonconstant squarefree f∈Q[x], set s0=f, s1=f′, s_(j+1)=−rem(s_(j−1),s_j) until remainder zero; for rational a<b with f(a)f(b)≠0, N(a,b)=V(a)−V(b), where V omits zero evaluations.",
+    "variables": "f polynomial; s_j signed remainder polynomials; a,b rational endpoints; V sign variations; N distinct real root count",
+    "assumptions": "Exact rational arithmetic, positive degree, squarefree polynomial, finite ordered rational endpoints neither a root",
+    "limitations": "At most d+1 chain elements for degree d; conservative O(d³) rational operations and O(d²) coefficients with classical dense division and Horner evaluation; coefficient bit growth excluded; no roots returned",
+    "failure_conditions": [
+      "Zero, constant or nonsquarefree input; invalid endpoints; nonconstant last chain element; arithmetic or resource failure"
+    ],
+    "computation": "Build the negative Euclidean remainder chain without arbitrary sign normalization, checking strict degree descent; require nonzero constant last element. Evaluate every member exactly at both endpoints, discard zeros and subtract variation counts.",
+    "source": {
+      "kind": "literature",
+      "citation": "Eric Weisstein, MathWorld, Sturm Function and Sturm Theorem; signed-chain identity and endpoint restriction, https://mathworld.wolfram.com/SturmFunction.html",
+      "url": "https://mathworld.wolfram.com/SturmFunction.html"
+    },
+    "required_inputs": "Nonconstant squarefree rational polynomial and two rational nonroot endpoints",
+    "compatible_methods": [
+      "polynomial-euclidean-gcd"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "polynomial-euclidean-gcd"
+      }
+    ],
+    "mechanism_note": "At an internal chain zero, neighbors have opposite signs by the remainder identity and cannot vanish simultaneously; at a simple root of f the first sign pair loses exactly one variation as x increases. Diagnostic uses Euclidean recurrence but returns a root count, not a GCD"
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "114",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "descartes-polynomial-positive-root-bound",
+    "name": "Descartes polynomial positive root variation bound",
+    "definition": "For nonzero real polynomial f, let V be sign changes of descending nonzero coefficients; positive real root count N with multiplicity satisfies V−N=2k for integer k≥0.",
+    "variables": "f nonzero real polynomial; V coefficient sign changes; N positive roots counted with multiplicity; k nonnegative integer",
+    "assumptions": "Exact or certified coefficient signs, nonzero real polynomial; omit zero coefficients, including trailing zeros; count positive roots with multiplicity",
+    "limitations": "O(d+1) sign inspections and constant auxiliary storage for degree d; gives possible counts only, not their exact value except when V is zero or one",
+    "failure_conditions": [
+      "Zero polynomial, nonreal coefficient, uncertified sign or arithmetic failure"
+    ],
+    "computation": "Scan coefficients from highest to lowest degree, skipping exact zeros and counting sign changes. Return V and possible counts V,V−2,…,V mod 2; constant and monomial inputs yield zero.",
+    "source": {
+      "kind": "literature",
+      "citation": "OpenStax, Precalculus 2e §3.6, Descartes’ Rule of Signs, https://openstax.org/books/precalculus-2e/pages/3-6-zeros-of-polynomial-functions",
+      "url": "https://openstax.org/books/precalculus-2e/pages/3-6-zeros-of-polynomial-functions"
+    },
+    "required_inputs": "Nonzero polynomial with real coefficients and certified signs",
+    "compatible_methods": [
+      "rational-root-divisor-enumeration"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "rational-root-divisor-enumeration"
+      }
+    ],
+    "mechanism_note": "Factoring out a positive root lowers coefficient variation by at least one; parity follows from the signs near zero on the positive axis and at positive infinity after removing any zero-root factor. Multiple roots count with multiplicity. A diagnostic bound, not an exact solver"
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "114",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "cauchy-polynomial-complex-root-radius",
+    "name": "Cauchy polynomial complex root radius",
+    "definition": "For degree d≥1 polynomial f=Σ a_j x^j, a_d≠0, each complex root z satisfies |z|≤1+max_(0≤j<d)|a_j/a_d|.",
+    "variables": "a_j complex coefficients; d positive degree; z root; M maximum coefficient ratio modulus",
+    "assumptions": "Nonconstant univariate complex polynomial with nonzero leading coefficient; exact moduli or certified upward bounds for the ratios",
+    "limitations": "O(d) magnitude comparisons and divisions, constant auxiliary storage; bit precision and certified rounding costs excluded; bound may be loose and gives no individual root",
+    "failure_conditions": [
+      "Zero or constant polynomial, invalid leading coefficient, nonfinite or uncertified magnitude bound, arithmetic or resource failure"
+    ],
+    "computation": "Compute M=max_(0≤j<d)|a_j/a_d| and return 1+M, rounded upward if using certified interval arithmetic; monomial gives radius 1.",
+    "source": {
+      "kind": "literature",
+      "citation": "Francis J. Wright, Mathematics and Algorithms for Computer Algebra, §4 Proposition 6, p.21, 2003 notes; complex extension follows from modulus triangle inequality, https://people.eecs.berkeley.edu/~fateman/282/F%20Wright%20notes/week7.pdf",
+      "url": "https://people.eecs.berkeley.edu/~fateman/282/F%20Wright%20notes/week7.pdf"
+    },
+    "required_inputs": "Positive-degree complex polynomial and exact or certified coefficient magnitudes",
+    "compatible_methods": [
+      "horner-polynomial-evaluation"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "horner-polynomial-evaluation"
+      }
+    ],
+    "mechanism_note": "For a root of modulus r>1, r^d≤MΣ_(j=0)^(d−1)r^j<M r^d/(r−1) when M>0; hence r−1<M. If M=0 all roots are zero. Use the non-strict radius to include every edge case. Scalar bound, not a root solver"
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "114",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "model-variant",
+    "id": "polynomial-integral-pseudo-division",
+    "name": "Integral polynomial pseudo-division",
+    "definition": "For nonzero integer polynomials A,B with m=deg A≥n=deg B≥0 and b=lc(B)≠0, compute Q,R with b^(m−n+1) A=BQ+R, R=0 or deg R<n.",
+    "variables": "A,B integer polynomials; m,n degrees; b leading coefficient of B; Q,R pseudo-quotient and remainder; k scaling exponent",
+    "assumptions": "Exact integer arithmetic, nonzero A and B, m≥n≥0; leading coefficient b may be negative; degree of zero treated as below every nonnegative degree",
+    "limitations": "Conservative O((m−n+1)(m+1)) integer coefficient operations and O(m+1) working coefficients, including final scaling; bit growth and exponentiation bit costs excluded; not a primitive or subresultant GCD",
+    "failure_conditions": [
+      "Zero input, m<n, invalid coefficient, nondecreasing remainder degree, negative remaining exponent, arithmetic or resource failure"
+    ],
+    "computation": "Initialize Q=0,R=A,k=m−n+1. While R≠0 and deg R≥n, set T=lc(R)x^(deg R−n); simultaneously replace Q by bQ+T and R by bR−TB, decrement k. After loop multiply Q and R by b^k, including early degree drops; verify identity and remainder degree.",
+    "source": {
+      "kind": "literature",
+      "citation": "CGAL 5.2.2 PolynomialTraits_d::PseudoDivision concept, scaling identity; recurrence independently derived, https://doc.cgal.org/5.2.2/Polynomial/classPolynomialTraits__d_1_1PseudoDivision.html",
+      "url": "https://doc.cgal.org/5.2.2/Polynomial/classPolynomialTraits__d_1_1PseudoDivision.html"
+    },
+    "required_inputs": "Two nonzero integer polynomials with dividend degree at least divisor degree",
+    "compatible_methods": [
+      "polynomial-euclidean-gcd"
+    ],
+    "relationships": [
+      {
+        "type": "variant-of",
+        "target": "polynomial-euclidean-gcd"
+      }
+    ],
+    "mechanism_note": "After j cancellation steps b^j A=BQ+R; each cancels the current leading term and lowers degree. Final unused scaling gives the fixed exponent m−n+1. Fraction-free division primitive related to Euclidean GCD, conservatively a variant"
+  }
+]

@@ -1,0 +1,9 @@
+# Batch 106 admission review — 2026-11-28
+
+Parent 1a0862697aebccd0e847eebce3fc2caecd3dff9d. PR #171 open/draft and branch independently matched; exact-parent workflow runs 46169789033 and 46169789043 succeeded. Revisited candidate-batch-023.json and batch-023.json; lagged cross-correlation remains withheld. Reconciled 507 ordered IDs between reference and ledger; screened candidate IDs, normalized names and equations and relevant mechanisms. Restoring binary integer square root is distinct from Newton and modular square-root methods; incremental mixed-radix CRT is a variant of the existing CRT construction, not a new independent algorithm.
+
+Reviewed Parhami UCSB slide 13 (page image) and Geddes Waterloo report section 5.4, Algorithm 5.1 and canonical range (page images 5-22 and 5-23). The integer square root prefix invariant and incremental CRT recurrence, guards and complexity were independently derived. The CRT form uses growing multiprecision operands rather than Garner's small-modulus implementation.
+
+Isolated deterministic JavaScript synthetic verification: 12000 integer root comparisons against independent exact binary search, including 512-bit inputs and square boundaries, with invariant checks at each digit; 5661 CRT comparisons against exhaustive enumeration or known canonical residues, including signed residues and multiprecision products. No invalid-input tests executed. Both records remain SPECIFIED, with no implementation or test evidence claims.
+
+All four generated snapshots updated incrementally following the inspected catalogue.mjs output rules; parent snapshots already passed hosted generator equality. Full generator execution and regression are not available locally in this session; exact-head hosted verification remains required before further writes. No datasets, prediction experiments, publication, spending, merge, deployment or permission changes. The size and independent review gates remain intact.

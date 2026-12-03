@@ -1,0 +1,112 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "107",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "prime-power-divisor-count",
+    "name": "Prime-power divisor count product",
+    "definition": "For n=∏_i p_i^(e_i), τ(n)=∏_i(e_i+1), with τ(1)=1 by the empty product.",
+    "variables": "n positive integer; p_i distinct primes; e_i positive integer exponents; τ positive-divisor count",
+    "assumptions": "Verified complete prime factorization with distinct primes and positive exponents; exact integer arithmetic",
+    "limitations": "Given k distinct prime factors, O(k) additions and multiplications on integers of varying bit length; excludes factorization, primality verification and bit-level multiplication costs. Counts divisors without listing them or summing their values",
+    "failure_conditions": [
+      "Nonpositive or noninteger n, incomplete or unverified factorization, repeated primes, invalid exponents, overflow or resource exhaustion."
+    ],
+    "computation": "Check the factorization preconditions and exact product identity; initialise count to one, multiply by e_i+1 for each distinct prime, and return the count. Accept an empty factor list only for n=1.",
+    "source": {
+      "kind": "literature",
+      "citation": "NIST Digital Library of Mathematical Functions, section 27.3, equation (27.3.5), https://dlmf.nist.gov/27.3.E5 ; combinatorial proof and operation counts independently derived.",
+      "url": "https://dlmf.nist.gov/27.3.E5"
+    },
+    "required_inputs": "Positive integer and verified complete prime factorization",
+    "compatible_methods": [
+      "prime-power-divisor-sum",
+      "trial-division-prime-factorization"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "prime-power-divisor-sum"
+      },
+      {
+        "type": "related",
+        "target": "trial-division-prime-factorization"
+      }
+    ],
+    "mechanism_note": "Every positive divisor has a unique exponent vector with independently chosen coordinates from zero through e_i, yielding the product of e_i+1. This is the zero-power divisor sum, a different arithmetic diagnostic from the existing first-power divisor sum, not a new factorization or distinct computational algorithm."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "107",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "karatsuba-integer-multiplication",
+    "name": "Karatsuba three-product integer multiplication",
+    "definition": "For nonnegative x=x_1 B+x_0 and y=y_1 B+y_0 with B=2^floor(L/2), L the maximum operand bit length, recursively compute z_0=x_0y_0, z_2=x_1y_1, z_1=(x_0+x_1)(y_0+y_1)−z_0−z_2; xy=z_2 B²+z_1 B+z_0. Use direct multiplication when L≤3 or either operand is zero.",
+    "variables": "x,y nonnegative integer operands; L maximum bit length; B binary radix power; x_j,y_j split parts; z_j partial products",
+    "assumptions": "Exact nonnegative integer operands; fixed base-case threshold at least three bits; binary splitting, exact shifts, additions and subtractions; sufficient memory",
+    "limitations": "Worst-case O(L^(log₂3)) bit operations under linear-cost additions, shifts and splits with fixed-size base multiplication. Recursive sums can gain one bit; the base threshold ensures strict decrease. Recursion overhead can outweigh gains on short or highly unbalanced operands; no constant-time or measured speed claim",
+    "failure_conditions": [
+      "Negative or noninteger input, insufficient integer width, invalid threshold, nondecreasing recursive size, failed arithmetic or resource exhaustion."
+    ],
+    "computation": "Return zero for a zero operand. At the fixed threshold use exact direct multiplication. Otherwise choose m=floor(L/2), split both operands by B=2^m, recursively compute the low, high and sum products, subtract the low and high products from the sum product, and combine using shifts by m and 2m.",
+    "source": {
+      "kind": "literature",
+      "citation": "Carnegie Mellon University hosted teaching notes, Divide and Conquer to Multiply and Order, section Being Clever, https://www.cs.cmu.edu/~cburch/pgss99/lecture/0721-divide.html ; binary split, termination guard and cost bound independently derived.",
+      "url": "https://www.cs.cmu.edu/~cburch/pgss99/lecture/0721-divide.html"
+    },
+    "required_inputs": "Two nonnegative exact integers and a fixed base-case threshold of at least three bits",
+    "compatible_methods": [
+      "binary-modular-exponentiation",
+      "prime-field-number-theoretic-transform"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "binary-modular-exponentiation"
+      },
+      {
+        "type": "related",
+        "target": "prime-field-number-theoretic-transform"
+      }
+    ],
+    "mechanism_note": "Expanding the sum product gives the two cross terms after subtracting the low and high products. For L≥4, split sums have at most ceil(L/2)+1<L bits, establishing termination; induction on L proves exact reconstruction. The recurrence T(L)≤3T(ceil(L/2)+1)+O(L) yields the stated bound after a constant shift of the size variable. This three-product divide-and-conquer mechanism differs from modular powering and transform-based arithmetic."
+  }
+]

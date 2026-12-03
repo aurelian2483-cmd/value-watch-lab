@@ -1,0 +1,9 @@
+# Batch 105 admission review — 2026-11-28
+
+Parent 1e8bcbdb9f14bdf7bfeec93072b40763dd3ceea0. PR #171 verified open/draft on authorised branch; independent branch read matched. Exact-parent workflow query returned successful Full research regression (46164522160) and Experiment registry validation (46164522243). Batch 023 candidate and admitted files revisited; normalized lag cross-correlation remains withheld. Parent reference headings and evidence ledger reconcile in order across 505 unique IDs; names and formulas screened. Hensel lifting is conservatively a modular Newton variant and Jacobi a sign-augmented Euclidean variant. No independent algorithm count inflation.
+
+Reviewed Williams, Warwick MA4M3 lecture notes Theorem 5.1 (p. 58, including page image), and Lynn, Stanford-hosted Quadratic Reciprocity notes, Jacobi symbol section. Finite lift and iterative sign recurrences derived from Taylor expansion and reciprocity, respectively. Explicitly distinguish composite-modulus +1 from a square certificate.
+
+Isolated JavaScript synthetic checks: 1708 initial simple-root cases including p=2, degree up to two and K=1; 6832 comparisons at exponents 2–5 against exhaustive candidate digit enumeration. Jacobi: 90751 signed numerator/odd denominator cases, compared against independent trial-factor and direct square enumeration; includes n=1. No invalid-input tests executed. Both records remain SPECIFIED with null implementation/test evidence; synthetic checking is not empirical qualification.
+
+Four snapshots regenerated incrementally using inspected catalogue.mjs rendering rules; parent registry validation green, old records unmodified, manifest appended. Full Node generator and regression not executed locally. Batch 106 candidates provisional only. No protected data, sports prediction experiments, wagering, deployment, merge or permission changes. Mandatory 1000-entry and independent review gates retained.

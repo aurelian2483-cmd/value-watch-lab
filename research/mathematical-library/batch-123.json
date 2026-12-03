@@ -1,0 +1,202 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "123",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "duval-lyndon-factorization",
+    "name": "Duval Lyndon word factorization",
+    "definition": "For i=0 while i<n, set j=i+1,k=i; while j<n and s_k≤s_j, set k=i if s_k<s_j else k=k+1, then j=j+1; while i≤k emit s[i:i+j−k] and advance i by j−k",
+    "variables": "s finite word, n length, i next unprocessed start, j scan index, k comparison index; slices have exclusive upper bound",
+    "assumptions": "Finite immutable word over a consistent total order with constant-cost comparisons and indexing; lexicographic order places a proper prefix before its extension; empty input returns no factors",
+    "limitations": "O(n) comparisons and O(1) auxiliary index space excluding output; returning copied factors stores O(n) symbols; no alphabet normalization or rotation enumeration implied",
+    "failure_conditions": [
+      "Inconsistent comparator, mutable input, unsafe indices or resource exhaustion"
+    ],
+    "computation": "At each start scan the maximal pre-simple prefix, resetting the comparison index on a strictly larger symbol and advancing on equality. Freeze the positive block length j−k before emitting consecutive blocks while i≤k. Return factors in nonincreasing lexicographic order.",
+    "source": {
+      "kind": "literature",
+      "citation": "Duval (1983), factorization algorithm as presented by Université de Rouen Lyndex project, LYNDEX0001; comparison with independently checked Lyndon factor conditions. https://litis-lyndex.univ-rouen.fr/algo.php",
+      "url": "https://litis-lyndex.univ-rouen.fr/algo.php"
+    },
+    "required_inputs": "Finite ordered sequence, including empty sequence",
+    "compatible_methods": [
+      "necklace-lyndon-prefix-enumeration"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "necklace-lyndon-prefix-enumeration"
+      }
+    ],
+    "mechanism_note": "The scan recognizes repetitions of a Lyndon word followed by its prefix and emits maximal certified blocks. Unique nonincreasing Lyndon factorization differs from enumeration of necklace representatives and suffix sorting; linear-time mechanism, not a new mathematical invention."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "123",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "booth-minimal-cyclic-rotation",
+    "name": "Booth minimum cyclic rotation",
+    "definition": "For n=|s|≥1, define R_i=s[i:n]+s[0:i] for 0≤i<n; seek k with R_k≤R_i for every i, returning the least such start. Use Booth failure-function elimination on t=s+s, without the early-return shortcut.",
+    "variables": "s finite ordered word, n length, R_i rotation at zero-based index i, t doubled word, k candidate start, f border failure array, j scan position, q failure index",
+    "assumptions": "Nonempty immutable sequence, consistent total order, exact indices and constant-cost comparisons; ties resolved by retaining the least minimizing start",
+    "limitations": "O(n) comparisons and O(n) auxiliary space for failure table and doubled word; no early shortcut, empty input or Unicode normalization semantics",
+    "failure_conditions": [
+      "Empty input, inconsistent comparator, unsafe doubled length or resource exhaustion"
+    ],
+    "computation": "Set t=s+s, k=0, f[0:2n]=−1. For j=1,…,2n−1 set q=f[j−k−1]; while q≠−1 and t[j]≠t[k+q+1], set k=j−q−1 if t[j]<t[k+q+1], then q=f[q]. If q=−1 and t[j]≠t[k+q+1], set k=j if t[j]<t[k], then f[j−k]=−1; otherwise f[j−k]=q+1. Return k. Do not use either published early-return shortcut.",
+    "source": {
+      "kind": "literature",
+      "citation": "Booth (1980), Lexicographically least circular substrings, Information Processing Letters 10(4), 240–242; author errata and IPL_VERSION=0 full-scan code, https://www.cs.ubc.ca/~ksbooth/PUB/LCS.shtml (accessed 2026-11-29).",
+      "url": "https://www.cs.ubc.ca/~ksbooth/PUB/LCS.shtml"
+    },
+    "required_inputs": "Nonempty word with ordered symbols",
+    "compatible_methods": [
+      "knuth-morris-pratt-prefix-matching"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "knuth-morris-pratt-prefix-matching"
+      }
+    ],
+    "mechanism_note": "Border fallback eliminates losing rotation candidates after the first distinguishing comparison; strict replacement retains earlier ties. Reuses KMP failure links but changes candidate start and solves cyclic canonicalization rather than fixed-pattern matching. Both early-return forms are excluded per author errata."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "123",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "eulerian-permutation-descent-count",
+    "name": "Eulerian permutation descent count",
+    "definition": "A(0,0)=1; A(n,k)=(k+1)A(n−1,k)+(n−k)A(n−1,k−1) for n≥1 and 0≤k<n; out-of-range terms zero",
+    "variables": "n number of distinct ordered labels, k adjacent descent count, A(n,k) number of permutations with exactly k descents",
+    "assumptions": "Nonnegative integer n; integer k; one empty permutation with zero descents, all other out-of-range bins zero; exact integers and distinct labels",
+    "limitations": "O(n²) arithmetic operations and O(n) stored integers for complete row; growing bit costs; not a probability without a specified permutation law",
+    "failure_conditions": [
+      "Negative or noninteger n, noninteger k, repeated labels in an intended permutation population, overflow or resource exhaustion"
+    ],
+    "computation": "Build rows from A(0,0)=1. Inserting the largest label in a permutation with k descents preserves the count at its k descent gaps or the end; from k−1 descents the other n−k insertion slots add one. Sum the two disjoint classes.",
+    "source": {
+      "kind": "literature",
+      "citation": "NIST DLMF §26.14(i), descent definition and Table 26.14.1; recurrence independently derived by largest-label insertion. https://dlmf.nist.gov/26.14",
+      "url": "https://dlmf.nist.gov/26.14"
+    },
+    "required_inputs": "Nonnegative integer n and integer descent index k",
+    "compatible_methods": [
+      "narayana-dyck-peak-count"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "narayana-dyck-peak-count"
+      }
+    ],
+    "mechanism_note": "Refines permutation counts by adjacent descents, not the Dyck path peak count, and is a diagnostic recurrence rather than a new enumeration algorithm."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "123",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "delannoy-grid-path-count",
+    "name": "Delannoy grid path count",
+    "definition": "D(i,0)=D(0,j)=1; D(i,j)=D(i−1,j)+D(i,j−1)+D(i−1,j−1) for i,j≥1",
+    "variables": "i,j nonnegative grid displacements; D(i,j) number of monotone paths from origin to (i,j)",
+    "assumptions": "Nonnegative integer coordinates, unrestricted rectangular grid, unit east, north and northeast steps only, exact integer arithmetic; the origin has one empty path",
+    "limitations": "O((i+1)(j+1)) arithmetic operations and O(min(i,j)+1) rolling storage; growing bit cost; does not model obstacles, weights or arbitrary walks",
+    "failure_conditions": [
+      "Negative or noninteger coordinates, forbidden steps or obstacles, overflow or resource exhaustion"
+    ],
+    "computation": "Fill boundary values with one, then update in increasing row and column order. The final step is uniquely one of three directions, so the predecessor classes are disjoint. Cross-check with the finite sum of binom(i,k)binom(j,k)2^k.",
+    "source": {
+      "kind": "literature",
+      "citation": "Weisstein, Delannoy Number, MathWorld, equations (1) and (3), https://mathworld.wolfram.com/DelannoyNumber.html",
+      "url": "https://mathworld.wolfram.com/DelannoyNumber.html"
+    },
+    "required_inputs": "Two nonnegative integer displacements",
+    "compatible_methods": [
+      "motzkin-path-convolution-count"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "motzkin-path-convolution-count"
+      }
+    ],
+    "mechanism_note": "Three-predecessor grid counting recurrence; unlike Motzkin paths there is no nonnegative-height return constraint. Diagnostic path count, not a new generic dynamic programming algorithm."
+  }
+]
