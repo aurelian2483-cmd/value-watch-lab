@@ -71,7 +71,7 @@ def rating_updates(history, ratings, appearances):
     for pair,delta in changes.items():
         ratings[pair] += delta
 
-def predict(rows, inactivity=False):
+def predict(rows, inactivity=False, first_scored=2021):
     last_observed_start = {}
     ratings, appearances, pending = defaultdict(float), Counter(), deque()
     scored = defaultdict(list)
@@ -85,7 +85,7 @@ def predict(rows, inactivity=False):
                     for player in r[3:5]:
                         last_observed_start[player] = start
         for _,event,surface,w,l in group:
-            if day.year < 2021:
+            if day.year < first_scored:
                 continue
             first,second = sorted([w,l])
             g,s = [win_prob(ratings[k,first]-ratings[k,second]) for k in ["all",surface]]
