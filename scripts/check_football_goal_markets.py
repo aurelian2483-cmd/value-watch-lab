@@ -1,5 +1,6 @@
 """Check private paper coverage for regulation football goal markets."""
 import argparse
+import csv
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -89,12 +90,12 @@ def check(key, sport, event_id, home, away, kickoff, request=request_json,
     coverage = {}
     benchmark = {}
     for market in markets:
-        statuses = {book: quote_status(event['bookmakers'], book, market, checked, benchmark if market in ('btts', 'alternate_totals') else None) for book in books}
+        statuses = {book: quote_status(event['bookmakers'], book, market, checked, benchmark if market in ('btts', 'alternate_totals', CORNERS_MARKET) else None) for book in books}
         coverage[market] = {
             'statuses': statuses,
             'source': next((book for book in books if statuses[book] == 'complete'), None),
         }
-    return {'checked_at_utc': checked.isoformat(), 'credits': cost, 'coverage': coverage, ('totals_2_5_market_benchmarks' if alternate else 'btts_market_benchmarks'): benchmark,
+    return {'checked_at_utc': checked.isoformat(), 'credits': cost, 'coverage': coverage, ('corners_9_5_market_benchmarks' if corners else 'totals_2_5_market_benchmarks' if alternate else 'btts_market_benchmarks'): benchmark,
             'publication_gate': 'BLOCKED'}
 
 
@@ -207,6 +208,29 @@ def totals_baseline(snapshot, checked):
     }
 
 
+def corners_baseline(file, checked):
+    season_year = checked.year if checked.month >= 7 else checked.year - 1
+    counts = {}
+    with file.open(encoding='utf-8-sig', newline='') as source:
+        for row in csv.DictReader(source):
+            if row.get('Div') != 'E0':
+                continue
+            try:
+                date = datetime.strptime(row['Date'], '%d/%m/%Y').date()
+                home, away = int(row['HC']), int(row['AC'])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if date < datetime(season_year, 7, 1).date() or date >= checked.date() or min(home, away) < 0:
+                continue
+            counts.setdefault((date, row['HomeTeam'], row['AwayTeam']), set()).add((home, away))
+    totals = [sum(next(iter(values))) for values in counts.values() if len(values) == 1]
+    if len(totals) < 30:
+        return None
+    return {'model_version': 'rolling-pl-over-9.5-v1', 'prior_matches': len(totals),
+            'probability_over': (1 + sum(total >= 10 for total in totals)) / (len(totals) + 2),
+            'source_sha256': odds.hashlib.sha256(file.read_bytes()).hexdigest()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--slate', type=int, metavar='LIMIT', help='Sample up to five upcoming Premier League fixtures')
@@ -218,7 +242,10 @@ def main():
     probes = parser.add_mutually_exclusive_group()
     probes.add_argument('--corners', action='store_true', help='Probe exact 9.5 full-match corners')
     probes.add_argument('--alternate-totals', action='store_true', help='Probe alternate totals at additional UK books')
+    parser.add_argument('--corners-history', type=Path)
     args = parser.parse_args()
+    corners_history = args.corners_history
+    del args.corners_history
     corners = args.corners
     del args.corners
     alternate = args.alternate_totals
@@ -234,6 +261,16 @@ def main():
     try:
         options = {'corners': True} if corners else {'alternate': True} if alternate else {}
         report = check_slate(key, limit, **options) if limit is not None else check(key, **vars(args), **options)
+        if limit is not None and corners and corners_history:
+            for fixture in report['fixtures']:
+                if 'coverage' not in fixture:
+                    continue
+                baseline = corners_baseline(corners_history, datetime.fromisoformat(fixture['checked_at_utc']))
+                fixture['corners_9_5_paper_trial'] = {
+                    'market': 'REGULATION_TIME_TOTAL_CORNERS_9_5', 'baseline': baseline,
+                    'status': ('ready' if baseline and fixture['corners_9_5_market_benchmarks']
+                               else 'missing_baseline_or_market'),
+                }
         if limit is not None and not corners:
             snapshot_path = Path(__file__).resolve().parents[1] / 'historical-reliability-data.json'
             snapshot = json.loads(snapshot_path.read_text())
