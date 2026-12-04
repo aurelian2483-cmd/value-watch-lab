@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-04T19:08:57.802733+00:00",
+  "generated_at_utc": "2026-12-04T19:46:22.151088+00:00",
   "research_only": true,
   "publication_gate": "BLOCKED",
   "model_validation": "UNVALIDATED",
@@ -9,8 +9,8 @@
   "secondary_source_audit": {
     "provider": "The Racing API",
     "connection_status": "CONNECTED",
-    "schedule_matches": 46,
-    "result_rows_cached": 1150,
+    "schedule_matches": 45,
+    "result_rows_cached": 1151,
     "errors": [],
     "verification_scope": "Second-publisher corroboration only; independent underlying data origin and timestamp attestation are not established."
   },
@@ -22,17 +22,17 @@
     "superseded_racecards": [],
     "active_runner_observations": 361,
     "non_runner_observations": 27,
-    "pre_event_races": 3,
+    "pre_event_races": 2,
     "errors": [],
     "publication_gate": "BLOCKED",
     "model_validation": "UNVALIDATED",
-    "collection_completed_at_utc": "2026-12-04T19:08:34.449115+00:00"
+    "collection_completed_at_utc": "2026-12-04T19:45:51.905544+00:00"
   },
   "race_count": 81,
   "reference_baseline_audit": {
     "status": "REFERENCE_BENCHMARKS_ONLY",
     "model": "EQUAL_CHANCE_REFERENCE_V1",
-    "available_references": 47,
+    "available_references": 46,
     "new_archived_records": 0,
     "skipped": [
       {
@@ -169,6 +169,10 @@
       },
       {
         "race_id": "951900",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "951901",
         "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
       }
     ],
@@ -4809,7 +4813,7 @@
       },
       {
         "race_id": "951901",
-        "reason": "INSUFFICIENT_FORM_FOR_FULL_FIELD"
+        "reason": "NOT_PRE_EVENT_WITH_BUFFER"
       },
       {
         "race_id": "951902",
@@ -4972,15 +4976,15 @@
     "model_validation": "UNVALIDATED"
   },
   "performance": {
-    "scored_forecasts": 202,
+    "scored_forecasts": 204,
     "independently_verified_results": 0,
     "verification": "SINGLE_SOURCE_PROVISIONAL",
     "metrics_status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
     "metrics": {
-      "mean_multiclass_brier_score": 0.8914537482372946,
-      "mean_log_loss": 2.290737221371747,
-      "mean_equal_chance_brier_score": 0.8991429362716492,
-      "mean_equal_chance_log_loss": 2.3307320095864292
+      "mean_multiclass_brier_score": 0.8917581123635073,
+      "mean_log_loss": 2.2933345259866336,
+      "mean_equal_chance_brier_score": 0.8993775832011126,
+      "mean_equal_chance_log_loss": 2.3330282580950086
     },
     "entries": [
       {
@@ -9830,17 +9834,57 @@
         "publication_gate": "BLOCKED",
         "result_recheck_status": "NOT_RECHECKED",
         "result_last_checked_at_utc": "2026-12-04T19:08:57.802733+00:00"
+      },
+      {
+        "record_sha256": "4bd6cc1bce7eb3f539578d2ea017bff4a3ca2bfe53f0f930b61b456e9a019922",
+        "race_id": "952154",
+        "racecourse": "Newcastle",
+        "startUTC": "2026-12-04T18:45:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1192014",
+        "scored_at_utc": "2026-12-04T19:46:22.151088+00:00",
+        "multiclass_brier_score": 0.9094735882848839,
+        "log_loss": 2.471787608401808,
+        "equal_chance_brier_score": 0.9230769230769231,
+        "equal_chance_log_loss": 2.5649493574615367,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-04/newcastle/racecard/952154/midnite-built-different-handicap",
+          "sha256": "5124b9e887f26606f7b07b986d5634f2c1557af8b98ce96e64cde6a74f1f7e59",
+          "observed_at_utc": "2026-12-04T19:46:22.151088+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-04T19:46:22.151088+00:00"
+      },
+      {
+        "record_sha256": "b38a7a640f189254d6ab0b67a52f38f4e8c2802556e5c50d34833e1b7d9837f1",
+        "race_id": "951900",
+        "racecourse": "Dundalk",
+        "startUTC": "2026-12-04T19:00:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1242580",
+        "scored_at_utc": "2026-12-04T19:46:22.151088+00:00",
+        "multiclass_brier_score": 0.9355241899371265,
+        "log_loss": 2.6395369757784573,
+        "equal_chance_brier_score": 0.9230769230769231,
+        "equal_chance_log_loss": 2.5649493574615367,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-04/dundalk/racecard/951900/caroline-coleman-mclernon-memorial-handicap-0-60-div-2",
+          "sha256": "4475d2eee5e6161231c51de3790d4cb2187a25edb3d37dd74ed63a0aad12d74c",
+          "observed_at_utc": "2026-12-04T19:46:22.151088+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-04T19:46:22.151088+00:00"
       }
     ],
     "pending": [
-      {
-        "race_id": "952154",
-        "reason": "WAITING_FOR_FINAL_RESULT"
-      },
-      {
-        "race_id": "951900",
-        "reason": "WAITING_FOR_FINAL_RESULT"
-      },
       {
         "race_id": "951923",
         "reason": "WAITING_FOR_FINAL_RESULT"
@@ -9970,7 +10014,7 @@
     },
     "source_unavailable_rechecks": 0,
     "selection_policy": "Latest archived forecast per race/model, captured at least five minutes before scheduled start.",
-    "cross_source_verified_results": 167,
+    "cross_source_verified_results": 168,
     "cross_source_entries": [
       {
         "record_sha256": "61e99fd669a27075ca5ddab4ada773b0f088313bd469e31d3304ef25a34ad009",
@@ -17152,6 +17196,49 @@
           "publication_gate": "BLOCKED",
           "challenge_eligible": 0
         }
+      },
+      {
+        "record_sha256": "4bd6cc1bce7eb3f539578d2ea017bff4a3ca2bfe53f0f930b61b456e9a019922",
+        "race_id": "952154",
+        "racecourse": "Newcastle",
+        "startUTC": "2026-12-04T18:45:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1192014",
+        "scored_at_utc": "2026-12-04T19:46:22.151088+00:00",
+        "multiclass_brier_score": 0.9094735882848839,
+        "log_loss": 2.471787608401808,
+        "equal_chance_brier_score": 0.9230769230769231,
+        "equal_chance_log_loss": 2.5649493574615367,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-04/newcastle/racecard/952154/midnite-built-different-handicap",
+          "sha256": "5124b9e887f26606f7b07b986d5634f2c1557af8b98ce96e64cde6a74f1f7e59",
+          "observed_at_utc": "2026-12-04T19:46:22.151088+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-04T19:46:22.151088+00:00",
+        "cross_source_evidence": {
+          "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
+          "record_sha256": "4bd6cc1bce7eb3f539578d2ea017bff4a3ca2bfe53f0f930b61b456e9a019922",
+          "primary_receipt": {
+            "url": "https://www.sportinglife.com/racing/racecards/2026-12-04/newcastle/racecard/952154/midnite-built-different-handicap",
+            "sha256": "5124b9e887f26606f7b07b986d5634f2c1557af8b98ce96e64cde6a74f1f7e59",
+            "observed_at_utc": "2026-12-04T19:46:22.151088+00:00"
+          },
+          "secondary_receipt": {
+            "url": "https://api.theracingapi.com/v1/results/today/free?region=gb&region=ire&limit=100&skip=0",
+            "sha256": "6c2c65f73ff7ffdce382809b9cac71402f50c55b5e10e70ddbc7663c91abba35",
+            "observed_at_utc": "2026-12-04T19:08:54.818103+00:00",
+            "rate_limit_retries": 0
+          },
+          "secondary_race_id": "rac_32306523171",
+          "winner_horse_id": "1192014",
+          "publication_gate": "BLOCKED",
+          "challenge_eligible": 0
+        }
       }
     ],
     "cross_source_pending": [
@@ -17294,6 +17381,10 @@
       {
         "race_id": "951899",
         "reason": "SECONDARY_RESULT_MISSING_AMBIGUOUS_OR_CORRECTED"
+      },
+      {
+        "race_id": "951900",
+        "reason": "SECONDARY_RESULT_MISSING_AMBIGUOUS_OR_CORRECTED"
       }
     ],
     "provisional_evaluation": {
@@ -17302,19 +17393,19 @@
         "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1": {
           "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
           "parameter_sha256": "92e1121e7d3bd3333574fe6371fdd456ba36d1838bb6a0297120dd666c1609ad",
-          "scored_races": 202,
+          "scored_races": 204,
           "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
-          "mean_brier_delta_vs_equal_chance": -0.007689188034354635,
-          "mean_log_loss_delta_vs_equal_chance": -0.039994788214681866,
+          "mean_brier_delta_vs_equal_chance": -0.007619470837605256,
+          "mean_log_loss_delta_vs_equal_chance": -0.03969373210837522,
           "brier_delta_bootstrap_95_interval": {
-            "lower": -0.010849720604705232,
-            "upper": -0.004180067854524544,
+            "lower": -0.010913161778971604,
+            "upper": -0.004532614338209085,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
           "log_loss_delta_bootstrap_95_interval": {
-            "lower": -0.056535422877556266,
-            "upper": -0.024966678645194508,
+            "lower": -0.05557200209025157,
+            "upper": -0.02462136418791686,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
@@ -17329,9 +17420,9 @@
             {
               "lower": 0.05,
               "upper": 0.1,
-              "runner_observations": 1462,
-              "mean_model_probability": 0.07991617496014361,
-              "observed_win_frequency": 0.0759233926128591
+              "runner_observations": 1488,
+              "mean_model_probability": 0.0798638762041196,
+              "observed_win_frequency": 0.07594086021505377
             },
             {
               "lower": 0.1,
@@ -17370,19 +17461,19 @@
         "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1": {
           "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
           "parameter_sha256": "92e1121e7d3bd3333574fe6371fdd456ba36d1838bb6a0297120dd666c1609ad",
-          "scored_races": 167,
+          "scored_races": 168,
           "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
-          "mean_brier_delta_vs_equal_chance": -0.007432461054706454,
-          "mean_log_loss_delta_vs_equal_chance": -0.03853686218785738,
+          "mean_brier_delta_vs_equal_chance": -0.007469192446000102,
+          "mean_log_loss_delta_vs_equal_chance": -0.03886201032399947,
           "brier_delta_bootstrap_95_interval": {
-            "lower": -0.011046037724100193,
-            "upper": -0.0034020236326739984,
+            "lower": -0.011229796810619128,
+            "upper": -0.0038304364957278745,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
           "log_loss_delta_bootstrap_95_interval": {
-            "lower": -0.0561604494621455,
-            "upper": -0.02142039730855312,
+            "lower": -0.05725800431419134,
+            "upper": -0.022375421999828695,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
@@ -17397,9 +17488,9 @@
             {
               "lower": 0.05,
               "upper": 0.1,
-              "runner_observations": 1175,
-              "mean_model_probability": 0.08080809515762707,
-              "observed_win_frequency": 0.0774468085106383
+              "runner_observations": 1188,
+              "mean_model_probability": 0.08076558233182812,
+              "observed_win_frequency": 0.07744107744107744
             },
             {
               "lower": 0.1,
@@ -17437,7 +17528,7 @@
   "current_field_checks": {
     "c7a906cb28f3e984aaf6bb6849e1a0151abe736044fcb248c40b9aa4031c6497": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-04T19:08:42.570427+00:00",
+      "runner_observed_at_utc": "2026-12-04T19:46:01.077634+00:00",
       "active_runner_ids": [
         "1061131",
         "1072674",
@@ -17452,11 +17543,11 @@
         "1222291"
       ],
       "active_runner_count": 11,
-      "checked_at_utc": "2026-12-04T19:08:57.802733+00:00"
+      "checked_at_utc": "2026-12-04T19:46:22.151088+00:00"
     },
     "530ca37149ba06610e9edb9a8ca7609d97414d565b79d5381803b2190feb1c59": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-04T19:08:42.570427+00:00",
+      "runner_observed_at_utc": "2026-12-04T19:46:01.077634+00:00",
       "active_runner_ids": [
         "1224313",
         "1226456",
@@ -17474,11 +17565,11 @@
         "1240168"
       ],
       "active_runner_count": 14,
-      "checked_at_utc": "2026-12-04T19:08:57.802733+00:00"
+      "checked_at_utc": "2026-12-04T19:46:22.151088+00:00"
     },
     "0ddf3c61c1c71e2da845d649633a49c03d13868733115e5e283b2d86af6cad6f": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-04T19:08:42.570427+00:00",
+      "runner_observed_at_utc": "2026-12-04T19:46:01.077634+00:00",
       "active_runner_ids": [
         "1053378",
         "1097717",
@@ -17491,11 +17582,11 @@
         "1216803"
       ],
       "active_runner_count": 9,
-      "checked_at_utc": "2026-12-04T19:08:57.802733+00:00"
+      "checked_at_utc": "2026-12-04T19:46:22.151088+00:00"
     },
     "0980c64d36fb22a7aa4825b6fbaa24e88052c89d64d4c81ebe3b19166b7f0556": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-04T19:08:42.570427+00:00",
+      "runner_observed_at_utc": "2026-12-04T19:46:01.077634+00:00",
       "active_runner_ids": [
         "1066464",
         "1066470",
@@ -17510,11 +17601,11 @@
         "947111"
       ],
       "active_runner_count": 11,
-      "checked_at_utc": "2026-12-04T19:08:57.802733+00:00"
+      "checked_at_utc": "2026-12-04T19:46:22.151088+00:00"
     },
     "7bc995b29c21ce02881ac1abe2718aaf8a6872118cd2e54a2119d6d3b7ec73a9": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-04T19:08:42.570427+00:00",
+      "runner_observed_at_utc": "2026-12-04T19:46:01.077634+00:00",
       "active_runner_ids": [
         "1057238",
         "1067053",
@@ -17528,11 +17619,11 @@
         "1204198"
       ],
       "active_runner_count": 10,
-      "checked_at_utc": "2026-12-04T19:08:57.802733+00:00"
+      "checked_at_utc": "2026-12-04T19:46:22.151088+00:00"
     },
     "eb3bd374b358631798904d33d22aa78f95fc54942f8bfad223b44cad7017331a": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-04T19:08:42.570427+00:00",
+      "runner_observed_at_utc": "2026-12-04T19:46:01.077634+00:00",
       "active_runner_ids": [
         "1074445",
         "1105414",
@@ -17544,11 +17635,11 @@
         "874931"
       ],
       "active_runner_count": 8,
-      "checked_at_utc": "2026-12-04T19:08:57.802733+00:00"
+      "checked_at_utc": "2026-12-04T19:46:22.151088+00:00"
     },
     "314a71641fa36928bb5a3dc1ceb0ebd19a5aaf6865e6b58e999008aa30271d5e": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-04T19:08:42.570427+00:00",
+      "runner_observed_at_utc": "2026-12-04T19:46:01.077634+00:00",
       "active_runner_ids": [
         "1025748",
         "1062177",
@@ -17560,10 +17651,202 @@
         "1191482"
       ],
       "active_runner_count": 8,
-      "checked_at_utc": "2026-12-04T19:08:57.802733+00:00"
+      "checked_at_utc": "2026-12-04T19:46:22.151088+00:00"
     }
   },
   "settled_forecasts": [
+    {
+      "record_sha256": "b38a7a640f189254d6ab0b67a52f38f4e8c2802556e5c50d34833e1b7d9837f1",
+      "race_id": "951900",
+      "racecourse": "Dundalk",
+      "race_name": "Caroline Coleman-McLernon Memorial Handicap (0-60) (Div 2)",
+      "startUTC": "2026-12-04T19:00:00+00:00",
+      "generated_at_utc": "2026-12-04T11:21:32.870754+00:00",
+      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+      "runners": [
+        {
+          "horse_id": "1062185",
+          "name": "Rampage",
+          "model_probability": 0.08031197361256023,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1069561",
+          "name": "God Knows",
+          "model_probability": 0.08178389459741231,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1136436",
+          "name": "Vibrato",
+          "model_probability": 0.06861142214740319,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1157143",
+          "name": "Micasso",
+          "model_probability": 0.08824971069711031,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1157149",
+          "name": "Profit Surge",
+          "model_probability": 0.07121379864297832,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1188059",
+          "name": "Spiritofthedawn",
+          "model_probability": 0.08684553068067272,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1190554",
+          "name": "Polanco",
+          "model_probability": 0.091851699988981,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1194363",
+          "name": "Whistling Jamesie",
+          "model_probability": 0.0631010757708682,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1197090",
+          "name": "Auguste Gusteau",
+          "model_probability": 0.07445462696341708,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1212143",
+          "name": "Princess Chloe",
+          "model_probability": 0.09035828864251028,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1231705",
+          "name": "Trovao Dourado",
+          "model_probability": 0.05717569465678025,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1242580",
+          "name": "Jenny Spider",
+          "model_probability": 0.07139431920347379,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "934347",
+          "name": "Free Solo",
+          "model_probability": 0.07464796439583236,
+          "equal_chance_reference": 0.07692307692307693
+        }
+      ],
+      "winner_horse_id": "1242580",
+      "result_verification": "SINGLE_SOURCE_PROVISIONAL",
+      "result_recheck_status": "NOT_RECHECKED",
+      "result_last_checked_at_utc": "2026-12-04T19:46:22.151088+00:00",
+      "publication_gate": "BLOCKED",
+      "model_validation": "UNVALIDATED",
+      "research_only": true
+    },
+    {
+      "record_sha256": "4bd6cc1bce7eb3f539578d2ea017bff4a3ca2bfe53f0f930b61b456e9a019922",
+      "race_id": "952154",
+      "racecourse": "Newcastle",
+      "race_name": "Midnite Built Different Handicap",
+      "startUTC": "2026-12-04T18:45:00+00:00",
+      "generated_at_utc": "2026-12-04T05:54:44.159073+00:00",
+      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+      "runners": [
+        {
+          "horse_id": "1033667",
+          "name": "Kitaab",
+          "model_probability": 0.06283354128734746,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1048890",
+          "name": "Eldeyaar",
+          "model_probability": 0.08083660969942802,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1096754",
+          "name": "Bright",
+          "model_probability": 0.06491577892310663,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1110678",
+          "name": "Havanagreattime",
+          "model_probability": 0.06932762966266903,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1111284",
+          "name": "Infinity Blue",
+          "model_probability": 0.0734663360310154,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1112134",
+          "name": "Habrdi",
+          "model_probability": 0.08694389598747107,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1143103",
+          "name": "East Tyrone",
+          "model_probability": 0.07511984335522415,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1148504",
+          "name": "Penny Mountain",
+          "model_probability": 0.06908561269401674,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1150289",
+          "name": "Indy's Angel",
+          "model_probability": 0.08676643295434382,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1192014",
+          "name": "Woolridge",
+          "model_probability": 0.0844337894637644,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "1197284",
+          "name": "Container Express",
+          "model_probability": 0.06351590905969742,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "981584",
+          "name": "Asadjumeirah",
+          "model_probability": 0.09747836766437729,
+          "equal_chance_reference": 0.07692307692307693
+        },
+        {
+          "horse_id": "992810",
+          "name": "Blazing Son",
+          "model_probability": 0.08527625321753857,
+          "equal_chance_reference": 0.07692307692307693
+        }
+      ],
+      "winner_horse_id": "1192014",
+      "result_verification": "TWO_PUBLISHER_CORROBORATED",
+      "result_recheck_status": "NOT_RECHECKED",
+      "result_last_checked_at_utc": "2026-12-04T19:46:22.151088+00:00",
+      "publication_gate": "BLOCKED",
+      "model_validation": "UNVALIDATED",
+      "research_only": true
+    },
     {
       "record_sha256": "4cda58a74eb1c84ad3ddb66e4c2d8d4344c9f298fca908092c4ddd7a6e15ede5",
       "race_id": "951899",
@@ -18919,202 +19202,16 @@
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
-    },
-    {
-      "record_sha256": "4d2fa65b05bf67a48d799b30c6cbd58d70e968a587716e2ae0ced4d15e0dc47b",
-      "race_id": "951891",
-      "racecourse": "Newcastle",
-      "race_name": "Make The Move To Midnite Handicap",
-      "startUTC": "2026-12-02T19:20:00+00:00",
-      "generated_at_utc": "2026-12-02T04:23:11.579067+00:00",
-      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-      "runners": [
-        {
-          "horse_id": "1011604",
-          "name": "Tickets",
-          "model_probability": 0.07501940441746621,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1039908",
-          "name": "Lord Abama",
-          "model_probability": 0.09190665721736387,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1109711",
-          "name": "Sedgemoor",
-          "model_probability": 0.05933092883436316,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1115321",
-          "name": "Spun To Gold",
-          "model_probability": 0.07487015106597979,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1144169",
-          "name": "Uncle Sam",
-          "model_probability": 0.0917128094708638,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1148504",
-          "name": "Penny Mountain",
-          "model_probability": 0.059923381982781555,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1151228",
-          "name": "Teardrops",
-          "model_probability": 0.06881881152679446,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1163190",
-          "name": "Ottawa",
-          "model_probability": 0.0665613362202756,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1179899",
-          "name": "Queensmaite",
-          "model_probability": 0.06946837286554285,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1180842",
-          "name": "Reenie's Dream",
-          "model_probability": 0.07308684758801032,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1181759",
-          "name": "Beach Partee",
-          "model_probability": 0.06868762947932916,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1185292",
-          "name": "Stock Market",
-          "model_probability": 0.06735412507213433,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1197089",
-          "name": "Pivotal Terms",
-          "model_probability": 0.07037045297521385,
-          "equal_chance_reference": 0.07142857142857142
-        },
-        {
-          "horse_id": "1220692",
-          "name": "April Diamond",
-          "model_probability": 0.06288909128388108,
-          "equal_chance_reference": 0.07142857142857142
-        }
-      ],
-      "winner_horse_id": "1151228",
-      "result_verification": "SINGLE_SOURCE_PROVISIONAL",
-      "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-04T14:44:23.315250+00:00",
-      "publication_gate": "BLOCKED",
-      "model_validation": "UNVALIDATED",
-      "research_only": true
-    },
-    {
-      "record_sha256": "4d27c2e417cd936295428ba0697f73b1d465f4b99e9efd7df28e2880252c15e5",
-      "race_id": "951355",
-      "racecourse": "Newcastle",
-      "race_name": "Midnite Ain't Your Grandad's Bookie Handicap",
-      "startUTC": "2026-12-02T18:50:00+00:00",
-      "generated_at_utc": "2026-12-02T04:23:11.579067+00:00",
-      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-      "runners": [
-        {
-          "horse_id": "1018455",
-          "name": "Judgment Call",
-          "model_probability": 0.07869258144104747,
-          "equal_chance_reference": 0.09090909090909091
-        },
-        {
-          "horse_id": "1068104",
-          "name": "Harry's Halo",
-          "model_probability": 0.09200564582228714,
-          "equal_chance_reference": 0.09090909090909091
-        },
-        {
-          "horse_id": "1124056",
-          "name": "Lumenbourg",
-          "model_probability": 0.09178392561376816,
-          "equal_chance_reference": 0.09090909090909091
-        },
-        {
-          "horse_id": "1140795",
-          "name": "Pit Boss",
-          "model_probability": 0.08213768885160846,
-          "equal_chance_reference": 0.09090909090909091
-        },
-        {
-          "horse_id": "1141867",
-          "name": "Methgal",
-          "model_probability": 0.12106976644008874,
-          "equal_chance_reference": 0.09090909090909091
-        },
-        {
-          "horse_id": "1146897",
-          "name": "Veydari",
-          "model_probability": 0.09782621461024571,
-          "equal_chance_reference": 0.09090909090909091
-        },
-        {
-          "horse_id": "1153424",
-          "name": "Prosperitas",
-          "model_probability": 0.089815064025172,
-          "equal_chance_reference": 0.09090909090909091
-        },
-        {
-          "horse_id": "1181937",
-          "name": "Tactical Blitz",
-          "model_probability": 0.08991394717876972,
-          "equal_chance_reference": 0.09090909090909091
-        },
-        {
-          "horse_id": "1184975",
-          "name": "Pal Joey",
-          "model_probability": 0.07140431687074848,
-          "equal_chance_reference": 0.09090909090909091
-        },
-        {
-          "horse_id": "1199683",
-          "name": "Brave Traveller",
-          "model_probability": 0.0987073685315274,
-          "equal_chance_reference": 0.09090909090909091
-        },
-        {
-          "horse_id": "933538",
-          "name": "Aberama Gold",
-          "model_probability": 0.08664348061473678,
-          "equal_chance_reference": 0.09090909090909091
-        }
-      ],
-      "winner_horse_id": "1141867",
-      "result_verification": "SINGLE_SOURCE_PROVISIONAL",
-      "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-04T14:44:23.315250+00:00",
-      "publication_gate": "BLOCKED",
-      "model_validation": "UNVALIDATED",
-      "research_only": true
     }
   ],
   "settled_history_limit": 20,
   "race_cycle_audit": {
-    "checked_at_utc": "2026-12-04T19:08:57.802733+00:00",
+    "checked_at_utc": "2026-12-04T19:46:22.151088+00:00",
     "race_date_uk": "2026-12-04",
     "collection_scope": "CURRENT_AND_NEXT_UK_DAY",
-    "upcoming_observed_races": 47,
+    "upcoming_observed_races": 46,
     "upcoming_form_forecasts": 7,
-    "next_observed_start_utc": "2026-12-04T19:30:00+00:00",
+    "next_observed_start_utc": "2026-12-04T20:00:00+00:00",
     "status": "UPCOMING_FORECASTS_AVAILABLE"
   },
   "limitations": [
