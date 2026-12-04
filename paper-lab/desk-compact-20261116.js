@@ -2814,7 +2814,7 @@
     if(refreshInFlight)return refreshInFlight;
     lastRefresh=Date.now();$('refresh').disabled=true;
     refreshInFlight=(async()=>{
-      try { fixtureSnapshots.clear(); renderFixtureCounts(store.get()); const [result] = await Promise.all([transport.refresh(specs),refreshCommunity()]); return result; }
+      try { fixtureSnapshots.clear(); renderFixtureCounts(store.get()); await refreshCommunity(); return await transport.refresh(specs); }
       finally { refreshInFlight=null;$('refresh').disabled=false; }
     })();
     return refreshInFlight;
