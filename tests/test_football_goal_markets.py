@@ -79,9 +79,22 @@ class GoalCoverageTest(unittest.TestCase):
                 'x-requests-used': cost, 'x-requests-remaining': 50 - cost, 'x-requests-last': cost,
             }, None
 
+        # Keep the CLI's historical cutoff realistic without using the rotating live snapshot.
+        snapshot = {
+            'generated_at_utc': '2026-11-30T19:00:00Z',
+            'results': [{
+                'competition': 'Premier League',
+                'kickoff_utc': f'2026-11-{1 + i // 2:02d}T15:00:00Z',
+                'home': 'Coventry' if i % 2 == 0 else f'Host {i}',
+                'away': 'Ipswich' if i % 2 else f'Visitor {i}',
+                'score_home': 2,
+                'score_away': 1,
+            } for i in range(30)],
+        }
         check_slate = goals.check_slate
         stdout = StringIO()
         with (
+            patch.object(goals.Path, 'read_text', return_value=json.dumps(snapshot)),
             patch.object(goals.sys, 'argv', ['check_football_goal_markets.py', '--slate', '3']),
             patch.dict(goals.os.environ, {'THE_ODDS_API_KEY': 'mock-key-unpublished'}),
             patch.object(goals, 'check_slate', side_effect=lambda key, limit: check_slate(
