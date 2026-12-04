@@ -20,6 +20,10 @@ async function capture(base, directory) {
       await page.route(address.href,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:html}),{times:1});
     }
     await page.goto(base,{waitUntil:'domcontentloaded'});
+    for(const selector of ['.dashboard-slip-tools:not([open]) > summary','#paper-experiments:not([open]) > summary']){
+      const trigger=page.locator(selector);
+      if(await trigger.isVisible())await trigger.click();
+    }
     await page.locator('#nuclear-slip').click();
     const button = page.locator('#nuclear-audit-export');
     await button.waitFor({timeout:45000});

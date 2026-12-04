@@ -166,7 +166,7 @@ async function main(){
      await featuredRow.getByText(/Observed .*checked .*EV withheld/).waitFor();
      if(!live){
       const card=page.locator('#events .desk-event-card').filter({has:page.getByRole('heading',{name:item.name,exact:true})});
-      await card.locator('.live-price-pill').filter({hasText:/Sky Bet · observed/}).waitFor();
+      await card.locator('.fixture-price-status[data-state=fresh]').filter({hasText:/Sky Bet via The Odds API · observed/}).waitFor();
       const headings=page.locator('#events .desk-market-head');
       assert.equal(await headings.isVisible(),width>=1000);
       if(width>=1000){
@@ -177,6 +177,7 @@ async function main(){
       const empty=page.locator('#events .desk-event-card').filter({hasText:'QA Football Unpriced vs QA Football Away'});
       await empty.getByText('No verified prices or model estimates',{exact:true}).waitFor();
       assert.equal(await empty.locator('.selection-price:visible').count(),0);
+      await empty.locator('.fixture-price-status[data-state=none]').filter({hasText:/No quote/}).waitFor();
       const unverified=page.locator('#events .desk-event-card').filter({hasText:'QA Football Unverified vs QA Football Away'});
       await unverified.locator('[data-choice-id=home] .selection-price').filter({hasText:'50.0%'}).waitFor();
       assert.equal(await unverified.locator('.desk-market-comparison:visible').count(),0);
@@ -200,6 +201,14 @@ async function main(){
        await page.locator('#slip-tabs').waitFor({state:'visible'});
        await page.keyboard.press('Escape');
        assert.equal(await page.locator('#paper-open').getAttribute('aria-expanded'),'false');
+      }
+      if(width===390&&page.clock){
+       await page.clock.setFixedTime(new Date(now+31*60000));
+       await page.evaluate(()=>dispatchEvent(new Event('valuewatch:published-card-odds')));
+       await card.locator('.fixture-price-status[data-state=expired]').filter({hasText:/no current price shown/}).waitFor();
+       assert.equal(await card.locator('.has-matched-price').count(),0);
+       await page.clock.setFixedTime(new Date(now));
+       await page.evaluate(()=>dispatchEvent(new Event('valuewatch:published-card-odds')));
       }
       if(process.env.VW_DESK_SCREENSHOTS){
        await card.screenshot({path:path.join(process.env.VW_DESK_SCREENSHOTS,'controlled-prices-'+width+'.png')});

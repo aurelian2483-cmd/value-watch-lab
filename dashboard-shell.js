@@ -50,6 +50,7 @@
     const scope = document.querySelector('#events-view .build-scope');
     const slipTools = responsiveDisclosure(scope, 'Research tools', 'dashboard-slip-tools', scope,
       $('find-racing'), $('generate'), $('fresh-daily-slips'));
+    slipTools.append($('paper-experiments'));
     const arrange = () => {
       if (phone.matches) {
         filterTools.insertBefore(datePresets, filters);
@@ -116,6 +117,7 @@
     activeKey = nextKey;
     provider = next;
     watch.hidden = !requested;
+    $('copy-event-link').hidden = !event;
     $('copy-event-link').disabled = !event;
     $('dashboard-watch-fixture').textContent = event?.name || '';
     $('dashboard-watch-note').textContent = event

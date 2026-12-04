@@ -225,6 +225,11 @@ function evidenceCell(tr,item,index){
   }else line(block,'Ranked choices unavailable · '+(checked?.label||'waiting for a fresh matching context forecast'));
   cell.append(block);
  }
+ if(item.sport==='football' && window.ValueWatchPriceStatus && !hasCurrent){
+  const quote=current&&{...current,startMs:item.startMs};
+  const state=window.ValueWatchPriceStatus.classify(quote,now);
+  line(cell,window.ValueWatchPriceStatus.label(quote,state));
+ }
  const hasEvidence=evidence.models.length||evidence.unverified.length||evidence.quotes.length||hasCurrent;
  const compact=document.documentElement.classList.contains('visual-preview');
  if(!hasEvidence&&(compact||!(item.fixtureKey||Sources.detailKey(item)))){
@@ -297,18 +302,33 @@ function schedulePriceExpiry(){
   if(until>now)deadlines.push(until);
  }
  if(deadlines.length)quoteExpiry=setTimeout(()=>{
+  publishCardPrices(Date.now());
   renderFeatured();
   schedulePriceExpiry();
  },Math.min(...deadlines)-now);
 }
 function readPublishedPrices(fixtures,now){
  const template=document.getElementById('vw-published-prices');
- const nodes=new Map(),ambiguous=new Set(),matches=new Map(),fixtureCounts=new Map();
+ const nodes=new Map(),seen=new Set(),ambiguous=new Set(),matches=new Map(),fixtureCounts=new Map();
  for(const markup of template?.content.children??[]){
   const key=markup.dataset.fixture,expires=Number(markup.dataset.expires);
-  if(!key||!Number.isSafeInteger(expires)||expires<=now||expires>now+30*60000)continue;
-  if(nodes.has(key))ambiguous.add(key);
-  nodes.set(key,{markup,expires});
+  if(!key)continue;
+  if(seen.has(key))ambiguous.add(key);
+  seen.add(key);
+  // Match a complete 1X2 set before exposing even the metadata of a quote.
+  const outcomes=[...markup.querySelectorAll('li')];
+  const prices={};
+  for(const line of outcomes){
+   const match=line.textContent.trim().match(/^(Home|Draw|Away)\s+([0-9]+(?:\.[0-9]+)?)$/);
+   if(match)prices[match[1].toLowerCase()]=Number(match[2]);
+  }
+  if(![2,3].includes(outcomes.length)||Object.keys(prices).length!==outcomes.length||
+     !['home','away'].every(side=>Number.isFinite(prices[side])&&prices[side]>1)||
+     (outcomes.length===3&&!(Number.isFinite(prices.draw)&&prices.draw>1)))continue;
+  const times=[...markup.querySelectorAll('time')];
+  if(times.length!==3)continue;
+  const [observed,checked,markedExpiry]=times.map(node=>Date.parse(node.dateTime));
+  nodes.set(key,{markup,prices,expires,observed,checked,markedExpiry,bookmaker:'Sky Bet via The Odds API'});
  }
  for(const item of fixtures){
   const key=Sources.providerFixtureKey(item,football,now);
@@ -316,8 +336,10 @@ function readPublishedPrices(fixtures,now){
  }
  for(const item of fixtures){
   const key=Sources.presentationKey(item,football,now);
-  if(nodes.has(key)&&!ambiguous.has(key)&&fixtureCounts.get(Sources.providerFixtureKey(item,football,now))===1)
-   matches.set(item,nodes.get(key));
+  const entry=nodes.get(key),status=window.ValueWatchPriceStatus;
+  if(entry&&Object.keys(entry.prices).length===(item.sport==='football'?3:2)&&entry.markedExpiry===entry.expires&&!ambiguous.has(key)&&fixtureCounts.get(Sources.providerFixtureKey(item,football,now))===1&&
+     (status ? status.classify({...entry,startMs:item.startMs},now)!=='none' : entry.expires>now&&entry.expires<=now+30*60000))
+   matches.set(item,entry);
  }
  return matches;
 }
@@ -331,24 +353,20 @@ function publishFootballMarketModels(now){
  window.ValueWatchFootballMarketModels=comparisons;
 }
 function publishCardPrices(now){
- const rows=[];
+ const rows=[], statuses=new Map();
  for(const [item,entry] of publishedPrices??[]){
-  if(item.sport!=='football'||entry.expires<=now||item.startMs<=now)continue;
-  const prices={};
-  for(const line of entry.markup.querySelectorAll('li')){
-   const match=line.textContent.trim().match(/^(Home|Draw|Away)\s+([0-9]+(?:\.[0-9]+)?)$/);
-   if(match)prices[match[1].toLowerCase()]=Number(match[2]);
-  }
-  const sides=['home','draw','away'];
-  const stamps=[...entry.markup.querySelectorAll('time')].map(node=>Date.parse(node.dateTime));
-  if(Object.keys(prices).length!==sides.length||!sides.every(side=>Number.isFinite(prices[side])&&prices[side]>1)||
-     stamps.length<2||!stamps.slice(0,2).every(Number.isFinite)||stamps[0]>stamps[1]||stamps[1]>now||now-stamps[0]>30*60000)continue;
+  if(item.sport!=='football'||item.startMs<=now)continue;
+
+  if(item.fixtureKey)statuses.set(item.fixtureKey,{startMs:item.startMs,observed:entry.observed,checked:entry.checked,
+    expires:entry.expires,bookmaker:entry.bookmaker,source:'https://the-odds-api.com/'});
+  if(entry.expires<=now||now-entry.observed>30*60000)continue;
   const identity=item.sport==='football'?football?.events.get(item.fixtureKey)?.identity:null;
   rows.push({sport:item.sport,name:item.name,home:identity?.[1]||null,away:identity?.[2]||null,
-   startMs:item.startMs,expires:entry.expires,observed:stamps[0],checked:stamps[1],source_sha256:entry.markup.dataset.sourceSha256 || null,market:entry.markup.querySelector('p')?.textContent||'1X2',
-   prices,bookmaker:'Sky Bet'});
+   startMs:item.startMs,expires:entry.expires,observed:entry.observed,checked:entry.checked,source_sha256:entry.markup.dataset.sourceSha256 || null,market:entry.markup.querySelector('p')?.textContent||'1X2',
+   prices:entry.prices,bookmaker:'Sky Bet'});
  }
  window.ValueWatchCurrentOddsForCards=rows;
+ window.ValueWatchFootballPriceMetadata=statuses;
  window.dispatchEvent(new Event('valuewatch:published-card-odds'));
 }
 async function optionalEvidence(path){
