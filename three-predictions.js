@@ -48,8 +48,11 @@ add(card,'div','PREDICTION '+(i+1)+' · '+(f.league_name||f.league||'Football'),
 add(card,'h3',f.home+' vs '+f.away,'font-size:1.1rem;margin:8px 0');
 add(card,'div',time(f.kickoff_utc),'color:#c2d3e8;font-size:.84rem;margin-bottom:12px');
 const options=[{label:f.home+' to win',p:f.prob_home},{label:'Draw',p:f.prob_draw},{label:f.away+' to win',p:f.prob_away}].sort((a,b)=>b.p-a.p);
-add(card,'div','MOST LIKELY RESULT','font-size:.73rem;color:#c2d3e8');
-add(card,'div',options[0].label+' · '+pct(options[0].p),'font-size:1.22rem;font-weight:750;color:#d4ebff;margin:4px 0 14px');
+const tied=Math.abs(options[0].p-options[1].p)<=1e-9;
+add(card,'div',tied?'TIED MODEL ESTIMATES':'MOST LIKELY SINGLE RESULT','font-size:.73rem;color:#c2d3e8');
+add(card,'div',tied?'No single leader':options[0].label+' · '+pct(options[0].p),'font-size:1.22rem;font-weight:750;color:#d4ebff;margin:4px 0 14px');
+if(!tied)add(card,'p','Other results combined: '+pct(1-options[0].p)+'.');
+add(card,'strong','Bet decision: PASS · no validated edge');
 for(const o of options){const line=add(card,'div','', 'margin:9px 0');const head=add(line,'div','', 'display:flex;justify-content:space-between;gap:8px;font-size:.86rem');add(head,'span',o.label);add(head,'strong',pct(o.p));const track=add(line,'div','', 'height:7px;background:#38516c;border-radius:8px;overflow:hidden;margin-top:5px');const bar=add(track,'div','', 'height:100%;background:#83bbed;border-radius:8px');bar.style.width=(o.p*100)+'%';}
 const detail=add(card,'details','', 'margin-top:14px;font-size:.86rem;color:#d7e4f2');add(detail,'summary','Why does the model favour this result?','cursor:pointer;font-weight:650');
 const training=f.training_basis?.training_matches;add(detail,'p','This is a statistical estimate based on historical league and team scoring patterns'+(Number.isFinite(training)?' ('+training+' training matches)':'')+'. It does not account for every late injury or team change.');

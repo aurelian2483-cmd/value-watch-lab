@@ -85,6 +85,12 @@
         node(column, 'h3', entry.name);
         ['Home', 'Draw', 'Away'].forEach((outcome,i) =>
           meterRow(column, outcome + ' probability', entry.values[i], 1, (entry.values[i] * 100).toFixed(1) + '%'));
+        const outcome = evidence.outcomeSummary(entry.values);
+        if (outcome?.index != null) {
+          const label = ['Home win', 'Draw', 'Away win'][outcome.index];
+          node(column, 'p', 'Most likely single result: ' + label + ' · ' + (outcome.probability * 100).toFixed(1) +
+            '%. Other results combined: ' + (outcome.otherOutcomes * 100).toFixed(1) + '%.');
+        } else if (outcome) node(column, 'p', 'Model estimates are tied at the top.');
         node(column, 'p', entry.note);
       }
       if (other) {
@@ -299,6 +305,7 @@
     $('event-title').append(' ' + event.identity[2]);
     const [overview, facts, models, marketsPanel, sources] = ['overview', 'facts', 'models', 'markets', 'sources'].map(name => $(name + '-content'));
     [overview, facts, models, marketsPanel, sources].forEach(section => section.replaceChildren());
+    node(overview, 'p', 'Bet decision: PASS. Model rankings are research only; no validated betting edge.').className = 'evidence-state';
     if (archive) {
       const row = event.row;
       $('event-time').textContent = row.date + ' · Historical reconstruction';

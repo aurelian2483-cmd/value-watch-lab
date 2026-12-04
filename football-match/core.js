@@ -355,6 +355,15 @@
       Math.abs(values.reduce((sum, p) => sum + p, 0) - 1) < 0.0001 ? values : null;
   }
 
+  // Ranking is separate from the betting publication gate. Compare unrounded probabilities.
+  function outcomeSummary(values) {
+    const vector = probabilities(values);
+    if (!vector) return null;
+    const top = Math.max(...vector);
+    const leaders = vector.map((p, i) => top - p <= 1e-9 ? i : -1).filter(i => i >= 0);
+    return leaders.length === 1 ? { index:leaders[0], probability:top, otherOutcomes:1-top } : { index:null };
+  }
+
   function historicalRows(archive) {
     if (archive?.meta?.name !== 'RECONSTRUCTED_POISSON_RESEARCH_V1' || archive.meta.validated !== false ||
         archive.meta.research_only !== true || archive.meta.model_publication_gate !== 'BLOCKED' || !Array.isArray(archive.rows)) return [];
@@ -370,5 +379,5 @@
     return [...rows.values()].filter(Boolean);
   }
 
-  return { fixtureKey, fixtureIndex, verifyMarkets, probabilities, historicalRows, receiptURL, hash, instant, outcomes };
+  return { fixtureKey, fixtureIndex, verifyMarkets, probabilities, outcomeSummary, historicalRows, receiptURL, hash, instant, outcomes };
 });
