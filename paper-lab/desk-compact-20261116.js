@@ -505,6 +505,16 @@
       const probabilities = comparison
         ? [comparison.prob_home, comparison.prob_draw, comparison.prob_away]
         : event.choices.map(choice => choice.probability);
+      const outcome = window.FootballMatchEvidence?.outcomeSummary(probabilities);
+      if (outcome?.index != null) {
+        const label = outcome.index === 1 ? 'Draw' :
+          (event.choices.find(choice => choice.id === ['home','draw','away'][outcome.index])?.label || ['Home','Draw','Away'][outcome.index]) + ' to win';
+        make(quickSignals, 'span', 'Model’s most likely single result: ' + label + ' · ' + pct(outcome.probability) +
+          '. Other results combined: ' + pct(outcome.otherOutcomes) + '.', 'compact-evidence-note football-outcome-summary');
+      } else if (outcome) {
+        make(quickSignals, 'span', 'Model estimates are tied at the top.', 'compact-evidence-note football-outcome-summary');
+      }
+      make(quickSignals, 'strong', 'Bet decision: PASS · no validated edge', 'compact-evidence-note football-bet-decision');
       const preview = window.ResearchAudit.footballMarginPreview(probabilities, comparison?.method ?? event.model?.name);
       if (preview) make(quickSignals, 'span', preview, 'compact-evidence-note');
     }
@@ -715,7 +725,7 @@
     }
     if (record.matchView.open) renderMatchOverview(record.matchPanel, event);
     record.prediction.hidden = !event.model && event.sport !== 'racing';
-    write(record.prediction, event.racecardConflict ? 'Racecard conflict: competing listings have overlapping runners. Selection is paused until the active racecard can be confirmed.' : leaders.length ? leaders.map(leader => (leader.rank === 1 ? 'Model first choice: ' : 'Alternative: ') + event.choices.find(choice => choice.id === leader.id).label).join(' · ') + (event.model.probabilityKind === 'EXPERIMENTAL_CONTEXT_WEIGHT' ? ' · experimental form ranking, not calibrated win chances' : ' · experimental model ranking') + (review?.notes.length ? ' · EVIDENCE REVIEW REQUIRED — model ranking is NOT a betting recommendation' : '') : event.model ? 'Model estimates are tied or no longer current; no distinct current first choice.' : event.provisionalEntry ? 'Model estimate pending confirmed runners.' : 'No model selection: ' + (event.predictionStatus?.label || 'Model inputs unavailable.'));
+    write(record.prediction, event.racecardConflict ? 'Racecard conflict: competing listings have overlapping runners. Selection is paused until the active racecard can be confirmed.' : leaders.length ? leaders.map(leader => (leader.rank === 1 ? (event.sport === 'football' ? 'Model ranking leader: ' : 'Model first choice: ') : 'Alternative: ') + event.choices.find(choice => choice.id === leader.id).label).join(' · ') + (event.model.probabilityKind === 'EXPERIMENTAL_CONTEXT_WEIGHT' ? ' · experimental form ranking, not calibrated win chances' : ' · experimental model ranking') + (review?.notes.length ? ' · EVIDENCE REVIEW REQUIRED — model ranking is NOT a betting recommendation' : '') : event.model ? 'Model estimates are tied or no longer current; no distinct current first choice.' : event.provisionalEntry ? 'Model estimate pending confirmed runners.' : 'No model selection: ' + (event.predictionStatus?.label || 'Model inputs unavailable.'));
     record.prediction.classList.toggle('evidence-review-required', Boolean(review?.notes.length));
     const notes = state.claims.filter(note => note.eventId === event.id);
     record.notes.hidden = !notes.length;

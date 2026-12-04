@@ -3,6 +3,16 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const evidence = require('../football-match/core');
+const spurs = evidence.outcomeSummary([0.43553949721127494, 0.302564489244627, 0.26189601354409814]);
+assert.equal(spurs.index,0);
+assert.equal((spurs.probability * 100).toFixed(1),'43.6');
+assert.equal((spurs.otherOutcomes * 100).toFixed(1),'56.4');
+assert.equal(evidence.outcomeSummary([0.28,0.39,0.33]).index,1);
+assert.equal(evidence.outcomeSummary([0.24,0.32,0.44]).index,2);
+assert.deepEqual(evidence.outcomeSummary([0.4,0.2,0.4]),{index:null});
+assert.equal(evidence.outcomeSummary([0.436,0.303,0.262]),null);
+assert.equal(evidence.outcomeSummary([null,0.4,0.6]),null);
+
 const stamp = hour => '2026-11-20T' + hour + ':00Z';
 const now = Date.parse(stamp('18:30'));
 const fixture = { league:'D1', home:'Home', away:'Away', espn_event_id:'101', kickoff_utc:stamp('20:00') };
