@@ -1,14 +1,15 @@
 """Descriptive comparison of reports with identical fixture and source-loss receipts."""
 import json
+import sys
 from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 REPORTS = ["opponent_strength","goal_dispersion","colley_football","massey_football","ordinal_football"]
 
-def collect():
+def collect(reports=REPORTS):
     baseline,entries,digests = {},{},{}
-    for file in REPORTS:
+    for file in reports:
         data = json.loads((HERE/(file+"_results.json")).read_text())
         years = sorted(data)
         if not baseline:
@@ -41,4 +42,4 @@ def collect():
     return dict(seasons=years,fixture_hashes=digests,paired=[baseline[s]["n"] for s in years],entries=rows)
 
 if __name__=="__main__":
-    print(json.dumps(collect(),indent=2))
+    print(json.dumps(collect(REPORTS+sys.argv[1:]),indent=2))

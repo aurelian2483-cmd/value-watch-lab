@@ -42,3 +42,28 @@ laplace,Latent Laplace law for ordered three-way margin outcomes,benchmark-audit
 platt,Prior-season sigmoid recalibration of binary or conditional decisive wins,recalibrate_sports_results.json
 isotonic,Prior-season monotone calibration with identity shrinkage,recalibrate_sports_results.json
 pareto-front,Descriptive dominance across three development summaries,benchmark-audit/matched_register_results.json
+entropy,Mean Shannon entropy of baseline and pair-adjusted probability vectors,benchmark-audit/head_to_head_results.json|pair_sports_results.json
+kl,Mean directed KL divergence from baseline to pair-adjusted vectors,benchmark-audit/head_to_head_results.json|pair_sports_results.json
+skellam,Full-support independent Poisson score difference at fixed goal rates,benchmark-audit/goal_hurdle_results.json
+hurdle-poisson,Venue-specific zero odds fit on past seasons with zero-truncated positive counts,benchmark-audit/goal_hurdle_results.json
+randomized-pit,Reproducibly randomized marginal count CDF ranks by side and season,benchmark-audit/goal_hurdle_results.json
+poisson-deviance,Mean marginal goal-count deviance against each implied count mean,benchmark-audit/goal_hurdle_results.json
+logistic,Multinomial logistic classification on prior rolling team features,benchmark-audit/prior_learners_results.json
+gaussian-naive-bayes,Independent Gaussian features conditional on outcome,benchmark-audit/prior_learners_results.json
+lda-classifier,Pooled covariance discriminant with shrinkage,benchmark-audit/prior_learners_results.json
+qda-classifier,Class-specific regularized covariance discriminant,benchmark-audit/prior_learners_results.json
+adaboost,One-versus-rest binary AdaBoost followed by probability normalization,benchmark-audit/prior_learners_results.json
+lasso,Separate L1 regressions for home and away goal expectations,benchmark-audit/prior_learners_results.json
+elastic-net,Separate L1/L2 goal expectations,benchmark-audit/prior_learners_results.json
+knn-regression,48-neighbour mean goal counts,benchmark-audit/prior_learners_results.json
+cart-regression,Depth-three regression trees on home and away goals,benchmark-audit/prior_learners_results.json
+random-forest,100 bootstrapped regression trees for each scoring side,benchmark-audit/prior_learners_results.json
+gradient-boost,60 shallow additive trees per scoring side,benchmark-audit/prior_learners_results.json
+svr,Radial basis epsilon-insensitive goal regression,benchmark-audit/prior_learners_results.json
+nw-regression,Gaussian-kernel Nadaraya-Watson goal expectations,benchmark-audit/prior_learners_results.json
+stacking,Simplex mixture fit only to probabilities issued in prior evaluation seasons,benchmark-audit/prior_learners_results.json
+tennis-game,Advantage-game hold chance from earlier player serve and opponent return records,tennis/serve_game_results.json
+beta-bernoulli-update,"Beta(62,38) posterior mean of earlier service points in the rolling window",tennis/serve_game_results.json
+bradley-terry,Monthly penalized pairwise logistic ratings on earlier decisive matches,benchmark-audit/paired_ratings_results.json
+thurstone-case-v,Monthly common-variance probit comparisons with identified rating scale,benchmark-audit/paired_ratings_results.json
+benjamini-hochberg,Cross-batch false discovery sensitivity on 138 paired football comparisons with Holm and Benjamini-Yekutieli dependence sensitivity,benchmark-audit/dec04_multiplicity_results.json

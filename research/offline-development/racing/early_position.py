@@ -29,7 +29,8 @@ def features(races):
             history[key] += value
     return stored,coverage
 
-def analyze(path, feature_fn=features, label="plus_prior_sectional", prior_count="runners_with_prior_same_distance_sectional"):
+def analyze(path, feature_fn=features, label="plus_prior_sectional", prior_count="runners_with_prior_same_distance_sectional",
+            base_offsets=None, base_label="going_draw"):
     offsets,coverage = feature_fn(load(path)[0])
     daily = defaultdict(lambda:np.zeros((2,2)))
     bins = np.zeros((2,2,10,3))
@@ -39,12 +40,14 @@ def analyze(path, feature_fn=features, label="plus_prior_sectional", prior_count
         coverage["paired_runners"] += len(ranks)
         coverage["paired_races"] += 1
         coverage[prior_count] += int((previous>0).sum())
+        if base_offsets is not None:
+            logits = logits + base_offsets[race["race_id"]][0]
         for model,values in enumerate([logits,logits+offset]):
             weights = np.exp(values)
             probs = [weights/weights.sum(),top_four(weights)]
             labels = [ranks==1,ranks<=4]
             losses = [-np.log(probs[0][labels[0]][0]),-np.where(labels[1],np.log(probs[1]),np.log1p(-probs[1])).mean()]
-            if model==0:
+            if model==0 and base_offsets is None:
                 np.testing.assert_allclose(losses,old_loss,rtol=0,atol=1e-12)
             daily[day][model] += losses
             for k,(p,y) in enumerate(zip(probs,labels)):
@@ -66,7 +69,7 @@ def analyze(path, feature_fn=features, label="plus_prior_sectional", prior_count
     for k,name in enumerate(["win","top_four"]):
         gains = 100*(1-boot[:,1,k]/boot[:,0,k])
         scores = {}
-        for i,model in enumerate(["going_draw",label]):
+        for i,model in enumerate([base_label,label]):
             n,p,y = bins[i,k].T
             scores[model] = dict(loss=sums[i,k]/coverage["paired_races"],brier=brier[i,k]/coverage["paired_races"],
                                  runner_ece=np.abs(p-y).sum()/n.sum())
