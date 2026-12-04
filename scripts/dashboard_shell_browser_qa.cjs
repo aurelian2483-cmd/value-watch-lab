@@ -48,6 +48,24 @@ async function main() {
       const watch = page.locator('#dashboard-watch');
       assert.equal(await watch.isVisible(), false);
       assert.equal(await page.locator('#copy-event-link').isDisabled(), true);
+      assert.equal(await page.locator('#copy-event-link').isVisible(), false);
+      assert.equal(await page.locator('#paper-experiments').evaluate(node=>node.open),false);
+      if(width===390){
+        for(const w of [320,390]){
+          await page.setViewportSize({width:w,height});
+          const brand=await page.locator('.header-main > .brand').boundingBox();
+          const actions=await page.locator('.dashboard-actions').boundingBox();
+          assert(brand.x+brand.width <= actions.x+1,'Header must not overlap at '+w+'px');
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        }
+        const menu=page.locator('#research-pages > summary');
+        await menu.click();
+        await page.locator('#research-pages [data-view=results]').click();
+        await page.locator('#independent-result-summary').getByText(/published prediction records/).waitFor();
+        assert.match(await page.locator('#independent-result-summary').innerText(),/matched forecasts/);
+        await menu.click();
+        await page.locator('#research-pages [data-view=events]').click();
+      }
       const sportsRail = page.locator('#dashboard-sports #sport-nav');
       assert.equal(await sportsRail.locator('button[data-sport]').count(), 10);
       assert.equal(await sportsRail.evaluate(rail => getComputedStyle(rail).flexDirection), 'row');

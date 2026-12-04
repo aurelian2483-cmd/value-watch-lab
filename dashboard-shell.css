@@ -120,3 +120,17 @@ html:not(.unified-desk) :is(.dashboard-actions, #dashboard-sports, #dashboard-wa
   .unified-desk .status-strip { padding-block: 4px; }
   .unified-desk .research-main { padding-top: 10px; }
 }
+
+/* Keep sharing with its fixture; don't fight the brand for phone header space. */
+.menu-statistics { display: none !important; }
+.unified-desk #copy-event-link:not([hidden]) { justify-self: start; }
+.unified-desk .paper-experiments { flex: 1 0 100%; width: 100%; }
+.unified-desk .paper-experiments .nuclear-workspace { margin: 8px 0 0; }
+.unified-desk .fixture-price-status { display: block; max-width: 100%; font-size: 12px; overflow-wrap: anywhere; }
+.unified-desk .fixture-price-status[data-state="fresh"] { color: #b8dfb9; }
+.unified-desk .fixture-price-status[data-state="expired"] { color: #eed194; }
+.unified-desk #independent-result-summary { margin-block: 10px; }
+@media (max-width: 460px) {
+  .unified-desk .dashboard-actions > a[href="./statistics/"] { display: none; }
+  .unified-desk .research-page-groups .menu-statistics { display: flex !important; }
+}

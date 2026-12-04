@@ -166,7 +166,7 @@ async function main(){
      await featuredRow.getByText(/Observed .*checked .*EV withheld/).waitFor();
      if(!live){
       const card=page.locator('#events .desk-event-card').filter({has:page.getByRole('heading',{name:item.name,exact:true})});
-      await card.locator('.live-price-pill').filter({hasText:/Sky Bet · observed/}).waitFor();
+      await card.locator('.fixture-price-status[data-state=fresh]').filter({hasText:/Sky Bet via The Odds API · observed/}).waitFor();
       const headings=page.locator('#events .desk-market-head');
       assert.equal(await headings.isVisible(),width>=1000);
       if(width>=1000){
@@ -177,6 +177,7 @@ async function main(){
       const empty=page.locator('#events .desk-event-card').filter({hasText:'QA Football Unpriced vs QA Football Away'});
       await empty.getByText('No verified prices or model estimates',{exact:true}).waitFor();
       assert.equal(await empty.locator('.selection-price:visible').count(),0);
+      await empty.locator('.fixture-price-status[data-state=none]').filter({hasText:/No quote/}).waitFor();
       const unverified=page.locator('#events .desk-event-card').filter({hasText:'QA Football Unverified vs QA Football Away'});
       await unverified.locator('[data-choice-id=home] .selection-price').filter({hasText:'50.0%'}).waitFor();
       assert.equal(await unverified.locator('.desk-market-comparison:visible').count(),0);
@@ -201,6 +202,14 @@ async function main(){
        await page.keyboard.press('Escape');
        assert.equal(await page.locator('#paper-open').getAttribute('aria-expanded'),'false');
       }
+      if(width===390&&page.clock){
+       await page.clock.setFixedTime(new Date(now+31*60000));
+       await page.evaluate(()=>dispatchEvent(new Event('valuewatch:published-card-odds')));
+       await card.locator('.fixture-price-status[data-state=expired]').filter({hasText:/no current price shown/}).waitFor();
+       assert.equal(await card.locator('.has-matched-price').count(),0);
+       await page.clock.setFixedTime(new Date(now));
+       await page.evaluate(()=>dispatchEvent(new Event('valuewatch:published-card-odds')));
+      }
       if(process.env.VW_DESK_SCREENSHOTS){
        await card.screenshot({path:path.join(process.env.VW_DESK_SCREENSHOTS,'controlled-prices-'+width+'.png')});
       }
@@ -220,19 +229,22 @@ async function main(){
    }
    if(!live&&width===820&&choices.racing){
     await page.goto(base+'/?'+new URLSearchParams({fsport:'racing',fq:choices.racing.name.slice(0,65)}));
-    await page.locator('.pro-fixture-evidence-toggle').first().click();
-    await page.getByText('Record an unverified price privately').click();
-    await page.getByLabel('Market (Win, Place or Each-way)').fill('Each-way');
-    await page.getByLabel('Runner',{exact:true}).fill('QA runner');
-    await page.getByLabel('Decimal price',{exact:true}).fill('5');
-    await page.getByLabel('HTTPS source URL').fill('https://skybet.com/horse-racing/');
-    await page.getByLabel('Places paid (when applicable)').fill('3');
-    await page.getByLabel('Field size (when applicable)').fill('12');
-    await page.getByRole('button',{name:'Save observation now'}).click();
-    await page.getByText(/Each-way also needs/).waitFor();
-    await page.getByLabel('Each-way fraction (for example 1/5)').fill('1/5');
-    await page.getByRole('button',{name:'Save observation now'}).click();
-    await page.getByText(/Latest unverified observation/).waitFor();
+    const racingToggle=page.locator('#pro-featured-rows .pro-fixture-evidence-toggle').first();
+    await racingToggle.click();
+    const racingEvidence=page.locator('#'+await racingToggle.getAttribute('aria-controls'));
+    await racingEvidence.waitFor({state:'visible'});
+    await racingEvidence.getByText('Record an unverified price privately').click();
+    await racingEvidence.getByLabel('Market (Win, Place or Each-way)').fill('Each-way');
+    await racingEvidence.getByLabel('Runner',{exact:true}).fill('QA runner');
+    await racingEvidence.getByLabel('Decimal price',{exact:true}).fill('5');
+    await racingEvidence.getByLabel('HTTPS source URL').fill('https://skybet.com/horse-racing/');
+    await racingEvidence.getByLabel('Places paid (when applicable)').fill('3');
+    await racingEvidence.getByLabel('Field size (when applicable)').fill('12');
+    await racingEvidence.getByRole('button',{name:'Save observation now'}).click();
+    await racingEvidence.getByText(/Each-way also needs/).waitFor();
+    await racingEvidence.getByLabel('Each-way fraction (for example 1/5)').fill('1/5');
+    await racingEvidence.getByRole('button',{name:'Save observation now'}).click();
+    await racingEvidence.getByText(/Latest unverified observation/).waitFor();
     const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('value-watch-private-price-observations-v1'))[0]);
     assert.equal(stored.racingTerms.eachWayFraction,'1/5');
     assert.equal(stored.racingTerms.priceBasis,'QUOTED_WIN_LEG');

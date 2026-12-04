@@ -244,7 +244,7 @@
     const choices=event.choices||[];
     return choices.map(choice=>{
       const gate=evaluateEvidenceSafe(event,choice),labels=[];
-      if(gate.green==='PROVISIONAL')labels.push(gate.greenBasis==='PUBLISHER_BETTING_FORECAST'?'Forecast favourite':'Odds favourite');
+      if(gate.green==='PROVISIONAL')labels.push(gate.greenBasis==='PUBLISHER_BETTING_FORECAST'?'Forecast favourite':'Shortest observed price');
       if(['VERIFIED','EXPERIMENTAL'].includes(gate.blue))labels.push('Experimental source leader');
       if(['MULTI_USER_CONSENSUS','EXPERIMENTAL_AGREEMENT'].includes(gate.yellow))labels.push('Experimental agreement · unverified');
       return {choice,gate,labels,reasons:[gate.marketBasis]};
@@ -383,7 +383,7 @@
         const heading=make(tile,'strong',title);heading.style.color=colour;
         make(tile,'div',horse,'small');make(tile,'small',detail,'muted');
       };
-      signal('#b8ee79',green?.gate.greenBasis==='PUBLISHER_BETTING_FORECAST'?'GREEN · Forecast favourite':'GREEN · Odds favourite',green?.choice.label||'Unavailable for this race',green?.gate.marketBasis||unavailableReason);
+      signal('#b8ee79',green?.gate.greenBasis==='PUBLISHER_BETTING_FORECAST'?'GREEN · Forecast favourite':'GREEN · Shortest observed price',green?.choice.label||'Unavailable for this race',green?.gate.marketBasis||unavailableReason);
       signal('#60a5fa','BLUE · Source leader',blue.length?blue.map(x=>x.choice.label).join(', '):(sourceTie?'No clear leader':'Not awarded'),blue.length?'Unique source leader · experimental / unverified':sourceTie?'Equal source support; no blue horse awarded':'No dated source selection matched');
       signal('#facc15','YELLOW · Agreement',yellow.length?yellow.map(x=>x.choice.label).join(', '):'Not awarded',yellow.length?'Unique source leader + price/forecast favourite · unverified':'Requires a unique source leader matching the price/forecast favourite');
       const communityPanel = window.CommunityEvidence?.render(record.racingPanel, communityEntries, event);
@@ -457,6 +457,7 @@
     }
     const racingPicks = racingHighlights(event);
     const currentOdds = publishedOddsForEvent(event);
+    const priceStatus = window.ValueWatchPriceStatus;
     record.node.dataset.sport = event.sport;
     const marketRow = event.sport !== 'racing';
     record.node.classList.toggle('desk-market-row', marketRow);
@@ -465,16 +466,28 @@
       window.FootballMatchEvidence?.fixtureKey({
         league: event.league, home: event.participants[0]?.name, away: event.participants[1]?.name, kickoff_utc: event.startUTC
       });
+    const footballPrice = window.ValueWatchFootballPriceMetadata?.get(fixtureKey);
+    const racingPrice = event.sport === 'racing' ? priceStatus?.racing(event.choices,Date.parse(event.startUTC)) : null;
+    const eventPrice = currentOdds ? {...currentOdds,bookmaker:'Sky Bet via The Odds API',source:'https://the-odds-api.com/'} : footballPrice || racingPrice;
+    const priceState = event.sport === 'racing' ? racingPrice?.state || 'none' : priceStatus?.classify(eventPrice) || 'none';
     const comparisonModel = window.ValueWatchFootballMarketModels?.get(fixtureKey);
     const model = comparisonModel?.cutoff > Date.now() ? comparisonModel : null;
     const quickSignals = record.signals;
     quickSignals.replaceChildren(record.status);
+    if(priceStatus && ['football','racing'].includes(event.sport) && Date.parse(event.startUTC)>Date.now()){
+      const badge=make(quickSignals,'span',priceStatus.label(eventPrice,priceState),'compact-evidence-note fixture-price-status');
+      badge.dataset.state=priceState;
+      if(eventPrice?.source){
+        const source=link(quickSignals,'Price source ↗',eventPrice.source);
+        if(source)source.classList.add('fixture-price-source');
+      }
+    }
     if(event.sport==='racing' && Date.parse(event.startUTC)>Date.now()+300000){
       const choices=event.model?.probabilityKind==='EXPERIMENTAL_CONTEXT_WEIGHT'
         ? window.RaceCards.contextChoices(event.choices.map(choice=>({name:choice.label,model_probability:choice.probability})))
         : [];
       if(choices.length){
-        const ranks=['1st choice','2nd choice','3rd choice'];
+        const ranks=['Model rank 1','Model rank 2','Model rank 3'];
         const list=make(quickSignals,'div',undefined,'compact-evidence-note');
         if(choices.length>1)make(list,'strong','Close call · '+choices.length+' contenders');
         for(const [i,horse] of choices.entries())
@@ -497,8 +510,7 @@
     if (event.sport === 'racing') {
       const highlights = racingPicks.map(item => item.choice.label + ' · ' + item.labels.join(' + '));
       make(quickSignals, 'span', highlights.length ? 'Experimental signals: ' + highlights.join('; ') : 'No confirmed research signal', 'compact-signal-pill');
-    } else if(currentOdds) {
-      make(quickSignals,'span','Sky Bet · observed '+dateText(new Date(currentOdds.observed).toISOString())+' UK','compact-signal-pill live-price-pill');
+      make(quickSignals,'strong','Bet decision: PASS · no verified edge','compact-evidence-note racing-bet-decision');
     }
     if (event.sport === 'football') {
       const comparison = displaySeason;
@@ -588,7 +600,7 @@
       const view = record.choices.get(choice.id); if (!view) continue;
       const chosen = selected.some(leg => leg.eventId === event.id && leg.choiceId === choice.id);
       const livePrice=currentOdds?.prices?.[choice.id],hasLivePrice=Number.isFinite(livePrice)&&livePrice>1;
-      const quote=hasLivePrice?{decimal:livePrice}:choice.quote;
+      const quote=hasLivePrice?{decimal:livePrice}:event.sport==='racing'&&priceStatus&&priceState!=='fresh'?null:choice.quote;
       const priced = typeof quote?.decimal === 'number', publishedForecast=typeof choice.forecastPrice?.decimal==='number';
       const estimated = event.model && typeof choice.probability === 'number';
       const contextWeight = event.model?.probabilityKind === 'EXPERIMENTAL_CONTEXT_WEIGHT';
@@ -617,7 +629,7 @@
       view.element.dataset.evidenceBlue=String(['VERIFIED','EXPERIMENTAL'].includes(racingPick?.gate.blue));
       view.element.dataset.evidenceYellow=String(['MULTI_USER_CONSENSUS','EXPERIMENTAL_AGREEMENT'].includes(racingPick?.gate.yellow));
       view.modelBadge.hidden = marketRow || (!leader && !racingPick);
-      write(view.modelBadge, racingPick ? racingPick.labels.join(' + ').toUpperCase() : leader?.rank === 1 ? 'MODEL FIRST CHOICE' : 'MODEL ALTERNATIVE');
+      write(view.modelBadge, racingPick ? racingPick.labels.join(' + ').toUpperCase() : leader?.rank === 1 ? 'EXPERIMENTAL MODEL LEADER' : 'EXPERIMENTAL MODEL ALTERNATIVE');
       // Explicit high-contrast styling survives disabled-button and mobile theme rules.
       view.element.classList.toggle('is-racing-highlight', Boolean(racingPick));
       const hasCommunity = ['VERIFIED','EXPERIMENTAL'].includes(racingPick?.gate.blue);
@@ -667,7 +679,7 @@
       const row = make(record.choiceInformation, 'div', undefined, 'compact-choice-info-row');
       make(row, 'strong', choice.label);
       const matchedPrice = currentOdds?.prices?.[choice.id];
-      make(row, 'p', Number.isFinite(matchedPrice) ? 'Sky Bet '+matchedPrice.toFixed(2)+' via The Odds API · checked '+dateText(new Date(currentOdds.checked).toISOString())+' UK · EV withheld' : Number.isFinite(choice.quote?.decimal) ? 'Source-observed odds: ' + choice.quote.decimal.toFixed(2) + ' · unverified' : Number.isFinite(choice.forecastPrice?.decimal) ? 'Publisher forecast: ' + choice.forecastPrice.decimal.toFixed(2) + ' · not bookmaker odds' : 'No source-observed bookmaker odds', 'small');
+      make(row, 'p', Number.isFinite(matchedPrice) ? 'Sky Bet '+matchedPrice.toFixed(2)+' via The Odds API · checked '+dateText(new Date(currentOdds.checked).toISOString())+' UK · EV withheld' : Number.isFinite(choice.quote?.decimal) ? (event.sport==='racing'&&priceState!=='fresh'?'Archived source observation: ':'Source-observed odds: ') + choice.quote.decimal.toFixed(2) + ' · unverified' : Number.isFinite(choice.forecastPrice?.decimal) ? 'Publisher forecast: ' + choice.forecastPrice.decimal.toFixed(2) + ' · not bookmaker odds' : 'No source-observed bookmaker odds', 'small');
       const assessment = E.candidateAssessment(event, choice.id);
       make(row, 'p', assessment.label + ' · ' + assessment.blockers[0], 'small');
       make(row, 'p', event.model?.name ? 'Method: ' + event.model.name + ' · UNVALIDATED' : 'Method unavailable · ' + (event.unavailableReason || 'no supported estimate'), 'small');
@@ -1153,6 +1165,27 @@
     const rows = isReliability
       ? normalRows.filter(event => currentHistoryStatus(event).status === 'FORM_CANDIDATE')
       : normalRows;
+    const priceOverview=$('fixture-price-overview'), prices=window.ValueWatchPriceStatus;
+    if(priceOverview&&prices){
+      const now=Date.now(), notes=[];
+      for(const sport of ['football','racing']){
+        const counts={fresh:0,expired:0,none:0};
+        for(const event of rows){
+          const startMs=Date.parse(event.startUTC);
+          if(event.sport!==sport||startMs<=now)continue;
+          const key=sport==='football'&&window.FootballMatchEvidence?.fixtureKey({
+            league:event.league,home:event.participants[0]?.name,away:event.participants[1]?.name,kickoff_utc:event.startUTC
+          });
+          const kind=sport==='football'?prices.classify(window.ValueWatchFootballPriceMetadata?.get(key),now):
+            prices.racing(event.choices,startMs,now)?.state||'none';
+          counts[kind]++;
+        }
+        if(counts.fresh+counts.expired+counts.none)
+          notes.push(sports[sport]+': '+counts.fresh+' fresh, '+counts.expired+' expired, '+counts.none+' without a matched quote');
+      }
+      priceOverview.hidden=notes.length===0;
+      write(priceOverview,notes.join(' · ') + (notes.length?' · Snapshots, not live bookmaker offers.':''));
+    }
     const activeLabs = Object.keys(fixtureLabs).filter(sport => state.sport === sport || (state.sport === 'all' && !isReliability));
     const fixtureRowsPresent = activeLabs.some(sport => matchingFixtures(loadFixtureSnapshot(sport),state,sport).length > 0);
     const visible = rows.slice(0, state.limit), root = $('events');
@@ -1209,6 +1242,8 @@
       const selectable=rows.filter(e=>E.statusOf(e).selectable).length;
       make(coverage,'summary','Coverage details · '+rows.length+' matching events · '+selectable+' available for paper research');
       if(selectedSport==='racing'){
+        const gaps=racingFailedDates.filter(date=>date>=state.plan.from&&date<=state.plan.to);
+        if(racingCoveragePartial)make(coverage,'p','Partial provider coverage'+(gaps.length?' · gaps flagged on '+gaps.join(', '):'')+'. Missing source data does not mean no races are scheduled.','small');
         const fixtures=racingFixtureMeetings.filter(m=>m.date>=state.plan.from&&m.date<=state.plan.to);
         const meetings=details(coverage,'Meeting fixtures ('+fixtures.length+')','meeting-fixture-disclosure');
         make(meetings,'p','Meeting calendar only. Individual racecards below carry their own runner and source status.','small');
@@ -1278,7 +1313,7 @@
 
   function renderNavigation() {
     const state = store.get(); $('sport').value = state.sport;
-    document.querySelectorAll('[data-sport], [data-pro-sport]').forEach(element => {
+    document.querySelectorAll('button[data-sport], button[data-pro-sport]').forEach(element => {
       const active = (element.dataset.sport || element.dataset.proSport) === state.sport;
       element.classList.toggle('active', active);
       element.setAttribute('aria-pressed', String(active));
@@ -1287,7 +1322,7 @@
     document.querySelectorAll('[data-count]').forEach(element => {
       const sport = element.dataset.count;
       if (fixtureLabs[sport]) return;
-      const count = filtered({ ...state, sport }).length;
+      const count = filtered({ ...state, sport }).filter(event=>event.sport!=='rugby').length;
       write(element, sport === 'all' ? count + fixtureCount : count);
     });
     const fixtureCompetitions = Object.keys(fixtureLabs).filter(sport => state.sport === 'all' || state.sport === sport).flatMap(sport => matchingFixtures(loadFixtureSnapshot(sport), {...state,competition:'all'}, sport).map(row => row.competition));
@@ -2568,7 +2603,32 @@
     if (slot.legs.some(leg => day(leg.startUTC) < state.plan.from || day(leg.startUTC) > state.plan.to)) make($('slip-warnings'), 'p', 'Captured events outside the current date filter have been retained.', 'warning-line');
     $('freeze').disabled = !state.plan.slots.some(slot => slot.legs.length) || persistence.locked; $('clear-slip').disabled = !slot.legs.length;
   }
+  let resultsRead;
+  function loadIndependentResults() {
+    const panel=$('independent-result-summary'),core=window.ValueWatchIndependentValidation;
+    if(!panel||!core||resultsRead)return;
+    panel.replaceChildren();
+    make(panel,'p','Checking the published prediction and verified outcome feeds…');
+    resultsRead=Promise.all(['prediction-ledger.json','results-feed.json'].map(path=>
+      fetchFixtureSource(new URL(path,rootURL),'json'))).then(([ledger,outcomes])=>{
+      const data=core.evaluate(ledger,outcomes);
+      if(data.state==='INVALID_ARCHIVE')throw Error('Reports unavailable');
+      const a=data.audit;
+      panel.replaceChildren();
+      make(panel,'h3','Independent evidence · all sports and dates');
+      make(panel,'p',a.predictionRecords+' published prediction records · '+a.outcomeRecords+' result records in the verification feed · '+a.eligiblePairs+' matched forecasts');
+      if(!a.eligiblePairs)make(panel,'p','No forecast is matched to an independently verified outcome under the site’s evidence rules. Accuracy and profit are not established.');
+      else make(panel,'p','These pairs are descriptive only. They do not establish model accuracy on future events or profit.');
+      make(panel,'p',a.unmatchedPredictions+' eligible forecasts without an outcome match · '+(a.invalidPredictions+a.duplicatePredictions+a.identityFailures+a.chronologyFailures)+' forecasts withheld from scoring · '+(a.invalidOutcomes+a.duplicateOutcomes)+' outcome rows withheld.');
+      link(panel,'Review the verification rules ↗',new URL('validation-centre/',rootURL).href);
+    }).catch(()=>{
+      panel.replaceChildren();
+      make(panel,'p','Verified results unavailable: the evidence feeds could not be read. No performance figures are shown.');
+      button(panel,'Retry verification feeds',()=>{resultsRead=null;loadIndependentResults();});
+    });
+  }
   function renderResults() {
+    loadIndependentResults();
     const root = $('results'), state = store.get(); root.replaceChildren();
     const rows = state.events.filter(event => event.score && (state.sport === 'all' || state.sport === event.sport));
     if (!rows.length) empty(root, 'No corroborated finals in this feed', 'A missing result is not a loss and does not settle your slip. Finals appear only with source-backed evidence.');
@@ -2678,28 +2738,23 @@
   // Match exact provider race ID, start time, runner name and publication chronology.
   let tournamentCoverage = [];
   let racingFixtureMeetings = [];
-  let racingFixtureStatus = 'NOT_LOADED';
-  async function refreshRacingFixtures(){
+  let racingCoveragePartial = false, racingFailedDates=[];
+  function useRacingFixtures(d){
     try{
-      const response=await fetch(new URL('racing-future-data.json',rootURL),{cache:'no-store'});
-      if(!response.ok)throw Error('Fixture feed unavailable');
-      const d=await response.json();
+      if(!d)throw Error('Fixture feed unavailable');
       if(d.schema_version!==1||d.research_only!==true||d.publication_gate!=='BLOCKED'||d.model_validation!=='UNVALIDATED')throw Error('Fixture feed research gates invalid');
       racingFixtureMeetings=Array.isArray(d.fixture_meetings)?d.fixture_meetings.filter(m=>m&&m.record_type==='MEETING_FIXTURE'&&/^\d{4}-\d{2}-\d{2}$/.test(m.date)&&typeof m.course==='string'&&m.course.length<80&&typeof m.source_url==='string'&&/^https:\/\/(www\.sportinglife\.com|www\.racingpost\.com|www\.attheraces\.com)\//.test(m.source_url)&&m.race_times_status==='NOT_SUPPLIED'&&m.declarations_status==='NOT_VERIFIED'):[];
-      racingFixtureStatus=d.fixture_source_status||'NOT_AVAILABLE';
-    }catch(error){racingFixtureMeetings=[];racingFixtureStatus='NOT_AVAILABLE';console.warn('Fixture coverage unavailable',error);}
-    renderEvents();
+      racingCoveragePartial=d.collection_status==='PARTIAL_SOURCE_COVERAGE';
+      racingFailedDates=Array.isArray(d.failed_dates)?d.failed_dates.filter(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)):[];
+    }catch{racingFixtureMeetings=[];racingCoveragePartial=false;racingFailedDates=[];}
   }
-  async function refreshTournamentCoverage() {
+  function useTournamentCoverage(document) {
     try {
-      const response=await fetch(new URL('other-sports-data.json',rootURL),{cache:'no-store'});
-      if(!response.ok)throw Error('Tournament metadata unavailable');
-      const document=await response.json();
+      if(!document)throw Error('Tournament metadata unavailable');
       if(document.schema_version!==1||document.research_only!==true||document.publication_gate!=='BLOCKED'||document.model_validation!=='UNVALIDATED')throw Error('Untrusted tournament feed');
       const days=document.sports?.tennis?.tournament_schedule_days;
       tournamentCoverage=Array.isArray(days)?days.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Array.isArray(d.tournaments)).slice(0,14):[];
-    }catch(error){tournamentCoverage=[];console.warn('Tennis tournament schedule unavailable',error);}
-    renderEvents();
+    }catch{tournamentCoverage=[];}
   }
   let communityEntries = [];
   let communityHealth = {lastRun:null, added:0, errors:[], configured:0, sourceHealth:[]};
@@ -2742,7 +2797,7 @@
       ...(window.ValueWatchEvidenceV3?.communityEvidence?.(entry,event)||{primaryPostVerified:false,explicitBetSelectionVerified:false,timestampVerified:false})
     }));
   }
-  const transport = ResearchTransport.createSnapshotClient({ fetch: window.fetch.bind(window), onStatus(status) { $('refresh').disabled = status.status === 'loading'; $('events').setAttribute('aria-busy', String(status.status === 'loading' && !store.get().events.length)); }, onUpdate(result) { safely(() => { const events = E.normalizeFeeds(result.snapshots).map(event => ({...event,communityTips:matchCommunity(event)})); store.update(state => ({ ...state, events, eventVersion: state.eventVersion + 1, snapshotState: result }));
+  const transport = ResearchTransport.createSnapshotClient({ fetch: window.fetch.bind(window), onStatus(status) { $('refresh').disabled = status.status === 'loading'; $('events').setAttribute('aria-busy', String(status.status === 'loading' && !store.get().events.length)); }, onUpdate(result) { safely(() => { useRacingFixtures(result.snapshots.find(item=>item.kind==='racing-future')?.document); useTournamentCoverage(result.snapshots.find(item=>item.kind==='other')?.document); const events = E.normalizeFeeds(result.snapshots).map(event => ({...event,communityTips:matchCommunity(event)})); store.update(state => ({ ...state, events, eventVersion: state.eventVersion + 1, snapshotState: result }));
       // Populate empty research slips automatically from the current published snapshots.
       // Preserve every existing leg, user edit and historical record on refresh.
       if (events.length && store.get().autoFill !== false && !persistence.failed && !freshDailyBusy && !wildcardBusy) {
@@ -2759,7 +2814,7 @@
     if(refreshInFlight)return refreshInFlight;
     lastRefresh=Date.now();$('refresh').disabled=true;
     refreshInFlight=(async()=>{
-      try { fixtureSnapshots.clear(); renderFixtureCounts(store.get()); await Promise.all([refreshCommunity(),refreshTournamentCoverage(),refreshRacingFixtures()]); return await transport.refresh(specs); }
+      try { fixtureSnapshots.clear(); renderFixtureCounts(store.get()); await refreshCommunity(); return await transport.refresh(specs); }
       finally { refreshInFlight=null;$('refresh').disabled=false; }
     })();
     return refreshInFlight;
