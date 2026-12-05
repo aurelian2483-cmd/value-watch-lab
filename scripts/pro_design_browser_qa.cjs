@@ -117,14 +117,26 @@ const server=http.createServer((req,res)=>{
      const filteredCanBuild = await page.locator('#generate').isEnabled();
      if (sport === 'darts') assert.equal(filteredCanBuild,false,'Darts remains fixture-only for filtered paper slips');
      assert(!(await page.locator('#events').innerText()).includes('Paper selections and betting prices are unavailable for this view'),'Old blanket fixture-only fallback removed');
-     const matchCards=page.locator('.fixture-event-card');
-     if(await matchCards.count()) {
-       const card = matchCards.first();
-       const draw = card.locator('.fixture-outcome strong').filter({hasText:/^Draw$/});
-       assert.equal(await card.locator('.fixture-outcome').count(), 2 + await draw.count(), 'Each match shows both participants and any modelled draw');
-       const captured = await card.getByText('Captured prices · paper research', {exact:true}).count();
-       if (!captured) assert((await card.innerText()).includes('Bookmaker odds unavailable'),'Missing quotes stay explicit');
-       assert((await card.locator('.fixture-model-status').innerText()).length>10,'Model availability is explained per match');
+     // Read participants, quote availability and model status from the same
+     // DOM snapshot. The archive may replace rows during a scheduled refresh.
+     const cardState = await page.locator('.fixture-event-card').evaluateAll(cards => {
+       const card = cards[0];
+       if (!card) return null;
+       const outcomes = [...card.querySelectorAll('.fixture-outcome')];
+       return {
+         outcomes: outcomes.length,
+         draws: outcomes.filter(node => node.querySelector('strong')?.textContent.trim() === 'Draw').length,
+         captured: [...card.querySelectorAll('summary')].some(node =>
+           node.textContent.trim() === 'Captured prices · paper research'),
+         missing: [...card.querySelectorAll('p')].some(node =>
+           node.textContent.includes('Bookmaker odds unavailable')),
+         modelStatus: card.querySelector('.fixture-model-status')?.textContent.trim()
+       };
+     });
+     if (cardState) {
+       assert.equal(cardState.outcomes, 2 + cardState.draws, 'Each match shows both participants and any modelled draw');
+       assert(cardState.captured || cardState.missing,'Captured or missing bookmaker odds must be explicit');
+       assert(cardState.modelStatus?.length > 10,'Model availability is explained per match');
      }
      // The direct archived lane is not an active navigation choice. Its archived
      // source cards stay accessible; new-build controls can be hidden in the

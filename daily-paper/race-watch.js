@@ -47,23 +47,38 @@ function makeWatch(docs,api,now){
    }
    const runners=active.map(h=>{const k=String(h.horse_id);return {id:k,name:h.name,odds:quotes.get(k)??null,labels:tags.get(k)||[]};}).filter(h=>h.id&&typeof h.name==='string');
    const withdrawn=(r.runners||[]).filter(h=>['NONRUNNER','WITHDRAWN'].includes(h.runner_status)).map(h=>h.name).filter(n=>typeof n==='string');
+   for(const h of runners)if(h.odds!==null)h.quote={odds:h.odds,book:'Sky Bet',seen,source:link(m.source)};
    const highlighted=runners.filter(h=>h.labels.length).sort((a,b)=>score(b)-score(a));
    return {id,off,name:r.name||r.race_name||'Racecard',course:r.racecourse||r.venue,source:link(r.runner_source||r.source||r.source_url),quoteSource:quoteOK?link(m.source):'',seen:quoteOK?seen:null,runners,withdrawn,highlighted,started:off<=now,cutoff:off<=now+300000,stale:quoteOK&&now-seen>=1800000};
  }).sort((a,b)=>a.off-b.off||a.course.localeCompare(b.course));
+}
+function mergeHistory(current,archive,now){
+ const merged=new Map(current.map(r=>[r.id,r]));
+ for(const h of archive){
+  const r=merged.get(h.id)||{id:h.id,off:h.off,name:h.name,course:h.course,source:link(h.source),seen:null,quoteSource:'',started:h.off<=now,cutoff:h.off<=now+300000,withdrawn:[],runners:[],highlighted:[]};
+  const quote=(horse)=>{
+   const archived=h.quotes[horse.id];const q=archived&&(!horse.quote||archived.seen>horse.quote.seen)?archived:horse.quote;
+   return {...horse,odds:q?.odds??horse.odds??null,quote:q};
+  };
+  const runners=(r.runners.length?r.runners:h.field.map(k=>({...k,labels:[]}))).map(quote);
+  const highlighted=r.highlighted.length?r.highlighted.map(quote):h.highlights.filter(k=>!r.withdrawn.includes(k.name)&&runners.some(x=>x.id===k.id)).map(k=>quote({...k,archiveLead:true}));
+  merged.set(h.id,{...r,runners,highlighted});
+ }
+ return [...merged.values()];
 }
 function score(r){return r.labels.reduce((n,x)=>n+(x.startsWith('Experimental agreement')?10:x==='Shortest observed price'?6:x==='Context rank 1'?4:x==='Context rank 2'?2:1),0);}
 function runnersMatch(e,a){const ids=new Set(a.map(x=>String(x.horse_id)));return e.choices.length===ids.size&&e.choices.every(c=>ids.has(c.id));}
 function mount(){
  const doc=root.document;if(!doc?.getElementById('race-watch-list'))return;
  const el=(tag,txt,cls)=>{const e=doc.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;};
- const $=id=>doc.getElementById(id),when=root.DailyPaper.local,docs={};let mode='win',busy=false,flags=[],open=new Set(),records=[];
+ const $=id=>doc.getElementById(id),when=root.DailyPaper.local,docs={};let archive=[];let mode='win',busy=false,flags=[],open=new Set(),records=[];
  const api={normalize:root.ResearchEngine.normalizeFeeds,eligible:root.CommunityEvidence.eligible,availability:root.ValueWatchEvidenceV3.selectionAvailability,community:root.ValueWatchEvidenceV3.communityEvidence,evaluate:root.ValueWatchEvidenceV3.evaluate};
  const price=n=>n==null?'No observed quote':Number(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:3,useGrouping:false});
  function a(href,txt){const x=el('a',txt);x.href=href;x.target='_blank';x.rel='noopener noreferrer';return x;}
  function render(){
-  const day=$('day').value||when(Date.now()).slice(0,10),items=records.filter(r=>when(r.off).slice(0,10)===day),dst=$('race-watch-list');
+  const day=$('day').value||when(Date.now()).slice(0,10),items=mergeHistory(records,archive,Date.now()).filter(r=>when(r.off).slice(0,10)===day).sort((a,b)=>Number(a.started)-Number(b.started)||a.off-b.off),dst=$('race-watch-list');
   $('watch-market-note').textContent=mode==='win'?'Research only. Shortlist shows up to two runners per race. No verified edge or automatic entries.':'Top-two is a separate market. Value Watch does not currently supply verified top-two odds or probabilities. Win data is not a substitute.';
-  const suffix=flags.length?' · some sources unavailable; last loaded data kept':'';
+  const suffix=flags.some(f=>f!=='archive')?' · some sources unavailable; last loaded data kept':'';
   $('race-health').textContent=items.length?items.length+' published UK racecards for this day'+suffix:busy?'Loading Value Watch racecards…':(Object.keys(docs).length?'No UK racecards found for this date in the published sources.':'Race data unavailable. Your paper ledger is unchanged.');
   dst.replaceChildren();
   for(const r of items){
@@ -71,18 +86,25 @@ function mount(){
    const s=el('summary'),time=el('time',when(r.off).slice(11));time.dateTime=new Date(r.off).toISOString();
    const event=el('span',null,'race-meta'),sig=el('span',null,'race-signal');event.append(el('b',r.course),el('small',r.name));
    const top=r.highlighted.slice(0,2);
-   sig.append(el('span',mode==='top2'?'Top two · not assessed':top.length?top.map(h=>h.name).join(' · '):r.started?'Started · reference only':r.cutoff?'Inside five-minute cutoff':r.runners.length?'No current research highlights':'Runner list unavailable'));
-   if(mode==='win'&&top.length)sig.append(el('small',top.map(h=>h.labels[0]).join(' / ')));
+   const priceText=h=>h.quote?'Last observed '+price(h.quote.odds)+' · '+h.quote.book+' · '+when(h.quote.seen).replace('T',' ')+' UK':'No archived pre-event price';
+   if(mode==='top2')sig.append(el('span','Top two · not assessed'));
+   else if(top.length){for(const h of top){sig.append(el('b',h.name),el('small',(h.archiveLead?'Archived highlight · ':'')+h.labels[0]),el('small',priceText(h)));}}
+   else{
+    sig.append(el('span',r.started?'Started · no recorded highlight':r.cutoff?'Inside five-minute cutoff':r.runners.length?'No current research highlights':'Runner list unavailable'));
+    if(r.runners.some(h=>h.quote))sig.append(el('small',r.runners.filter(h=>h.quote).length+' last observed runner prices · expand to see'));
+   }
    s.append(time,event,sig);
    const body=el('div',null,'race-body');
    if(r.source)body.append(a(r.source,'Source racecard'));
-   if(mode==='top2'){body.append(el('p','No verified Top 2 Finish market in this feed. No paper entry recorded.','race-note'));}
-   else{
-    if(r.seen!==null){const p=el('p','Sky Bet reference · checked '+when(r.seen).replace('T',' ')+' UK'+(r.stale?' · stale':'')+' · not a live quote. ','race-note');if(r.quoteSource)p.append(a(r.quoteSource,'Price source'));body.append(p);}
-    if(r.runners.length){const v=el('ul',null,'runner-list');for(const run of r.runners){const li=el('li');li.append(el('span',run.name),el('span',run.labels.join(' · ')||'','race-note'),el('span',price(run.odds),'race-note'));v.append(li);}body.append(v);}
-    else body.append(el('p','No current declaration list in this source.','race-note'));
-    if(r.withdrawn.length)body.append(el('p','Non-runners / withdrawals: '+r.withdrawn.join(', '),'race-note'));
-   }
+   if(mode==='top2')body.append(el('p','No verified Top 2 Finish market in this feed. No paper entry recorded.','race-note'));
+   if(r.runners.length){
+    const v=el('ul',null,'runner-list');for(const run of r.runners){
+     const li=el('li'),info=el('span',mode==='win'?priceText(run):'Top two not assessed','race-note');
+     if(mode==='win'&&run.quote?.source){info.append(' · ',a(run.quote.source,'Source'));}
+     li.append(el('span',run.name),el('span',mode==='win'?run.labels.join(' · '):'','race-note'),info);v.append(li);
+    }body.append(v);
+   }else body.append(el('p','No declaration list in the available sources.','race-note'));
+   if(r.withdrawn.length)body.append(el('p','Non-runners / withdrawals: '+r.withdrawn.join(', '),'race-note'));
    d.append(s,body);dst.append(d);
   }
  }
@@ -91,6 +113,7 @@ function mount(){
   const outcomes=await Promise.allSettled(specs.map(async ([kind,path])=>{const r=await fetch('../'+path,{cache:'no-cache'});if(!r.ok)throw Error();const d=await r.json();if(kind==='community'?d.schema_version!==1||!Array.isArray(d.entries):!safe(d)||!Number.isFinite(Date.parse(d.generated_at_utc))||Date.parse(d.generated_at_utc)>Date.now())throw Error();return [kind,d];}));
   flags=[];for(let i=0;i<outcomes.length;i++){const x=outcomes[i];if(x.status==='fulfilled')docs[x.value[0]]=x.value[1];else flags.push(specs[i][0]);}
   try{records=makeWatch(docs,api,Date.now());}catch{flags.push('normalisation');}
+  if(root.ValueWatchObserved)try{archive=await root.ValueWatchObserved.load();}catch{flags.push('archive');}
   busy=false;$('refresh-races').disabled=false;render();
  }
  $('day').addEventListener('change',render);$('refresh-races').addEventListener('click',refresh);
@@ -99,5 +122,5 @@ function mount(){
 }
 if(rootBrowser())globalThis.addEventListener('DOMContentLoaded',mount);
 function rootBrowser(){return typeof document!=='undefined';}
-return {makeWatch,specs,contextLeads};
+return {makeWatch,specs,contextLeads,mergeHistory};
 });
