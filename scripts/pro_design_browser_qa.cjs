@@ -122,8 +122,15 @@ const server=http.createServer((req,res)=>{
        const card = matchCards.first();
        const draw = card.locator('.fixture-outcome strong').filter({hasText:/^Draw$/});
        assert.equal(await card.locator('.fixture-outcome').count(), 2 + await draw.count(), 'Each match shows both participants and any modelled draw');
-       const captured = await card.getByText('Captured prices · paper research', {exact:true}).count();
-       if (!captured) assert((await card.innerText()).includes('Bookmaker odds unavailable'),'Missing quotes stay explicit');
+       // Check the same rendered row atomically: new archived fixtures can
+       // replace the first row between two separate locator calls.
+       const priceState = await card.evaluate(card => ({
+         captured: [...card.querySelectorAll('summary')].some(node =>
+           node.textContent.trim() === 'Captured prices · paper research'),
+         missing: [...card.querySelectorAll('p')].some(node =>
+           node.textContent.includes('Bookmaker odds unavailable'))
+       }));
+       assert(priceState.captured || priceState.missing,'Captured or missing bookmaker odds must be explicit');
        assert((await card.locator('.fixture-model-status').innerText()).length>10,'Model availability is explained per match');
      }
      // The direct archived lane is not an active navigation choice. Its archived
