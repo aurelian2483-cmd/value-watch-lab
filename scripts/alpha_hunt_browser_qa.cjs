@@ -49,7 +49,11 @@ const server=http.createServer(async(req,res)=>{
       assert.equal(new URL(page.url()).hash,'#decisions');
       await page.getByRole('link',{name:'Value Watch home'}).click();
       assert.equal(new URL(page.url()).pathname,'/');
-      assert((await page.locator('a[href="./alpha-hunt/"]').count())>=4,'Homepage must offer independent Alpha Hunt route');
+      const menu=page.locator('#research-pages');
+      if(!(await menu.evaluate(e=>e.open)))await menu.locator('summary').click();
+      const alpha=menu.getByRole('link',{name:/Alpha Hunt/});
+      assert(await alpha.first().isVisible(),'Research Pages must offer a visible independent Alpha Hunt route');
+      assert.equal(new URL(await alpha.first().getAttribute('href'),page.url()).pathname,'/alpha-hunt/');
       // The normal homepage script consumes the price template during start-up.
       // Verify source HTML before script hydration rather than testing for a node
       // that the production display intentionally removes.
