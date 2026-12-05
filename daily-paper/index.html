@@ -1,19 +1,38 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Daily Paper P/L | Value Watch</title><link rel="stylesheet" href="desk.css"><script src="rules.js" defer></script><script src="../research-audit-core.js" defer></script><script src="../racecards-core.js" defer></script><script src="../paper-lab/core.js" defer></script><script src="../paper-lab/engine.js" defer></script><script src="../paper-lab/evidence-v3.js" defer></script><script src="../paper-lab/community-evidence.js" defer></script><script src="race-watch.js" defer></script><script src="desk.js" defer></script></head>
-<body><header><a href="../">Value Watch</a><span>Daily Paper P/L</span><span class="mode">PAPER ONLY</span></header><main>
-<div class="heading"><div><h1>Daily Paper P/L</h1><p>Premier League and UK racing · £1 singles · saved in this browser</p></div><label>Event day (UK)<input id="day" type="date"></label></div>
-<dl class="totals" aria-live="polite"><div><dt>Net settled P/L</dt><dd id="net">No entries</dd></div><div><dt>Settled stake</dt><dd id="settled">£0.00</dd></div><div><dt>Open stake</dt><dd id="open">£0.00</dd></div><div><dt>Win / Loss / Void</dt><dd id="outcomes">0 / 0 / 0</dd></div></dl>
-<section class="race-watch" aria-labelledby="race-watch-heading">
-<div class="watch-head"><div><h2 id="race-watch-heading">UK racing watch</h2><p class="muted" id="race-health" role="status">Loading Value Watch racecards…</p></div><button id="refresh-races" type="button">Refresh races</button></div>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Daily Paper P/L | Value Watch</title><link rel="stylesheet" href="desk.css?v=review1"><script src="rules.js?v=review1" defer></script><script src="../research-audit-core.js" defer></script><script src="../racecards-core.js" defer></script><script src="../paper-lab/core.js" defer></script><script src="../paper-lab/engine.js" defer></script><script src="../paper-lab/evidence-v3.js" defer></script><script src="../paper-lab/community-evidence.js" defer></script><script src="race-watch.js?v=review1" defer></script><script src="desk.js?v=review1" defer></script></head>
+<body>
+<a class="skip" href="#racing">Skip to UK racing</a>
+<header class="masthead"><div class="site-rail">
+<a class="brand" href="../" aria-label="Value Watch home"><span aria-hidden="true">◈</span> VALUE <strong>WATCH</strong></a>
+<nav class="desktop-nav" aria-label="Daily Paper navigation"><a href="#racing">UK racing</a><a href="#football">Football</a><a href="#ledger">Paper ledger</a><a href="#rules">Rules</a></nav>
+<a class="button jump" href="#capture">Save a price</a>
+<details class="mobile-menu"><summary aria-label="Open site menu">☰</summary><nav aria-label="Mobile navigation"><a href="#racing">UK racing</a><a href="#football">Football</a><a href="#ledger">Paper ledger</a><a href="#capture">Save a price</a><a href="#rules">Rules</a></nav></details>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="page-title">
+<div class="badges"><span class="badge badge-teal">● UK racing first</span><span class="badge badge-amber">◆ Paper only · £1 singles</span></div>
+<h1 id="page-title">Daily <em>Paper P/L</em><br>Racing first.</h1>
+<p>UK racecards, observed prices and your paper results.</p>
+<a class="hero-link" href="#rules">How prices and results are recorded <span aria-hidden="true">→</span></a>
+<a class="button primary" href="#racing">View the racecards</a>
+<p class="hero-foot">Premier League also covered · Saved in this browser</p>
+</section>
+<div class="workspace-frame">
+<section id="racing" class="race-watch" aria-labelledby="race-watch-heading">
+<div class="watch-head"><div><p class="eyebrow">Value Watch research</p><h2 id="race-watch-heading">UK racing watch</h2><p class="muted" id="race-health" role="status">Loading Value Watch racecards…</p></div><div class="date-tools"><label>Event day (UK)<input id="day" type="date"></label><button id="refresh-races" type="button">Refresh races</button></div></div>
 <div class="watch-tabs" role="group" aria-label="Racing evidence"><button type="button" data-watch-market="win" aria-pressed="true">Win research</button><button type="button" data-watch-market="top2" aria-pressed="false">Top-two evidence</button></div>
-<p id="watch-market-note" class="muted"></p><div id="race-watch-list"></div>
-</section><section class="manual-ledger" aria-labelledby="board-heading"><h2 id="board-heading">Watchlist and ledger</h2><p id="empty">No entries or saved prices for this day.</p><div id="board"></div></section>
+<p id="watch-market-note" class="muted"></p><div class="race-columns" aria-hidden="true"><span>OFF</span><span>COURSE / RACE</span><span>RESEARCH</span></div><div id="race-watch-list"></div>
+</section>
+<section id="football" class="desk-section" aria-labelledby="football-heading"><p class="eyebrow">90-minute home / draw / away</p><h2 id="football-heading">Premier League</h2><p class="muted">Football prices saved on this desk are filed here. No live bookmaker feed is connected.</p><p id="football-empty" class="empty-state">No saved football prices for this day.</p><div id="football-board"></div><a class="text-link" href="../">Open Value Watch’s football board →</a></section>
+<section class="desk-section manual-ledger" id="ledger" aria-labelledby="board-heading"><p class="eyebrow">Manual paper tracking</p><h2 id="board-heading">Daily Paper P/L</h2>
+<dl class="totals" aria-live="polite"><div><dt>Net settled P/L</dt><dd id="net">No entries</dd></div><div><dt>Settled stake</dt><dd id="settled">£0.00</dd></div><div><dt>Open stake</dt><dd id="open">£0.00</dd></div><div><dt>Win / Loss / Void</dt><dd id="outcomes">0 / 0 / 0</dd></div></dl>
+<p class="muted">Totals include both sports. UK racing watchlist and paper records are below; football records are above.</p><p id="empty" class="empty-state">No saved racing prices or paper entries for this day.</p><div id="board"></div></section>
 <details class="capture" id="capture"><summary>Save a price</summary><form id="quote-form"><div class="fields">
 <label>Sport<select name="sport"><option value="racing">UK racing · win</option><option value="football">Premier League · 90-min 1X2</option></select></label>
 <label>Event<input name="event" required maxlength="96" placeholder="e.g. Newcastle 18:20"></label><label>Runner or outcome<input name="runner" required maxlength="80" placeholder="Horse name or Home / Draw / Away"></label>
 <label>Scheduled start (UK)<input name="start" type="datetime-local" required></label><label>Bookmaker<input name="book" required maxlength="60"></label><label>Decimal odds<input name="odds" type="number" min="1.01" max="1001" step="0.001" required></label>
 <label>Verified quote time (UK, optional)<input name="quoteTime" type="datetime-local"></label><label>Price source link<input name="source" type="url" placeholder="https://" required></label>
 </div><p class="muted">Saving sets the check time. Leave quote time blank if the bookmaker’s timestamp is unknown; the odds will remain reference-only. Save a newer price under the same event, outcome and bookmaker to compare them.</p><button>Save to watchlist</button></form></details>
-<details class="rules"><summary>Price and settlement rules</summary><p>Old quotes remain visible. A timed quote turns stale at 30 minutes. No new paper entries during the last five minutes or after the event has started. Sky Bet is reference-only; Paddy Power is excluded.</p><p>We only call a model estimate Qualified at +5 percentage points or more over break-even, or Close Watch at +3 to under +5, after a validated model is compared with a complete margin-adjusted market. No validated model or live bookmaker feed is connected to this page. A manually logged £1 trial is not a model pick.</p><p>Settlement is manual and requires a result link. Enter the verified gross return for wins, including any deductions or reductions. Leave unresolved when deductions, dead-heat terms or the return cannot be verified. A void refunds the £1 and is excluded from settled stake.</p></details>
-<p id="notice" role="status"></p>
+<details class="rules" id="rules"><summary>Price and settlement rules</summary><p>Old quotes remain visible. A timed quote turns stale at 30 minutes. No new paper entries during the last five minutes or after the event has started. Sky Bet is reference-only; Paddy Power is excluded.</p><p>We only call a model estimate Qualified at +5 percentage points or more over break-even, or Close Watch at +3 to under +5, after a validated model is compared with a complete margin-adjusted market. No validated model or live bookmaker feed is connected to this page. A manually logged £1 trial is not a model pick.</p><p>Settlement is manual and requires a result link. Enter the verified gross return for wins, including any deductions or reductions. Leave unresolved when deductions, dead-heat terms or the return cannot be verified. A void refunds the £1 and is excluded from settled stake.</p></details>
+<p id="notice" role="status"></p></div><footer><a class="brand" href="../">VALUE <strong>WATCH</strong></a><span>Research and paper tracking only. No verified edge.</span></footer>
 </main></body></html>

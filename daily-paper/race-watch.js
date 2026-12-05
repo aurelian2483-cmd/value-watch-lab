@@ -16,19 +16,26 @@ function contextLeads(ev){
  if(a&&b&&a.probability>b.probability&&(!c||b.probability>c.probability))m.set(b.id,'Context rank 2');
  return m;
 }
+function validMarket(m,seen,off,now){
+ return m?.bookmaker==='Sky Bet'&&m?.status==='COMPLETE_SOURCE_OBSERVATION'&&m.executable_verified===false&&Array.isArray(m.quotes)&&m.quotes.some(q=>typeof q.decimal==='number'&&q.decimal>1)&&Number.isFinite(seen)&&seen<=now&&seen<off;
+}
 function makeWatch(docs,api,now){
- const raw=new Map(),feeds=[],community=docs.community?.schema_version===1&&Array.isArray(docs.community.entries)&&docs.community.entries.length<=10000?docs.community.entries:[];
+ const raw=new Map(),seenMarkets=new Map(),feeds=[],community=docs.community?.schema_version===1&&Array.isArray(docs.community.entries)&&docs.community.entries.length<=10000?docs.community.entries:[];
  for(const [kind,path] of specs){const d=docs[kind];if(kind==='community'||!safe(d)||!Number.isFinite(Date.parse(d.generated_at_utc))||Date.parse(d.generated_at_utc)>now)continue;
    if(kind==='racing-context'){feeds.push({kind,path,document:d});continue;}
    const subset=(Array.isArray(d.races)?d.races:[]).filter(r=>gb(r)&&r.race_id&&Number.isFinite(Date.parse(start(r))));
-   for(const r of subset){const id=rawId(r);if(kind==='racing'||!raw.has(id))raw.set(id,r);}
+   for(const r of subset){
+    const id=rawId(r);if(kind==='racing'||!raw.has(id))raw.set(id,r);
+    const m=r.market_observation,t=Date.parse(m?.observed_at_utc);
+    if(validMarket(m,t,Date.parse(start(r)),now)&&(!seenMarkets.has(id)||t>seenMarkets.get(id).seen))seenMarkets.set(id,{m,seen:t});
+   }
    feeds.push({kind,path,document:{...d,races:subset}});
  }
  const grouped=new Map();for(const t of community){const id=String(t.race_id);if(!grouped.has(id))grouped.set(id,[]);grouped.get(id).push(t);}
  const normal=new Map(api.normalize(feeds,now).filter(e=>e.sport==='racing').map(e=>[String(e.providerEventId)+'|'+Date.parse(e.startUTC),e]));
  return Array.from(raw,([id,r])=>{
-   const off=Date.parse(start(r)),ev=normal.get(id),m=r.market_observation,seen=Date.parse(m?.observed_at_utc);
-   const quoteOK=m?.bookmaker==='Sky Bet'&&m?.status==='COMPLETE_SOURCE_OBSERVATION'&&m.executable_verified===false&&Number.isFinite(seen)&&seen<=now&&seen<off;
+   const off=Date.parse(start(r)),ev=normal.get(id),m=seenMarkets.get(id)?.m,seen=seenMarkets.get(id)?.seen;
+   const quoteOK=Boolean(m);
    const quotes=new Map((quoteOK&&Array.isArray(m.quotes)?m.quotes:[]).filter(q=>typeof q.decimal==='number'&&q.decimal>1).map(q=>[String(q.horse_id),q.decimal]));
    const active=Array.isArray(r.runners)?r.runners.filter(x=>x.active_runner===true&&x.runner_status==='RUNNER'):[];
    const tags=new Map(),ranks=off>now+300000?contextLeads(ev):new Map();
@@ -53,6 +60,17 @@ function makeWatch(docs,api,now){
 }
 function score(r){return r.labels.reduce((n,x)=>n+(x.startsWith('Experimental agreement')?10:x==='Shortest observed price'?6:x==='Context rank 1'?4:x==='Context rank 2'?2:1),0);}
 function runnersMatch(e,a){const ids=new Set(a.map(x=>String(x.horse_id)));return e.choices.length===ids.size&&e.choices.every(c=>ids.has(c.id));}
+// A delayed/partial feed cannot overwrite a more recent reference price.
+function preserveQuotes(next,previous,now){
+ const old=new Map(previous.map(r=>[r.id,r]));
+ return next.map(r=>{
+  const prior=old.get(r.id);
+  if(!prior||prior.seen===null||(r.seen!==null&&r.seen>prior.seen))return r;
+  const byId=new Map(prior.runners.map(h=>[h.id,h.odds]));
+  const priceFor=h=>({...h,odds:byId.get(h.id)??null});
+  return {...r,seen:prior.seen,quoteSource:prior.quoteSource,stale:now-prior.seen>=1800000,runners:r.runners.map(priceFor),highlighted:r.highlighted.map(priceFor)};
+ });
+}
 function mount(){
  const doc=root.document;if(!doc?.getElementById('race-watch-list'))return;
  const el=(tag,txt,cls)=>{const e=doc.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;};
@@ -61,7 +79,7 @@ function mount(){
  const price=n=>n==null?'No observed quote':Number(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:3,useGrouping:false});
  function a(href,txt){const x=el('a',txt);x.href=href;x.target='_blank';x.rel='noopener noreferrer';return x;}
  function render(){
-  const day=$('day').value||when(Date.now()).slice(0,10),items=records.filter(r=>when(r.off).slice(0,10)===day),dst=$('race-watch-list');
+  const day=$('day').value||when(Date.now()).slice(0,10),items=records.filter(r=>when(r.off).slice(0,10)===day).sort((a,b)=>Number(a.started)-Number(b.started)||a.off-b.off),dst=$('race-watch-list');
   $('watch-market-note').textContent=mode==='win'?'Research only. Shortlist shows up to two runners per race. No verified edge or automatic entries.':'Top-two is a separate market. Value Watch does not currently supply verified top-two odds or probabilities. Win data is not a substitute.';
   const suffix=flags.length?' · some sources unavailable; last loaded data kept':'';
   $('race-health').textContent=items.length?items.length+' published UK racecards for this day'+suffix:busy?'Loading Value Watch racecards…':(Object.keys(docs).length?'No UK racecards found for this date in the published sources.':'Race data unavailable. Your paper ledger is unchanged.');
@@ -71,26 +89,35 @@ function mount(){
    const s=el('summary'),time=el('time',when(r.off).slice(11));time.dateTime=new Date(r.off).toISOString();
    const event=el('span',null,'race-meta'),sig=el('span',null,'race-signal');event.append(el('b',r.course),el('small',r.name));
    const top=r.highlighted.slice(0,2);
-   sig.append(el('span',mode==='top2'?'Top two · not assessed':top.length?top.map(h=>h.name).join(' · '):r.started?'Started · reference only':r.cutoff?'Inside five-minute cutoff':r.runners.length?'No current research highlights':'Runner list unavailable'));
-   if(mode==='win'&&top.length)sig.append(el('small',top.map(h=>h.labels[0]).join(' / ')));
+   const priceDetails=(h)=>{
+    const q=el('span',null,'race-note runner-quote');
+    q.append(el('b',price(h.odds)));
+    if(h.odds!==null&&r.seen!==null){
+     const sub=el('small',(r.stale||r.started?'Last observed · ':'Observed · ')+'Sky Bet · ');
+     const t=el('time',when(r.seen).replace('T',' ')+' UK');t.dateTime=new Date(r.seen).toISOString();
+     sub.append(t);if(r.quoteSource){sub.append(' · ',a(r.quoteSource,'Source'));}q.append(sub);
+    }
+    return q;
+   };
+   if(mode==='win'&&top.length){
+    for(const h of top){const lead=el('span',null,'leader');lead.append(el('b',h.name),el('small',h.labels[0]));if(h.odds!==null&&r.seen!==null)lead.append(el('small',price(h.odds)+' · Sky Bet · '+(r.stale?'Last observed ':'Observed ')+when(r.seen).replace('T',' ')+' UK'));sig.append(lead);}
+   }else sig.append(el('span',mode==='top2'?'Top two · not assessed':r.started?'Started · reference only':r.cutoff?'Inside five-minute cutoff':r.runners.length?'No current research highlights':'Runner list unavailable'));
    s.append(time,event,sig);
    const body=el('div',null,'race-body');
    if(r.source)body.append(a(r.source,'Source racecard'));
-   if(mode==='top2'){body.append(el('p','No verified Top 2 Finish market in this feed. No paper entry recorded.','race-note'));}
-   else{
-    if(r.seen!==null){const p=el('p','Sky Bet reference · checked '+when(r.seen).replace('T',' ')+' UK'+(r.stale?' · stale':'')+' · not a live quote. ','race-note');if(r.quoteSource)p.append(a(r.quoteSource,'Price source'));body.append(p);}
-    if(r.runners.length){const v=el('ul',null,'runner-list');for(const run of r.runners){const li=el('li');li.append(el('span',run.name),el('span',run.labels.join(' · ')||'','race-note'),el('span',price(run.odds),'race-note'));v.append(li);}body.append(v);}
-    else body.append(el('p','No current declaration list in this source.','race-note'));
-    if(r.withdrawn.length)body.append(el('p','Non-runners / withdrawals: '+r.withdrawn.join(', '),'race-note'));
-   }
+   if(mode==='top2')body.append(el('p','No verified Top 2 Finish prices or estimates in this feed. The declared field is shown for context.','race-note'));
+   else if(r.seen!==null)body.append(el('p','Sky Bet reference prices only. Observation times are not bookmaker quote-change times.','race-note'));
+   if(r.runners.length){const v=el('ul',null,'runner-list');for(const run of r.runners){const li=el('li');li.append(el('span',run.name),el('span',mode==='win'?run.labels.join(' · '):'','race-note runner-tags'),mode==='win'?priceDetails(run):el('span','Top two not assessed','race-note runner-quote'));v.append(li);}body.append(v);}
+   else body.append(el('p','No current declaration list in this source.','race-note'));
+   if(r.withdrawn.length)body.append(el('p','Non-runners / withdrawals: '+r.withdrawn.join(', '),'race-note'));
    d.append(s,body);dst.append(d);
   }
  }
  async function refresh(){
   if(busy)return;busy=true;$('refresh-races').disabled=true;
   const outcomes=await Promise.allSettled(specs.map(async ([kind,path])=>{const r=await fetch('../'+path,{cache:'no-cache'});if(!r.ok)throw Error();const d=await r.json();if(kind==='community'?d.schema_version!==1||!Array.isArray(d.entries):!safe(d)||!Number.isFinite(Date.parse(d.generated_at_utc))||Date.parse(d.generated_at_utc)>Date.now())throw Error();return [kind,d];}));
-  flags=[];for(let i=0;i<outcomes.length;i++){const x=outcomes[i];if(x.status==='fulfilled')docs[x.value[0]]=x.value[1];else flags.push(specs[i][0]);}
-  try{records=makeWatch(docs,api,Date.now());}catch{flags.push('normalisation');}
+  flags=[];for(let i=0;i<outcomes.length;i++){const x=outcomes[i];if(x.status==='fulfilled'){const [kind,d]=x.value,prev=Date.parse(docs[kind]?.generated_at_utc),n=Date.parse(d.generated_at_utc);if(!Number.isFinite(prev)||!Number.isFinite(n)||n>=prev)docs[kind]=d;}else flags.push(specs[i][0]);}
+  try{const now=Date.now();records=preserveQuotes(makeWatch(docs,api,now),records,now);}catch{flags.push('normalisation');}
   busy=false;$('refresh-races').disabled=false;render();
  }
  $('day').addEventListener('change',render);$('refresh-races').addEventListener('click',refresh);
@@ -99,5 +126,5 @@ function mount(){
 }
 if(rootBrowser())globalThis.addEventListener('DOMContentLoaded',mount);
 function rootBrowser(){return typeof document!=='undefined';}
-return {makeWatch,specs,contextLeads};
+return {makeWatch,specs,contextLeads,preserveQuotes};
 });
