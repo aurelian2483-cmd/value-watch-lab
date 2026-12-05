@@ -2228,6 +2228,10 @@
   }));
   const wildcardStorageKey = 'value-watch-weekly-wildcard-v1';
   const wildcardSportNames = {football:'Football',racing:'Horse racing',tennis:'Tennis',nfl:'NFL',rugby:'Rugby'};
+  const compactGold = document.documentElement.classList.contains('compact-no-paper') &&
+    document.documentElement.classList.contains('unified-desk');
+  const goldSport = sport => !compactGold || mainSport(sport);
+  const goldEvents = () => store.get().events.filter(event => goldSport(event.sport));
   function wildcardWeek(date) {
     const d=new Date(date+'T12:00:00Z');
     const offset=(d.getUTCDay()+6)%7;
@@ -2271,12 +2275,12 @@
   }
   function renderWildcardRisk(target){
     const from=today(),to=plusDays(from,wildRiskDays-1),now=Date.now();
-    const review=E.wildcardRiskStudio(store.get().events,from,to,now);
+    const review=E.wildcardRiskStudio(goldEvents(),from,to,now);
     const panel=make(target,'section',undefined,'wildcard-risk-studio');
     make(panel,'p','GOLD WILDCARD · FIFTH EXPERIMENTAL PAPER SLIP','wildcard-risk-eyebrow');
     make(panel,'h4','Risk Studio · Build a speculative combination');
     make(panel,'p','Independent research tool inspired by the publicly described methods of three bettors. They do not participate, review or endorse these selections.','wildcard-note');
-    make(panel,'p','Darts · Elo D1 laboratory available. The published verified results/fixtures feed is empty, so Darts is excluded from combination picks until source-backed eligible events exist.','wildcard-darts-status');
+    if(goldSport('darts'))make(panel,'p','Darts · Elo D1 laboratory available. The published verified results/fixtures feed is empty, so Darts is excluded from combination picks until source-backed eligible events exist.','wildcard-darts-status');
     const lens=make(panel,'div',undefined,'wildcard-review-lenses');
     const rules=[
       ['Billy Walters lens','Market discipline','Current executable bookmaker prices: NOT VERIFIED. Examine injuries, line movement, price freshness and a fixed stake limit.'],
@@ -2351,11 +2355,11 @@
   }
   function renderWildcardDiscovery(target) {
     const from=today(),to=plusDays(from,6);
-    const audit=E.wildcardCandidateAudit(store.get().events,from,to,Date.now());
+    const audit=E.wildcardCandidateAudit(goldEvents(),from,to,Date.now());
     const panel=make(target,'section',undefined,'wildcard-discovery');
     make(panel,'h4','Wildcard research radar · current 7-day window');
     make(panel,'p','Research leads are broader than qualified bets. No positive value, bookmaker prices, combined probability or maximum payout is inferred.','wildcard-note');
-    for(const row of audit.sports) {
+    for(const row of audit.sports.filter(row=>goldSport(row.sport))) {
       const section=details(panel,(wildcardSportNames[row.sport]||row.sport)+' · '+row.inWindow+
         ' future observed · '+row.qualifying+' preliminary model leads · '+row.blocked+' investigation leads');
       if(!row.inWindow) {
@@ -2430,7 +2434,7 @@
     control.disabled=Boolean(frozen);
     write(control,'Save this week\'s research');
     const from=today(),to=plusDays(from,6);
-    const review=E.weeklyWildcardReview(store.get().events,from,to,Date.now());
+    const review=E.weeklyWildcardReview(goldEvents(),from,to,Date.now());
     const heading=make(target,'div',undefined,'wildcard-compact-heading');
     make(heading,'strong','Current seven-day review');
     make(heading,'span','Paper research','wildcard-compact-status');
@@ -2462,26 +2466,28 @@
           make(box,'small','Source observed '+dateText(observed)+' UK','wildcard-shortlist-detail');
       }
     }
-    const darts = loadFixtureSnapshot('darts');
-    const dartsLeads = (darts?.usable ? darts.fixtures : []).filter(row =>
-      row.analysisObservedAt && row.start && Date.parse(row.start) > Date.now() + 300000 &&
-      day(row.start) >= from && day(row.start) <= to &&
-      [row.model?.prob_a,row.model?.prob_b].every(p => Number.isFinite(p) && p > 0 && p < 1) &&
-      Math.abs(row.model.prob_a + row.model.prob_b - 1) < .002 && row.model.prob_a !== row.model.prob_b)
-      .map(row => {
-        const {player_a,player_b,prob_a,prob_b} = row.model;
-        return {row,player:prob_a > prob_b ? player_a : player_b,estimate:Math.max(prob_a,prob_b)};
-      }).sort((a,b) => b.estimate - a.estimate || Date.parse(a.row.start) - Date.parse(b.row.start));
-    const dart = dartsLeads[0];
-    const dartCard = make(grid,'article',undefined,'wildcard-shortlist-card'+(dart?'':' wildcard-shortlist-pass'));
-    const dartTop = make(dartCard,'div',undefined,'wildcard-shortlist-top');
-    make(dartTop,'strong','🎯 Darts');
-    make(dartTop,'small',dartsLeads.length+' model leads');
-    make(dartCard,'strong',dart ? dart.player.name : darts?.loading ? 'Checking darts estimates…' : 'PASS · No supported selection','wildcard-shortlist-pick');
-    if (dart) {
-      make(dartCard,'small',dart.row.participants.join(' vs ')+' · '+dateText(dart.row.start),'wildcard-shortlist-detail');
-      make(dartCard,'strong',pct(dart.estimate)+' · experimental estimate','wildcard-shortlist-estimate');
-      make(dartCard,'small','D1 paper contender · uncalibrated · no verified price.','wildcard-shortlist-detail');
+    if(goldSport('darts')){
+      const darts = loadFixtureSnapshot('darts');
+      const dartsLeads = (darts?.usable ? darts.fixtures : []).filter(row =>
+        row.analysisObservedAt && row.start && Date.parse(row.start) > Date.now() + 300000 &&
+        day(row.start) >= from && day(row.start) <= to &&
+        [row.model?.prob_a,row.model?.prob_b].every(p => Number.isFinite(p) && p > 0 && p < 1) &&
+        Math.abs(row.model.prob_a + row.model.prob_b - 1) < .002 && row.model.prob_a !== row.model.prob_b)
+        .map(row => {
+          const {player_a,player_b,prob_a,prob_b} = row.model;
+          return {row,player:prob_a > prob_b ? player_a : player_b,estimate:Math.max(prob_a,prob_b)};
+        }).sort((a,b) => b.estimate - a.estimate || Date.parse(a.row.start) - Date.parse(b.row.start));
+      const dart = dartsLeads[0];
+      const dartCard = make(grid,'article',undefined,'wildcard-shortlist-card'+(dart?'':' wildcard-shortlist-pass'));
+      const dartTop = make(dartCard,'div',undefined,'wildcard-shortlist-top');
+      make(dartTop,'strong','🎯 Darts');
+      make(dartTop,'small',dartsLeads.length+' model leads');
+      make(dartCard,'strong',dart ? dart.player.name : darts?.loading ? 'Checking darts estimates…' : 'PASS · No supported selection','wildcard-shortlist-pick');
+      if (dart) {
+        make(dartCard,'small',dart.row.participants.join(' vs ')+' · '+dateText(dart.row.start),'wildcard-shortlist-detail');
+        make(dartCard,'strong',pct(dart.estimate)+' · experimental estimate','wildcard-shortlist-estimate');
+        make(dartCard,'small','D1 paper contender · uncalibrated · no verified price.','wildcard-shortlist-detail');
+      }
     }
 
     make(target,'p','Combined slip: verified prices unavailable.','wildcard-compact-warning');
@@ -2505,7 +2511,7 @@
       const result=prefetchedResult||await refresh();
       if(!result?.snapshots?.length)throw Error('Research feeds are unavailable. No wildcard was saved.');
       const from=today(),to=plusDays(from,6);
-      const review=E.weeklyWildcardReview(store.get().events,from,to,Date.now());
+      const review=E.weeklyWildcardReview(goldEvents(),from,to,Date.now());
       if(!review.selections.length)throw Error('No supported current research candidates. No wildcard created.');
       const data=wildcardSaved()||{version:1,entries:[]};
       const latest=wildcardSaved();

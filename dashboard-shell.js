@@ -62,7 +62,14 @@
     };
     phone.addEventListener('change', arrange);
     arrange();
-    document.querySelector('#slip-panel .slip-footnote').before($('weekly-wildcard'));
+    const weeklyWildcard = $('weekly-wildcard');
+    // Gold research is independent of the four legacy slips. Keep the original
+    // element (and its saved state) visible outside the hidden panel by default.
+    if (document.documentElement.classList.contains('compact-no-paper')) {
+      $('events-view').before(weeklyWildcard);
+    } else {
+      document.querySelector('#slip-panel .slip-footnote').before(weeklyWildcard);
+    }
     menu.addEventListener('click', event => {
       if (event.target.closest('[data-view]')) {
         menu.open = false;
