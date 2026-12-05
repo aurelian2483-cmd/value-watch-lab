@@ -14,7 +14,7 @@ const server=http.createServer((req,res)=>{
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:8191/',{waitUntil:'domcontentloaded'});
-   assert.equal(await page.locator('a[href="./darts/"]').count()>=1,true,'Home navigation must link darts lab');
+   assert.equal(await page.locator('a[href="./darts/"]').count(),0,'Archived darts lab must not appear in homepage navigation');
    await page.goto('http://127.0.0.1:8191/darts/',{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>{const s=document.querySelector('#feed-status')?.textContent||'';return s.includes('UNVALIDATED / BLOCKED')||(s.includes('unavailable')&&!s.includes('Checking'))});
    const originalCount=await page.locator('#forecast-count').innerText();
