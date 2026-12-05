@@ -1,0 +1,36 @@
+name: Index last-observed racing prices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 8-22 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: observed-racing-board
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 160
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Index existing repository captures without contacting providers
+        run: |
+          node scripts/build_daily_paper_history.cjs
+          node tests/test_observed_racing_board.cjs
+      - name: Commit the index only if it changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- daily-paper/observed-racing.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh index of pre-event racing observations'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
