@@ -46,6 +46,12 @@ async function main() {
       await page.locator('#events .desk-market-row').first().waitFor();
       assert.equal(await page.locator('#slip-panel').isVisible(),false,'Default homepage does not show the legacy paper panel');
       assert.equal(await page.locator('.mobile-slip-bar').isVisible(),false,'Default homepage does not show the mobile slip drawer button');
+      const gold = page.locator('#main-content #weekly-wildcard');
+      assert.equal(await gold.count(),1,'Original Gold section has one accessible home');
+      assert.equal(await gold.isVisible(),true,'Gold must remain visible independently of the slip panel');
+      assert.equal(await gold.getByRole('link',{name:'Open Gold Council',exact:true}).isVisible(),true);
+      assert.match(await gold.locator('#wildcard-result').innerText(),/Current seven-day review/);
+      assert.equal(await page.locator('#slip-panel #weekly-wildcard').count(),0);
       await page.locator('#research-pages summary').click();
       assert.equal(await page.getByRole('link',{name:'Daily Paper P/L',exact:true}).isVisible(),true,'Daily P/L remains a separate destination');
       assert.equal(await page.getByRole('link',{name:'Standalone paper desk',exact:true}).isVisible(),true,'Archived paper controls remain reachable');
