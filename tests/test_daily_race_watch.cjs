@@ -26,3 +26,12 @@ const t=Math.max(...Object.values(files).map(d=>Date.parse(d.generated_at_utc)).
 const current=W.makeWatch(files,api,t);
 assert.ok(current.length>0);assert.ok(current.every(r=>!r.highlighted.some(h=>h.labels.some(l=>/qualified|win probability/i.test(l)))));
 console.log('PASS: GB races, current research badges, stale odds retention, cutoff, feed gates and live-schema fixtures.');
+const stale=W.preserveQuotes([{...data[0],seen:data[0].seen-1,runners:data[0].runners.map(h=>({...h,odds:9}))}],data,now+1800000)[0];
+assert.equal(stale.runners[0].odds,2.25);
+assert.equal(stale.stale,true);
+const absent=W.preserveQuotes([{...data[0],seen:null,quoteSource:'',runners:data[0].runners.map(h=>({...h,odds:null}))}],data,now)[0];
+assert.equal(absent.runners[0].odds,2.25);
+assert.equal(absent.quoteSource,data[0].quoteSource);
+const later={...raw,market_observation:{...raw.market_observation,observed_at_utc:'2026-12-05T18:08:00Z',quotes:[{horse_id:'1',decimal:3.1},{horse_id:'2',decimal:4.5}]}};
+const cross=W.makeWatch({...doc,'racing-future':{...base,races:[later]}},fake,now);
+assert.equal(cross.find(r=>r.id.startsWith('A|')).runners[0].odds,3.1);
