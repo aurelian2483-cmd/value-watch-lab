@@ -36,7 +36,7 @@ module.exports=async function checkRacingPaper(browser,base){
         {...guard,races:[],upcoming_fixtures:[],experimental_model_forecasts:[],sports:{},forecasts:[],entries:[]};
       return route.fulfill({contentType:'application/json',body:JSON.stringify(document)});
     });
-    await page.goto(base+'/',{waitUntil:'networkidle'});
+    await page.goto(base+'/?legacySlips=1',{waitUntil:'networkidle'});
     await page.waitForFunction(()=>document.querySelector('#events')?.getAttribute('aria-busy')==='false');
     const filters=page.locator('.dashboard-filter-tools > summary');
     if(await filters.isVisible())await filters.click();
@@ -149,7 +149,7 @@ module.exports=async function checkRacingPaper(browser,base){
       {...guard,races:[],upcoming_fixtures:[],experimental_model_forecasts:[],sports:{},forecasts:[],entries:[]};
     return route.fulfill({contentType:'application/json',body:JSON.stringify(document)});
   });
-  await missing.goto(base+'/',{waitUntil:'networkidle'});
+  await missing.goto(base+'/?legacySlips=1',{waitUntil:'networkidle'});
   const missingFilters=missing.locator('.dashboard-filter-tools > summary');
   if(await missingFilters.isVisible())await missingFilters.click();
   await missing.locator('[data-range=tomorrow]').click();

@@ -33,7 +33,7 @@ async function audit(page,label){const result=await new AxeBuilder({page}).withT
  await listen();const browser=await chromium.launch({headless:true, ...(process.env.PLAYWRIGHT_CHANNEL ? {channel:process.env.PLAYWRIGHT_CHANNEL} : {})});
  try{
   const live=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,locale:'en-GB'});const page=await live.newPage();page.on('pageerror',error=>report.pageErrors.push(error.message));
-  await page.goto(base+'/',{waitUntil:'networkidle'});await waitBoard(page);await noOverflow(page,'real desktop');
+  await page.goto(base+'/?legacySlips=1',{waitUntil:'networkidle'});await waitBoard(page);await noOverflow(page,'real desktop');
   report.renderTiming=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {domContentLoadedMs:n?.domContentLoadedEventEnd,loadMs:n?.loadEventEnd,renderedCards:document.querySelectorAll('#events .event-card').length,totalDOMElements:document.querySelectorAll('*').length}});await page.screenshot({path:path.join(OUT,'desktop-real-data.png'),fullPage:false});report.screenshots.push('desktop-real-data.png');await audit(page,'real desktop');
   await page.setViewportSize({width:390,height:844});await noOverflow(page,'real mobile');await page.screenshot({path:path.join(OUT,'mobile-real-data.png'),fullPage:false});report.screenshots.push('mobile-real-data.png');
   await page.locator('#paper-open').click();await page.locator('body.paper-open').waitFor();await noOverflow(page,'mobile slip');await page.waitForTimeout(300);const sheet=await page.locator('#slip-panel').boundingBox();assert(sheet.x>=-1&&sheet.x+sheet.width<=391,'mobile drawer must be fully inside viewport');await page.screenshot({path:path.join(OUT,'mobile-slip-real-data.png'),fullPage:false});report.screenshots.push('mobile-slip-real-data.png');await audit(page,'real mobile slip');await page.keyboard.press('Escape');await page.locator('body:not(.paper-open)').waitFor();
@@ -51,7 +51,7 @@ async function audit(page,label){const result=await new AxeBuilder({page}).withT
     return route.fulfill({json:{schema_version:1,records:[record]}});
   });
   await p.route('**/research-history.json',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({...guard,entries:[]})}));
-  await p.goto(base+'/',{waitUntil:'networkidle'});await waitBoard(p);assert.equal(await p.locator('#events .event-card').count(),7);
+  await p.goto(base+'/?legacySlips=1',{waitUntil:'networkidle'});await waitBoard(p);assert.equal(await p.locator('#events .event-card').count(),7);
   assert.equal(await p.locator('#stake').inputValue(),'');
   assert((await p.locator('.selection-price').filter({hasText:'%'}).count())>0);
   assert.equal(await p.locator('#build-scope option').count(),2);
@@ -179,7 +179,7 @@ async function audit(page,label){const result=await new AxeBuilder({page}).withT
     return route.fulfill({contentType:'application/json',body:JSON.stringify(doc)});
   });
   await dailyPage.route('**/research-history.json',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({...guard,entries:[]})}));
-  await dailyPage.goto(base+'/',{waitUntil:'networkidle'});
+  await dailyPage.goto(base+'/?legacySlips=1',{waitUntil:'networkidle'});
   await waitBoard(dailyPage);
   await dailyPage.locator('#slip-refresh-health').waitFor();
   assert((await dailyPage.locator('#slip-refresh-health').textContent()).includes('events eligible for research now'),
@@ -267,7 +267,7 @@ async function audit(page,label){const result=await new AxeBuilder({page}).withT
     'Source or storage failure must explain that prior research survived');
   report.checks.push('storage failure leaves active plan, saved history and journal untouched');
   await dailyContext.close();
-  const degraded=await browser.newContext();const failedPage=await degraded.newPage();await failedPage.route('**/paper-lab/engine.js*',route=>route.abort());await failedPage.goto(base+'/',{waitUntil:'networkidle'});await failedPage.locator('#page-status').waitFor({state:'visible'});assert((await failedPage.locator('#page-status').textContent()).includes('could not'));report.checks.push('component-load failure exposes recovery message');await degraded.close();assert.equal(report.pageErrors.length,0,report.pageErrors.join('\n'));
+  const degraded=await browser.newContext();const failedPage=await degraded.newPage();await failedPage.route('**/paper-lab/engine.js*',route=>route.abort());await failedPage.goto(base+'/?legacySlips=1',{waitUntil:'networkidle'});await failedPage.locator('#page-status').waitFor({state:'visible'});assert((await failedPage.locator('#page-status').textContent()).includes('could not'));report.checks.push('component-load failure exposes recovery message');await degraded.close();assert.equal(report.pageErrors.length,0,report.pageErrors.join('\n'));
   report.internationalAnalysis=await require('./international_browser_checks.cjs')(browser,base);
   report.racingCandidates=await require('./racing_candidate_browser_checks.cjs')(browser,base);
   report.racingPaper=await require('./racing_paper_browser_checks.cjs')(browser,base);

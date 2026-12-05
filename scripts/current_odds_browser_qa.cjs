@@ -136,7 +136,7 @@ async function main(){
     const params=new URLSearchParams({fsport:sport,fq:item.name.slice(0,65)});
     if(sport==='football')params.set('sport','football');
     checkpoint=sport+' fixture evidence';
-    await page.goto(base+'/?'+params);
+    await page.goto(base+'/?legacySlips=1&'+params);
     const row=page.locator('.pro-feature-event').filter({hasText:item.name});
     const trigger=row.locator('.pro-fixture-evidence-toggle');
     await trigger.click();
@@ -228,7 +228,7 @@ async function main(){
     assert.equal(await page.locator('#pro-featured-rows').getByText('Sky Bet via The Odds API',{exact:true}).count(),0);
    }
    if(!live&&width===820&&choices.racing){
-    await page.goto(base+'/?'+new URLSearchParams({fsport:'racing',fq:choices.racing.name.slice(0,65)}));
+    await page.goto(base+'/?legacySlips=1&'+new URLSearchParams({fsport:'racing',fq:choices.racing.name.slice(0,65)}));
     const racingToggle=page.locator('#pro-featured-rows .pro-fixture-evidence-toggle').first();
     await racingToggle.click();
     const racingEvidence=page.locator('#'+await racingToggle.getAttribute('aria-controls'));
