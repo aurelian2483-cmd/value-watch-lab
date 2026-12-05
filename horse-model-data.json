@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-05T19:09:30.856212+00:00",
+  "generated_at_utc": "2026-12-05T19:55:34.423566+00:00",
   "research_only": true,
   "publication_gate": "BLOCKED",
   "model_validation": "UNVALIDATED",
@@ -9,8 +9,8 @@
   "secondary_source_audit": {
     "provider": "The Racing API",
     "connection_status": "CONNECTED",
-    "schedule_matches": 21,
-    "result_rows_cached": 1201,
+    "schedule_matches": 20,
+    "result_rows_cached": 1202,
     "errors": [],
     "verification_scope": "Second-publisher corroboration only; independent underlying data origin and timestamp attestation are not established."
   },
@@ -22,17 +22,17 @@
     "superseded_racecards": [],
     "active_runner_observations": 432,
     "non_runner_observations": 21,
-    "pre_event_races": 1,
+    "pre_event_races": 0,
     "errors": [],
     "publication_gate": "BLOCKED",
     "model_validation": "UNVALIDATED",
-    "collection_completed_at_utc": "2026-12-05T19:09:04.806805+00:00"
+    "collection_completed_at_utc": "2026-12-05T19:55:11.199047+00:00"
   },
   "race_count": 65,
   "reference_baseline_audit": {
     "status": "REFERENCE_BENCHMARKS_ONLY",
     "model": "EQUAL_CHANCE_REFERENCE_V1",
-    "available_references": 21,
+    "available_references": 20,
     "new_archived_records": 0,
     "skipped": [
       {
@@ -210,6 +210,10 @@
       {
         "race_id": "951930",
         "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "952441",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
       }
     ],
     "reference_only": true,
@@ -217,544 +221,10 @@
     "independent_schedule_verification": "NOT_CONNECTED",
     "official_challenge": "0/100"
   },
-  "form_forecasts": [
-    {
-      "schema_version": 1,
-      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-      "race_id": "952441",
-      "racecourse": "Newcastle",
-      "race_name": "AW Trials Day - Lingfield 2nd Jan 2027 Amateur Jockeys' Handicap (Div 2)",
-      "startUTC": "2026-12-05T19:20:00+00:00",
-      "source": "https://www.sportinglife.com/racing/racecards/2026-12-05/newcastle/racecard/952441/aw-trials-day-lingfield-2nd-jan-2027-amateur-jockeys-handicap-div-2",
-      "generated_at_utc": "2026-12-05T01:23:35.534143+00:00",
-      "parameters": {
-        "minimum_form_runs": 3,
-        "maximum_form_runs": 6,
-        "maximum_age_days": 730,
-        "recency_half_life_days": 90,
-        "neutral_prior_runs": 5,
-        "softmax_temperature_inverse": 2,
-        "capture_buffer_minutes": 5,
-        "maximum_runner_age_minutes": 30
-      },
-      "runners": [
-        {
-          "horse_id": "1025748",
-          "name": "King Of War",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.1289775519470867,
-            "shrunk_form_strength": 0.3510617374533018,
-            "history": [
-              {
-                "race_id": "949239",
-                "date": "2026-11-19",
-                "position": 13,
-                "field_size": 13,
-                "finish_percentile": 0.0,
-                "recency_weight": 0.8840636953004919
-              },
-              {
-                "race_id": "943583",
-                "date": "2026-10-15",
-                "position": 12,
-                "field_size": 14,
-                "finish_percentile": 0.15384615384615385,
-                "recency_weight": 0.675174973084095
-              },
-              {
-                "race_id": "939746",
-                "date": "2026-09-23",
-                "position": 11,
-                "field_size": 12,
-                "finish_percentile": 0.09090909090909091,
-                "recency_weight": 0.5699427397449147
-              },
-              {
-                "race_id": "934462",
-                "date": "2026-08-23",
-                "position": 4,
-                "field_size": 7,
-                "finish_percentile": 0.5,
-                "recency_weight": 0.4488932925326847
-              },
-              {
-                "race_id": "932971",
-                "date": "2026-08-14",
-                "position": 8,
-                "field_size": 9,
-                "finish_percentile": 0.125,
-                "recency_weight": 0.418832251612578
-              },
-              {
-                "race_id": "929506",
-                "date": "2026-07-24",
-                "position": 11,
-                "field_size": 11,
-                "finish_percentile": 0.0,
-                "recency_weight": 0.35628684239392616
-              }
-            ]
-          },
-          "model_probability": 0.09220481543965425,
-          "equal_chance_reference": 0.125
-        },
-        {
-          "horse_id": "1062177",
-          "name": "Conquest Of Power",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.4570350853316331,
-            "shrunk_form_strength": 0.49172552157768357,
-            "history": [
-              {
-                "race_id": "927469",
-                "date": "2026-07-13",
-                "position": 6,
-                "field_size": 9,
-                "finish_percentile": 0.375,
-                "recency_weight": 0.3273461437937433
-              },
-              {
-                "race_id": "926418",
-                "date": "2026-07-07",
-                "position": 4,
-                "field_size": 9,
-                "finish_percentile": 0.625,
-                "recency_weight": 0.3125637169739077
-              },
-              {
-                "race_id": "915061",
-                "date": "2026-05-03",
-                "position": 4,
-                "field_size": 7,
-                "finish_percentile": 0.5,
-                "recency_weight": 0.18946457081379978
-              },
-              {
-                "race_id": "908372",
-                "date": "2026-03-21",
-                "position": 8,
-                "field_size": 11,
-                "finish_percentile": 0.3,
-                "recency_weight": 0.13605125993878286
-              },
-              {
-                "race_id": "905255",
-                "date": "2026-03-02",
-                "position": 3,
-                "field_size": 10,
-                "finish_percentile": 0.7777777777777778,
-                "recency_weight": 0.11753082676077023
-              },
-              {
-                "race_id": "904002",
-                "date": "2026-02-21",
-                "position": 9,
-                "field_size": 9,
-                "finish_percentile": 0.0,
-                "recency_weight": 0.10966013889039569
-              }
-            ]
-          },
-          "model_probability": 0.12216100962394394,
-          "equal_chance_reference": 0.125
-        },
-        {
-          "horse_id": "1066471",
-          "name": "Tasever",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.4014174772998245,
-            "shrunk_form_strength": 0.45641545103959197,
-            "history": [
-              {
-                "race_id": "950503",
-                "date": "2026-11-27",
-                "position": 7,
-                "field_size": 13,
-                "finish_percentile": 0.5,
-                "recency_weight": 0.9402466140861618
-              },
-              {
-                "race_id": "949657",
-                "date": "2026-11-21",
-                "position": 7,
-                "field_size": 13,
-                "finish_percentile": 0.5,
-                "recency_weight": 0.8977865850653692
-              },
-              {
-                "race_id": "944384",
-                "date": "2026-10-20",
-                "position": 7,
-                "field_size": 12,
-                "finish_percentile": 0.45454545454545453,
-                "recency_weight": 0.7016818199634473
-              },
-              {
-                "race_id": "940134",
-                "date": "2026-09-25",
-                "position": 11,
-                "field_size": 11,
-                "finish_percentile": 0.0,
-                "recency_weight": 0.5787896830493259
-              },
-              {
-                "race_id": "936199",
-                "date": "2026-09-02",
-                "position": 4,
-                "field_size": 12,
-                "finish_percentile": 0.7272727272727273,
-                "recency_weight": 0.48483157232335894
-              },
-              {
-                "race_id": "929726",
-                "date": "2026-07-25",
-                "position": 14,
-                "field_size": 14,
-                "finish_percentile": 0.0,
-                "recency_weight": 0.35904142751968665
-              }
-            ]
-          },
-          "model_probability": 0.11383155688973495,
-          "equal_chance_reference": 0.125
-        },
-        {
-          "horse_id": "1075885",
-          "name": "Abu Royal",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.4465178032912103,
-            "shrunk_form_strength": 0.47990818676075253,
-            "history": [
-              {
-                "race_id": "946354",
-                "date": "2026-10-31",
-                "position": 14,
-                "field_size": 14,
-                "finish_percentile": 0.0,
-                "recency_weight": 0.7637175654573216
-              },
-              {
-                "race_id": "942988",
-                "date": "2026-10-12",
-                "position": 7,
-                "field_size": 12,
-                "finish_percentile": 0.45454545454545453,
-                "recency_weight": 0.6597539553864471
-              },
-              {
-                "race_id": "939195",
-                "date": "2026-09-16",
-                "position": 4,
-                "field_size": 10,
-                "finish_percentile": 0.6666666666666666,
-                "recency_weight": 0.540029869446153
-              },
-              {
-                "race_id": "934644",
-                "date": "2026-08-24",
-                "position": 2,
-                "field_size": 13,
-                "finish_percentile": 0.9166666666666666,
-                "recency_weight": 0.4523638523163577
-              },
-              {
-                "race_id": "926040",
-                "date": "2026-07-05",
-                "position": 7,
-                "field_size": 10,
-                "finish_percentile": 0.3333333333333333,
-                "recency_weight": 0.3077861033362291
-              },
-              {
-                "race_id": "924866",
-                "date": "2026-06-25",
-                "position": 6,
-                "field_size": 13,
-                "finish_percentile": 0.5833333333333334,
-                "recency_weight": 0.28497136987245736
-              }
-            ]
-          },
-          "model_probability": 0.11930762672360601,
-          "equal_chance_reference": 0.125
-        },
-        {
-          "horse_id": "1103081",
-          "name": "South Kensington",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.5951037376574835,
-            "shrunk_form_strength": 0.5431656586104552,
-            "history": [
-              {
-                "race_id": "951353",
-                "date": "2026-12-02",
-                "position": 8,
-                "field_size": 10,
-                "finish_percentile": 0.2222222222222222,
-                "recency_weight": 0.9771599684342459
-              },
-              {
-                "race_id": "946941",
-                "date": "2026-11-04",
-                "position": 4,
-                "field_size": 13,
-                "finish_percentile": 0.75,
-                "recency_weight": 0.7876112128976197
-              },
-              {
-                "race_id": "943583",
-                "date": "2026-10-15",
-                "position": 5,
-                "field_size": 14,
-                "finish_percentile": 0.6923076923076923,
-                "recency_weight": 0.675174973084095
-              },
-              {
-                "race_id": "941953",
-                "date": "2026-10-06",
-                "position": 1,
-                "field_size": 10,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.6299605249474366
-              },
-              {
-                "race_id": "939746",
-                "date": "2026-09-23",
-                "position": 10,
-                "field_size": 12,
-                "finish_percentile": 0.18181818181818182,
-                "recency_weight": 0.5699427397449147
-              },
-              {
-                "race_id": "937629",
-                "date": "2026-09-10",
-                "position": 2,
-                "field_size": 11,
-                "finish_percentile": 0.9,
-                "recency_weight": 0.5156429867014977
-              }
-            ]
-          },
-          "model_probability": 0.13539821804355623,
-          "equal_chance_reference": 0.125
-        },
-        {
-          "horse_id": "1143780",
-          "name": "Wish This",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.4997065429500768,
-            "shrunk_form_strength": 0.49987749412820776,
-            "history": [
-              {
-                "race_id": "949658",
-                "date": "2026-11-21",
-                "position": 10,
-                "field_size": 13,
-                "finish_percentile": 0.25,
-                "recency_weight": 0.8977865850653692
-              },
-              {
-                "race_id": "946724",
-                "date": "2026-10-30",
-                "position": 3,
-                "field_size": 10,
-                "finish_percentile": 0.7777777777777778,
-                "recency_weight": 0.757858283255199
-              },
-              {
-                "race_id": "944389",
-                "date": "2026-10-20",
-                "position": 6,
-                "field_size": 12,
-                "finish_percentile": 0.5454545454545454,
-                "recency_weight": 0.7016818199634473
-              },
-              {
-                "race_id": "936884",
-                "date": "2026-09-05",
-                "position": 6,
-                "field_size": 8,
-                "finish_percentile": 0.2857142857142857,
-                "recency_weight": 0.49616397313147176
-              },
-              {
-                "race_id": "930637",
-                "date": "2026-07-31",
-                "position": 2,
-                "field_size": 10,
-                "finish_percentile": 0.8888888888888888,
-                "recency_weight": 0.3760219768904959
-              },
-              {
-                "race_id": "929832",
-                "date": "2026-07-23",
-                "position": 9,
-                "field_size": 13,
-                "finish_percentile": 0.3333333333333333,
-                "recency_weight": 0.3535533905932738
-              }
-            ]
-          },
-          "model_probability": 0.12416904095380936,
-          "equal_chance_reference": 0.125
-        },
-        {
-          "horse_id": "1147508",
-          "name": "Victory Sound",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.7114118109907349,
-            "shrunk_form_strength": 0.6028783014242971,
-            "history": [
-              {
-                "race_id": "951353",
-                "date": "2026-12-02",
-                "position": 6,
-                "field_size": 10,
-                "finish_percentile": 0.4444444444444444,
-                "recency_weight": 0.9771599684342459
-              },
-              {
-                "race_id": "950748",
-                "date": "2026-11-25",
-                "position": 1,
-                "field_size": 12,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.9258747122872905
-              },
-              {
-                "race_id": "949649",
-                "date": "2026-11-21",
-                "position": 6,
-                "field_size": 11,
-                "finish_percentile": 0.5,
-                "recency_weight": 0.8977865850653692
-              },
-              {
-                "race_id": "946724",
-                "date": "2026-10-30",
-                "position": 2,
-                "field_size": 10,
-                "finish_percentile": 0.8888888888888888,
-                "recency_weight": 0.757858283255199
-              },
-              {
-                "race_id": "941328",
-                "date": "2026-10-02",
-                "position": 3,
-                "field_size": 13,
-                "finish_percentile": 0.8333333333333334,
-                "recency_weight": 0.6108495036238286
-              },
-              {
-                "race_id": "939778",
-                "date": "2026-09-23",
-                "position": 5,
-                "field_size": 13,
-                "finish_percentile": 0.6666666666666666,
-                "recency_weight": 0.5699427397449147
-              }
-            ]
-          },
-          "model_probability": 0.15257335325256233,
-          "equal_chance_reference": 0.125
-        },
-        {
-          "horse_id": "1191482",
-          "name": "Asian Journey",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.6457134625765213,
-            "shrunk_form_strength": 0.5611408104621551,
-            "history": [
-              {
-                "race_id": "949656",
-                "date": "2026-11-21",
-                "position": 1,
-                "field_size": 13,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.8977865850653692
-              },
-              {
-                "race_id": "947515",
-                "date": "2026-11-07",
-                "position": 7,
-                "field_size": 11,
-                "finish_percentile": 0.4,
-                "recency_weight": 0.8060207523233376
-              },
-              {
-                "race_id": "945535",
-                "date": "2026-10-23",
-                "position": 5,
-                "field_size": 10,
-                "finish_percentile": 0.5555555555555556,
-                "recency_weight": 0.7180828550393733
-              },
-              {
-                "race_id": "942401",
-                "date": "2026-10-08",
-                "position": 8,
-                "field_size": 12,
-                "finish_percentile": 0.36363636363636365,
-                "recency_weight": 0.6397390950731328
-              },
-              {
-                "race_id": "925054",
-                "date": "2026-06-26",
-                "position": 3,
-                "field_size": 14,
-                "finish_percentile": 0.8461538461538461,
-                "recency_weight": 0.2871745887492587
-              },
-              {
-                "race_id": "922577",
-                "date": "2026-06-16",
-                "position": 2,
-                "field_size": 11,
-                "finish_percentile": 0.9,
-                "recency_weight": 0.2658876897344409
-              }
-            ]
-          },
-          "model_probability": 0.1403543790731329,
-          "equal_chance_reference": 0.125
-        }
-      ],
-      "runner_source_sha256": "69e1f26a4752a4d9907e47fd7bac9b89b6146c41a969c92ca92167e30a18f999",
-      "runner_observed_at_utc": "2026-12-05T01:23:19.912051+00:00",
-      "active_runner_count": 8,
-      "research_only": true,
-      "reference_only": false,
-      "model_validation": "UNVALIDATED",
-      "publication_gate": "BLOCKED",
-      "challenge_eligible": 0,
-      "independent_timestamp_attested": false,
-      "independent_schedule_verified": false,
-      "schedule_cross_checked": true,
-      "secondary_schedule_receipt": {
-        "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
-        "sha256": "aa5f74c87d5a017bb06f42654d5fe1faaa75ee6c2f7f522ed5349e1fb04995eb",
-        "observed_at_utc": "2026-12-05T01:23:30.497518+00:00",
-        "rate_limit_retries": 0
-      },
-      "historical_first_availability_verified": false,
-      "odds": null,
-      "expected_value": null,
-      "limitation": "Untrained, uncalibrated form heuristic; parameters are exploratory. Ignores class, distance, going, weight, draw and trainer/jockey effects. Not verified betting value.",
-      "revision_of": "314a71641fa36928bb5a3dc1ceb0ebd19a5aaf6865e6b58e999008aa30271d5e",
-      "record_sha256": "a34a92cd3cd6667ebeb22dcd0237f8ad77e8e82e92d5b0d28655561b300c3f9c"
-    }
-  ],
+  "form_forecasts": [],
   "form_model_audit": {
     "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-    "generated_forecasts": 1,
+    "generated_forecasts": 0,
     "new_archived_records": 0,
     "archived_records": 386,
     "skipped": [
@@ -935,6 +405,10 @@
         "reason": "NOT_PRE_EVENT_WITH_BUFFER"
       },
       {
+        "race_id": "952441",
+        "reason": "NOT_PRE_EVENT_WITH_BUFFER"
+      },
+      {
         "race_id": "952527",
         "reason": "OUTSIDE_ALL_WEATHER_SCOPE"
       },
@@ -1019,15 +493,15 @@
     "model_validation": "UNVALIDATED"
   },
   "performance": {
-    "scored_forecasts": 209,
+    "scored_forecasts": 211,
     "independently_verified_results": 0,
     "verification": "SINGLE_SOURCE_PROVISIONAL",
     "metrics_status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
     "metrics": {
-      "mean_multiclass_brier_score": 0.891546051211076,
-      "mean_log_loss": 2.2918796480503594,
-      "mean_equal_chance_brier_score": 0.8994663497055841,
-      "mean_equal_chance_log_loss": 2.3333576626864203
+      "mean_multiclass_brier_score": 0.8911561861304915,
+      "mean_log_loss": 2.2889032246468606,
+      "mean_equal_chance_brier_score": 0.8992344411775691,
+      "mean_equal_chance_log_loss": 2.330950874809581
     },
     "entries": [
       {
@@ -6045,17 +5519,57 @@
         "publication_gate": "BLOCKED",
         "result_recheck_status": "NOT_RECHECKED",
         "result_last_checked_at_utc": "2026-12-05T19:09:30.856212+00:00"
+      },
+      {
+        "record_sha256": "ff94d770370e28311f020cf0b1dc4c8498af11d136dff2de13783efcc99902f8",
+        "race_id": "951930",
+        "racecourse": "Newcastle",
+        "startUTC": "2026-12-05T18:50:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1108363",
+        "scored_at_utc": "2026-12-05T19:55:34.423566+00:00",
+        "multiclass_brier_score": 0.8541937471356401,
+        "log_loss": 1.9921491823925774,
+        "equal_chance_brier_score": 0.875,
+        "equal_chance_log_loss": 2.0794415416798357,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-05/newcastle/racecard/951930/aw-trials-day-lingfield-2nd-jan-2027-amateur-jockeys-handicap-div-1",
+          "sha256": "78e9f503a72b4caaeffeaac7899b066320d5a8704993328515df2e1fafa2e5e5",
+          "observed_at_utc": "2026-12-05T19:55:34.423566+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-05T19:55:34.423566+00:00"
+      },
+      {
+        "record_sha256": "a34a92cd3cd6667ebeb22dcd0237f8ad77e8e82e92d5b0d28655561b300c3f9c",
+        "race_id": "952441",
+        "racecourse": "Newcastle",
+        "startUTC": "2026-12-05T19:20:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1191482",
+        "scored_at_utc": "2026-12-05T19:55:34.423566+00:00",
+        "multiclass_brier_score": 0.8466368232831917,
+        "log_loss": 1.9635847755699107,
+        "equal_chance_brier_score": 0.875,
+        "equal_chance_log_loss": 2.0794415416798357,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-05/newcastle/racecard/952441/aw-trials-day-lingfield-2nd-jan-2027-amateur-jockeys-handicap-div-2",
+          "sha256": "d6aaec687e7896dcbca3e5798fd51d239db9aed35641ed2620fbd24a4a507501",
+          "observed_at_utc": "2026-12-05T19:55:34.423566+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-05T19:55:34.423566+00:00"
       }
     ],
     "pending": [
-      {
-        "race_id": "951930",
-        "reason": "WAITING_FOR_FINAL_RESULT"
-      },
-      {
-        "race_id": "952441",
-        "reason": "WAITING_FOR_FINAL_RESULT"
-      },
       {
         "race_id": "951755",
         "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
@@ -6157,7 +5671,7 @@
     },
     "source_unavailable_rechecks": 0,
     "selection_policy": "Latest archived forecast per race/model, captured at least five minutes before scheduled start.",
-    "cross_source_verified_results": 173,
+    "cross_source_verified_results": 175,
     "cross_source_entries": [
       {
         "record_sha256": "61e99fd669a27075ca5ddab4ada773b0f088313bd469e31d3304ef25a34ad009",
@@ -13597,6 +13111,92 @@
           "publication_gate": "BLOCKED",
           "challenge_eligible": 0
         }
+      },
+      {
+        "record_sha256": "ff94d770370e28311f020cf0b1dc4c8498af11d136dff2de13783efcc99902f8",
+        "race_id": "951930",
+        "racecourse": "Newcastle",
+        "startUTC": "2026-12-05T18:50:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1108363",
+        "scored_at_utc": "2026-12-05T19:55:34.423566+00:00",
+        "multiclass_brier_score": 0.8541937471356401,
+        "log_loss": 1.9921491823925774,
+        "equal_chance_brier_score": 0.875,
+        "equal_chance_log_loss": 2.0794415416798357,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-05/newcastle/racecard/951930/aw-trials-day-lingfield-2nd-jan-2027-amateur-jockeys-handicap-div-1",
+          "sha256": "78e9f503a72b4caaeffeaac7899b066320d5a8704993328515df2e1fafa2e5e5",
+          "observed_at_utc": "2026-12-05T19:55:34.423566+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-05T19:55:34.423566+00:00",
+        "cross_source_evidence": {
+          "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
+          "record_sha256": "ff94d770370e28311f020cf0b1dc4c8498af11d136dff2de13783efcc99902f8",
+          "primary_receipt": {
+            "url": "https://www.sportinglife.com/racing/racecards/2026-12-05/newcastle/racecard/951930/aw-trials-day-lingfield-2nd-jan-2027-amateur-jockeys-handicap-div-1",
+            "sha256": "78e9f503a72b4caaeffeaac7899b066320d5a8704993328515df2e1fafa2e5e5",
+            "observed_at_utc": "2026-12-05T19:55:34.423566+00:00"
+          },
+          "secondary_receipt": {
+            "url": "https://api.theracingapi.com/v1/results/today/free?region=gb&region=ire&limit=100&skip=0",
+            "sha256": "32e362cecd58db640dd16596a4fd3095cc99593c986cf2fb35f4abcb3524ab6f",
+            "observed_at_utc": "2026-12-05T19:09:28.099295+00:00",
+            "rate_limit_retries": 0
+          },
+          "secondary_race_id": "rac_32306656824",
+          "winner_horse_id": "1108363",
+          "publication_gate": "BLOCKED",
+          "challenge_eligible": 0
+        }
+      },
+      {
+        "record_sha256": "a34a92cd3cd6667ebeb22dcd0237f8ad77e8e82e92d5b0d28655561b300c3f9c",
+        "race_id": "952441",
+        "racecourse": "Newcastle",
+        "startUTC": "2026-12-05T19:20:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1191482",
+        "scored_at_utc": "2026-12-05T19:55:34.423566+00:00",
+        "multiclass_brier_score": 0.8466368232831917,
+        "log_loss": 1.9635847755699107,
+        "equal_chance_brier_score": 0.875,
+        "equal_chance_log_loss": 2.0794415416798357,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-05/newcastle/racecard/952441/aw-trials-day-lingfield-2nd-jan-2027-amateur-jockeys-handicap-div-2",
+          "sha256": "d6aaec687e7896dcbca3e5798fd51d239db9aed35641ed2620fbd24a4a507501",
+          "observed_at_utc": "2026-12-05T19:55:34.423566+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-05T19:55:34.423566+00:00",
+        "cross_source_evidence": {
+          "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
+          "record_sha256": "a34a92cd3cd6667ebeb22dcd0237f8ad77e8e82e92d5b0d28655561b300c3f9c",
+          "primary_receipt": {
+            "url": "https://www.sportinglife.com/racing/racecards/2026-12-05/newcastle/racecard/952441/aw-trials-day-lingfield-2nd-jan-2027-amateur-jockeys-handicap-div-2",
+            "sha256": "d6aaec687e7896dcbca3e5798fd51d239db9aed35641ed2620fbd24a4a507501",
+            "observed_at_utc": "2026-12-05T19:55:34.423566+00:00"
+          },
+          "secondary_receipt": {
+            "url": "https://api.theracingapi.com/v1/results/today/free?region=gb&region=ire&limit=100&skip=0",
+            "sha256": "ac5e87c33789ebc0a72ac70a2f7077f6c9c2aebf58309012b034ef2f3aec241d",
+            "observed_at_utc": "2026-12-05T19:55:31.322789+00:00",
+            "rate_limit_retries": 0
+          },
+          "secondary_race_id": "rac_32306949311",
+          "winner_horse_id": "1191482",
+          "publication_gate": "BLOCKED",
+          "challenge_eligible": 0
+        }
       }
     ],
     "cross_source_pending": [
@@ -13751,19 +13351,19 @@
         "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1": {
           "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
           "parameter_sha256": "92e1121e7d3bd3333574fe6371fdd456ba36d1838bb6a0297120dd666c1609ad",
-          "scored_races": 209,
+          "scored_races": 211,
           "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
-          "mean_brier_delta_vs_equal_chance": -0.007920298494508185,
-          "mean_log_loss_delta_vs_equal_chance": -0.041478014636061315,
+          "mean_brier_delta_vs_equal_chance": -0.008078255047077626,
+          "mean_log_loss_delta_vs_equal_chance": -0.04204765016272038,
           "brier_delta_bootstrap_95_interval": {
-            "lower": -0.011397633326802967,
-            "upper": -0.004538887666490164,
+            "lower": -0.01116191245308087,
+            "upper": -0.004543680029558456,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
           "log_loss_delta_bootstrap_95_interval": {
-            "lower": -0.05750047115561408,
-            "upper": -0.025664835221320084,
+            "lower": -0.057520868104729346,
+            "upper": -0.02724896804688873,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
@@ -13778,23 +13378,23 @@
             {
               "lower": 0.05,
               "upper": 0.1,
-              "runner_observations": 1519,
-              "mean_model_probability": 0.07986169842835081,
-              "observed_win_frequency": 0.07504937458854509
+              "runner_observations": 1520,
+              "mean_model_probability": 0.07986981890006876,
+              "observed_win_frequency": 0.075
             },
             {
               "lower": 0.1,
               "upper": 0.15,
-              "runner_observations": 600,
-              "mean_model_probability": 0.11562888728297428,
-              "observed_win_frequency": 0.12666666666666668
+              "runner_observations": 613,
+              "mean_model_probability": 0.11578526655721025,
+              "observed_win_frequency": 0.1272430668841762
             },
             {
               "lower": 0.15,
               "upper": 0.2,
-              "runner_observations": 77,
-              "mean_model_probability": 0.170935597931105,
-              "observed_win_frequency": 0.16883116883116883
+              "runner_observations": 79,
+              "mean_model_probability": 0.17051645817050776,
+              "observed_win_frequency": 0.16455696202531644
             },
             {
               "lower": 0.2,
@@ -13819,19 +13419,19 @@
         "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1": {
           "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
           "parameter_sha256": "92e1121e7d3bd3333574fe6371fdd456ba36d1838bb6a0297120dd666c1609ad",
-          "scored_races": 173,
+          "scored_races": 175,
           "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
-          "mean_brier_delta_vs_equal_chance": -0.00783696338386564,
-          "mean_log_loss_delta_vs_equal_chance": -0.041041626839654226,
+          "mean_brier_delta_vs_equal_chance": -0.008028366257085279,
+          "mean_log_loss_delta_vs_equal_chance": -0.041733431820899225,
           "brier_delta_bootstrap_95_interval": {
-            "lower": -0.011631260834805594,
-            "upper": -0.004031089704858394,
+            "lower": -0.011589122821431656,
+            "upper": -0.004470462463922014,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
           "log_loss_delta_bootstrap_95_interval": {
-            "lower": -0.05858196572877747,
-            "upper": -0.022547284368747915,
+            "lower": -0.057182805317312305,
+            "upper": -0.02431008039754553,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
@@ -13846,23 +13446,23 @@
             {
               "lower": 0.05,
               "upper": 0.1,
-              "runner_observations": 1219,
-              "mean_model_probability": 0.0807399375973312,
-              "observed_win_frequency": 0.07629204265791632
+              "runner_observations": 1220,
+              "mean_model_probability": 0.08074933503818554,
+              "observed_win_frequency": 0.07622950819672131
             },
             {
               "lower": 0.1,
               "upper": 0.15,
-              "runner_observations": 502,
-              "mean_model_probability": 0.11557345954215607,
-              "observed_win_frequency": 0.1254980079681275
+              "runner_observations": 515,
+              "mean_model_probability": 0.11576099557271391,
+              "observed_win_frequency": 0.1262135922330097
             },
             {
               "lower": 0.15,
               "upper": 0.2,
-              "runner_observations": 68,
-              "mean_model_probability": 0.17152035066556193,
-              "observed_win_frequency": 0.16176470588235295
+              "runner_observations": 70,
+              "mean_model_probability": 0.17103061428618913,
+              "observed_win_frequency": 0.15714285714285714
             },
             {
               "lower": 0.2,
@@ -13883,25 +13483,140 @@
     },
     "verification_note": "Two publishers corroborate race identity, full final field and winner. Independent underlying data origin is not established."
   },
-  "current_field_checks": {
-    "a34a92cd3cd6667ebeb22dcd0237f8ad77e8e82e92d5b0d28655561b300c3f9c": {
-      "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-05T19:09:04.793287+00:00",
-      "active_runner_ids": [
-        "1025748",
-        "1062177",
-        "1066471",
-        "1075885",
-        "1103081",
-        "1143780",
-        "1147508",
-        "1191482"
-      ],
-      "active_runner_count": 8,
-      "checked_at_utc": "2026-12-05T19:09:30.856212+00:00"
-    }
-  },
+  "current_field_checks": {},
   "settled_forecasts": [
+    {
+      "record_sha256": "a34a92cd3cd6667ebeb22dcd0237f8ad77e8e82e92d5b0d28655561b300c3f9c",
+      "race_id": "952441",
+      "racecourse": "Newcastle",
+      "race_name": "AW Trials Day - Lingfield 2nd Jan 2027 Amateur Jockeys' Handicap (Div 2)",
+      "startUTC": "2026-12-05T19:20:00+00:00",
+      "generated_at_utc": "2026-12-05T01:23:35.534143+00:00",
+      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+      "runners": [
+        {
+          "horse_id": "1025748",
+          "name": "King Of War",
+          "model_probability": 0.09220481543965425,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1062177",
+          "name": "Conquest Of Power",
+          "model_probability": 0.12216100962394394,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1066471",
+          "name": "Tasever",
+          "model_probability": 0.11383155688973495,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1075885",
+          "name": "Abu Royal",
+          "model_probability": 0.11930762672360601,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1103081",
+          "name": "South Kensington",
+          "model_probability": 0.13539821804355623,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1143780",
+          "name": "Wish This",
+          "model_probability": 0.12416904095380936,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1147508",
+          "name": "Victory Sound",
+          "model_probability": 0.15257335325256233,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1191482",
+          "name": "Asian Journey",
+          "model_probability": 0.1403543790731329,
+          "equal_chance_reference": 0.125
+        }
+      ],
+      "winner_horse_id": "1191482",
+      "result_verification": "TWO_PUBLISHER_CORROBORATED",
+      "result_recheck_status": "NOT_RECHECKED",
+      "result_last_checked_at_utc": "2026-12-05T19:55:34.423566+00:00",
+      "publication_gate": "BLOCKED",
+      "model_validation": "UNVALIDATED",
+      "research_only": true
+    },
+    {
+      "record_sha256": "ff94d770370e28311f020cf0b1dc4c8498af11d136dff2de13783efcc99902f8",
+      "race_id": "951930",
+      "racecourse": "Newcastle",
+      "race_name": "AW Trials Day - Lingfield 2nd Jan 2027 Amateur Jockeys' Handicap (Div 1)",
+      "startUTC": "2026-12-05T18:50:00+00:00",
+      "generated_at_utc": "2026-12-05T01:23:35.534143+00:00",
+      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+      "runners": [
+        {
+          "horse_id": "1074445",
+          "name": "Ana Emaraaty",
+          "model_probability": 0.11858947768118076,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1105414",
+          "name": "Starliner",
+          "model_probability": 0.13824621169529486,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1108363",
+          "name": "Lessay",
+          "model_probability": 0.1364019575150253,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1109222",
+          "name": "Tomorrow Day",
+          "model_probability": 0.15618580152246436,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1114492",
+          "name": "Profit Street",
+          "model_probability": 0.11168985550619998,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1140795",
+          "name": "Pit Boss",
+          "model_probability": 0.11072462551241642,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "1213348",
+          "name": "Coulsty Exchange",
+          "model_probability": 0.1195194426371215,
+          "equal_chance_reference": 0.125
+        },
+        {
+          "horse_id": "874931",
+          "name": "Bobby Joe Leg",
+          "model_probability": 0.10864262793029678,
+          "equal_chance_reference": 0.125
+        }
+      ],
+      "winner_horse_id": "1108363",
+      "result_verification": "TWO_PUBLISHER_CORROBORATED",
+      "result_recheck_status": "NOT_RECHECKED",
+      "result_last_checked_at_utc": "2026-12-05T19:55:34.423566+00:00",
+      "publication_gate": "BLOCKED",
+      "model_validation": "UNVALIDATED",
+      "research_only": true
+    },
     {
       "record_sha256": "bd21c43967449c1f3a51788b5a490befd4faa815150d33b1414c1a92294fe331",
       "race_id": "951929",
@@ -15353,167 +15068,17 @@
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
-    },
-    {
-      "record_sha256": "3456610f66660a968f96256bebfaa9fba5c3d82e369d2b1a13c228d9fb9ef804",
-      "race_id": "951533",
-      "racecourse": "Chelmsford City",
-      "race_name": "AWC Season 14 Has Begun Handicap",
-      "startUTC": "2026-12-03T19:15:00+00:00",
-      "generated_at_utc": "2026-12-03T10:41:31.124996+00:00",
-      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-      "runners": [
-        {
-          "horse_id": "1024571",
-          "name": "Bell Shot",
-          "model_probability": 0.09467007183976793,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1099190",
-          "name": "Daring Legend",
-          "model_probability": 0.0912574465047487,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1104385",
-          "name": "Commander Of Life",
-          "model_probability": 0.10813897821577925,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1140917",
-          "name": "Tina's Indian",
-          "model_probability": 0.10245560659588344,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1141276",
-          "name": "Port Road",
-          "model_probability": 0.10225006166203437,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1141864",
-          "name": "Lexington Jet",
-          "model_probability": 0.08962936203244773,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1147017",
-          "name": "Dapper Guest",
-          "model_probability": 0.11204327457404561,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1180198",
-          "name": "Rock Iguana",
-          "model_probability": 0.08411733917072824,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1204636",
-          "name": "Stellar Vision",
-          "model_probability": 0.09300284264023262,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1237006",
-          "name": "Missmisfortune",
-          "model_probability": 0.122435016764332,
-          "equal_chance_reference": 0.1
-        }
-      ],
-      "winner_horse_id": "1141864",
-      "result_verification": "TWO_PUBLISHER_CORROBORATED",
-      "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-05T18:29:30.006245+00:00",
-      "publication_gate": "BLOCKED",
-      "model_validation": "UNVALIDATED",
-      "research_only": true
-    },
-    {
-      "record_sha256": "63988b3e0cd396eddfa2186bbd88a43f19c22a1875f7ccaf4d83be7dadb428d5",
-      "race_id": "951547",
-      "racecourse": "Southwell",
-      "race_name": "AWC Season 14 Has Begun Handicap (Div 2)",
-      "startUTC": "2026-12-03T19:00:00+00:00",
-      "generated_at_utc": "2026-12-03T10:41:31.124996+00:00",
-      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-      "runners": [
-        {
-          "horse_id": "1057692",
-          "name": "Soames Forsyte",
-          "model_probability": 0.10569919392510864,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1063599",
-          "name": "Wilde And Dandy",
-          "model_probability": 0.10801926976320736,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1077018",
-          "name": "Have You A Minute",
-          "model_probability": 0.1131237735621874,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1105708",
-          "name": "Under The Sun",
-          "model_probability": 0.11622150465474168,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1153430",
-          "name": "Keats House",
-          "model_probability": 0.1275085886438285,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1164772",
-          "name": "Oilisa",
-          "model_probability": 0.11562223319014844,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1176818",
-          "name": "Typeface",
-          "model_probability": 0.11696837767635047,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1193865",
-          "name": "Symphony Of Joy",
-          "model_probability": 0.09535201872048135,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "962692",
-          "name": "Fools Rush In",
-          "model_probability": 0.10148503986394608,
-          "equal_chance_reference": 0.1111111111111111
-        }
-      ],
-      "winner_horse_id": "1153430",
-      "result_verification": "TWO_PUBLISHER_CORROBORATED",
-      "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-05T18:29:30.006245+00:00",
-      "publication_gate": "BLOCKED",
-      "model_validation": "UNVALIDATED",
-      "research_only": true
     }
   ],
   "settled_history_limit": 20,
   "race_cycle_audit": {
-    "checked_at_utc": "2026-12-05T19:09:30.856212+00:00",
+    "checked_at_utc": "2026-12-05T19:55:34.423566+00:00",
     "race_date_uk": "2026-12-05",
     "collection_scope": "CURRENT_AND_NEXT_UK_DAY",
-    "upcoming_observed_races": 21,
-    "upcoming_form_forecasts": 1,
-    "next_observed_start_utc": "2026-12-05T19:20:00+00:00",
-    "status": "UPCOMING_FORECASTS_AVAILABLE"
+    "upcoming_observed_races": 20,
+    "upcoming_form_forecasts": 0,
+    "next_observed_start_utc": "2026-12-06T11:55:00+00:00",
+    "status": "NO_SUPPORTED_UPCOMING_FORECASTS"
   },
   "limitations": [
     "Exploratory heuristic, not a trained or calibrated AI model.",
