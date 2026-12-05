@@ -51,6 +51,9 @@ async function main() {
       assert.equal(await gold.isVisible(),true,'Gold must remain visible independently of the slip panel');
       assert.equal(await gold.getByRole('link',{name:'Open Gold Council',exact:true}).isVisible(),true);
       assert.match(await gold.locator('#wildcard-result').innerText(),/Current seven-day review/);
+      const goldSports = await gold.locator('.wildcard-shortlist-top strong').allTextContents();
+      assert.equal(goldSports.length,4);
+      assert(!goldSports.some(text => /darts|rugby|golf|basketball|cricket/i.test(text)));
       assert.equal(await page.locator('#slip-panel #weekly-wildcard').count(),0);
       await page.locator('#research-pages summary').click();
       assert.equal(await page.getByRole('link',{name:'Daily Paper P/L',exact:true}).isVisible(),true,'Daily P/L remains a separate destination');
