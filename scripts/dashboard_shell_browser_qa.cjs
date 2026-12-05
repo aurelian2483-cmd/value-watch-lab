@@ -158,10 +158,20 @@ async function main() {
       await page.keyboard.press('Escape');
       assert.equal(await menu.evaluate(node => !node.parentElement.open && document.activeElement === node), true);
 
-      const name = await first.locator('.event-title').innerText();
-      const fixtureId = await first.getAttribute('data-event-id');
-      const start = await first.locator('time').getAttribute('datetime');
-      await first.getByRole('button', {name:'Watch ' + name}).click();
+      // Read the row and its Watch label together. A fixture title can be
+      // visually suppressed at a responsive breakpoint, and the live desk
+      // can replace the first row during an asynchronous snapshot refresh.
+      const fixture = await page.locator('#events .desk-market-row[data-event-id]').evaluateAll(rows =>
+        rows.map(row => {
+          const button = [...row.querySelectorAll('button[aria-label]')].find(b => /^Watch\s+\S/.test(b.getAttribute('aria-label') || ''));
+          return button && { fixtureId: row.dataset.eventId, label: button.getAttribute('aria-label'),
+            start: row.querySelector('time')?.getAttribute('datetime') };
+        }).find(row => row?.fixtureId && row.start) || null);
+      assert(fixture, 'A source fixture must have a named Watch button');
+      const {fixtureId, start, label} = fixture;
+      const name = label.replace(/^Watch\s+/, '').trim();
+      const fixtureRow = page.locator('#events .desk-market-row').filter({has:page.getByRole('button',{name:label,exact:true})});
+      await fixtureRow.getByRole('button', {name:label, exact:true}).click();
       await watch.getByRole('heading', {name, exact:true}).waitFor();
       await watch.getByText(/No approved event-specific provider/).waitFor();
       assert.equal(await watch.locator('iframe').count(), 0);
