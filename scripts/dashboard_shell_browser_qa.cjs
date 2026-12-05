@@ -46,6 +46,15 @@ async function main() {
       await page.locator('#events .desk-market-row').first().waitFor();
       assert.equal(await page.locator('#slip-panel').isVisible(),false,'Default homepage does not show the legacy paper panel');
       assert.equal(await page.locator('.mobile-slip-bar').isVisible(),false,'Default homepage does not show the mobile slip drawer button');
+      const gold = page.locator('#main-content #weekly-wildcard');
+      assert.equal(await gold.count(),1,'Original Gold section has one accessible home');
+      assert.equal(await gold.isVisible(),true,'Gold must remain visible independently of the slip panel');
+      assert.equal(await gold.getByRole('link',{name:'Open Gold Council',exact:true}).isVisible(),true);
+      assert.match(await gold.locator('#wildcard-result').innerText(),/Current seven-day review/);
+      const goldSports = await gold.locator('.wildcard-shortlist-top strong').allTextContents();
+      assert.equal(goldSports.length,4);
+      assert(!goldSports.some(text => /darts|rugby|golf|basketball|cricket/i.test(text)));
+      assert.equal(await page.locator('#slip-panel #weekly-wildcard').count(),0);
       await page.locator('#research-pages summary').click();
       assert.equal(await page.getByRole('link',{name:'Daily Paper P/L',exact:true}).isVisible(),true,'Daily P/L remains a separate destination');
       assert.equal(await page.getByRole('link',{name:'Standalone paper desk',exact:true}).isVisible(),true,'Archived paper controls remain reachable');
@@ -149,10 +158,20 @@ async function main() {
       await page.keyboard.press('Escape');
       assert.equal(await menu.evaluate(node => !node.parentElement.open && document.activeElement === node), true);
 
-      const name = await first.locator('.event-title').innerText();
-      const fixtureId = await first.getAttribute('data-event-id');
-      const start = await first.locator('time').getAttribute('datetime');
-      await first.getByRole('button', {name:'Watch ' + name}).click();
+      // Read the row and its Watch label together. A fixture title can be
+      // visually suppressed at a responsive breakpoint, and the live desk
+      // can replace the first row during an asynchronous snapshot refresh.
+      const fixture = await page.locator('#events .desk-market-row[data-event-id]').evaluateAll(rows =>
+        rows.map(row => {
+          const button = [...row.querySelectorAll('button[aria-label]')].find(b => /^Watch\s+\S/.test(b.getAttribute('aria-label') || ''));
+          return button && { fixtureId: row.dataset.eventId, label: button.getAttribute('aria-label'),
+            start: row.querySelector('time')?.getAttribute('datetime') };
+        }).find(row => row?.fixtureId && row.start) || null);
+      assert(fixture, 'A source fixture must have a named Watch button');
+      const {fixtureId, start, label} = fixture;
+      const name = label.replace(/^Watch\s+/, '').trim();
+      const fixtureRow = page.locator('#events .desk-market-row').filter({has:page.getByRole('button',{name:label,exact:true})});
+      await fixtureRow.getByRole('button', {name:label, exact:true}).click();
       await watch.getByRole('heading', {name, exact:true}).waitFor();
       await watch.getByText(/No approved event-specific provider/).waitFor();
       assert.equal(await watch.locator('iframe').count(), 0);
