@@ -22,7 +22,7 @@ const server=http.createServer(async(req,res)=>{
   const browser=await chromium.launch();
   const checked=[];
   try{
-    for(const entry of ['/', '/paper-lab/']){
+    for(const entry of ['/?legacySlips=1', '/paper-lab/']){
       for(const width of [1440,390]){
         const page=await browser.newPage({viewport:{width,height:870}});
         const errors=[];

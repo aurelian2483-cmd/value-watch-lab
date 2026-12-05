@@ -43,6 +43,13 @@ async function main() {
         } });
       });
       await page.goto(base + '/?sport=football');
+      await page.locator('#events .desk-market-row').first().waitFor();
+      assert.equal(await page.locator('#slip-panel').isVisible(),false,'Default homepage does not show the legacy paper panel');
+      assert.equal(await page.locator('.mobile-slip-bar').isVisible(),false,'Default homepage does not show the mobile slip drawer button');
+      await page.locator('#research-pages summary').click();
+      assert.equal(await page.getByRole('link',{name:'Daily Paper P/L',exact:true}).isVisible(),true,'Daily P/L remains a separate destination');
+      assert.equal(await page.getByRole('link',{name:'Standalone paper desk',exact:true}).isVisible(),true,'Archived paper controls remain reachable');
+      await page.goto(base + '/?sport=football&legacySlips=1');
       const first = page.locator('#events .desk-market-row').first();
       await first.waitFor();
       const watch = page.locator('#dashboard-watch');
