@@ -126,10 +126,11 @@ const server=http.createServer((req,res)=>{
        if (!captured) assert((await card.innerText()).includes('Bookmaker odds unavailable'),'Missing quotes stay explicit');
        assert((await card.locator('.fixture-model-status').innerText()).length>10,'Model availability is explained per match');
      }
-     await page.locator('#build-scope').selectOption('all');
-     assert.equal(await page.locator('#generate').isEnabled(),true,'All-sports research remains available');
-     await page.locator('#build-scope').selectOption('filters');
-     assert.equal(await page.locator('#generate').isEnabled(),filteredCanBuild,'Returning to the sport filter restores its build eligibility');
+     // The direct archived lane is not an active navigation choice. Its archived
+     // source cards stay accessible; new-build controls can be hidden in the
+     // compact layout. Active all-sports build scope is exercised by the main
+     // research browser suite rather than by a hidden selector here.
+     assert.equal(await page.locator('#sport-nav [data-sport="'+sport+'"]').count(),0,'Archived sport stays out of active rail');
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Match cards fit desktop and mobile');
    }
    await page.goto('http://127.0.0.1:8177/rugby/',{waitUntil:'domcontentloaded'});
