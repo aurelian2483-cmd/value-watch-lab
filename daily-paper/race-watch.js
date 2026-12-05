@@ -55,6 +55,10 @@ function makeWatch(docs,api,now){
 function mergeHistory(current,archive,now){
  const merged=new Map(current.map(r=>[r.id,r]));
  for(const h of archive){
+  for(const id of Array.isArray(h.supersedes)?h.supersedes:[]){
+   const provisional=merged.get(id);
+   if(typeof id==='string'&&id!==h.id&&provisional&&!provisional.highlighted.length&&!provisional.runners.some(r=>r.quote))merged.delete(id);
+  }
   const r=merged.get(h.id)||{id:h.id,off:h.off,name:h.name,course:h.course,source:link(h.source),seen:null,quoteSource:'',started:h.off<=now,cutoff:h.off<=now+300000,withdrawn:[],runners:[],highlighted:[]};
   const quote=(horse)=>{
    const archived=h.quotes[horse.id];const q=archived&&(!horse.quote||archived.seen>horse.quote.seen)?archived:horse.quote;

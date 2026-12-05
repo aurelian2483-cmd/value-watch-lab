@@ -12,6 +12,18 @@ const later={...base,quotes:{42:{...base.quotes[42],seen:off}}};
 assert.equal(W.mergeHistory([],unpack(later),now)[0].runners[0].odds,null);
 const current={...a,runners:[{...a.runners[0],quote:{...a.runners[0].quote,seen:off-200000,odds:5.5}}],highlighted:[]};
 assert.equal(W.mergeHistory([current],unpack(base),now)[0].runners[0].odds,5.5);
+const declaredId='952440|1796484420000',provisionalId='951943|1796484600000';
+const chepstow=file.races.find(r=>r.id===declaredId);
+// This archived pair eventually ages out of the rolling index.
+if(chepstow){
+ assert.deepEqual(chepstow.supersedes,[provisionalId]);
+ assert(!file.races.some(r=>r.id===provisionalId));
+ assert.equal(chepstow.quotes['1247483'].odds,6.5);
+}
+const provisional={...a,id:provisionalId,runners:[],highlighted:[]};
+const declared={...base,id:declaredId,supersedes:[provisionalId]};
+assert.deepEqual(W.mergeHistory([provisional],unpack(declared),now).map(r=>r.id),[declaredId]);
+assert.equal(W.mergeHistory([{...provisional,highlighted:[runner]}],unpack(declared),now).length,2);
 const data=O.validate(file,Date.now());
 assert(data.length>0);
 assert(data.some(r=>Object.values(r.quotes).some(q=>q.seen<r.off)));

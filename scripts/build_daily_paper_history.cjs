@@ -46,6 +46,16 @@ for(const r of rows.values()){
    r.quotes[q.horse_id]={odds:q.decimal,book:'Sky Bet',seen,source:snap.source,receipt:'research/horse-market-archive/'+uk.format(new Date(r.off))+'/'+r.id.split('|')[0]+'/'+file};
  }
 }
+// Sporting Life used a provisional ID/time before declarations for this race.
+// Keep both original source records in Git. Suppress the provisional card in the
+// display index only when the declared card has evidence and the old card has none.
+const provisional=rows.get('951943|1796484600000');
+const declared=rows.get('952440|1796484420000');
+if(provisional&&declared&&Object.keys(declared.quotes).length&&
+   !provisional.highlights.length&&!Object.keys(provisional.quotes).length){
+ declared.supersedes=[provisional.id];
+ rows.delete(provisional.id);
+}
 const races=[...rows.values()].filter(r=>r.field.length||r.highlights.length).sort((a,b)=>a.off-b.off||a.id.localeCompare(b.id));
 if(!races.length)throw Error('No source-backed racing records; existing index preserved.');
 const dest=path.join(root,'daily-paper/observed-racing.json');
