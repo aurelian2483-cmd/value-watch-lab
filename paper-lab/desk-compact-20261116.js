@@ -5,6 +5,9 @@
   const $ = id => document.getElementById(id);
   const rootURL = new URL('../', document.currentScript.src);
   const sports = { all: 'All sports', football: 'Football', racing: 'Horse racing', tennis: 'Tennis', nfl: 'NFL', darts: 'Darts', rugby: 'Rugby' };
+  const primarySports = (document.body.dataset.mainSports || '').split(/\s+/).filter(Boolean);
+  const mainSport = sport => !primarySports.length || primarySports.includes(sport);
+  const shownSport = (state, sport) => state.sport === 'all' ? mainSport(sport) : state.sport === sport;
   const discoveryOnly = {golf:'Golf', basketball:'Basketball', cricket:'Cricket'};
   Object.assign(sports, discoveryOnly);
   const symbols = { football: '⚽', racing: '♞', tennis: '◉', nfl: '◆', rugby: '🏉' };
@@ -219,7 +222,7 @@
   function filtered(state, includePast = false) {
     return state.events.filter(event => {
       const date = day(event.startUTC), started = Date.parse(event.startUTC) <= Date.now() + 300000;
-      return date >= state.plan.from && date <= state.plan.to && (state.sport === 'all' || event.sport === state.sport) && (state.competition === 'all' || event.competition === state.competition) && (!state.query || (event.name + ' ' + event.competition + ' ' + event.participants.map(p => p.name).join(' ')).toLocaleLowerCase('en-GB').includes(state.query)) && (includePast || state.eventView === 'all' || (state.eventView === 'history' ? started : !started));
+      return date >= state.plan.from && date <= state.plan.to && shownSport(state, event.sport) && (state.competition === 'all' || event.competition === state.competition) && (!state.query || (event.name + ' ' + event.competition + ' ' + event.participants.map(p => p.name).join(' ')).toLocaleLowerCase('en-GB').includes(state.query)) && (includePast || state.eventView === 'all' || (state.eventView === 'history' ? started : !started));
     });
   }
   function select(eventId, choiceId) {
@@ -911,6 +914,7 @@
   function renderFixtureCounts(state) {
     let total = 0;
     for (const sport of Object.keys(fixtureLabs)) {
+      if (primarySports.length && !shownSport(state, sport)) continue;
       const snapshot = loadFixtureSnapshot(sport);
       const available = snapshot.usable || snapshot.hasOfficial;
       const count = snapshot.loading ? '…' : available ? matchingFixtures(snapshot, state, sport).length : '—';
@@ -1186,7 +1190,7 @@
       priceOverview.hidden=notes.length===0;
       write(priceOverview,notes.join(' · ') + (notes.length?' · Snapshots, not live bookmaker offers.':''));
     }
-    const activeLabs = Object.keys(fixtureLabs).filter(sport => state.sport === sport || (state.sport === 'all' && !isReliability));
+    const activeLabs = Object.keys(fixtureLabs).filter(sport => shownSport(state, sport) && (state.sport !== 'all' || !isReliability));
     const fixtureRowsPresent = activeLabs.some(sport => matchingFixtures(loadFixtureSnapshot(sport),state,sport).length > 0);
     const visible = rows.slice(0, state.limit), root = $('events');
     root.setAttribute('aria-busy', String(!state.snapshotState && !Object.hasOwn(discoveryOnly, state.sport)));
@@ -1307,7 +1311,7 @@
       write($('event-summary'), fixtureCount + (fixtureCount === 1 ? ' match' : ' matches') + ' in the selected view · ' + state.plan.from + ' → ' + state.plan.to);
       write($('coverage-summary'), 'Schedule and model evidence appear on each match. Any captured prices are dated source observations.');
     } else {
-      write($('event-summary'), rows.length + ' research events' + (state.sport === 'all' && !isReliability ? ' + ' + fixtureCount + ' darts/rugby calendar matches' : '') + ' · ' + state.plan.from + ' → ' + state.plan.to + ' · UK time');
+      write($('event-summary'), rows.length + ' research events' + (state.sport === 'all' && !isReliability && !primarySports.length ? ' + ' + fixtureCount + ' darts/rugby calendar matches' : '') + ' · ' + state.plan.from + ' → ' + state.plan.to + ' · UK time');
     }
   }
 
@@ -1325,7 +1329,7 @@
       const count = filtered({ ...state, sport }).filter(event=>event.sport!=='rugby').length;
       write(element, sport === 'all' ? count + fixtureCount : count);
     });
-    const fixtureCompetitions = Object.keys(fixtureLabs).filter(sport => state.sport === 'all' || state.sport === sport).flatMap(sport => matchingFixtures(loadFixtureSnapshot(sport), {...state,competition:'all'}, sport).map(row => row.competition));
+    const fixtureCompetitions = Object.keys(fixtureLabs).filter(sport => shownSport(state, sport)).flatMap(sport => matchingFixtures(loadFixtureSnapshot(sport), {...state,competition:'all'}, sport).map(row => row.competition));
     const competitions = [...new Set([...filtered({ ...state, competition: 'all' }).map(event => event.competition), ...fixtureCompetitions])].filter(Boolean).sort(), signature = JSON.stringify(competitions);
     const outside = state.competition !== 'all' && !competitions.includes(state.competition);
     if (outside) competitions.push(state.competition);
@@ -1811,9 +1815,9 @@
         renderBottleneckFootball(root, lab);
       }
       if (state.sport === 'all' || state.sport === 'nfl') renderBottleneckNFL(root);
-      if (lab && (state.sport === 'all' || state.sport === 'darts')) renderBottleneckDarts(root,lab,state);
+      if (lab && shownSport(state, 'darts')) renderBottleneckDarts(root,lab,state);
       if (lab && (state.sport === 'all' || state.sport === 'racing')) renderBottleneckRacing(root,lab,state);
-      const rows = lab?.forSelection(state.sport, filtered(state), E.statusOf) || [];
+      const rows = (lab?.forSelection(state.sport, filtered(state), E.statusOf) || []).filter(row => state.sport !== 'all' || mainSport(row.key));
       const readiness = details(root, 'Readiness and previous research', 'bottleneck-paper-evidence');
       readiness.open = state.sport !== 'all' && state.sport !== 'football';
       const list = make(readiness, 'div', undefined, 'bottleneck-readiness-list');
@@ -2630,7 +2634,7 @@
   function renderResults() {
     loadIndependentResults();
     const root = $('results'), state = store.get(); root.replaceChildren();
-    const rows = state.events.filter(event => event.score && (state.sport === 'all' || state.sport === event.sport));
+    const rows = state.events.filter(event => event.score && shownSport(state, event.sport));
     if (!rows.length) empty(root, 'No corroborated finals in this feed', 'A missing result is not a loss and does not settle your slip. Finals appear only with source-backed evidence.');
     for (const event of rows.sort((a, b) => Date.parse(b.startUTC) - Date.parse(a.startUTC))) { const card = make(root, 'article', undefined, 'result-card'); make(card, 'span', event.competition + ' · ' + dateText(event.startUTC), 'event-meta'); make(card, 'h3', event.name); make(card, 'strong', event.score.label, 'result-score'); make(card, 'span', 'Two-publisher final · no slip settlement inferred', 'event-status'); provenance(details(card, 'Result sources'), event.score.sources); }
   }
@@ -2773,7 +2777,7 @@
     // Fill only empty paper slips; never replace user choices or historical legs.
     if (!persistence.failed && store.get().autoFill !== false && !freshDailyBusy && !wildcardBusy) {
       const state = store.get();
-      const eligible = state.events.filter(event => day(event.startUTC) >= state.plan.from && day(event.startUTC) <= state.plan.to);
+      const eligible = state.events.filter(event => mainSport(event.sport) && day(event.startUTC) >= state.plan.from && day(event.startUTC) <= state.plan.to);
       if (eligible.length && state.plan.slots.some(slot => !slot.legs.length)) {
         const generated = E.generateResearch(state.plan, eligible, Date.now(), { automatic: true });
         if (generated.slots.some((slot,index) => slot.legs.length !== state.plan.slots[index].legs.length)) savePlan(generated);
@@ -2802,7 +2806,7 @@
       // Preserve every existing leg, user edit and historical record on refresh.
       if (events.length && store.get().autoFill !== false && !persistence.failed && !freshDailyBusy && !wildcardBusy) {
         const current = store.get().plan;
-        const eligible = events.filter(event => !event.futureScheduleOnly && day(event.startUTC) >= current.from && day(event.startUTC) <= current.to);
+        const eligible = events.filter(event => mainSport(event.sport) && !event.futureScheduleOnly && day(event.startUTC) >= current.from && day(event.startUTC) <= current.to);
         if (current.slots.some(slot => !slot.legs.length) && eligible.length) {
           const generated = E.generateResearch(current, eligible, Date.now(), { automatic: true });
           if (generated.slots.some((slot, index) => slot.legs.length !== current.slots[index].legs.length)) savePlan(generated);
@@ -2865,7 +2869,7 @@
   for (const id of ['fresh-daily-slips','fresh-daily-slips-panel'])
     $(id)?.addEventListener('click', () => safely(createFreshDailySlips));
   $('build-scope').addEventListener('change', () => renderSportActions(store.get()));
-  $('generate').addEventListener('click', () => safely(() => { const state = store.get(); const scope = $('build-scope').value; const candidates = scope === 'all' ? state.events.filter(event => day(event.startUTC) >= state.plan.from && day(event.startUTC) <= state.plan.to) : filtered(state); savePlan(E.generateResearch(state.plan, candidates)); notice('Distinct research shortlists created where supported. Non-empty slips are retained. This is an evidence-coverage comparison, not verified value.'); }));
+  $('generate').addEventListener('click', () => safely(() => { const state = store.get(); const scope = $('build-scope').value; const candidates = scope === 'all' ? state.events.filter(event => mainSport(event.sport) && day(event.startUTC) >= state.plan.from && day(event.startUTC) <= state.plan.to) : filtered(state); savePlan(E.generateResearch(state.plan, candidates)); notice('Distinct research shortlists created where supported. Non-empty slips are retained. This is an evidence-coverage comparison, not verified value.'); }));
   $('slip-structure').addEventListener('change', event => safely(() => savePlan(E.setStructure(store.get().plan, store.get().slot + 1, event.target.value))));
   $('stake').addEventListener('input', event => { try { savePlan(E.setStake(store.get().plan, store.get().slot + 1, event.target.value || '0')); event.target.removeAttribute('aria-invalid'); } catch { event.target.setAttribute('aria-invalid', 'true'); } });
   $('stake').addEventListener('blur', () => { $('stake').value = store.get().plan.slots[store.get().slot].stakeMinor ? (store.get().plan.slots[store.get().slot].stakeMinor / 100).toFixed(2) : ''; $('stake').removeAttribute('aria-invalid'); });

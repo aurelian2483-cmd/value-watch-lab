@@ -27,6 +27,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 const sports = ['football','racing','tennis','nfl','darts','rugby','golf','basketball','cricket'];
+const homepageSports = sports.slice(0, 4);
 const routes = ['football-match','market-intelligence','racing-research','darts','rugby','sports-watch',
   'validation-centre','ops-control','wildcard','analyst','paper-lab'];
 const report = {repositoryScreenshots: [], syntheticChecks: [], accessibility: []};
@@ -387,14 +388,12 @@ async function exactCrossSport(page, base, width) {
   await page.route('**/other-sports-data.json',otherRoute);
   await page.clock.setFixedTime(now);
   await page.goto(base + '/?view=overview');
-  for (const sport of sports) {
+  for (const sport of homepageSports) {
     const choice = page.locator('.pro-quick-filters [data-pro-sport="'+sport+'"]');
     if (width === 1440) { await choice.focus(); await page.keyboard.press('Enter'); }
     else await choice.tap();
     assert.equal(await page.locator('#sport').inputValue(),sport);
     assert.equal(await page.evaluate(()=>document.activeElement.id),'sport-evidence');
-    if (['darts','rugby',...blocked].includes(sport))
-      assert.match(await page.locator('#sport-evidence').textContent(),/Exact fixture .*unavailable/);
   }
   for (const sport of ['racing','tennis','nfl']) {
     await page.locator('#pro-feature-sport').selectOption(sport);
@@ -553,7 +552,7 @@ async function repositoryFixtureLinks(page,base,width) {
       if (compact && !baseline) {
         const quickFilters = page.locator('.pro-quick-filters [data-pro-sport]');
         assert.deepEqual(await quickFilters.evaluateAll(buttons => buttons.map(button => button.dataset.proSport).sort()),
-          ['all', ...sports].sort());
+          ['all', ...homepageSports].sort());
         if (width === 390) {
           assert(await page.locator('.pro-featured-scroll').evaluate(el => {
             const evidence = el.querySelector('th:last-child').getBoundingClientRect();
@@ -565,10 +564,10 @@ async function repositoryFixtureLinks(page,base,width) {
         assert.match(await page.locator('#pro-feature-link-guide').textContent(),/Use the sport lanes/);
         assert.equal(await page.locator('#pro-featured-rows .pro-feature-event a').count(),0);
         await screenshot(page, 'research-lanes-' + width, '.pro-quick-filters');
-        await page.locator('.pro-quick-filters [data-pro-sport="rugby"]').click();
-        await page.getByRole('heading', {name:'Rugby evidence and workflow'}).waitFor();
+        await page.locator('.pro-quick-filters [data-pro-sport="racing"]').click();
+        await page.getByRole('heading', {name:'Horse racing evidence and workflow'}).waitFor();
         assert.equal(new URL(page.url()).searchParams.get('view'), 'visual-preview');
-        assert.equal(new URL(page.url()).searchParams.get('sport'), 'rugby');
+        assert.equal(new URL(page.url()).searchParams.get('sport'), 'racing');
         assert.equal(await page.locator('#sport-evidence').evaluate(el => el === document.activeElement),true);
         await page.goBack();
         await page.getByRole('heading', {name:'Cricket evidence and workflow'}).waitFor();

@@ -53,13 +53,12 @@ const server=http.createServer((req,res)=>{
    }
    assert((await page.locator('#pro-featured-status').innerText()).includes('No qualifying bets.') || (await page.locator('#pro-featured-status').innerText()).includes('unavailable'),'Homepage must clearly deny verified betting value when source feeds are absent or unverified');
 
-   assert.equal(await page.locator('.pro-darts-preview').count(),1,'Homepage must have one darts preview');
-   assert.equal(await page.locator('#pro-darts-feed-status').count(),0,'Detailed coverage must not clutter homepage');
-   assert((await page.locator('.pro-darts-preview-summary').innerText()).includes('no verified betting fixtures'),'Homepage must retain research warning');
-   assert.equal(await page.locator('.pro-darts-preview a[href="./darts/"]').count(),1,'Darts CTA must open laboratory');
-   const dartsFilter = page.locator('.pro-quick-filters [data-pro-sport="darts"]');
-   assert.equal(await dartsFilter.count(),1,'Darts fixtures should be available in the source-backed event filter');
-   assert.match(await dartsFilter.locator('[data-pro-count="darts"]').innerText(), /^(?:\d+|—)$/);
+   assert.equal(await page.locator('.pro-darts-preview').count(),0,'Archived sports do not clutter the homepage');
+   for (const sport of ['darts','rugby','golf','basketball','cricket']) {
+     assert.equal(await page.locator('[data-sport="'+sport+'"], [data-pro-sport="'+sport+'"]').count(),0);
+     assert.equal(await page.locator('#sport option[value="'+sport+'"]').getAttribute('hidden'),'');
+   }
+   assert.deepEqual(await page.locator('#pro-feature-sport option').evaluateAll(options => options.map(option => option.value)),['all','football','racing','tennis','nfl']);
    await page.goto('http://127.0.0.1:8177/darts/',{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>!document.getElementById('coverage-verification').textContent.includes('Checking published'),{timeout:12000});
    assert.equal(await page.locator('#coverage-confirmed').count(),1);
@@ -107,7 +106,7 @@ const server=http.createServer((req,res)=>{
    assert.deepEqual(errors,[],'Home page JS runtime errors');
    if(width<1020)await page.locator('#paper-close').click();
    for (const sport of ['darts','rugby']) {
-     await page.locator('#sport-nav button[data-sport="'+sport+'"]').click();
+     await page.goto('http://127.0.0.1:8177/?sport='+sport);
      await page.waitForFunction(s => {
        const panel=document.querySelector('[data-fixture-sport="'+s+'"]');
        return panel && !panel.textContent.includes('Loading '+s+' sources');

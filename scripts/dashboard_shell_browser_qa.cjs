@@ -67,7 +67,7 @@ async function main() {
         await page.locator('#research-pages [data-view=events]').click();
       }
       const sportsRail = page.locator('#dashboard-sports #sport-nav');
-      assert.equal(await sportsRail.locator('button[data-sport]').count(), 10);
+      assert.deepEqual(await sportsRail.locator('button[data-sport]').evaluateAll(buttons => buttons.map(button => button.dataset.sport)),['all','football','racing','tennis','nfl']);
       assert.equal(await sportsRail.evaluate(rail => getComputedStyle(rail).flexDirection), 'row');
       assert.equal(await page.locator('#slip-panel').isVisible(), width > 1020);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -95,7 +95,9 @@ async function main() {
       const tile = id => engine.locator('button[data-method="' + id + '"]');
       const lanes = page.locator('[data-bottleneck-lane]');
       const activate = async (sport, expected) => {
-        await sportsRail.locator(`button[data-sport="${sport}"]`).click();
+        const tab = sportsRail.locator(`button[data-sport="${sport}"]`);
+        if (await tab.count()) await tab.click();
+        else await page.goto(base + '/?sport=' + sport); // Preserve coverage of explicitly visited archive lanes.
         if (width <= 680) await page.locator('.dashboard-slip-tools:not([open]) > summary').click();
         const disclosure = page.locator('#engine-details:not([open]) > summary');
         if (await disclosure.count()) await disclosure.click();
@@ -117,8 +119,7 @@ async function main() {
         for (const sport of ['football', 'racing', 'tennis', 'nfl', 'darts', 'basketball', 'cricket', 'golf']) {
           await activate(sport, [sport]);
         }
-        await activate('all', ['football', 'racing', 'tennis', 'nfl', 'darts', 'rugby_union',
-          'rugby_league', 'basketball', 'cricket', 'golf']);
+        await activate('all', ['football', 'racing', 'tennis', 'nfl']);
       }
       await sportsRail.locator('button[data-sport="football"]').click();
       await tile('bottleneck').click();await tile('current').click();
