@@ -6,7 +6,7 @@ negative-binomial,distribution,count-probability,football|rugby,development_evid
 elo,distinct-algorithm,ratings,football|tennis|rugby|nfl|darts,development_evidence,Player or team rating updates,tennis/set_ratings_results.json|nfl/rest_results.json
 glicko,distinct-algorithm,ratings,football|tennis|darts,development_evidence,Rating uncertainty and date-batched ATP match updates,tennis/glicko_results.json
 bradley-terry,distinct-model,ratings,football|tennis|darts,development_evidence,Monthly penalized pairwise logistic ratings on earlier decisive matches,benchmark-audit/paired_ratings_results.json
-ewma,feature-transformation,time-weighting,football|horse-racing|tennis|nfl|darts|rugby,pipeline_to_specify,"Specify the input series, cutoff, consuming baseline and ablation before a forecast comparison.",
+ewma,feature-transformation,time-weighting,football|horse-racing|tennis|nfl|darts|rugby,identified_development_test,Compare calendar-time exponentially weighted attack and defence residuals with the archived 365-day Gamma update.,
 cusum,diagnostic,change-detection,football|horse-racing|tennis|nfl|darts|rugby,assessment_to_specify,"Specify an aligned forecast, residual or feature series and the assessment estimand using the listed inputs.",
 kalman,distinct-algorithm,state-estimation,football|horse-racing|tennis|nfl|darts|rugby,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
 bayesian-hierarchical,framework,inference,football|horse-racing|tennis|nfl|darts|rugby,pipeline_to_specify,"Specify the input series, cutoff, consuming baseline and ablation before a forecast comparison.",
@@ -19,14 +19,14 @@ skellam,distribution,count-probability,football,development_evidence,Full-suppor
 beta-binomial,distribution,discrete-probability,football|tennis|darts|nfl|rugby,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
 zip,model-variant,count-probability,football|rugby,development_evidence,Independent zero-inflated Poisson with fixed marginal means,benchmark-audit/goal_dispersion_results.json
 hurdle-poisson,model-variant,count-probability,football|rugby,development_evidence,Venue-specific zero odds fit on past seasons with zero-truncated positive counts,benchmark-audit/goal_hurdle_results.json
-com-poisson,distribution,count-probability,football|rugby,identified_development_test,"Estimate or fix count dispersion using earlier EPL goal counts, normalize the tail explicitly and score on the fixed fixture set.",
+com-poisson,distribution,count-probability,football|rugby,development_evidence,Mean-matched COM-Poisson dispersion and prior-season count-likelihood choice,benchmark-audit/count_updates_results.json
 geometric,distribution,discrete-probability,football|tennis|darts|nfl|rugby,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
 softmax,feature-transformation,discrete-choice,horse-racing,development_evidence,Racing win probabilities,racing/hong_kong_results.json
 plackett-luce,distinct-model,rank-models,horse-racing,development_evidence,Exact top-four inclusion probabilities,racing/hong_kong_results.json
 davidson-ties,model-variant,ratings,football|tennis|rugby|nfl|darts,development_evidence,Football three-way Elo challenger component,six-season-results.json
 thurstone-case-v,distinct-model,ratings,football|tennis|rugby|nfl|darts,development_evidence,Monthly common-variance probit comparisons with identified rating scale,benchmark-audit/paired_ratings_results.json
 trueskill,distinct-algorithm,ratings,football|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
-conditional-logit,distinct-model,discrete-choice,horse-racing,identified_development_test,Fit field-normalized winner utilities on earlier Hong Kong race dates; audit as-of field identity.,
+conditional-logit,distinct-model,discrete-choice,horse-racing,development_evidence,Fit historical venue-specific jockey effect conditional on recorded Hong Kong fields; pre-off field provenance incomplete,racing/conditional_field_results.json
 bayes-rule,framework,statistical-inference,football|horse-racing|tennis|rugby|nfl|darts,pipeline_to_specify,"Specify the input series, cutoff, consuming baseline and ablation before a forecast comparison.",
 exp-time-decay,feature-transformation,time-series,football|horse-racing|tennis|rugby|nfl|darts,development_evidence,180-day half-life in prior fixture weights,benchmark-audit/opponent_strength_results.json
 z-score,feature-transformation,time-series,football|horse-racing|tennis|rugby|nfl|darts,pipeline_to_specify,"Specify the input series, cutoff, consuming baseline and ablation before a forecast comparison.",
@@ -45,7 +45,7 @@ moving-average-model,distinct-model,time-series,football|horse-racing|tennis|rug
 arima,model-variant,time-series,football|horse-racing|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
 arch,distinct-model,time-series,football|horse-racing|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
 garch,model-variant,time-series,football|horse-racing|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
-holt-trend,model-variant,time-series,football|horse-racing|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
+holt-trend,model-variant,time-series,football|horse-racing|tennis|rugby|nfl|darts,identified_development_test,Extrapolate a damped team scoring trend from earlier fixtures and compare with a level-only model.,
 haar-wavelet,feature-transformation,time-series,football|horse-racing|tennis|rugby|nfl|darts,pipeline_to_specify,"Specify the input series, cutoff, consuming baseline and ablation before a forecast comparison.",
 entropy,diagnostic,probability-forecasting,football|horse-racing|tennis|rugby|nfl|darts,development_evidence,Mean Shannon entropy of baseline and pair-adjusted probability vectors,benchmark-audit/head_to_head_results.json|pair_sports_results.json
 kl,diagnostic,probability-forecasting,football|horse-racing|tennis|rugby|nfl|darts,development_evidence,Mean directed KL divergence from baseline to pair-adjusted vectors,benchmark-audit/head_to_head_results.json|pair_sports_results.json
@@ -61,7 +61,7 @@ stacking,ensemble,probability-forecasting,football|horse-racing|tennis|rugby|nfl
 bma,ensemble,probability-forecasting,football|horse-racing|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
 temperature,calibration,probability-forecasting,football|horse-racing|tennis|rugby|nfl|darts,development_evidence,Fixed 1.30 and prior-season fitted temperature,benchmark-audit/results.json|benchmark-audit/prior_calibration_results.json
 platt,calibration,probability-forecasting,football|horse-racing|tennis|rugby|nfl|darts,development_evidence,Prior-season sigmoid recalibration of binary or conditional decisive wins,recalibrate_sports_results.json
-beta-calibration,calibration,probability-forecasting,football|horse-racing|tennis|rugby|nfl|darts,identified_development_test,"Fit monotone beta calibration on earlier ATP winner probabilities, report against match Elo.",
+beta-calibration,calibration,probability-forecasting,football|horse-racing|tennis|rugby|nfl|darts,development_evidence,Season-frozen monotone beta calibration of match or conditional decisive probabilities,beta_sports_results.json
 kaplan-meier,distinct-algorithm,survival-and-reliability,horse-racing|tennis|football|rugby|nfl,missing_evidence,Final score and fixture date do not reconstruct a first-goal or first-score risk set.,missing-evidence.csv
 nelson-aalen,distinct-algorithm,survival-and-reliability,horse-racing|tennis|football|rugby|nfl,missing_evidence,Final score and fixture date do not reconstruct a first-goal or first-score risk set.,missing-evidence.csv
 cox-ph,distinct-model,survival-and-reliability,horse-racing|tennis|football|rugby|nfl,missing_evidence,The present team-score and completed-match replays omit an auditable censoring process.,missing-evidence.csv
@@ -84,7 +84,7 @@ random-forest,ensemble,regression,football|horse-racing|tennis|rugby|nfl|darts,d
 gradient-boost,ensemble,regression,football|horse-racing|tennis|rugby|nfl|darts,development_evidence,60 shallow additive trees per scoring side,benchmark-audit/prior_learners_results.json
 pca,feature-transformation,multivariate-statistics,football|horse-racing|tennis|rugby|nfl|darts,pipeline_to_specify,"Specify the input series, cutoff, consuming baseline and ablation before a forecast comparison.",
 kmeans,distinct-algorithm,multivariate-statistics,football|horse-racing|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
-pagerank,distinct-algorithm,network-science,football|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
+pagerank,distinct-algorithm,network-science,football|tennis|rugby|nfl|darts,identified_development_test,"Orient prior decisive matches from loser to winner, split draws, and score a fixed rating link against recent form.",
 elo-home,model-variant,ratings,football|tennis|rugby|nfl|darts,development_evidence,Home-adjusted strength in three-way forecasts,nfl/rest_results.json
 massey,distinct-model,ratings,football|tennis|rugby|nfl|darts,development_evidence,Opponent-adjusted margin regression on prior scores,benchmark-audit/massey_football_results.json|tennis/massey_tennis_results.json|nfl/massey_nfl_results.json|massey_rugby_results.json
 colley,distinct-algorithm,ratings,football|tennis|rugby|nfl|darts,development_evidence,Opponent-adjusted rolling win-loss ratings and sport-specific probability links,benchmark-audit/colley_football_results.json|tennis/colley_tennis_results.json|colley_team_sports_results.json
@@ -92,7 +92,7 @@ hungarian,distinct-algorithm,operations-research,football|rugby|nfl,supporting_c
 ev,diagnostic,decision-theory,football|horse-racing|tennis|rugby|nfl|darts,decision_only,Requires a specified action and utility or policy. Standalone forecast loss has no decision target.,
 kelly,decision,decision-theory,football|horse-racing|tennis|rugby|nfl|darts,decision_only,Requires a specified action and utility or policy. Standalone forecast loss has no decision target.,
 hoeffding,diagnostic,discrete-probability,football|tennis|darts|nfl|rugby,assessment_to_specify,"Specify an aligned forecast, residual or feature series and the assessment estimand using the listed inputs.",
-wilson,diagnostic,discrete-probability,football|tennis|darts|nfl|rugby,identified_development_test,"Compute descriptive score intervals for binary calibration bins, with clustered dependence flagged.",
+wilson,diagnostic,discrete-probability,football|tennis|darts|nfl|rugby,development_evidence,Descriptive observed-frequency intervals by forecast bin; assumes independent Bernoulli draws,beta_sports_results.json
 darts-finish-dp,distinct-algorithm,sport-scoring,darts,missing_evidence,"Inspected darts match-result snapshots do not establish attempts, targets or bust histories.",missing-evidence.csv
 tennis-game,model-variant,sport-scoring,tennis,development_evidence,Advantage-game hold chance from earlier player serve and opponent return records,tennis/serve_game_results.json
 bellman-policy,distinct-algorithm,stochastic-computation,football|horse-racing|tennis|rugby|nfl|darts,decision_only,Requires a specified action and utility or policy. Standalone forecast loss has no decision target.,
@@ -117,7 +117,7 @@ cumulative-incidence,distinct-model,survival-and-reliability,horse-racing|tennis
 spsa,distinct-algorithm,numerical-optimisation,football|horse-racing|tennis|rugby|nfl|darts,supporting_computation,"Specify a consuming model, numerical reference and tolerance, then compare accuracy and downstream forecast sensitivity.",
 poisson-regression,distinct-model,count-probability,football|rugby,development_evidence,Penalized joint count regression,benchmark-audit/opponent_strength_results.json
 poisson-attack-defence,model-variant,count-probability,football,development_evidence,Joint attack and defence with venue effects,benchmark-audit/opponent_strength_results.json
-gamma-poisson-update,distinct-algorithm,count-probability,football|rugby,identified_development_test,Pool historical team scoring rates with a Gamma prior specified before the season.,
+gamma-poisson-update,distinct-algorithm,count-probability,football|rugby,development_evidence,Rolling team goals relative to benchmark scoring exposure with Gamma conjugate updating,benchmark-audit/count_updates_results.json
 beta-bernoulli-update,distinct-algorithm,discrete-probability,football|tennis|darts|nfl|rugby,development_evidence,"Beta(62,38) posterior mean of earlier service points in the rolling window",tennis/serve_game_results.json
 dirichlet-update,distinct-algorithm,count-probability,football|rugby|nfl|darts,development_evidence,Expanding smoothed league frequencies,results.json
 normal-normal-update,distinct-algorithm,regression,football|horse-racing|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
@@ -230,7 +230,7 @@ generalized-schur,distinct-algorithm,numerical-linear-algebra,football|horse-rac
 linear-solve-backward-error,diagnostic,numerical-linear-algebra,football|horse-racing|tennis|rugby|nfl|darts,supporting_computation,"Specify a consuming model, numerical reference and tolerance, then compare accuracy and downstream forecast sensitivity.",
 laplace,distribution,probability-reference-laws,football|horse-racing|tennis|rugby|nfl|darts,development_evidence,Latent Laplace law for ordered three-way margin outcomes,benchmark-audit/ordinal_football_results.json
 logistic-residual,distribution,probability-reference-laws,football|horse-racing|tennis|rugby|nfl|darts,development_evidence,Latent logistic law for ordered three-way margin outcomes,benchmark-audit/ordinal_football_results.json
-student-t-residual,distribution,probability-reference-laws,football|horse-racing|tennis|rugby|nfl|darts,identified_development_test,Use a fixed Student-t link with ordered EPL margin thresholds; fit thresholds on preceding seasons.,
+student-t-residual,distribution,probability-reference-laws,football|horse-racing|tennis|rugby|nfl|darts,development_evidence,Season-frozen ordered football margin law at three and eight degrees of freedom,benchmark-audit/student_links_results.json
 chi-square-law,distribution,probability-reference-laws,football|horse-racing|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
 f-reference-law,distribution,probability-reference-laws,football|horse-racing|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,
 triangular-law,distribution,probability-reference-laws,football|horse-racing|tennis|rugby|nfl|darts,unassessed_application,Check the listed input dependencies for the proposed sport and specify the output and chronological comparison.,

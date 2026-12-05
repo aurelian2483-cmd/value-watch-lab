@@ -7,12 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "beta-calibration":"Fit monotone beta calibration on earlier ATP winner probabilities, report against match Elo.",
-    "com-poisson":"Estimate or fix count dispersion using earlier EPL goal counts, normalize the tail explicitly and score on the fixed fixture set.",
-    "gamma-poisson-update":"Pool historical team scoring rates with a Gamma prior specified before the season.",
-    "student-t-residual":"Use a fixed Student-t link with ordered EPL margin thresholds; fit thresholds on preceding seasons.",
-    "conditional-logit":"Fit field-normalized winner utilities on earlier Hong Kong race dates; audit as-of field identity.",
-    "wilson":"Compute descriptive score intervals for binary calibration bins, with clustered dependence flagged.",
+    "pagerank":"Orient prior decisive matches from loser to winner, split draws, and score a fixed rating link against recent form.",
+    "ewma":"Compare calendar-time exponentially weighted attack and defence residuals with the archived 365-day Gamma update.",
+    "holt-trend":"Extrapolate a damped team scoring trend from earlier fixtures and compare with a level-only model.",
 }
 
 
