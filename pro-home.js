@@ -105,6 +105,7 @@ function ready(){
 }
 function cell(parent,label){const td=document.createElement('td');td.textContent=String(label);parent.append(td)}
 const FEATURE_PAGE_SIZE=6;
+const mainSports=(document.body.dataset.mainSports||'').split(/\s+/).filter(Boolean);
 const feedLabels={football:'Football',racing:'Horse racing',other:'Tennis/NFL',darts:'Darts',rugby:'Rugby'};
 const stateLabels={UNAVAILABLE:'unavailable',STALE_OR_UNDATED:'stale or undated',PARTIAL_RECORDS:'partial coverage',
  GATE_UNVERIFIED:'safeguards unverified',SCHEMA_UNVERIFIED:'format unverified'};
@@ -416,7 +417,7 @@ async function showFeatured(){
  loading=true;if(refresh)refresh.disabled=true;
  status.textContent='Checking published research sources…';
  const now=Date.now();featureClock=now;
- const ids=Sources.SOURCES.filter(source=>source.id!=='history').map(source=>source.id);
+ const ids=Sources.SOURCES.filter(source=>source.id!=='history'&&(!mainSports.length||!['darts','rugby'].includes(source.id))).map(source=>source.id);
  try{
   const [feeds,expanded,prices,horseModels,contextFeed]=await Promise.all([
    Promise.all(ids.map(id=>Sources.load(id,'./',window.fetch.bind(window),now))),
@@ -432,12 +433,15 @@ async function showFeatured(){
   schedulePriceExpiry();
   racingContext={feed:contextFeed,cards:new Map((feeds.find(feed=>feed.id==='racing')?.data?.races||[]).filter(Boolean).map(card=>[String(card.race_id),card]))};
   racing=Sources.racingEvidence(summary.upcoming,feeds.find(feed=>feed.id==='racing'),horseModels,now);
-  const all=document.querySelector('[data-pro-count="all"]');if(all)all.textContent=summary.available.length?String(summary.totalAvailable):'—';
-  featured=Sources.featuredOrder(summary.upcoming);page=0;
+  const active=mainSports.length?mainSports:Sources.sports;
+  const available=active.filter(sport=>summary.counts[sport]!==null);
+  featured=Sources.featuredOrder(summary.upcoming.filter(event=>active.includes(event.sport)));page=0;
+  const all=document.querySelector('[data-pro-count="all"]');
+  if(all)all.textContent=available.length?String(available.reduce((total,sport)=>total+summary.counts[sport],0)):'—';
   health.textContent=feeds.filter(x=>x.state==='OBSERVED').length+'/'+feeds.length+' current source groups'+(invalid.length?' · review needed':'');
   const stamps=feeds.filter(x=>x.fresh&&Number.isFinite(x.generatedAt)).map(x=>x.generatedAt);
   const updated=stamps.length?new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(Math.min(...stamps))):'unavailable';
-  status.textContent=summary.upcoming.length+' upcoming events with start times · '+summary.available.length+'/'+Sources.sports.length+' timed-feed sports with usable data · oldest usable source snapshot '+(updated==='unavailable'?updated:updated+' UK')+(invalid.length?' · '+invalid.map(x=>feedLabels[x.id]+' '+stateLabels[x.state]).join(', '):'')+'. No verified bookmaker odds are assumed. Recorded prices and research EV require matched evidence. No qualifying bets.';
+  status.textContent=featured.length+' upcoming events with start times · '+available.length+'/'+active.length+' timed-feed sports with usable data · oldest usable source snapshot '+(updated==='unavailable'?updated:updated+' UK')+(invalid.length?' · '+invalid.map(x=>feedLabels[x.id]+' '+stateLabels[x.state]).join(', '):'')+'. No verified bookmaker odds are assumed. Recorded prices and research EV require matched evidence. No qualifying bets.';
  }catch{
   featured=[];page=0;
   for(const count of document.querySelectorAll('[data-pro-count]'))count.textContent='—';
