@@ -5,6 +5,7 @@
  const ukDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
  const ukTime=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
  const today=ukDate.format(new Date());
+ const FETCH_TIMEOUT_MS=15000;
  $('today-label').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+' · UK time';
  const validDoc=d=>!!(d&&d.research_only===true&&d.model_validation==='UNVALIDATED'&&d.publication_gate==='BLOCKED');
  const localDay=t=>{const n=Date.parse(t||'');return Number.isFinite(n)?ukDate.format(new Date(n)):''};
@@ -12,7 +13,20 @@
  const pct=x=>(x*100).toFixed(1)+'%';
  const fmtAge=t=>Number.isFinite(Date.parse(t))?ukTime.format(new Date(t))+' UK':'time unavailable';
  const showError=m=>{$('page-error').hidden=false;$('page-error').textContent=m;$('overall-status').textContent='Research load incomplete'};
- const fetchJSON=async name=>{const res=await fetch(new URL(name,root),{cache:'no-store'});if(!res.ok)throw Error(name+' unavailable ('+res.status+')');const doc=await res.json();if(!validDoc(doc))throw Error(name+' failed research safeguards');return doc};
+ const fetchJSON=async name=>{
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),FETCH_TIMEOUT_MS);
+   try{
+     const res=await fetch(new URL(name,root),{cache:'no-store',signal:controller.signal});
+     if(!res.ok)throw Error(name+' unavailable ('+res.status+')');
+     const doc=await res.json();
+     if(!validDoc(doc))throw Error(name+' failed research safeguards');
+     return doc;
+   }catch(e){
+     if(e&&e.name==='AbortError')throw Error(name+' timed out after '+(FETCH_TIMEOUT_MS/1000)+' seconds');
+     throw e;
+   }finally{clearTimeout(timer)}
+ };
  function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e}
  function rowMetric(parent,label,value){const d=node('div',undefined,'gate-metric');d.append(node('span',label),node('strong',value));parent.append(d)}
  function buildFootball(doc){
@@ -21,7 +35,7 @@
      .map(r=>{const m=r.current_season_comparison||r.football_data_season_comparison;const probs=m?[m.prob_home,m.prob_draw,m.prob_away]:[];
        if(!m||probs.length!==3||!probs.every(p=>safeNum(p)&&p>=0&&p<=1))return null;
        const names=[r.home+' win','Draw',r.away+' win'],idx=probs.indexOf(Math.max(...probs));
-       return {sport:'Football',event:r.home+' vs '+r.away,market:names[idx],probability:probs[idx],fairOdds:1/probs[idx],detail:'Current-season venue sample: '+(m.home_venue_matches??'?')+' home / '+(m.away_venue_matches??'?')+' away · '+(m.small_sample?'small sample':'sample size not flagged small'),freshness:m.observed_at_utc||doc.generated_at_utc,blocker:'Unvalidated estimate · no matched odds · team-news/lineup verification absent from this feed',start:r.kickoff_utc}};
+       return {sport:'Football',event:r.home+' vs '+r.away,market:names[idx],probability:probs[idx],fairOdds:1/probs[idx],detail:'Current-season venue sample: '+(m.home_venue_matches??'?')+' home / '+(m.away_venue_matches??'?')+' away · '+(m.small_sample?'small sample':'sample size not flagged small')),freshness:m.observed_at_utc||doc.generated_at_utc,blocker:'Unvalidated estimate · no matched odds · team-news/lineup verification absent from this feed',start:r.kickoff_utc}};
      }).filter(Boolean);
  }
  function buildRacing(raceDoc,forecastDoc){
