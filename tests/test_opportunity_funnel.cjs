@@ -52,10 +52,11 @@ async function execute({failName=null,hangName=null,fastTimeout=false}={}){
   };
   const schedule=(fn,ms,...args)=>setTimeout(fn,fastTimeout&&ms===15000?0:ms,...args);
   vm.runInNewContext(app,{document,fetch,URL,Intl,Date:FixedDate,AbortController,setTimeout:schedule,clearTimeout,console});
-  for(let i=0;i<25;i++){
+  const deadline=Date.now()+1000;
+  while(Date.now()<deadline){
     const status=elements.get('overall-status')?.textContent||'';
     if(status.startsWith('Automatic scan complete')||status.startsWith('Partial feed')||status==='Research load incomplete')break;
-    await new Promise(resolve=>setImmediate(resolve));
+    await new Promise(resolve=>setTimeout(resolve,5));
   }
   return {elements,calls};
 }
