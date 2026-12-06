@@ -1,77 +1,85 @@
 'use strict';
 (() => {
  const $=id=>document.getElementById(id);
- const type=$('arb-type'),outcomes=$('arb-outcomes');
- const templates={3:[['Home win',''],['Draw',''],['Away win','']],2:[['Side A wins',''],['Side B wins','']]};
- function outcomeFields(){
-   outcomes.replaceChildren();
-   templates[type.value].forEach((row,i)=>{
-     const wrap=document.createElement('div');wrap.className='outcome-row';
-     const label=document.createElement('label');label.textContent='Outcome';
-     const name=document.createElement('input');name.type='text';name.maxLength=80;name.value=row[0];name.required=true;name.setAttribute('aria-label','Outcome '+(i+1));
-     label.append(name);
-     const priceLabel=document.createElement('label');priceLabel.textContent='Odds · decimal or fractional';
-     const price=document.createElement('input');price.type='text';price.inputMode='decimal';price.placeholder='e.g. 2.80 or 9/5';price.required=true;price.setAttribute('aria-label','Odds for '+row[0]);
-     priceLabel.append(price);
-     const sourceLabel=document.createElement('label');sourceLabel.textContent='Source or bookmaker (manual)';
-     const source=document.createElement('input');source.type='text';source.maxLength=80;source.placeholder='Optional label';source.setAttribute('aria-label','Source for '+row[0]);
-     sourceLabel.append(source);
-     wrap.append(label,priceLabel,sourceLabel);outcomes.append(wrap);
-   });
+ const root=new URL('../',document.currentScript.src);
+ const ukDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
+ const ukTime=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
+ const today=ukDate.format(new Date());
+ $('today-label').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+' · UK time';
+ const validDoc=d=>!!(d&&d.research_only===true&&d.model_validation==='UNVALIDATED'&&d.publication_gate==='BLOCKED');
+ const localDay=t=>{const n=Date.parse(t||'');return Number.isFinite(n)?ukDate.format(new Date(n)):''};
+ const safeNum=x=>typeof x==='number'&&Number.isFinite(x);
+ const pct=x=>(x*100).toFixed(1)+'%';
+ const fmtAge=t=>Number.isFinite(Date.parse(t))?ukTime.format(new Date(t))+' UK':'time unavailable';
+ const showError=m=>{$('page-error').hidden=false;$('page-error').textContent=m;$('overall-status').textContent='Research load incomplete'};
+ const fetchJSON=async name=>{const res=await fetch(new URL(name,root),{cache:'no-store'});if(!res.ok)throw Error(name+' unavailable ('+res.status+')');const doc=await res.json();if(!validDoc(doc))throw Error(name+' failed research safeguards');return doc};
+ function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e}
+ function rowMetric(parent,label,value){const d=node('div',undefined,'gate-metric');d.append(node('span',label),node('strong',value));parent.append(d)}
+ function buildFootball(doc){
+   const rows=Array.isArray(doc.upcoming_fixtures)?doc.upcoming_fixtures:[];
+   return rows.filter(r=>localDay(r.kickoff_utc)===today&&Date.parse(r.kickoff_utc)>Date.now())
+     .map(r=>{const m=r.current_season_comparison||r.football_data_season_comparison;const probs=m?[m.prob_home,m.prob_draw,m.prob_away]:[];
+       if(!m||probs.length!==3||!probs.every(p=>safeNum(p)&&p>=0&&p<=1))return null;
+       const names=[r.home+' win','Draw',r.away+' win'],idx=probs.indexOf(Math.max(...probs));
+       return {sport:'Football',event:r.home+' vs '+r.away,market:names[idx],probability:probs[idx],fairOdds:1/probs[idx],detail:'Current-season venue sample: '+(m.home_venue_matches??'?')+' home / '+(m.away_venue_matches??'?')+' away · '+(m.small_sample?'small sample':'sample size not flagged small'),freshness:m.observed_at_utc||doc.generated_at_utc,blocker:'Unvalidated estimate · no matched odds · team-news/lineup verification absent from this feed',start:r.kickoff_utc}};
+     }).filter(Boolean);
  }
- function parseOdds(raw){
-   const s=String(raw||'').trim().replace(/,/g,'.');
-   if(/^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?$/.test(s)){
-     const [a,b]=s.split('/').map(Number);if(b<=0)return NaN;return a/b+1;
+ function buildRacing(raceDoc,forecastDoc){
+   const races=(raceDoc.races||[]).filter(r=>localDay(r.startUTC)===today&&Date.parse(r.startUTC)>Date.now());
+   const forecasts=forecastDoc.forecasts||[];
+   const byId=new Map(forecasts.filter(f=>f&&typeof f.race_id==='string').map(f=>[String(f.race_id),f]));
+   const results=[];
+   for(const race of races){
+     const f=byId.get(String(race.race_id));if(!f)continue;
+     const active=new Set((race.runners||[]).filter(h=>h.active_runner===true&&h.runner_status==='RUNNER').map(h=>String(h.horse_id)));
+     const runners=(f.runners||[]).filter(h=>active.has(String(h.horse_id))).map(h=>({name:h.name||h.runner_name,prob:h.win_probability??h.probability,usable:h.context_features?.usable_runs??h.form?.usable_runs})).filter(h=>h.name&&safeNum(h.prob)&&h.prob>0&&h.prob<1);
+     if(!runners.length)continue;
+     runners.sort((a,b)=>b.prob-a.prob);
+     const h=runners[0];
+     results.push({sport:'Horse racing',event:(race.racecourse||f.racecourse)+' · '+(race.name||f.race_name),market:h.name+' to win',probability:h.prob,fairOdds:1/h.prob,detail:'Active runner · '+(h.usable??'unknown')+' usable form runs · experimental context model',freshness:f.generated_at_utc||forecastDoc.generated_at_utc,blocker:'Unvalidated forecast · no matched price · verify final runner, going and non-runners',start:race.startUTC});
    }
-   return Number(s);
+   return results;
  }
- const pounds=n=>'£'+n.toFixed(2);
- const oddsText=n=>n.toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
- function calculateArb(event){
-   event.preventDefault();
-   const total=Number($('arb-total').value);
-   const entries=[...outcomes.querySelectorAll('.outcome-row')].map(row=>({
-     name:row.querySelector('input[aria-label^="Outcome"]').value.trim(),
-     odds:parseOdds(row.querySelector('input[aria-label^="Odds"]').value),
-     source:row.querySelector('input[aria-label^="Source"]').value.trim()||'Not supplied'
-   }));
-   if(!Number.isFinite(total)||total<=0){$('arb-result').className='result bad';$('arb-result').textContent='Enter a total stake greater than £0.';return}
-   if(entries.some(x=>!x.name||!Number.isFinite(x.odds)||x.odds<=1)){ $('arb-result').className='result bad';$('arb-result').textContent='Enter valid odds above 1.0 for every outcome. Fractional examples: 13/10 or 5/2.';return}
-   const sum=entries.reduce((n,x)=>n+1/x.odds,0),returned=total/sum,profit=returned-total,roi=profit/total*100;
-   const isArb=sum<1-1e-12;
-   const result=$('arb-result');result.className='result '+(isArb?'good':'bad');
-   const heading=document.createElement('p');heading.innerHTML=isArb?'<strong>The entered prices meet the theoretical arbitrage condition.</strong>':'<strong>No theoretical arbitrage at these entered prices.</strong>';
-   result.replaceChildren(heading);
-   const metrics=document.createElement('div');metrics.className='metric-grid';
-   [[ 'Implied-probability sum',(sum*100).toFixed(2)+'%' ],['Equal gross return',pounds(returned)],['Theoretical net per outcome',(profit>=0?'+':'')+pounds(profit)]].forEach(([a,b])=>{const d=document.createElement('div');d.className='metric';const s=document.createElement('span');s.textContent=a;const strong=document.createElement('strong');strong.textContent=b;d.append(s,strong);metrics.append(d)});
-   result.append(metrics);
-   const wrap=document.createElement('div');wrap.className='table-wrap';
-   const table=document.createElement('table');
-   table.innerHTML='<thead><tr><th>Outcome</th><th>Entered odds</th><th>Source</th><th>Balanced stake</th><th>Gross return</th><th>Net result</th></tr></thead>';
-   const body=document.createElement('tbody');
-   entries.forEach(x=>{const stake=total*(1/x.odds)/sum;const row=document.createElement('tr');[x.name,oddsText(x.odds),x.source,pounds(stake),pounds(stake*x.odds),(stake*x.odds-total>=0?'+':'')+pounds(stake*x.odds-total)].forEach((value,i)=>{const cell=document.createElement('td');if(i===0){const strong=document.createElement('strong');strong.textContent=value;cell.append(strong)}else cell.textContent=value;row.append(cell)});body.append(row)});
-   table.append(body);wrap.append(table);result.append(wrap);
-   const note=document.createElement('p');note.style.marginTop='12px';note.textContent=isArb?'Mathematical only: the calculation assumes all outcomes are covered with matching market rules and that every listed stake is accepted in full. Fees, limits, voids, price changes and settlement differences can remove the profit.':'Balanced stakes equalise the gross return, but at least one risk remains and the equalised return is below total stake.';
-   result.append(note);
+ function fresh(doc,hours){const age=Date.now()-Date.parse(doc.generated_at_utc||'');return Number.isFinite(age)&&age>=0&&age<=hours*3600000}
+ function renderCandidates(rows){
+   rows.sort((a,b)=>b.probability-a.probability);
+   const shortlist=rows.slice(0,10),target=$('candidate-list');target.replaceChildren();
+   if(!shortlist.length){target.append(node('div','No upcoming events with usable probability forecasts passed today’s basic source checks. The funnel returns PASS instead of filling the list.','empty-state'));$('shortlist-count').textContent='0 leads';$('shortlist-note').textContent='No picks were forced. Check again after the next source refresh.';return}
+   shortlist.forEach((c,i)=>{const card=node('article',undefined,'candidate');const rank=node('div',String(i+1).padStart(2,'0'),'rank');const main=node('div');const title=node('h3',c.event);const sub=node('p',c.sport+' · '+fmtAge(c.start)+' · '+c.market);const block=node('div',c.blocker,'candidate-blocker');main.append(title,sub,block);const value=node('div',undefined,'candidate-metric');value.append(node('strong',pct(c.probability)),node('span','experimental estimate'),node('span','Fair price '+c.fairOdds.toFixed(2)));card.append(rank,main,value);target.append(card)});
+   $('shortlist-count').textContent=shortlist.length+' research lead'+(shortlist.length===1?'':'s');
+   $('shortlist-note').textContent='Sorted by experimental model probability, not by value. This is a research shortlist—not a betting ranking. '+(rows.length>10?(rows.length-10)+' more events remain in the evidence pool.':'');
  }
- function calculateEV(event){
-   event.preventDefault();
-   const odds=parseOdds($('ev-odds').value),p=Number($('ev-prob').value)/100,stake=Number($('ev-stake').value);
-   const result=$('ev-result');
-   if(!Number.isFinite(odds)||odds<=1||!Number.isFinite(p)||p<=0||p>=1||!Number.isFinite(stake)||stake<=0){result.className='result bad';result.textContent='Enter odds above 1.0, a probability between 0 and 100%, and a stake above £0.';return}
-   const ev=p*odds-1,fair=1/p,breakEven=1/odds,expectedNet=stake*ev;
-   result.className='result '+(ev>0?'good':'bad');
-   const top=document.createElement('p');top.innerHTML=ev>0?'<strong>Positive EV on your entered probability.</strong>':'<strong>No positive EV on your entered probability.</strong>';
-   result.replaceChildren(top);
-   const metrics=document.createElement('div');metrics.className='metric-grid';
-   [['Entered odds',oddsText(odds)],['Fair odds from entered probability',oddsText(fair)],['Break-even probability',(breakEven*100).toFixed(2)+'%'],['Calculated EV',(ev*100).toFixed(2)+'%'],['Expected net on illustrative stake',(expectedNet>=0?'+':'')+pounds(expectedNet)],['Stake used for illustration',pounds(stake)]].forEach(([a,b])=>{const d=document.createElement('div');d.className='metric';const s=document.createElement('span');s.textContent=a;const strong=document.createElement('strong');strong.textContent=b;d.append(s,strong);metrics.append(d)});
-   result.append(metrics);
-   const note=document.createElement('p');note.style.marginTop='12px';note.textContent='This result follows only from the probability you entered. It does not establish that the estimate is accurate, independent, or profitable over time, and the illustrative stake is not a recommendation.';
-   result.append(note);
+ async function run(){
+   $('overall-status').textContent='Loading today’s football and racing snapshots…';
+   const names=['football-expanded-data.json','racing-research-data.json','horse-predictions-data.json'];
+   const results=await Promise.allSettled(names.map(fetchJSON));
+   const docs={};results.forEach((r,i)=>{if(r.status==='fulfilled')docs[names[i]]=r.value});
+   const problems=results.map((r,i)=>r.status==='rejected'?names[i]+': '+r.reason.message:null).filter(Boolean);
+   const football=docs['football-expanded-data.json'],racing=docs['racing-research-data.json'],horse=docs['horse-predictions-data.json'];
+   const fRows=football?buildFootball(football):[],rRows=racing&&horse?buildRacing(racing,horse):[];
+   const fTotal=football?(football.upcoming_fixtures||[]).filter(r=>localDay(r.kickoff_utc)===today&&Date.parse(r.kickoff_utc)>Date.now()).length:0;
+   const rTotal=racing?(racing.races||[]).filter(r=>localDay(r.startUTC)===today&&Date.parse(r.startUTC)>Date.now()).length:0;
+   const validSources=[football,racing,horse].filter(Boolean).length;
+   $('stage-one-count').textContent=(fTotal+rTotal)+' events';
+   $('slate-metrics').replaceChildren();
+   [['Football',fTotal],['Horse races',rTotal],['Published feeds',validSources+'/3']].forEach(([a,b])=>{const d=node('div',undefined,'metric');d.append(node('small',a),node('strong',b));$('slate-metrics').append(d)});
+   $('source-times').textContent='Football snapshot '+(football?fmtAge(football.generated_at_utc):'unavailable')+' · Racing '+(racing?fmtAge(racing.generated_at_utc):'unavailable')+' · Horse model '+(horse?fmtAge(horse.generated_at_utc):'unavailable');
+   $('stage-two-count').textContent=(fRows.length+rRows.length)+' with forecasts';
+   $('evidence-metrics').replaceChildren();
+   rowMetric($('evidence-metrics'),'Upcoming football events',fTotal);
+   rowMetric($('evidence-metrics'),'Upcoming races',rTotal);
+   rowMetric($('evidence-metrics'),'Forecasts available',fRows.length+rRows.length);
+   const freshOk=(!football||fresh(football,36))&&(!racing||fresh(racing,6))&&(!horse||fresh(horse,6));
+   $('evidence-note').textContent=(freshOk?'Snapshot age is within the desk’s freshness window. ':'At least one snapshot is stale or time-invalid. ')+(fTotal+rTotal-(fRows.length+rRows.length))+' event(s) lack a usable forecast. Injury/news checks are not included in these feeds.';
+   $('stage-three-count').textContent=(fRows.length+rRows.length)+' probability estimates';
+   $('math-metrics').replaceChildren();
+   [['Football estimates',fRows.length],['Racing estimates',rRows.length],['Validated models','0']].forEach(([a,b])=>{const d=node('div',undefined,'math-card');d.append(node('span',a),node('strong',b));$('math-metrics').append(d)});
+   const freshPrices=0;
+   $('ev-state').textContent=freshPrices?'Price check available':'PASS · no current price set';
+   $('arb-state').textContent='PASS · no cross-book outcome set';
+   renderCandidates([...fRows,...rRows]);
+   $('overall-status').textContent=problems.length?'Partial feed · '+problems.length+' source issue(s)':'Automatic scan complete · published snapshots only';
+   if(problems.length)showError(problems.join(' · '));
  }
- type.addEventListener('change',outcomeFields);
- $('arb-form').addEventListener('submit',calculateArb);
- $('ev-form').addEventListener('submit',calculateEV);
- outcomeFields();
+ run().catch(e=>showError('The automatic scan could not finish: '+e.message));
 })();
