@@ -66,8 +66,10 @@ def smooth(history,key,prior,nprior):
     total,count=history.get(key,(0,0))
     return (total+nprior*prior)/(count+nprior)
 
-def run(path, observe=None, observe_strengths=None):
+def run(path, observe=None, observe_strengths=None, through=None):
     races,coverage=load(path)
+    if through is not None:
+        races = [r for r in races if r[0]<=through]
     days=sorted({r[0] for r in races})
     start=days[-120]
     history=defaultdict(lambda:np.zeros(2))

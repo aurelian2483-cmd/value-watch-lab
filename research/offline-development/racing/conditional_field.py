@@ -12,13 +12,16 @@ from hong_kong import load,run
 from jockey_form import features
 
 
-def evaluate(path):
-    jockey,coverage = features(load(path)[0])
+def evaluate(path, previous_window=False):
+    races = load(path)[0]
+    days = sorted({r[0] for r in races})
+    through = days[-121] if previous_window else None
+    jockey,coverage = features([r for r in races if through is None or r[0]<=through])
     dates = defaultdict(list)
     def collect(day,race,base,ranks,old):
         rid = race["race_id"]
         dates[day].append((rid,base,int(np.flatnonzero(ranks==1)[0])))
-    run(path,observe_strengths=collect)
+    reference = run(path,observe_strengths=collect,through=through)
     history,offsets,fits = [],{},[]
     for i,day in enumerate(sorted(dates)):
         if i%20==0:
@@ -39,11 +42,16 @@ def evaluate(path):
     def observe(day, model, losses):
         daily[day][model] += losses
     result = analyze(path,lambda _: (offsets,coverage),"conditional_jockey","runners_with_prior_jockey_at_venue",
-        base_offsets=jockey,base_label="fixed_jockey",observe_loss=observe)
-    ref = json.loads(Path(__file__).with_name("jockey_form_results.json").read_text())
-    for k,item in result["development"].items():
-        for name,value in item["metrics"]["fixed_jockey"].items():
-            assert abs(value-ref["development"][k]["metrics"]["plus_jockey_form"][name])<1e-12
+        base_offsets=jockey,base_label="fixed_jockey",observe_loss=observe,through=through)
+    if previous_window:
+        assert sorted(daily)==days[-240:-120]
+        result["date_range"] = [min(daily),max(daily)]
+        result["draw_increment_over_going"] = reference["draw_increment_over_going"]
+    else:
+        ref = json.loads(Path(__file__).with_name("jockey_form_results.json").read_text())
+        for k,item in result["development"].items():
+            for name,value in item["metrics"]["fixed_jockey"].items():
+                assert abs(value-ref["development"][k]["metrics"]["plus_jockey_form"][name])<1e-12
     periods = np.array([daily[day] for day in sorted(daily)]).reshape(6,20,2,2).sum(axis=1)
     for meta,totals in zip(fits,periods):
         meta["win_top_four_gain_pct"] = (100*(1-totals[1]/totals[0])).tolist()
@@ -51,4 +59,4 @@ def evaluate(path):
 
 
 if __name__=="__main__":
-    print(json.dumps(evaluate(Path(sys.argv[1])),indent=2))
+    print(json.dumps(evaluate(Path(sys.argv[1]), previous_window=sys.argv[2:]==["--previous-window"]),indent=2))

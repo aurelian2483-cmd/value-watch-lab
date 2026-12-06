@@ -7,9 +7,8 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "pagerank":"Orient prior decisive matches from loser to winner, split draws, and score a fixed rating link against recent form.",
-    "ewma":"Compare calendar-time exponentially weighted attack and defence residuals with the archived 365-day Gamma update.",
-    "holt-trend":"Extrapolate a damped team scoring trend from earlier fixtures and compare with a level-only model.",
+    "hits-hub-authority":"Compare HITS opponent hub and authority scores with the archived PageRank and one-step football ranking, guarding disconnected graphs.",
+    "simple-ar":"Fit a prior-season autoregression on team scoring residuals and compare against the existing level-only forecast.",
 }
 
 

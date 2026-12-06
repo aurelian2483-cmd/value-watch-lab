@@ -30,8 +30,9 @@ def features(races):
     return stored,coverage
 
 def analyze(path, feature_fn=features, label="plus_prior_sectional", prior_count="runners_with_prior_same_distance_sectional",
-            base_offsets=None, base_label="going_draw", observe_loss=None):
-    offsets,coverage = feature_fn(load(path)[0])
+            base_offsets=None, base_label="going_draw", observe_loss=None, through=None):
+    races = load(path)[0]
+    offsets,coverage = feature_fn(races if through is None else [r for r in races if r[0]<=through])
     daily = defaultdict(lambda:np.zeros((2,2)))
     bins = np.zeros((2,2,10,3))
     brier = np.zeros((2,2))
@@ -57,7 +58,7 @@ def analyze(path, feature_fn=features, label="plus_prior_sectional", prior_count
                 brier[model,k] += error.mean() if k else error.sum()
                 idx = np.minimum((10*p).astype(int),9)
                 bins[model,k] += np.stack([np.bincount(idx,weights=w,minlength=10) for w in (None,p,y)],axis=1)
-    original = run(path,observe_strengths=record)
+    original = run(path,observe_strengths=record,through=through)
     assert coverage["paired_races"]==original["sample"]["scored_races"]
     totals = np.array([daily[d] for d in sorted(daily)])
     assert len(totals)==120
