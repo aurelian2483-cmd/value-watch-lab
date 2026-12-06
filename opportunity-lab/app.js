@@ -35,7 +35,7 @@
      .map(r=>{const m=r.current_season_comparison||r.football_data_season_comparison;const probs=m?[m.prob_home,m.prob_draw,m.prob_away]:[];
        if(!m||probs.length!==3||!probs.every(p=>safeNum(p)&&p>=0&&p<=1))return null;
        const names=[r.home+' win','Draw',r.away+' win'],idx=probs.indexOf(Math.max(...probs));
-       return {sport:'Football',event:r.home+' vs '+r.away,market:names[idx],probability:probs[idx],fairOdds:1/probs[idx],detail:'Current-season venue sample: '+(m.home_venue_matches??'?')+' home / '+(m.away_venue_matches??'?')+' away · '+(m.small_sample?'small sample':'sample size not flagged small')),freshness:m.observed_at_utc||doc.generated_at_utc,blocker:'Unvalidated estimate · no matched odds · team-news/lineup verification absent from this feed',start:r.kickoff_utc}};
+       return {sport:'Football',event:r.home+' vs '+r.away,market:names[idx],probability:probs[idx],fairOdds:1/probs[idx],detail:'Current-season venue sample: '+(m.home_venue_matches??'?')+' home / '+(m.away_venue_matches??'?')+' away · '+(m.small_sample?'small sample':'sample size not flagged small'),freshness:m.observed_at_utc||doc.generated_at_utc,blocker:'Unvalidated estimate · no matched odds · team-news/lineup verification absent from this feed',start:r.kickoff_utc};
      }).filter(Boolean);
  }
  function buildRacing(raceDoc,forecastDoc){
