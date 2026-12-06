@@ -81,11 +81,10 @@
   const persistence = S.createPersistence(storage, key, validateWorkspace, message => write($('storage'), message));
   const restored = persistence.read();
   const initial = restored || { version: 4, plan: E.createPlan({ from: today(), to: plusDays(today(), 6) }), history: [], claims: [], journal: [] };
-  // Never silently discard a populated expired plan when this browser is reopened.
-  // Empty expired plans may start a new default range without erasing research.
-  if(initial.autoFill !== false && initial.plan && typeof initial.plan.to==='string' && initial.plan.to<today() &&
-     initial.plan.slots.every(slot => !slot.legs.length)){
-    initial.plan=E.createPlan({from:today(),to:plusDays(today(),6)});
+  // Advance an expired view to the current seven-day window without discarding saved legs.
+  // Saved selections remain in their slips and retain their original event identities.
+  if(initial.autoFill !== false && initial.plan && typeof initial.plan.to==='string' && initial.plan.to<today()){
+    initial.plan=E.updateRange(initial.plan,today(),plusDays(today(),6));
   }
   function urlFilters() {
     const params = new URLSearchParams(location.search);
