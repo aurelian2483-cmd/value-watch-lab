@@ -1,56 +1,27 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111827">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111521">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="description" content="Manual, paper-only arbitrage and expected-value calculators using odds and probability estimates you enter.">
-<title>Opportunity Lab | Value Watch</title>
-<link rel="stylesheet" href="./style.css?v=1">
-<script defer src="./app.js?v=1"></script>
-</head>
-<body>
-<header class="top"><a class="brand" href="../">VALUE<span>WATCH</span></a><span class="mode">MANUAL INPUT · PAPER RESEARCH</span></header>
+<meta name="description" content="Automatic daily football and horse-racing research funnel. Evidence, probability, value and combination checks.">
+<title>Daily Opportunity Funnel | Value Watch</title>
+<link rel="stylesheet" href="./style.css?v=funnel-1"><script defer src="./app.js?v=funnel-1"></script>
+</head><body>
+<header class="topbar"><a href="../" class="brand">VALUE<span>WATCH</span></a><span class="top-tag">AUTOMATIC DAILY RESEARCH · PAPER ONLY</span></header>
 <main>
-<div class="intro"><p class="eyebrow">OPPORTUNITY LAB <span>↗</span></p><h1>Check the maths.<br><em>Keep the uncertainty visible.</em></h1><p>Enter the odds and your own probability estimate. No bookmaker feed is connected, no picks are supplied, and no bet is placed.</p></div>
-<div class="notice"><strong>Research tools, not guarantees.</strong> Arbitrage is theoretical only when every possible outcome is covered and the markets use matching rules. Expected value depends entirely on the probability estimate you enter; it is not proof that the estimate is accurate.</div>
-<nav class="tabs" aria-label="Calculators"><a href="#arbitrage">Arbitrage calculator</a><a href="#value">Expected-value calculator</a><a href="../">Back to research desk</a></nav>
-<section id="arbitrage" class="panel">
-<div class="panel-heading"><div><p class="eyebrow">01 · COVER EVERY OUTCOME</p><h2>Manual arbitrage check</h2><p>Use a separate manually entered price for each mutually exclusive outcome.</p></div><span class="tag">NO LIVE FEED</span></div>
-<form id="arb-form">
-<div class="form-grid">
-<label>Event or market<input id="arb-event" type="text" maxlength="120" placeholder="e.g. Team A vs Team B"></label>
-<label>Market type<select id="arb-type"><option value="3">Football 1X2 · 3 outcomes</option><option value="2">Two-outcome market</option></select></label>
-<label>Total paper stake (£)<input id="arb-total" type="number" min="0.01" max="100000" step="0.01" value="180"></label>
+<section class="hero"><p class="eyebrow">DAILY OPPORTUNITY FUNNEL <span>↘</span></p><h1>Start with the full slate.<br><em>Keep narrowing to the strongest research.</em></h1><p>Football and horse-racing events move through evidence, probability and market checks. The bottom shows up to 10 research leads when the data supports them.</p><div class="hero-status"><span class="live-dot"></span><strong id="today-label">Loading UK date…</strong><span id="overall-status">Reading published research</span></div></section>
+<div class="disclosure"><strong>Research output, not a promise of profit.</strong> Models are UNVALIDATED and publication remains BLOCKED. No live bookmaker prices are requested. Without usable odds, the site cannot calculate EV or arbitrage; without enough evidence, it shows PASS.</div>
+<div id="page-error" class="page-error" role="status" hidden></div>
+<div class="funnel">
+<section class="stage stage-one" aria-labelledby="stage-one-title"><div class="stage-heading"><span class="stage-number">01</span><div><p class="stage-kicker">START · ALL EVENTS</p><h2 id="stage-one-title">Today’s full slate</h2></div><span id="stage-one-count" class="stage-count">Loading</span></div><p class="stage-copy">The funnel begins with every upcoming football fixture and declared horse race found in the published source snapshots.</p><div class="metrics" id="slate-metrics"><div class="metric"><small>Football</small><strong>—</strong></div><div class="metric"><small>Horse races</small><strong>—</strong></div><div class="metric"><small>Source snapshots</small><strong>—</strong></div></div><p class="stage-foot" id="source-times">Checking source times…</p></section>
+<div class="funnel-link"><span></span></div>
+<section class="stage stage-two" aria-labelledby="stage-two-title"><div class="stage-heading"><span class="stage-number">02</span><div><p class="stage-kicker">INVESTIGATE · SOURCE QUALITY</p><h2 id="stage-two-title">Evidence gate</h2></div><span id="stage-two-count" class="stage-count">Checking</span></div><p class="stage-copy">Event identity, start time, active runner status, model availability and sample size are checked. Missing team-news, lineup, fatigue or race-day evidence stays visible as a gap.</p><div class="gate-grid" id="evidence-metrics"></div><p class="stage-foot" id="evidence-note">Investigation coverage is being checked…</p></section>
+<div class="funnel-link"><span></span></div>
+<section class="stage stage-three" aria-labelledby="stage-three-title"><div class="stage-heading"><span class="stage-number">03</span><div><p class="stage-kicker">CALCULATE · FAIR PROBABILITY</p><h2 id="stage-three-title">Mathematical screen</h2></div><span id="stage-three-count" class="stage-count">Checking</span></div><p class="stage-copy">The research model’s highest-probability outcome is compared with its sample and timestamp. Fair odds are shown as 1 ÷ probability; this is a model estimate, not a verified edge.</p><div class="math-cards" id="math-metrics"></div><p class="stage-foot">No accumulator probability is inferred by multiplying unvalidated forecasts. Event dependence and uncertainty must be assessed first.</p></section>
+<div class="funnel-link"><span></span></div>
+<section class="stage stage-four" aria-labelledby="stage-four-title"><div class="stage-heading"><span class="stage-number">04</span><div><p class="stage-kicker">CHECK · PRICE AND COMBINATION</p><h2 id="stage-four-title">Value &amp; arbitrage gate</h2></div><span class="stage-count pass-tag">PRICE REQUIRED</span></div><div class="two-gates"><article><span class="gate-symbol">EV</span><h3>Positive expected value</h3><p>Needs a defensible probability and an odds quote for the same market. Current quotes are not supplied by this research feed.</p><strong id="ev-state">PASS · no matched price</strong></article><article><span class="gate-symbol arb">↔</span><h3>Arbitrage</h3><p>Needs prices covering every possible outcome, with matching settlement rules. One price per outcome from one board cannot establish an arbitrage.</p><strong id="arb-state">PASS · no cross-book set</strong></article></div><p class="stage-foot">No live bookmaker feed is connected. The site will only calculate these checks when a dated price set is available; it will never fill missing prices with guesses.</p></section>
+<div class="funnel-link"><span></span></div>
+<section class="stage stage-five" aria-labelledby="stage-five-title"><div class="stage-heading"><span class="stage-number">05</span><div><p class="stage-kicker">FINISH · RESEARCH SHORTLIST</p><h2 id="stage-five-title">Top research leads</h2></div><span id="shortlist-count" class="stage-count">—</span></div><p class="stage-copy">Up to 10 events with the strongest available model signals are shown for investigation. A lead is not a betting recommendation; fewer than five may pass the data checks.</p><div id="candidate-list" class="candidate-list"><div class="empty-state">Waiting for today’s research snapshots.</div></div><p id="shortlist-note" class="stage-foot">The shortlist will not force a minimum number of picks.</p></section>
 </div>
-<div id="arb-outcomes" class="outcomes" aria-live="polite"></div>
-<button class="primary" type="submit">Calculate balanced stakes</button>
-</form>
-<div id="arb-result" class="result" role="status" aria-live="polite"><p>Enter a price for every outcome to see the balanced stake split.</p></div>
-</section>
-<section id="value" class="panel">
-<div class="panel-heading"><div><p class="eyebrow">02 · ESTIMATE AGAINST PRICE</p><h2>Manual expected-value check</h2><p>Compare one price with your own estimated chance of the outcome.</p></div><span class="tag">USER ESTIMATE</span></div>
-<form id="ev-form">
-<div class="form-grid">
-<label>Event or selection<input id="ev-event" type="text" maxlength="120" placeholder="e.g. Team A to win"></label>
-<label>Odds (decimal or fractional)<input id="ev-odds" type="text" inputmode="decimal" placeholder="e.g. 2.15 or 23/20" required></label>
-<label>Your estimated chance (%)<input id="ev-prob" type="number" min="0.01" max="99.99" step="0.01" placeholder="e.g. 49.5" required></label>
-<label>Illustrative stake (£)<input id="ev-stake" type="number" min="0.01" max="100000" step="0.01" value="1"></label>
-</div>
-<button class="primary" type="submit">Calculate from my estimate</button>
-</form>
-<div id="ev-result" class="result" role="status" aria-live="polite"><p>Enter odds and a probability estimate to see the arithmetic.</p></div>
-</section>
-<section class="method">
-<h2>What the numbers mean</h2>
-<ul>
-<li><strong>Arbitrage:</strong> the sum of 1 ÷ decimal odds must be below 1 for a theoretical equal-return split. Missing an outcome, differing settlement rules, voids, limits, or rejected bets can remove the apparent edge.</li>
-<li><strong>Expected value:</strong> (estimated probability × decimal odds) − 1. A positive result means positive only under the probability you entered. It does not validate that estimate.</li>
-<li><strong>Fractional odds:</strong> enter them like <code>13/10</code>; the calculator converts them to decimal odds, including returned stake.</li>
-</ul>
-</section>
-<footer>Paper research only · Models remain UNVALIDATED · No real-money transactions · 18+</footer>
-</main>
-</body>
-</html>
+<footer>Paper research only · Models UNVALIDATED · Publication BLOCKED · No live bookmaker prices · No real bets placed</footer>
+</main></body></html>
