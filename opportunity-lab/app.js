@@ -32,7 +32,7 @@
    for(const race of races){
      const f=byId.get(String(race.race_id));if(!f)continue;
      const active=new Set((race.runners||[]).filter(h=>h.active_runner===true&&h.runner_status==='RUNNER').map(h=>String(h.horse_id)));
-     const runners=(f.runners||[]).filter(h=>active.has(String(h.horse_id))).map(h=>({name:h.name||h.runner_name,prob:h.win_probability??h.probability,usable:h.context_features?.usable_runs??h.form?.usable_runs})).filter(h=>h.name&&safeNum(h.prob)&&h.prob>0&&h.prob<1);
+     const runners=(f.runners||[]).filter(h=>active.has(String(h.horse_id))).map(h=>({name:h.name||h.runner_name,prob:h.model_probability??h.win_probability??h.probability,usable:h.context_features?.usable_runs??h.form?.usable_runs})).filter(h=>h.name&&safeNum(h.prob)&&h.prob>0&&h.prob<1);
      if(!runners.length)continue;
      runners.sort((a,b)=>b.prob-a.prob);
      const h=runners[0];
@@ -45,7 +45,7 @@
    rows.sort((a,b)=>b.probability-a.probability);
    const shortlist=rows.slice(0,10),target=$('candidate-list');target.replaceChildren();
    if(!shortlist.length){target.append(node('div','No upcoming events with usable probability forecasts passed today’s basic source checks. The funnel returns PASS instead of filling the list.','empty-state'));$('shortlist-count').textContent='0 leads';$('shortlist-note').textContent='No picks were forced. Check again after the next source refresh.';return}
-   shortlist.forEach((c,i)=>{const card=node('article',undefined,'candidate');const rank=node('div',String(i+1).padStart(2,'0'),'rank');const main=node('div');const title=node('h3',c.event);const sub=node('p',c.sport+' · '+fmtAge(c.start)+' · '+c.market);const block=node('div',c.blocker,'candidate-blocker');main.append(title,sub,block);const value=node('div',undefined,'candidate-metric');value.append(node('strong',pct(c.probability)),node('span','experimental estimate'),node('span','Fair price '+c.fairOdds.toFixed(2)));card.append(rank,main,value);target.append(card)});
+   shortlist.forEach((c,i)=>{const card=node('article',undefined,'candidate');const rank=node('div',String(i+1).padStart(2,'0'),'rank');const main=node('div');const title=node('h3',c.event);const sub=node('p',c.sport+' · '+fmtAge(c.start)+' · '+c.market);const block=node('div',c.blocker,'candidate-blocker');main.append(title,sub,block);const value=node('div',undefined,'candidate-metric');value.append(node('strong',pct(c.probability)),node('span','experimental estimate'),node('span','Model line '+c.fairOdds.toFixed(2)));card.append(rank,main,value);target.append(card)});
    $('shortlist-count').textContent=shortlist.length+' research lead'+(shortlist.length===1?'':'s');
    $('shortlist-note').textContent='Sorted by experimental model probability, not by value. This is a research shortlist—not a betting ranking. '+(rows.length>10?(rows.length-10)+' more events remain in the evidence pool.':'');
  }
