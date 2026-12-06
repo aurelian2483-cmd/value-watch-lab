@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="Manual, paper-only arbitrage and expected-value calculators using odds and probability estimates you enter.">
+<title>Opportunity Lab | Value Watch</title>
+<link rel="stylesheet" href="./style.css?v=1">
+<script defer src="./app.js?v=1"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="../">VALUE<span>WATCH</span></a><span class="mode">MANUAL INPUT · PAPER RESEARCH</span></header>
+<main>
+<div class="intro"><p class="eyebrow">OPPORTUNITY LAB <span>↗</span></p><h1>Check the maths.<br><em>Keep the uncertainty visible.</em></h1><p>Enter the odds and your own probability estimate. No bookmaker feed is connected, no picks are supplied, and no bet is placed.</p></div>
+<div class="notice"><strong>Research tools, not guarantees.</strong> Arbitrage is theoretical only when every possible outcome is covered and the markets use matching rules. Expected value depends entirely on the probability estimate you enter; it is not proof that the estimate is accurate.</div>
+<nav class="tabs" aria-label="Calculators"><a href="#arbitrage">Arbitrage calculator</a><a href="#value">Expected-value calculator</a><a href="../">Back to research desk</a></nav>
+<section id="arbitrage" class="panel">
+<div class="panel-heading"><div><p class="eyebrow">01 · COVER EVERY OUTCOME</p><h2>Manual arbitrage check</h2><p>Use a separate manually entered price for each mutually exclusive outcome.</p></div><span class="tag">NO LIVE FEED</span></div>
+<form id="arb-form">
+<div class="form-grid">
+<label>Event or market<input id="arb-event" type="text" maxlength="120" placeholder="e.g. Team A vs Team B"></label>
+<label>Market type<select id="arb-type"><option value="3">Football 1X2 · 3 outcomes</option><option value="2">Two-outcome market</option></select></label>
+<label>Total paper stake (£)<input id="arb-total" type="number" min="0.01" max="100000" step="0.01" value="180"></label>
+</div>
+<div id="arb-outcomes" class="outcomes" aria-live="polite"></div>
+<button class="primary" type="submit">Calculate balanced stakes</button>
+</form>
+<div id="arb-result" class="result" role="status" aria-live="polite"><p>Enter a price for every outcome to see the balanced stake split.</p></div>
+</section>
+<section id="value" class="panel">
+<div class="panel-heading"><div><p class="eyebrow">02 · ESTIMATE AGAINST PRICE</p><h2>Manual expected-value check</h2><p>Compare one price with your own estimated chance of the outcome.</p></div><span class="tag">USER ESTIMATE</span></div>
+<form id="ev-form">
+<div class="form-grid">
+<label>Event or selection<input id="ev-event" type="text" maxlength="120" placeholder="e.g. Team A to win"></label>
+<label>Odds (decimal or fractional)<input id="ev-odds" type="text" inputmode="decimal" placeholder="e.g. 2.15 or 23/20" required></label>
+<label>Your estimated chance (%)<input id="ev-prob" type="number" min="0.01" max="99.99" step="0.01" placeholder="e.g. 49.5" required></label>
+<label>Illustrative stake (£)<input id="ev-stake" type="number" min="0.01" max="100000" step="0.01" value="1"></label>
+</div>
+<button class="primary" type="submit">Calculate from my estimate</button>
+</form>
+<div id="ev-result" class="result" role="status" aria-live="polite"><p>Enter odds and a probability estimate to see the arithmetic.</p></div>
+</section>
+<section class="method">
+<h2>What the numbers mean</h2>
+<ul>
+<li><strong>Arbitrage:</strong> the sum of 1 ÷ decimal odds must be below 1 for a theoretical equal-return split. Missing an outcome, differing settlement rules, voids, limits, or rejected bets can remove the apparent edge.</li>
+<li><strong>Expected value:</strong> (estimated probability × decimal odds) − 1. A positive result means positive only under the probability you entered. It does not validate that estimate.</li>
+<li><strong>Fractional odds:</strong> enter them like <code>13/10</code>; the calculator converts them to decimal odds, including returned stake.</li>
+</ul>
+</section>
+<footer>Paper research only · Models remain UNVALIDATED · No real-money transactions · 18+</footer>
+</main>
+</body>
+</html>
