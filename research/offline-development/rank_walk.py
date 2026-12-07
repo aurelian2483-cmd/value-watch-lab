@@ -24,9 +24,12 @@ class RankWalk:
         teams = sorted({t for _,a,b,_ in self.games for t in (a,b)})
         ix = {t:i for i,t in enumerate(teams)}
         a,b,y = np.array([(ix[a],ix[b],y) for _,a,b,y in self.games]).T
-        n = len(teams)
         src,dst = np.r_[a,b],np.r_[b,a]
         w = np.r_[(1-y)/2,(1+y)/2]
+        return self.score_edges(teams,src,dst,w)
+
+    def score_edges(self,teams,src,dst,w):
+        n = len(teams)
         totals = np.bincount(src,w,minlength=n)
         matrix = coo_matrix((w/np.maximum(totals[src],1e-30),(dst,src)),shape=(n,n)).tocsr()
         uniform = np.full(n,1/n)

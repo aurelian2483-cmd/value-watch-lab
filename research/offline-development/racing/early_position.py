@@ -30,7 +30,7 @@ def features(races):
     return stored,coverage
 
 def analyze(path, feature_fn=features, label="plus_prior_sectional", prior_count="runners_with_prior_same_distance_sectional",
-            base_offsets=None, base_label="going_draw", observe_loss=None, through=None):
+            base_offsets=None, base_label="going_draw", observe_loss=None, through=None, comparisons=2):
     races = load(path)[0]
     offsets,coverage = feature_fn(races if through is None else [r for r in races if r[0]<=through])
     daily = defaultdict(lambda:np.zeros((2,2)))
@@ -77,7 +77,7 @@ def analyze(path, feature_fn=features, label="plus_prior_sectional", prior_count
             scores[model] = dict(loss=sums[i,k]/coverage["paired_races"],brier=brier[i,k]/coverage["paired_races"],
                                  runner_ece=np.abs(p-y).sum()/n.sum())
         report[name] = dict(metrics=scores,gain_pct=100*(1-sums[1,k]/sums[0,k]),
-                            adjusted_date_interval_pct=np.quantile(gains,[.0125,.9875]).tolist())
+                            adjusted_date_interval_pct=np.quantile(gains,[.025/comparisons,1-.025/comparisons]).tolist())
     return dict(coverage=coverage,development=report)
 
 if __name__=="__main__":

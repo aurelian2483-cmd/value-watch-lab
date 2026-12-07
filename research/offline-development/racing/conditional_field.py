@@ -12,6 +12,15 @@ from hong_kong import load,run
 from jockey_form import features
 
 
+def fit_coefficient(history):
+    def objective(b):
+        return 2*(b-1)**2 + sum(logsumexp(base+b*effect)-base[y]-b*effect[y] for base,effect,y in history)
+    fit = minimize_scalar(objective,bounds=(-2,8),method="bounded")
+    if not fit.success:
+        raise ArithmeticError(fit.message)
+    return float(fit.x)
+
+
 def evaluate(path, previous_window=False):
     races = load(path)[0]
     days = sorted({r[0] for r in races})
@@ -27,12 +36,7 @@ def evaluate(path, previous_window=False):
         if i%20==0:
             coef = 1.
             if history:
-                def objective(b):
-                    return 2*(b-1)**2 + sum(logsumexp(base+b*effect)-base[y]-b*effect[y] for base,effect,y in history)
-                fit = minimize_scalar(objective,bounds=(-2,8),method="bounded")
-                if not fit.success:
-                    raise ArithmeticError(fit.message)
-                coef = float(fit.x)
+                coef = fit_coefficient(history)
             fits.append(dict(first_day=day,prior_races=len(history),coefficient=coef))
         for rid,base,y in dates[day]:
             effect,n = jockey[rid]

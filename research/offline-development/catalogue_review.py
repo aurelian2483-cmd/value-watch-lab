@@ -7,8 +7,8 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "hits-hub-authority":"Compare HITS opponent hub and authority scores with the archived PageRank and one-step football ranking, guarding disconnected graphs.",
-    "simple-ar":"Fit a prior-season autoregression on team scoring residuals and compare against the existing level-only forecast.",
+    "particle-bootstrap":"Use a seeded particle filter for Poisson team scoring residuals; compare against the existing Gaussian state and report Monte Carlo variability.",
+    "cusum":"Check pre-specified cumulative residual alarms using only prior dates; compare the following forecasts with the frozen benchmark.",
 }
 
 
