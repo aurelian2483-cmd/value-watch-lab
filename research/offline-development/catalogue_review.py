@@ -7,8 +7,8 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "particle-bootstrap":"Use a seeded particle filter for Poisson team scoring residuals; compare against the existing Gaussian state and report Monte Carlo variability.",
-    "cusum":"Check pre-specified cumulative residual alarms using only prior dates; compare the following forecasts with the frozen benchmark.",
+    "ew-variance":"Use earlier squared standardized team scoring errors to estimate a decayed variance and test it against the same fixed-mean count law.",
+    "arch":"Fit a season-frozen ARCH(1) variance on preceding scoring errors. Compare with constant variance and the exponentially weighted variance control.",
 }
 
 

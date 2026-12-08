@@ -80,3 +80,15 @@ hits-hub-authority,Regularized hub and authority scores on dated match-result gr
 simple-ar,Season-frozen attack and concession AR(1) coefficients on standardized goal residuals,benchmark-audit/hits_ar_results.json
 kalman,Joint Gaussian update of attack and concession residuals from earlier dates,benchmark-audit/latent_form_results.json
 kalman-ou,Calendar-time OU transition with 90-day half-life and fixed stationary variance,benchmark-audit/latent_form_results.json
+particle-bootstrap,Seeded Poisson bootstrap filter on prior team scoring residuals and deterministic integration check,benchmark-audit/particle_alarm_results.json|benchmark-audit/poisson_grid_results.json
+cusum,Prior cumulative standardized-error alarms on football scores and sport-specific decisive Elo outcomes,benchmark-audit/particle_alarm_results.json|alarm_sports_results.json
+auc-roc,Tie-aware one-versus-rest ranking of three outcome probabilities for benchmark and locked finalist,benchmark-audit/finalist_ranking_results.json
+average-precision,Threshold-grouped precision-recall ranking by class and macro mean,benchmark-audit/finalist_ranking_results.json
+mcnemar,Paired top-class correctness disagreements with exact conditional test and week-block accuracy sensitivity,benchmark-audit/finalist_ranking_results.json
+composite-trapezoid,Integrates the dated OU latent attack distribution for Poisson outcome forecasts,benchmark-audit/poisson_grid_results.json
+composite-simpson,Nested deterministic integration grids for the same OU-Poisson predictive model,benchmark-audit/poisson_grid_results.json
+rolling-median-shift,Previous four versus preceding four eligible team scoring-error medians,benchmark-audit/residual_changes_results.json
+haar-wavelet,Eight-appearance Haar detail scaled into the difference of the two half-window means,benchmark-audit/residual_changes_results.json
+pettitt,Trailing 16-appearance rank break using an approximate operational cutoff and minimum segment lengths,benchmark-audit/residual_changes_results.json
+hmm-forward,Two-state attack filtering with earlier dates and fixed Poisson emissions,benchmark-audit/regime_form_results.json
+viterbi,Prefix-only most probable attack state path for the next pre-match forecast,benchmark-audit/regime_form_results.json

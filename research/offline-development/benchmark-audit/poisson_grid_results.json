@@ -1,0 +1,854 @@
+{
+  "2020-21": {
+    "paired": 318,
+    "source": 380,
+    "fixture_sha256": "0739a75903a2e733e1fec49507af8c8725fe0759147a7c19dd786e40e5913a7b",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 318,
+        "weeks": 28,
+        "loss": 1.0274242578755903,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.6142535440532197,
+        "top_label_ece": 0.03595656643979497,
+        "mean_pred_minus_observed": [
+          -0.022166891732910574,
+          0.021234261497275576,
+          0.0009326302356349765
+        ]
+      },
+      {
+        "method": "poisson_particles",
+        "n": 318,
+        "weeks": 28,
+        "loss": 1.0337204082663118,
+        "gain_pct": -0.6128092015016406,
+        "paired_week_interval_pct": [
+          -1.6783007587395051,
+          0.3729659596948701
+        ],
+        "brier": 0.6174350356907471,
+        "top_label_ece": 0.06816613775846572,
+        "mean_pred_minus_observed": [
+          -0.023740353595578034,
+          0.024006014734139523,
+          -0.00026566113856146335
+        ]
+      },
+      {
+        "method": "poisson_grid_reference",
+        "n": 318,
+        "weeks": 28,
+        "loss": 1.033874220458298,
+        "gain_pct": -0.6277798614609642,
+        "paired_week_interval_pct": [
+          -1.720183725116899,
+          0.3838552302301902
+        ],
+        "brier": 0.6175347470659976,
+        "top_label_ece": 0.07571455409146681,
+        "mean_pred_minus_observed": [
+          -0.02378782320394651,
+          0.024132885531163335,
+          -0.00034506232721681873
+        ]
+      }
+    ],
+    "contrasts": {
+      "poisson_grid_reference_vs_source_recent_form": {
+        "gain_pct": -0.6277798614609642,
+        "intervals_pct": {
+          "1": [
+            -1.711473608399344,
+            0.4016551804137614
+          ],
+          "2": [
+            -1.6027333645524047,
+            0.3183474267947739
+          ],
+          "4": [
+            -1.3915898706036298,
+            0.2165054827114909
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": -0.006449962582707592,
+          "standard_error": 0.0027464603136400797,
+          "calendar_weeks": 30,
+          "raw_two_sided_p": 0.01885103229569382,
+          "holm_p": 0.20736135525263202
+        }
+      },
+      "poisson_grid_reference_vs_poisson_particles": {
+        "gain_pct": -0.014879477154172704,
+        "intervals_pct": {
+          "1": [
+            -0.07460014627525759,
+            0.049561217170447265
+          ],
+          "2": [
+            -0.0720490938640619,
+            0.04210487565930034
+          ],
+          "4": [
+            -0.06919940841577178,
+            0.03595564129894379
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": -0.00015381219198595057,
+          "standard_error": 0.00018574114206262787,
+          "calendar_weeks": 30,
+          "raw_two_sided_p": 0.40761401512072104,
+          "holm_p": 1.0
+        }
+      }
+    },
+    "grids": [
+      [
+        97,
+        "trapezoid"
+      ],
+      [
+        97,
+        "simpson"
+      ],
+      [
+        193,
+        "simpson"
+      ],
+      [
+        385,
+        "simpson"
+      ]
+    ],
+    "max_prior_mass_deficit": [
+      1.6947443448600552e-11,
+      0.00018784168014240876,
+      1.5388357255119445e-11,
+      1.5382140006181544e-11
+    ],
+    "max_coarse_probability_error": [
+      1.5701329125761276e-12,
+      1.543212951538031e-06,
+      5.88418203051333e-15
+    ],
+    "rms_particle_probability_error": 0.0012290175867698424,
+    "max_particle_probability_error": 0.005692354302700042
+  },
+  "2021-22": {
+    "paired": 320,
+    "source": 380,
+    "fixture_sha256": "6bace0685e68de4a43b4bf40cf369e6e3406082705497db6179a2fb666273072",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 320,
+        "weeks": 30,
+        "loss": 0.9905380380710657,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.5897166149321346,
+        "top_label_ece": 0.028613298349535854,
+        "mean_pred_minus_observed": [
+          -0.0022811768968692557,
+          0.002605780090127739,
+          -0.0003246031932585034
+        ]
+      },
+      {
+        "method": "poisson_particles",
+        "n": 320,
+        "weeks": 30,
+        "loss": 0.9922842813457027,
+        "gain_pct": -0.1762923994355292,
+        "paired_week_interval_pct": [
+          -1.2954049453771768,
+          0.8060977245151805
+        ],
+        "brier": 0.5903987408475557,
+        "top_label_ece": 0.07900564689503432,
+        "mean_pred_minus_observed": [
+          -0.0019966659181010014,
+          -0.0020890306992077555,
+          0.004085696617308776
+        ]
+      },
+      {
+        "method": "poisson_grid_reference",
+        "n": 320,
+        "weeks": 30,
+        "loss": 0.9922078604462083,
+        "gain_pct": -0.16857730959978223,
+        "paired_week_interval_pct": [
+          -1.2813659532168233,
+          0.8116929045762791
+        ],
+        "brier": 0.5903625932528941,
+        "top_label_ece": 0.07999588773287933,
+        "mean_pred_minus_observed": [
+          -0.002088629803381012,
+          -0.00198673825861921,
+          0.0040753680620002255
+        ]
+      }
+    ],
+    "contrasts": {
+      "poisson_grid_reference_vs_source_recent_form": {
+        "gain_pct": -0.16857730959978223,
+        "intervals_pct": {
+          "1": [
+            -1.3154967690414063,
+            0.8180077534824705
+          ],
+          "2": [
+            -1.2237718007954201,
+            0.8695347639696293
+          ],
+          "4": [
+            -1.0681673530278901,
+            0.6773465956674325
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": -0.001669822375142684,
+          "standard_error": 0.002903694144632002,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.5652451246436138,
+          "holm_p": 1.0
+        }
+      },
+      "poisson_grid_reference_vs_poisson_particles": {
+        "gain_pct": 0.007701512654290088,
+        "intervals_pct": {
+          "1": [
+            -0.057191922497463,
+            0.07576615476534727
+          ],
+          "2": [
+            -0.0641612387475891,
+            0.079686644595758
+          ],
+          "4": [
+            -0.07263956721813615,
+            0.08238682717373086
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": 7.642089949450636e-05,
+          "standard_error": 0.00027523984105817974,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.7812794907419821,
+          "holm_p": 1.0
+        }
+      }
+    },
+    "grids": [
+      [
+        97,
+        "trapezoid"
+      ],
+      [
+        97,
+        "simpson"
+      ],
+      [
+        193,
+        "simpson"
+      ],
+      [
+        385,
+        "simpson"
+      ]
+    ],
+    "max_prior_mass_deficit": [
+      1.618338796305352e-11,
+      0.0001872960927293832,
+      1.4187540031684875e-11,
+      1.4178103135975562e-11
+    ],
+    "max_coarse_probability_error": [
+      3.050837360518699e-12,
+      1.7173863486874552e-06,
+      1.354472090042691e-14
+    ],
+    "rms_particle_probability_error": 0.00139100424040666,
+    "max_particle_probability_error": 0.0061861056989064855
+  },
+  "2022-23": {
+    "paired": 320,
+    "source": 380,
+    "fixture_sha256": "4eb7598bb3336c949f68bb976a2f594e7886577c9e526ce15086f00cf12a93f9",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 320,
+        "weeks": 29,
+        "loss": 0.9911928158352786,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.5920700473998017,
+        "top_label_ece": 0.05927012478387619,
+        "mean_pred_minus_observed": [
+          0.005666450649509144,
+          0.014328674110324586,
+          -0.019995124759833716
+        ]
+      },
+      {
+        "method": "poisson_particles",
+        "n": 320,
+        "weeks": 29,
+        "loss": 0.9897575220137842,
+        "gain_pct": 0.1448047038441147,
+        "paired_week_interval_pct": [
+          -0.8858834746221006,
+          1.0934584937733265
+        ],
+        "brier": 0.5908311479927247,
+        "top_label_ece": 0.044107437547738285,
+        "mean_pred_minus_observed": [
+          0.0034886858738503042,
+          0.012650309982799725,
+          -0.016138995856650018
+        ]
+      },
+      {
+        "method": "poisson_grid_reference",
+        "n": 320,
+        "weeks": 29,
+        "loss": 0.9896449296130712,
+        "gain_pct": 0.1561639872160625,
+        "paired_week_interval_pct": [
+          -0.9098886695710726,
+          1.12146419839063
+        ],
+        "brier": 0.590760568616868,
+        "top_label_ece": 0.047282499745896725,
+        "mean_pred_minus_observed": [
+          0.003531327911117664,
+          0.012615869820194183,
+          -0.016147197731311812
+        ]
+      }
+    ],
+    "contrasts": {
+      "poisson_grid_reference_vs_source_recent_form": {
+        "gain_pct": 0.1561639872160625,
+        "intervals_pct": {
+          "1": [
+            -0.9088274500098317,
+            1.11951050080584
+          ],
+          "2": [
+            -0.7333084752007901,
+            1.0325730841113256
+          ],
+          "4": [
+            -0.7758600855776168,
+            0.9280739863286743
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": 0.00154788622220748,
+          "standard_error": 0.003138633992874327,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.6218911011873576,
+          "holm_p": 1.0
+        }
+      },
+      "poisson_grid_reference_vs_poisson_particles": {
+        "gain_pct": 0.011375756001730242,
+        "intervals_pct": {
+          "1": [
+            -0.04298619679251853,
+            0.0820835104286581
+          ],
+          "2": [
+            -0.041647685219096765,
+            0.08523634451469278
+          ],
+          "4": [
+            -0.040828571421167026,
+            0.06651223853044456
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": 0.00011259240071305349,
+          "standard_error": 0.00018431292749581104,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.54128147044363,
+          "holm_p": 1.0
+        }
+      }
+    },
+    "grids": [
+      [
+        97,
+        "trapezoid"
+      ],
+      [
+        97,
+        "simpson"
+      ],
+      [
+        193,
+        "simpson"
+      ],
+      [
+        385,
+        "simpson"
+      ]
+    ],
+    "max_prior_mass_deficit": [
+      9.681921930848603e-12,
+      5.817900609050852e-06,
+      8.838041409831021e-12,
+      8.834710740757146e-12
+    ],
+    "max_coarse_probability_error": [
+      1.017297357464031e-12,
+      3.456357026143664e-07,
+      4.6629367034256575e-15
+    ],
+    "rms_particle_probability_error": 0.0012352841099060822,
+    "max_particle_probability_error": 0.0052073247632054565
+  },
+  "2023-24": {
+    "paired": 314,
+    "source": 380,
+    "fixture_sha256": "85836966cef6d69b95ad0dafc81d36d891a7ec988f95508e553ec55fe9dcc264",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 314,
+        "weeks": 32,
+        "loss": 0.9777691306171314,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.5796062873491458,
+        "top_label_ece": 0.03368686420769919,
+        "mean_pred_minus_observed": [
+          -0.014596511061800734,
+          -0.0073400173794588314,
+          0.021936528441259588
+        ]
+      },
+      {
+        "method": "poisson_particles",
+        "n": 314,
+        "weeks": 32,
+        "loss": 0.9781910284736893,
+        "gain_pct": -0.04314902601716408,
+        "paired_week_interval_pct": [
+          -1.0086015294535506,
+          1.3436124383522843
+        ],
+        "brier": 0.5797216533068773,
+        "top_label_ece": 0.022547843010042812,
+        "mean_pred_minus_observed": [
+          -0.014004490728395966,
+          -0.012560361830503368,
+          0.026564852558899378
+        ]
+      },
+      {
+        "method": "poisson_grid_reference",
+        "n": 314,
+        "weeks": 32,
+        "loss": 0.9782894416512816,
+        "gain_pct": -0.0532140991014618,
+        "paired_week_interval_pct": [
+          -1.0304869664225569,
+          1.366718812029259
+        ],
+        "brier": 0.5798032504652331,
+        "top_label_ece": 0.02500610884674964,
+        "mean_pred_minus_observed": [
+          -0.014041962823725407,
+          -0.012598530083086628,
+          0.026640492906812058
+        ]
+      }
+    ],
+    "contrasts": {
+      "poisson_grid_reference_vs_source_recent_form": {
+        "gain_pct": -0.0532140991014618,
+        "intervals_pct": {
+          "1": [
+            -1.0422816883120338,
+            1.3510361505086934
+          ],
+          "2": [
+            -1.088043321719059,
+            1.4951719825311638
+          ],
+          "4": [
+            -1.1291471483940192,
+            1.6109862933544437
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": -0.000520311034150292,
+          "standard_error": 0.004518934997101011,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.9083340047102626,
+          "holm_p": 1.0
+        }
+      },
+      "poisson_grid_reference_vs_poisson_particles": {
+        "gain_pct": -0.010060731976446746,
+        "intervals_pct": {
+          "1": [
+            -0.06968117508679646,
+            0.06358383958900507
+          ],
+          "2": [
+            -0.07073227464919414,
+            0.06569588960511787
+          ],
+          "4": [
+            -0.07207925896749234,
+            0.061289384772671096
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": -9.841317759246625e-05,
+          "standard_error": 0.00023169106733961803,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.6710113885618063,
+          "holm_p": 1.0
+        }
+      }
+    },
+    "grids": [
+      [
+        97,
+        "trapezoid"
+      ],
+      [
+        97,
+        "simpson"
+      ],
+      [
+        193,
+        "simpson"
+      ],
+      [
+        385,
+        "simpson"
+      ]
+    ],
+    "max_prior_mass_deficit": [
+      1.4387047109210016e-11,
+      5.78728857991706e-06,
+      1.2719825193130418e-11,
+      1.2710277275118642e-11
+    ],
+    "max_coarse_probability_error": [
+      1.6266710201051637e-12,
+      2.8153501840932904e-07,
+      9.769962616701378e-15
+    ],
+    "rms_particle_probability_error": 0.0014109606993315176,
+    "max_particle_probability_error": 0.0061583477152808985
+  },
+  "2024-25": {
+    "paired": 320,
+    "source": 380,
+    "fixture_sha256": "b853dd6290c1351073ee430074a67469c8e2b6dc1fdc007293cfbfd5029f8f3f",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0146738845431107,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.6085626271310172,
+        "top_label_ece": 0.04925819337232674,
+        "mean_pred_minus_observed": [
+          -0.011615212719303188,
+          -0.004998053967765101,
+          0.01661326668706835
+        ]
+      },
+      {
+        "method": "poisson_particles",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.020712228379819,
+        "gain_pct": -0.5951019267069313,
+        "paired_week_interval_pct": [
+          -1.6240704105197032,
+          0.49188620814511963
+        ],
+        "brier": 0.6125588114938225,
+        "top_label_ece": 0.04056454778238209,
+        "mean_pred_minus_observed": [
+          -0.009743653877513902,
+          -0.01015428021253143,
+          0.01989793409004534
+        ]
+      },
+      {
+        "method": "poisson_grid_reference",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0206495127177029,
+        "gain_pct": -0.5889210578512882,
+        "paired_week_interval_pct": [
+          -1.6232355501088538,
+          0.5088577471302272
+        ],
+        "brier": 0.6124918836517615,
+        "top_label_ece": 0.03726848247134129,
+        "mean_pred_minus_observed": [
+          -0.009710667518698552,
+          -0.010300708385942142,
+          0.020011375904640666
+        ]
+      }
+    ],
+    "contrasts": {
+      "poisson_grid_reference_vs_source_recent_form": {
+        "gain_pct": -0.5889210578512882,
+        "intervals_pct": {
+          "1": [
+            -1.6140172957665524,
+            0.48078382527097996
+          ],
+          "2": [
+            -1.4188180853517451,
+            0.27012021169253264
+          ],
+          "4": [
+            -1.3095130557953103,
+            0.16423406402850535
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": -0.005975628174591999,
+          "standard_error": 0.0024648363301157552,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.015335779286856286,
+          "holm_p": 0.18402935144227545
+        }
+      },
+      "poisson_grid_reference_vs_poisson_particles": {
+        "gain_pct": 0.0061443039842457026,
+        "intervals_pct": {
+          "1": [
+            -0.04160864660955374,
+            0.0602137151880112
+          ],
+          "2": [
+            -0.042469238913649586,
+            0.06185603101298486
+          ],
+          "4": [
+            -0.04231677336169729,
+            0.06012588009913925
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": 6.271566211620075e-05,
+          "standard_error": 0.00018643943799063486,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.7365796220760473,
+          "holm_p": 1.0
+        }
+      }
+    },
+    "grids": [
+      [
+        97,
+        "trapezoid"
+      ],
+      [
+        97,
+        "simpson"
+      ],
+      [
+        193,
+        "simpson"
+      ],
+      [
+        385,
+        "simpson"
+      ]
+    ],
+    "max_prior_mass_deficit": [
+      6.625866522114165e-11,
+      5.7522454888214725e-06,
+      5.968392446931148e-11,
+      5.965339333613429e-11
+    ],
+    "max_coarse_probability_error": [
+      6.550537889893349e-12,
+      4.1685037971417316e-07,
+      2.8699265186560297e-14
+    ],
+    "rms_particle_probability_error": 0.0012975169773813099,
+    "max_particle_probability_error": 0.0057742825280919785
+  },
+  "2025-26": {
+    "paired": 320,
+    "source": 380,
+    "fixture_sha256": "abc00952f0278a39f62b6734f12bfe9a8ba98daf83b5123cfdc6c829d794d793",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0496305733962412,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.6319839832031321,
+        "top_label_ece": 0.03638388182196276,
+        "mean_pred_minus_observed": [
+          0.030135577621478865,
+          -0.03160002565248484,
+          0.0014644480310060106
+        ]
+      },
+      {
+        "method": "poisson_particles",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0529392891270455,
+        "gain_pct": -0.31522669162526995,
+        "paired_week_interval_pct": [
+          -1.3038117540989747,
+          0.7347313370764789
+        ],
+        "brier": 0.6338033022752219,
+        "top_label_ece": 0.0525596264530788,
+        "mean_pred_minus_observed": [
+          0.03011722578167934,
+          -0.034745333688296846,
+          0.004628107906617484
+        ]
+      },
+      {
+        "method": "poisson_grid_reference",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0526602335980697,
+        "gain_pct": -0.2886406206733749,
+        "paired_week_interval_pct": [
+          -1.2749283268166889,
+          0.7803722075782562
+        ],
+        "brier": 0.6335983280282488,
+        "top_label_ece": 0.0587946832170574,
+        "mean_pred_minus_observed": [
+          0.03010541526115449,
+          -0.03470706026703164,
+          0.004601645005877119
+        ]
+      }
+    ],
+    "contrasts": {
+      "poisson_grid_reference_vs_source_recent_form": {
+        "gain_pct": -0.2886406206733749,
+        "intervals_pct": {
+          "1": [
+            -1.3039747846545915,
+            0.7638465131610889
+          ],
+          "2": [
+            -1.369384720899897,
+            0.763261399562521
+          ],
+          "4": [
+            -1.529907307297109,
+            0.7521745241934876
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": -0.0030296602018282165,
+          "standard_error": 0.003958514148192355,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.4440614437503885,
+          "holm_p": 1.0
+        }
+      },
+      "poisson_grid_reference_vs_poisson_particles": {
+        "gain_pct": 0.02650252790995511,
+        "intervals_pct": {
+          "1": [
+            -0.04924004661638776,
+            0.11113332815233386
+          ],
+          "2": [
+            -0.05794474746774363,
+            0.11120595600149145
+          ],
+          "4": [
+            -0.06254705307094395,
+            0.10646763794622062
+          ]
+        },
+        "hac": {
+          "mean_loss_advantage": 0.00027905552897588995,
+          "standard_error": 0.00032637130987052,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.3925374778103433,
+          "holm_p": 1.0
+        }
+      }
+    },
+    "grids": [
+      [
+        97,
+        "trapezoid"
+      ],
+      [
+        97,
+        "simpson"
+      ],
+      [
+        193,
+        "simpson"
+      ],
+      [
+        385,
+        "simpson"
+      ]
+    ],
+    "max_prior_mass_deficit": [
+      6.133205054936752e-12,
+      5.767084822139168e-06,
+      5.5103699381220395e-12,
+      5.5071502913506265e-12
+    ],
+    "max_coarse_probability_error": [
+      6.41819930535803e-13,
+      2.8514939931501004e-07,
+      2.9976021664879227e-15
+    ],
+    "rms_particle_probability_error": 0.0013253411399911088,
+    "max_particle_probability_error": 0.006343318487393224
+  }
+}
