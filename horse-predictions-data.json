@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-08T06:18:29.831903+00:00",
+  "generated_at_utc": "2026-12-08T07:20:06.942880+00:00",
   "research_only": true,
   "publication_gate": "BLOCKED",
   "model_validation": "UNVALIDATED",
@@ -15666,6 +15666,1823 @@
       "limitation": "Untrained context-weighted form research, not calibrated win probabilities. Distance, broad going, class similarity and course history reweight dated same-discipline outcomes using declared exploratory choices. No learned draw/pace bias, weight or official-rating effect, trainer/jockey statistics, fitness, market odds or verified EV. Inferred race discipline and sparse contextual evidence remain uncertain.",
       "revision_of": "e7d23cedf808d0f8562f70b9d08b36ade1ea2a7042a77d7da7dd69d3cc8c6b21",
       "record_sha256": "baee46cf819fb29071c47bec62c10b7a9361e6792535f62f0aae06ecd1ebe0ea"
+    },
+    {
+      "schema_version": 1,
+      "model": "CONTEXT_FORM_RESEARCH_V1",
+      "race_id": "952175",
+      "racecourse": "Wolverhampton",
+      "race_name": "AWC Finals Day At Newcastle 26th March Handicap",
+      "startUTC": "2026-12-08T19:30:00+00:00",
+      "source": "https://www.sportinglife.com/racing/racecards/2026-12-08/wolverhampton/racecard/952175/awc-finals-day-at-newcastle-26th-march-handicap",
+      "generated_at_utc": "2026-12-08T07:20:06.942880+00:00",
+      "parameters": {
+        "minimum_form_runs": 3,
+        "maximum_form_runs": 6,
+        "maximum_age_days": 730,
+        "recency_half_life_days": 90,
+        "neutral_prior_runs": 5,
+        "softmax_temperature_inverse": 2,
+        "capture_buffer_minutes": 5,
+        "maximum_runner_age_minutes": 30,
+        "distance_log_scale": 0.25,
+        "similarity_bonus": {
+          "distance": 1.0,
+          "going": 1.0,
+          "class": 0.5,
+          "course": 0.5
+        },
+        "known_non_finisher_percentile": 0.0
+      },
+      "runners": [
+        {
+          "horse_id": "1010853",
+          "name": "Cosmos Raj",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.6276472088242278,
+            "shrunk_context_strength": 0.5544298545827685,
+            "comparable_distance_runs": 6,
+            "comparable_going_runs": 3,
+            "same_course_runs": 2,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 3.7170050151817495,
+            "history": [
+              {
+                "race_id": "948709",
+                "date": "2026-11-16",
+                "run_type": "FLAT",
+                "position": 9,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.2727272727272727,
+                "distance": "1m 1f 104y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Wolverhampton",
+                "recency_weight": 0.8441407967796914,
+                "similarities": {
+                  "distance": 0.6938269930741205,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 1.0
+                },
+                "context_weight": 3.11811006109992
+              },
+              {
+                "race_id": "946130",
+                "date": "2026-10-30",
+                "run_type": "FLAT",
+                "position": 2,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8888888888888888,
+                "distance": "1m 5y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Newcastle",
+                "recency_weight": 0.7405487761432821,
+                "similarities": {
+                  "distance": 0.7415437664400405,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.400521269052057
+              },
+              {
+                "race_id": "941775",
+                "date": "2026-10-05",
+                "run_type": "FLAT",
+                "position": 2,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.9,
+                "distance": "1m 1f 104y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Wolverhampton",
+                "recency_weight": 0.6108495036238286,
+                "similarities": {
+                  "distance": 0.6938269930741205,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 1.0
+                },
+                "context_weight": 2.256372385191626
+              },
+              {
+                "race_id": "938612",
+                "date": "2026-09-16",
+                "run_type": "FLAT",
+                "position": 8,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.2222222222222222,
+                "distance": "1m 1f 207y",
+                "going": "Good (Good to Firm in places)",
+                "race_class": "5",
+                "course": "Beverley",
+                "recency_weight": 0.5276955701815529,
+                "similarities": {
+                  "distance": 0.5720670293521842,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.0934205925083973
+              },
+              {
+                "race_id": "938416",
+                "date": "2026-09-15",
+                "run_type": "FLAT",
+                "position": 1,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 1.0,
+                "distance": "7f 219y",
+                "going": "Good (Good to Firm in Places)",
+                "race_class": "5",
+                "course": "Redcar",
+                "recency_weight": 0.5236470614103134,
+                "similarities": {
+                  "distance": 0.731511751679091,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.1685245712693368
+              },
+              {
+                "race_id": "936029",
+                "date": "2026-09-01",
+                "run_type": "FLAT",
+                "position": 4,
+                "field_size": 7,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5,
+                "distance": "1m 1f 170y",
+                "going": "Soft",
+                "race_class": "5",
+                "course": "Ripon",
+                "recency_weight": 0.470123307043081,
+                "similarities": {
+                  "distance": 0.6124747805240959,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.9931236298650946
+              }
+            ]
+          },
+          "model_probability": 0.09090217707225479,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1011563",
+          "name": "Ernie's Valentine",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.8202118976840355,
+            "shrunk_context_strength": 0.6294741466827105,
+            "comparable_distance_runs": 6,
+            "comparable_going_runs": 6,
+            "same_course_runs": 3,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 3.3940356852013815,
+            "history": [
+              {
+                "race_id": "951819",
+                "date": "2026-12-01",
+                "run_type": "FLAT",
+                "position": 1,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 1.0,
+                "distance": "1m 142y",
+                "going": "Standard",
+                "race_class": "6",
+                "course": "Wolverhampton",
+                "recency_weight": 0.9475160078148386,
+                "similarities": {
+                  "distance": 1.0,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 3.5531850293056446
+              },
+              {
+                "race_id": "944911",
+                "date": "2026-10-23",
+                "run_type": "FLAT",
+                "position": 4,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.7,
+                "distance": "1m 142y",
+                "going": "Standard",
+                "race_class": "6",
+                "course": "Wolverhampton",
+                "recency_weight": 0.7016818199634473,
+                "similarities": {
+                  "distance": 1.0,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 2.631306824862927
+              },
+              {
+                "race_id": "942401",
+                "date": "2026-10-08",
+                "run_type": "FLAT",
+                "position": 3,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8181818181818182,
+                "distance": "1m 13y",
+                "going": "Standard",
+                "race_class": "6",
+                "course": "Southwell",
+                "recency_weight": 0.6251274339478154,
+                "similarities": {
+                  "distance": 0.7550798693387731,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 1.878557867527984
+              },
+              {
+                "race_id": "938810",
+                "date": "2026-09-17",
+                "run_type": "FLAT",
+                "position": 2,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.9090909090909091,
+                "distance": "1m 13y",
+                "going": "Standard",
+                "race_class": "6",
+                "course": "Southwell",
+                "recency_weight": 0.5317753794688818,
+                "similarities": {
+                  "distance": 0.7550798693387731,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 1.5980274878519238
+              },
+              {
+                "race_id": "934787",
+                "date": "2026-08-25",
+                "run_type": "FLAT",
+                "position": 4,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.625,
+                "distance": "1m 1y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Lingfield",
+                "recency_weight": 0.44544935907016964,
+                "similarities": {
+                  "distance": 0.7348443738577689,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.4409593530266873
+              },
+              {
+                "race_id": "909680",
+                "date": "2026-03-30",
+                "run_type": "FLAT",
+                "position": 7,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.45454545454545453,
+                "distance": "1m 1f 104y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Wolverhampton",
+                "recency_weight": 0.14248568493622868,
+                "similarities": {
+                  "distance": 0.6938269930741205,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 0.4906960479100389
+              }
+            ]
+          },
+          "model_probability": 0.10562261814180661,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1020443",
+          "name": "He's A Gentleman",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.4803588045466121,
+            "shrunk_context_strength": 0.49244377141132106,
+            "comparable_distance_runs": 2,
+            "comparable_going_runs": 5,
+            "same_course_runs": 5,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 3.126292638312867,
+            "history": [
+              {
+                "race_id": "949827",
+                "date": "2026-11-23",
+                "run_type": "FLAT",
+                "position": 3,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.7777777777777778,
+                "distance": "1m 142y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Wolverhampton",
+                "recency_weight": 0.8908987181403393,
+                "similarities": {
+                  "distance": 1.0,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 1.0
+                },
+                "context_weight": 3.563594872561357
+              },
+              {
+                "race_id": "946577",
+                "date": "2026-11-02",
+                "run_type": "FLAT",
+                "position": 8,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.125,
+                "distance": "7f 36y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Wolverhampton",
+                "recency_weight": 0.757858283255199,
+                "similarities": {
+                  "distance": 0.47139264514732726,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 2.441359099742278
+              },
+              {
+                "race_id": "941341",
+                "date": "2026-10-02",
+                "run_type": "FLAT",
+                "position": 5,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5,
+                "distance": "7f 36y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Wolverhampton",
+                "recency_weight": 0.5968976816791352,
+                "similarities": {
+                  "distance": 0.47139264514732726,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 1.0
+                },
+                "context_weight": 2.0720662220864403
+              },
+              {
+                "race_id": "933585",
+                "date": "2026-08-18",
+                "run_type": "FLAT",
+                "position": 7,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.25,
+                "distance": "7f 36y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Wolverhampton",
+                "recency_weight": 0.4220703983898457,
+                "similarities": {
+                  "distance": 0.47139264514732726,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 1.3596544771074515
+              },
+              {
+                "race_id": "927296",
+                "date": "2026-07-11",
+                "run_type": "FLAT",
+                "position": 7,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.25,
+                "distance": "7f 127y",
+                "going": "Good (Good to Firm in places)",
+                "race_class": "4",
+                "course": "Chester",
+                "recency_weight": 0.3149802624737183,
+                "similarities": {
+                  "distance": 0.5900656710464289,
+                  "going": null,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.5795843680350827
+              },
+              {
+                "race_id": "909817",
+                "date": "2026-03-31",
+                "run_type": "FLAT",
+                "position": 2,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.9090909090909091,
+                "distance": "7f 36y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Wolverhampton",
+                "recency_weight": 0.1435872943746294,
+                "similarities": {
+                  "distance": 0.47139264514732726,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 1.0
+                },
+                "context_weight": 0.4984478776286927
+              }
+            ]
+          },
+          "model_probability": 0.08030338582378374,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1076836",
+          "name": "Kitaro Kich",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.4786070690438117,
+            "shrunk_context_strength": 0.4909056928303061,
+            "comparable_distance_runs": 4,
+            "comparable_going_runs": 5,
+            "same_course_runs": 0,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 3.697286512528616,
+            "history": [
+              {
+                "race_id": "951895",
+                "date": "2026-12-02",
+                "run_type": "FLAT",
+                "position": 8,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.2222222222222222,
+                "distance": "1m 13y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Southwell",
+                "recency_weight": 0.9548416039104165,
+                "similarities": {
+                  "distance": 0.7550798693387731,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 2.869375282318339
+              },
+              {
+                "race_id": "947463",
+                "date": "2026-11-04",
+                "run_type": "FLAT",
+                "position": 4,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.7,
+                "distance": "7f",
+                "going": "Standard / Slow",
+                "race_class": "5",
+                "course": "Kempton",
+                "recency_weight": 0.7696221479334963,
+                "similarities": {
+                  "distance": 0.42977468723734713,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.2548194877527945
+              },
+              {
+                "race_id": "943411",
+                "date": "2026-10-14",
+                "run_type": "FLAT",
+                "position": 3,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.75,
+                "distance": "1m",
+                "going": "Standard / Slow",
+                "race_class": "5",
+                "course": "Kempton",
+                "recency_weight": 0.6546922875874867,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.11673581232956
+              },
+              {
+                "race_id": "940948",
+                "date": "2026-09-30",
+                "run_type": "FLAT",
+                "position": 7,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5,
+                "distance": "1m",
+                "going": "Standard / Slow",
+                "race_class": "4",
+                "course": "Kempton",
+                "recency_weight": 0.5877739531418044,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 1.753433528151475
+              },
+              {
+                "race_id": "932623",
+                "date": "2026-08-12",
+                "run_type": "FLAT",
+                "position": 8,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.3,
+                "distance": "7f",
+                "going": "Standard / Slow",
+                "race_class": "4",
+                "course": "Kempton",
+                "recency_weight": 0.4030103761616688,
+                "similarities": {
+                  "distance": 0.42977468723734713,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 1.0799770047320416
+              },
+              {
+                "race_id": "928059",
+                "date": "2026-07-16",
+                "run_type": "FLAT",
+                "position": 7,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.25,
+                "distance": "1m 113y",
+                "going": "Good to Firm (Firm in places)",
+                "race_class": "5",
+                "course": "Epsom Downs",
+                "recency_weight": 0.3273461437937433,
+                "similarities": {
+                  "distance": 0.9403922884424473,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.7988530049656237
+              }
+            ]
+          },
+          "model_probability": 0.0800567395442022,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1102355",
+          "name": "Phone Tag",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.6082485797273371,
+            "shrunk_context_strength": 0.5274712586829555,
+            "comparable_distance_runs": 6,
+            "comparable_going_runs": 1,
+            "same_course_runs": 1,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 1.7004314037514274,
+            "history": [
+              {
+                "race_id": "946115",
+                "date": "2026-10-30",
+                "run_type": "FLAT",
+                "position": 5,
+                "field_size": 15,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.7142857142857143,
+                "distance": "1m",
+                "going": "Good to Soft",
+                "race_class": "5",
+                "course": "Newmarket",
+                "recency_weight": 0.7405487761432821,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.6537762296020164
+              },
+              {
+                "race_id": "942427",
+                "date": "2026-10-05",
+                "run_type": "FLAT",
+                "position": 6,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5833333333333334,
+                "distance": "1m 6y",
+                "going": "Good",
+                "race_class": "5",
+                "course": "Pontefract",
+                "recency_weight": 0.6108495036238286,
+                "similarities": {
+                  "distance": 0.7432257476563109,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.3702733344720492
+              },
+              {
+                "race_id": "917297",
+                "date": "2026-05-16",
+                "run_type": "FLAT",
+                "position": 11,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.09090909090909091,
+                "distance": "1m",
+                "going": "Good (Good to Firm in places)",
+                "race_class": "4",
+                "course": "Newmarket",
+                "recency_weight": 0.20463305488249545,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": null,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.40582349475039214
+              },
+              {
+                "race_id": "893708",
+                "date": "2025-12-13",
+                "run_type": "FLAT",
+                "position": 2,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.9,
+                "distance": "1m 1f 104y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Wolverhampton",
+                "recency_weight": 0.0625,
+                "similarities": {
+                  "distance": 0.6938269930741205,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 0.21523918706713252
+              },
+              {
+                "race_id": "887159",
+                "date": "2025-10-31",
+                "run_type": "FLAT",
+                "position": 1,
+                "field_size": 14,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 1.0,
+                "distance": "1m 1f",
+                "going": "Good",
+                "race_class": "5",
+                "course": "Newmarket",
+                "recency_weight": 0.04488017843996083,
+                "similarities": {
+                  "distance": 0.851493406474799,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.10553544368298033
+              },
+              {
+                "race_id": "883541",
+                "date": "2025-10-06",
+                "run_type": "FLAT",
+                "position": 10,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.18181818181818182,
+                "distance": "1m 6y",
+                "going": "Soft (Good to Soft in places)",
+                "race_class": "5",
+                "course": "Pontefract",
+                "recency_weight": 0.037019890661860524,
+                "similarities": {
+                  "distance": 0.7432257476563109,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.08304397190810696
+              }
+            ]
+          },
+          "model_probability": 0.08613077314818732,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1104691",
+          "name": "Paladin",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.28314003660083864,
+            "shrunk_context_strength": 0.4154276101416229,
+            "comparable_distance_runs": 4,
+            "comparable_going_runs": 2,
+            "same_course_runs": 1,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 3.1965356833876575,
+            "history": [
+              {
+                "race_id": "948709",
+                "date": "2026-11-16",
+                "run_type": "FLAT",
+                "position": 8,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.36363636363636365,
+                "distance": "1m 1f 104y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Wolverhampton",
+                "recency_weight": 0.8441407967796914,
+                "similarities": {
+                  "distance": 0.6938269930741205,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 1.0
+                },
+                "context_weight": 3.11811006109992
+              },
+              {
+                "race_id": "944213",
+                "date": "2026-10-19",
+                "run_type": "FLAT",
+                "position": 10,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.1,
+                "distance": "1m 13y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Southwell",
+                "recency_weight": 0.6803950000871885,
+                "similarities": {
+                  "distance": 0.7550798693387731,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 2.044641317960763
+              },
+              {
+                "race_id": "939211",
+                "date": "2026-09-19",
+                "run_type": "FLAT",
+                "position": 13,
+                "field_size": 14,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.07692307692307693,
+                "distance": "7f",
+                "going": "Good",
+                "race_class": "4",
+                "course": "Newmarket",
+                "recency_weight": 0.540029869446153,
+                "similarities": {
+                  "distance": 0.42977468723734713,
+                  "going": null,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.9071285050477371
+              },
+              {
+                "race_id": "934002",
+                "date": "2026-08-20",
+                "run_type": "FLAT",
+                "position": 9,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.1111111111111111,
+                "distance": "7f",
+                "going": "Good to Firm (Good in places)",
+                "race_class": "4",
+                "course": "Newmarket",
+                "recency_weight": 0.4286219914265364,
+                "similarities": {
+                  "distance": 0.42977468723734713,
+                  "going": null,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.719988371591559
+              },
+              {
+                "race_id": "932070",
+                "date": "2026-08-08",
+                "run_type": "FLAT",
+                "position": 9,
+                "field_size": 14,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.38461538461538464,
+                "distance": "7f 219y",
+                "going": "Good to Firm (Good in places)",
+                "race_class": "4",
+                "course": "Redcar",
+                "recency_weight": 0.39078430867418046,
+                "similarities": {
+                  "distance": 0.731511751679091,
+                  "going": null,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.7743437000096779
+              },
+              {
+                "race_id": "926983",
+                "date": "2026-07-10",
+                "run_type": "FLAT",
+                "position": 2,
+                "field_size": 8,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8571428571428571,
+                "distance": "1m",
+                "going": "Good to Firm",
+                "race_class": "4",
+                "course": "Ascot",
+                "recency_weight": 0.3125637169739077,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": null,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.6198690628323031
+              }
+            ]
+          },
+          "model_probability": 0.06883962075190377,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1106632",
+          "name": "Newfangled",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.37756791998091543,
+            "shrunk_context_strength": 0.4489689516979685,
+            "comparable_distance_runs": 6,
+            "comparable_going_runs": 3,
+            "same_course_runs": 2,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 3.573551185104479,
+            "history": [
+              {
+                "race_id": "949646",
+                "date": "2026-11-21",
+                "run_type": "FLAT",
+                "position": 10,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.18181818181818182,
+                "distance": "1m 2f",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Lingfield",
+                "recency_weight": 0.8772811111231658,
+                "similarities": {
+                  "distance": 0.5586648239881158,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.6833088753416363
+              },
+              {
+                "race_id": "945578",
+                "date": "2026-10-27",
+                "run_type": "FLAT",
+                "position": 7,
+                "field_size": 8,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.14285714285714285,
+                "distance": "1m 1f 104y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Wolverhampton",
+                "recency_weight": 0.7236346187201891,
+                "similarities": {
+                  "distance": 0.6938269930741205,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 2.4920724330714865
+              },
+              {
+                "race_id": "940577",
+                "date": "2026-09-28",
+                "run_type": "FLAT",
+                "position": 7,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.3333333333333333,
+                "distance": "7f 216y",
+                "going": "Good to Firm (Good in places)",
+                "race_class": "5",
+                "course": "Brighton",
+                "recency_weight": 0.5787896830493259,
+                "similarities": {
+                  "distance": 0.7265340884199709,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.2886949593351147
+              },
+              {
+                "race_id": "938285",
+                "date": "2026-09-14",
+                "run_type": "FLAT",
+                "position": 3,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8181818181818182,
+                "distance": "1m 31y",
+                "going": "Good to Soft (Good in places)",
+                "race_class": "5",
+                "course": "Windsor",
+                "recency_weight": 0.5196296130159217,
+                "similarities": {
+                  "distance": 0.7862131310773025,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.1879840445736174
+              },
+              {
+                "race_id": "937065",
+                "date": "2026-09-07",
+                "run_type": "FLAT",
+                "position": 4,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.7272727272727273,
+                "distance": "1m 142y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Wolverhampton",
+                "recency_weight": 0.49235737646721567,
+                "similarities": {
+                  "distance": 1.0,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 1.8463401617520587
+              },
+              {
+                "race_id": "931426",
+                "date": "2026-08-05",
+                "run_type": "FLAT",
+                "position": 6,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.375,
+                "distance": "7f 216y",
+                "going": "Good to Firm (Good in places)",
+                "race_class": "4",
+                "course": "Brighton",
+                "recency_weight": 0.3818587827286608,
+                "similarities": {
+                  "distance": 0.7265340884199709,
+                  "going": null,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.7547569010257533
+              }
+            ]
+          },
+          "model_probability": 0.07361598173614804,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1143105",
+          "name": "Studious",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.4484207867945927,
+            "shrunk_context_strength": 0.4802479342788818,
+            "comparable_distance_runs": 6,
+            "comparable_going_runs": 6,
+            "same_course_runs": 1,
+            "comparable_class_runs": 5,
+            "effective_recency_runs": 3.103021678406528,
+            "history": [
+              {
+                "race_id": "951895",
+                "date": "2026-12-02",
+                "run_type": "FLAT",
+                "position": 4,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.6666666666666666,
+                "distance": "1m 13y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Southwell",
+                "recency_weight": 0.9548416039104165,
+                "similarities": {
+                  "distance": 0.7550798693387731,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 2.869375282318339
+              },
+              {
+                "race_id": "945407",
+                "date": "2026-10-26",
+                "run_type": "FLAT",
+                "position": 7,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5,
+                "distance": "1m",
+                "going": "Standard / Slow",
+                "race_class": "4",
+                "course": "Kempton",
+                "recency_weight": 0.7180828550393733,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 2.142168000617414
+              },
+              {
+                "race_id": "940948",
+                "date": "2026-09-30",
+                "run_type": "FLAT",
+                "position": 10,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.25,
+                "distance": "1m",
+                "going": "Standard / Slow",
+                "race_class": "4",
+                "course": "Kempton",
+                "recency_weight": 0.5877739531418044,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 1.753433528151475
+              },
+              {
+                "race_id": "937065",
+                "date": "2026-09-07",
+                "run_type": "FLAT",
+                "position": 11,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.09090909090909091,
+                "distance": "1m 142y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Wolverhampton",
+                "recency_weight": 0.49235737646721567,
+                "similarities": {
+                  "distance": 1.0,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 1.8463401617520587
+              },
+              {
+                "race_id": "916522",
+                "date": "2026-05-12",
+                "run_type": "FLAT",
+                "position": 5,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5,
+                "distance": "1m 1y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Lingfield",
+                "recency_weight": 0.19842513149602492,
+                "similarities": {
+                  "distance": 0.7348443738577689,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.592268137377898
+              },
+              {
+                "race_id": "911440",
+                "date": "2026-04-07",
+                "run_type": "FLAT",
+                "position": 1,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 1.0,
+                "distance": "1m 13y",
+                "going": "Standard",
+                "race_class": "2",
+                "course": "Southwell",
+                "recency_weight": 0.15154075835169306,
+                "similarities": {
+                  "distance": 0.7550798693387731,
+                  "going": 1.0,
+                  "class": 0.25,
+                  "course": 0.0
+                },
+                "context_weight": 0.43644948751304274
+              }
+            ]
+          },
+          "model_probability": 0.07836834714819775,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1145108",
+          "name": "Mr Nugget",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.561196141693694,
+            "shrunk_context_strength": 0.5255787638001904,
+            "comparable_distance_runs": 6,
+            "comparable_going_runs": 5,
+            "same_course_runs": 2,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 3.5907701960362197,
+            "history": [
+              {
+                "race_id": "949646",
+                "date": "2026-11-21",
+                "run_type": "FLAT",
+                "position": 3,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8181818181818182,
+                "distance": "1m 2f",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Lingfield",
+                "recency_weight": 0.8772811111231658,
+                "similarities": {
+                  "distance": 0.5586648239881158,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.6833088753416363
+              },
+              {
+                "race_id": "948709",
+                "date": "2026-11-16",
+                "run_type": "FLAT",
+                "position": 2,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.9090909090909091,
+                "distance": "1m 1f 104y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Wolverhampton",
+                "recency_weight": 0.8441407967796914,
+                "similarities": {
+                  "distance": 0.6938269930741205,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 1.0
+                },
+                "context_weight": 3.11811006109992
+              },
+              {
+                "race_id": "946575",
+                "date": "2026-11-02",
+                "run_type": "FLAT",
+                "position": 5,
+                "field_size": 8,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.42857142857142855,
+                "distance": "1m 2f",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Chelmsford City",
+                "recency_weight": 0.757858283255199,
+                "similarities": {
+                  "distance": 0.5586648239881158,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.318034472560699
+              },
+              {
+                "race_id": "942528",
+                "date": "2026-10-09",
+                "run_type": "FLAT",
+                "position": 9,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.1111111111111111,
+                "distance": "1m",
+                "going": "Standard / Slow",
+                "race_class": "5",
+                "course": "Kempton",
+                "recency_weight": 0.6299605249474366,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.0367736550309945
+              },
+              {
+                "race_id": "929241",
+                "date": "2026-07-23",
+                "run_type": "FLAT",
+                "position": 6,
+                "field_size": 6,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.0,
+                "distance": "1m 3y",
+                "going": "Good to Firm",
+                "race_class": "5",
+                "course": "Yarmouth",
+                "recency_weight": 0.345478219991944,
+                "similarities": {
+                  "distance": 0.7381883701613289,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.7732453341300062
+              },
+              {
+                "race_id": "908687",
+                "date": "2026-03-24",
+                "run_type": "FLAT",
+                "position": 5,
+                "field_size": 7,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.3333333333333333,
+                "distance": "1m 142y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Wolverhampton",
+                "recency_weight": 0.13605125993878286,
+                "similarities": {
+                  "distance": 1.0,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 0.5101922247704358
+              }
+            ]
+          },
+          "model_probability": 0.08580538523674439,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1148236",
+          "name": "The Hare Rail",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.8223824423171963,
+            "shrunk_context_strength": 0.613210070470536,
+            "comparable_distance_runs": 6,
+            "comparable_going_runs": 4,
+            "same_course_runs": 2,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 2.7061430118870553,
+            "history": [
+              {
+                "race_id": "947109",
+                "date": "2026-11-05",
+                "run_type": "FLAT",
+                "position": 4,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.7,
+                "distance": "7f 162y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Chelmsford City",
+                "recency_weight": 0.7755723809168673,
+                "similarities": {
+                  "distance": 0.6412039256683992,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 2.2423379123468337
+              },
+              {
+                "race_id": "942529",
+                "date": "2026-10-09",
+                "run_type": "FLAT",
+                "position": 2,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8888888888888888,
+                "distance": "1m",
+                "going": "Standard / Slow",
+                "race_class": "5",
+                "course": "Kempton",
+                "recency_weight": 0.6299605249474366,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.0367736550309945
+              },
+              {
+                "race_id": "939407",
+                "date": "2026-09-21",
+                "run_type": "FLAT",
+                "position": 1,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 1.0,
+                "distance": "1m 142y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Wolverhampton",
+                "recency_weight": 0.548412489847313,
+                "similarities": {
+                  "distance": 1.0,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 1.0
+                },
+                "context_weight": 2.193649959389252
+              },
+              {
+                "race_id": "926415",
+                "date": "2026-07-07",
+                "run_type": "FLAT",
+                "position": 3,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8181818181818182,
+                "distance": "1m 142y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Wolverhampton",
+                "recency_weight": 0.3054247518119143,
+                "similarities": {
+                  "distance": 1.0,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 1.0
+                },
+                "context_weight": 1.2216990072476572
+              },
+              {
+                "race_id": "922193",
+                "date": "2026-06-14",
+                "run_type": "FLAT",
+                "position": 9,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.3333333333333333,
+                "distance": "1m",
+                "going": "Good",
+                "race_class": "5",
+                "course": "Salisbury",
+                "recency_weight": 0.25584347299919374,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.5713436680678932
+              },
+              {
+                "race_id": "915840",
+                "date": "2026-05-07",
+                "run_type": "FLAT",
+                "position": 2,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.9,
+                "distance": "1m 31y",
+                "going": "Good to Firm (Good in places)",
+                "race_class": "5",
+                "course": "Windsor",
+                "recency_weight": 0.1909293913643304,
+                "similarities": {
+                  "distance": 0.7862131310773025,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.4365052816457295
+              }
+            ]
+          },
+          "model_probability": 0.10224218716527188,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1181926",
+          "name": "Napolian",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.4305434652242545,
+            "shrunk_context_strength": 0.47339388836610835,
+            "comparable_distance_runs": 5,
+            "comparable_going_runs": 1,
+            "same_course_runs": 0,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 3.104533127457538,
+            "history": [
+              {
+                "race_id": "944384",
+                "date": "2026-10-20",
+                "run_type": "FLAT",
+                "position": 8,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.36363636363636365,
+                "distance": "1m 5y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Newcastle",
+                "recency_weight": 0.6856553850463664,
+                "similarities": {
+                  "distance": 0.7415437664400405,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.222581939323095
+              },
+              {
+                "race_id": "943407",
+                "date": "2026-10-14",
+                "run_type": "FLAT",
+                "position": 5,
+                "field_size": 8,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.42857142857142855,
+                "distance": "1m 75y",
+                "going": "Good to Soft",
+                "race_class": "5",
+                "course": "Nottingham",
+                "recency_weight": 0.6546922875874867,
+                "similarities": {
+                  "distance": 0.8663676430150072,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.5492426454785042
+              },
+              {
+                "race_id": "938282",
+                "date": "2026-09-14",
+                "run_type": "FLAT",
+                "position": 5,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5555555555555556,
+                "distance": "7f",
+                "going": "Good",
+                "race_class": "5",
+                "course": "Thirsk",
+                "recency_weight": 0.5196296130159217,
+                "similarities": {
+                  "distance": 0.42977468723734713,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.0027680739370641
+              },
+              {
+                "race_id": "934919",
+                "date": "2026-08-22",
+                "run_type": "FLAT",
+                "position": 6,
+                "field_size": 7,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.16666666666666666,
+                "distance": "1m",
+                "going": "Good",
+                "race_class": "5",
+                "course": "Newmarket",
+                "recency_weight": 0.43527528164806206,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.9720465920851254
+              },
+              {
+                "race_id": "933250",
+                "date": "2026-08-15",
+                "run_type": "FLAT",
+                "position": 2,
+                "field_size": 7,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8333333333333334,
+                "distance": "7f 213y",
+                "going": "Good to Firm",
+                "race_class": "5",
+                "course": "Doncaster",
+                "recency_weight": 0.4124302971676513,
+                "similarities": {
+                  "distance": 0.7215818718297787,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.9162476715810226
+              },
+              {
+                "race_id": "932257",
+                "date": "2026-08-10",
+                "run_type": "FLAT",
+                "position": 7,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.3333333333333333,
+                "distance": "1m",
+                "going": "Good to Soft (Good in places)",
+                "race_class": "5",
+                "course": "Ayr",
+                "recency_weight": 0.3968502629920499,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.8862367379303846
+              }
+            ]
+          },
+          "model_probability": 0.07730139628712979,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "997886",
+          "name": "Youarenotforgiven",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.24586170188764286,
+            "shrunk_context_strength": 0.4295477962581029,
+            "comparable_distance_runs": 6,
+            "comparable_going_runs": 3,
+            "same_course_runs": 2,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 1.9177337289291023,
+            "history": [
+              {
+                "race_id": "949409",
+                "date": "2026-11-20",
+                "run_type": "FLAT",
+                "position": 11,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.0,
+                "distance": "1m 142y",
+                "going": "Standard",
+                "race_class": "4",
+                "course": "Wolverhampton",
+                "recency_weight": 0.8705505632961241,
+                "similarities": {
+                  "distance": 1.0,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 1.0
+                },
+                "context_weight": 3.2645646123604655
+              },
+              {
+                "race_id": "926810",
+                "date": "2026-07-09",
+                "run_type": "FLAT",
+                "position": 9,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.2727272727272727,
+                "distance": "1m",
+                "going": "Good to Firm",
+                "race_class": "4",
+                "course": "Newbury",
+                "recency_weight": 0.3101657113410298,
+                "similarities": {
+                  "distance": 0.7331766426173154,
+                  "going": null,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.6151133940723149
+              },
+              {
+                "race_id": "921743",
+                "date": "2026-06-11",
+                "run_type": "FLAT",
+                "position": 6,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.375,
+                "distance": "1m 75y",
+                "going": "Soft",
+                "race_class": "4",
+                "course": "Nottingham",
+                "recency_weight": 0.25,
+                "similarities": {
+                  "distance": 0.8663676430150072,
+                  "going": null,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.5290919107537518
+              },
+              {
+                "race_id": "916233",
+                "date": "2026-05-09",
+                "run_type": "FLAT",
+                "position": 10,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.1,
+                "distance": "1m 75y",
+                "going": "Good (Good to Firm in places)",
+                "race_class": "4",
+                "course": "Nottingham",
+                "recency_weight": 0.19389309522921683,
+                "similarities": {
+                  "distance": 0.8663676430150072,
+                  "going": null,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.41034907294714196
+              },
+              {
+                "race_id": "911333",
+                "date": "2026-04-09",
+                "run_type": "FLAT",
+                "position": 1,
+                "field_size": 4,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 1.0,
+                "distance": "1m 142y",
+                "going": "Standard",
+                "race_class": "5",
+                "course": "Wolverhampton",
+                "recency_weight": 0.1538930516681145,
+                "similarities": {
+                  "distance": 1.0,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 1.0
+                },
+                "context_weight": 0.615572206672458
+              },
+              {
+                "race_id": "909291",
+                "date": "2026-03-27",
+                "run_type": "FLAT",
+                "position": 1,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 1.0,
+                "distance": "1m 1y",
+                "going": "Standard",
+                "race_class": "6",
+                "course": "Lingfield",
+                "recency_weight": 0.13923130739461712,
+                "similarities": {
+                  "distance": 0.7348443738577689,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.4155837845416845
+              }
+            ]
+          },
+          "model_probability": 0.07081138794436961,
+          "equal_chance_reference": 0.08333333333333333
+        }
+      ],
+      "active_runner_count": 12,
+      "run_type": "FLAT",
+      "run_type_basis": "SECOND_PUBLISHER_STRUCTURED_TYPE",
+      "surface": "ALLWEATHER",
+      "going": "Standard",
+      "going_basis": "SECOND_PUBLISHER_STRUCTURED_GOING",
+      "going_source_receipt": {
+        "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
+        "sha256": "243e5e5f61e352557fbc6fb7d960a387c5cd258e1d27d0ac03bec9f34b19090d",
+        "observed_at_utc": "2026-12-08T07:19:42.441653+00:00",
+        "rate_limit_retries": 0
+      },
+      "distance": "1m 142y",
+      "race_class": "5",
+      "discipline_source_receipt": {
+        "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
+        "sha256": "243e5e5f61e352557fbc6fb7d960a387c5cd258e1d27d0ac03bec9f34b19090d",
+        "observed_at_utc": "2026-12-08T07:19:42.441653+00:00",
+        "rate_limit_retries": 0
+      },
+      "context_signature": "cee0ef2b0353b111e0673f4e47aba29dbe9d575402fff17f553b6131a819a030",
+      "runner_source_sha256": "5ccebbded312c56fb79d80c4b13c5f7bd7c0a0e0b917aa6ccf84b94f256737dd",
+      "runner_observed_at_utc": "2026-12-08T07:19:23.689182+00:00",
+      "research_only": true,
+      "reference_only": false,
+      "model_validation": "UNVALIDATED",
+      "publication_gate": "BLOCKED",
+      "challenge_eligible": 0,
+      "independent_timestamp_attested": false,
+      "historical_first_availability_verified": false,
+      "odds": null,
+      "expected_value": null,
+      "limitation": "Untrained context-weighted form research, not calibrated win probabilities. Distance, broad going, class similarity and course history reweight dated same-discipline outcomes using declared exploratory choices. No learned draw/pace bias, weight or official-rating effect, trainer/jockey statistics, fitness, market odds or verified EV. Inferred race discipline and sparse contextual evidence remain uncertain.",
+      "revision_of": "819c383840bcc289b9b963082b3ff826341ab2311a7fe3be4f7a6248d5c8afc2",
+      "record_sha256": "285e9e7dece36e2c0d6b5c20af6524162cf7ece9c565606a4efedb11db2420f0"
     },
     {
       "schema_version": 1,
@@ -38902,10 +40719,77 @@
     },
     {
       "race_id": "952166",
-      "reason": "RUNNER_FIELD_UNCONFIRMED",
+      "reason": "INSUFFICIENT_SAME_DISCIPLINE_HISTORY",
       "run_type": "HURDLE",
       "surface": "TURF",
-      "runner_form_shortages": []
+      "runner_form_shortages": [
+        {
+          "horse_id": "1140138",
+          "name": "Rosie Mahler",
+          "usable_runs": 2,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1144128",
+          "name": "Blue Eyed Girl",
+          "usable_runs": 0,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1205662",
+          "name": "Sky Blue Ribbon",
+          "usable_runs": 2,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1207315",
+          "name": "Gowitdflow",
+          "usable_runs": 0,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1209350",
+          "name": "Storm Cracker",
+          "usable_runs": 0,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1215540",
+          "name": "Safari",
+          "usable_runs": 1,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1224192",
+          "name": "Well This Won't Do",
+          "usable_runs": 1,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1240822",
+          "name": "Days Of Joy",
+          "usable_runs": 2,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1244176",
+          "name": "Winding Lake",
+          "usable_runs": 2,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1247670",
+          "name": "Bansha Blue",
+          "usable_runs": 0,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1247848",
+          "name": "Lisbane",
+          "usable_runs": 0,
+          "required_runs": 3
+        }
+      ]
     },
     {
       "race_id": "952454",
@@ -39077,10 +40961,53 @@
     },
     {
       "race_id": "952181",
-      "reason": "RUNNER_FIELD_UNCONFIRMED",
+      "reason": "INSUFFICIENT_SAME_DISCIPLINE_HISTORY",
       "run_type": "FLAT",
       "surface": "ALLWEATHER",
-      "runner_form_shortages": []
+      "runner_form_shortages": [
+        {
+          "horse_id": "1212880",
+          "name": "White Rose Warrior",
+          "usable_runs": 2,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1241323",
+          "name": "Good Magic Moment",
+          "usable_runs": 1,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1243622",
+          "name": "Sarfraj",
+          "usable_runs": 2,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1246150",
+          "name": "Southbound Again",
+          "usable_runs": 1,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1247004",
+          "name": "Carry You Home",
+          "usable_runs": 1,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1247854",
+          "name": "Rosewood Boy",
+          "usable_runs": 0,
+          "required_runs": 3
+        },
+        {
+          "horse_id": "1247855",
+          "name": "Totality",
+          "usable_runs": 0,
+          "required_runs": 3
+        }
+      ]
     },
     {
       "race_id": "952182",
@@ -39263,13 +41190,6 @@
           "required_runs": 3
         }
       ]
-    },
-    {
-      "race_id": "952175",
-      "reason": "RUNNER_FIELD_UNCONFIRMED",
-      "run_type": "FLAT",
-      "surface": "ALLWEATHER",
-      "runner_form_shortages": []
     },
     {
       "race_id": "952463",
@@ -40215,7 +42135,7 @@
   "current_field_checks": {
     "867ce6140927ac3521d7281a22de8d30099a6569625bb272f494501f60b81515": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:40.794202+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:17.162665+00:00",
       "active_runner_ids": [
         "1012937",
         "1023164",
@@ -40234,12 +42154,12 @@
       ],
       "active_runner_count": 14,
       "context_signature": "ed1d577e499978f8ba85db986ff78ca5eec9d5d7ae7d3d692401c683a48d8c88",
-      "runner_source_sha256": "3dbcf59fba4196b068dc6a9295e47362017d0607d2a4ee5a98c40969555a74fc",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "4d9a7c85dcece6dab1c924d39155ccfaa0a78dc795dc0d1accca64549dcce098",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "ce06384a771fea28babae078edc800fcf0fd45a279b1b34016de59d3ac83cdf9": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:41.527126+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:17.998639+00:00",
       "active_runner_ids": [
         "1106855",
         "1133509",
@@ -40252,12 +42172,12 @@
       ],
       "active_runner_count": 8,
       "context_signature": "bef521215e2fd0589a9cec1fbdf5b60b57d96909babb5d8f3d38e5fbdde07e47",
-      "runner_source_sha256": "7815c0eaa1597f7a19bac6e7bdb69060bef264de5309b3c113eb346fbeb71391",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "0b6ab013556eba1ea8a514775bf0d1f41ed3ff315c654404ab8fbbfce8b7a999",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "608d976d64526cedd8452de6b04c5c8cdb015ed43cb575252930098d5519e0ac": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:43.100857+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:18.387426+00:00",
       "active_runner_ids": [
         "1036109",
         "1043476",
@@ -40276,12 +42196,12 @@
       ],
       "active_runner_count": 14,
       "context_signature": "32b57f21b2144898048128f5dc76e4acec6c14e7ab380bf8b31bb3a7c9103906",
-      "runner_source_sha256": "5184072c797f65397864166e5572c4c8ebb5b2f4dd8b6b2137eee16dd006a08e",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "c7404f82b7bf0db4427b79271305cbafde40a4f52441ed572b7e9ed8425288e4",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "79832097b05410baa00986272d3c25dc12d77593973930cbb5a0e98083cc4e78": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:43.480195+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:19.471357+00:00",
       "active_runner_ids": [
         "1053198",
         "1064083",
@@ -40296,12 +42216,12 @@
       ],
       "active_runner_count": 10,
       "context_signature": "dde33111ad63ecf6260b37c6b272b4ab5d30c23e81a5d34fccfee98583d83a74",
-      "runner_source_sha256": "531ae552c72a8b74b4b4113179fb1f928549c7692ebe8539a6a4affe9bf8b198",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "a7778f3feed22f3f963bced11725402fcdd04b721fcd6249fbb05e07b86c5136",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "8648d55dd8b30f34d0ffe89a3ccb2ceead9b9e7925ceb4a0548d325db9a23944": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:44.901865+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:20.760786+00:00",
       "active_runner_ids": [
         "1054046",
         "1097933",
@@ -40316,12 +42236,12 @@
       ],
       "active_runner_count": 10,
       "context_signature": "9e9df226959d53f11867c2bbb2d69b0a6b54bd3c3de3e21b550dfc0d56a3968f",
-      "runner_source_sha256": "a3ef11529e9481f1f635db76fbfca6ed25f3ab2622aa5862e9a18ffa36257ad5",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "a70dca731657b73905d528197adae9fd2e03b1f06542cb7ba546d322c5291eb6",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "9ec765a555b9d8e2fa29bf638c159e3daeeb2463e13980a7f74eb8bea5ff8b4a": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:45.889877+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:21.726150+00:00",
       "active_runner_ids": [
         "1012201",
         "1067966",
@@ -40336,12 +42256,12 @@
       ],
       "active_runner_count": 10,
       "context_signature": "ad38f724ab7204cf2e41fdfdef8911b336b2691ae4f756d1605717b7e644f7a7",
-      "runner_source_sha256": "fe2af4054b436acee91939274f7121227664cc18cea023a83f940aac05078f66",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "61157431752fcec481241a4c215862d683e52fe594c679bf68bcf1a0122ab2ba",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "01cfd2487cb0db665931958f6ae3df16036d9d55b915857bc79fd8c8c299603a": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:46.752007+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:22.127912+00:00",
       "active_runner_ids": [
         "1216510",
         "1219891",
@@ -40354,12 +42274,12 @@
       ],
       "active_runner_count": 8,
       "context_signature": "ecea40a60513ea376e1bf7ba9aa597af40c8f6f2946a9bd4b77bb3f0331d7272",
-      "runner_source_sha256": "3b06bb81f64d6cddb75786acb247894b6ae6e5f0ab280b719fbdf53a2ed8d988",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "f2828a60ab8a07449e27e5d4781bcf5a65326b0b6a25af62f4800b528f75b69a",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "f6fb1871fdee9a9c38f7b64dcfc9df9dcefb101b507106152e27575aa986bd47": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:47.487394+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:22.617651+00:00",
       "active_runner_ids": [
         "1044363",
         "1105711",
@@ -40378,12 +42298,12 @@
       ],
       "active_runner_count": 14,
       "context_signature": "1219423f849a0affcfcd3ed08f6ebc01ced7b032e1da140b7db3f1019b91fd29",
-      "runner_source_sha256": "b5d4dbb3bb42bae583d6d76a2f84d475d48a664d34e55be16b7036bc65c6f60d",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "399ce98c14b336669acc3215c67262b5ca5885223b207cf66fda1c5144ebc17e",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "dd6d39c378b8d4f118aeca25ad09a2a45252599d15b84a18defbce9598aab10b": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:47.337315+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:22.686587+00:00",
       "active_runner_ids": [
         "1216552",
         "1219066",
@@ -40394,12 +42314,12 @@
       ],
       "active_runner_count": 6,
       "context_signature": "04228f55064c85246e7a6135928fa5c482b57a4de6bb64b121705361c1331423",
-      "runner_source_sha256": "adda93b5091ad60fd6afd55bcfac4dbce843eca52283fab9caadaea6387a05c2",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "849a9f519e221c52eb4a0ebc118e136e3791c3cab113e99899e2af3c56e990a7",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "baee46cf819fb29071c47bec62c10b7a9361e6792535f62f0aae06ecd1ebe0ea": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:48.260867+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:23.667159+00:00",
       "active_runner_ids": [
         "1181913",
         "1184420",
@@ -40416,12 +42336,34 @@
       ],
       "active_runner_count": 12,
       "context_signature": "fc2268cba6b480b5a4a7cc5abd1afe7eaadb9abcd4186a15981c2140fd2cc4d3",
-      "runner_source_sha256": "0b890ad3ad58dcb08447f2fc6f5adcc1f8925a43c5caf25a41af15f23b9331cf",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "efea463eb70cd92212a7b8ec88dcbe2c89121e41b691fce5a26d35aeac0a55cb",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
+    },
+    "285e9e7dece36e2c0d6b5c20af6524162cf7ece9c565606a4efedb11db2420f0": {
+      "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
+      "runner_observed_at_utc": "2026-12-08T07:19:23.689182+00:00",
+      "active_runner_ids": [
+        "1010853",
+        "1011563",
+        "1020443",
+        "1076836",
+        "1102355",
+        "1104691",
+        "1106632",
+        "1143105",
+        "1145108",
+        "1148236",
+        "1181926",
+        "997886"
+      ],
+      "active_runner_count": 12,
+      "context_signature": "cee0ef2b0353b111e0673f4e47aba29dbe9d575402fff17f553b6131a819a030",
+      "runner_source_sha256": "5ccebbded312c56fb79d80c4b13c5f7bd7c0a0e0b917aa6ccf84b94f256737dd",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "485b0800e806e6c1357fbf122eb6a2c95182dfab82a3d554561562eb0b277739": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:48.987673+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:24.341356+00:00",
       "active_runner_ids": [
         "1059135",
         "1105880",
@@ -40436,12 +42378,12 @@
       ],
       "active_runner_count": 10,
       "context_signature": "507067a81ad7cd4742fb62204b5cd590c11a5e2d6b0a52d11a19b3e474ba64e2",
-      "runner_source_sha256": "262beb3b1dd5f71e5258e1e96bd5fdd8080df71a8f7e31a12e1fd9a8c58cb9ab",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "db423b09f322ee76416d55d94b5685a3b3abb297557d47465853937d7907e91e",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "fdffc417212ce13d4c11a3311da073b734c1d8ef031732d8f875a4dbad373948": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:48.877232+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:24.373046+00:00",
       "active_runner_ids": [
         "1001616",
         "1063090",
@@ -40458,12 +42400,12 @@
       ],
       "active_runner_count": 12,
       "context_signature": "4e1b1687d4f51979f580fb51874af3e839f3a82f2b9f8546d003406f9ae42ad1",
-      "runner_source_sha256": "a2b00291f9bfd6b7a1c27eaf421a8c01744ddde1d2b0b7f8746be88382ba3d92",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "07b9100a18116f9f659b96dc81808e877d0eaf0b0925a3799e4b4fc7c48c288a",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "b18af74cb0c074d6a6b0b501f51c72f7966410f2d057f099136271c61f2dbd79": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1029380",
         "1103249",
@@ -40483,12 +42425,12 @@
       ],
       "active_runner_count": 15,
       "context_signature": "e7acb2a4c7a2a07a3330a4a4d3fa1c53f1e23120c38d6a8ede5bf8105b3583f1",
-      "runner_source_sha256": "a00a1d83d1cb3aa573ca171a758a848b34abaa548772852d1f1049da28e50b41",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "efb74707d8f9f65513c418bd26f6698930ce178fff47860bfc591b184c83e7e1",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "b8d0c92fb981510897e4d6021baa5fe6e4b60fc90684792c1246cb931e9afd4d": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1120959",
         "1147044",
@@ -40500,12 +42442,12 @@
       ],
       "active_runner_count": 7,
       "context_signature": "14d45ae57f13cfe80575289d39cb51ad5a940d11a78778d05eef850141264063",
-      "runner_source_sha256": "75cca386fc3962a93b6fc71ee10eb78e88753e76f4ec6487ea413ceced58076e",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "9ba1b0f506b05feb2bd6c5e06ea6a3a43a0a70ccff9f9b5439134a83fcde857d",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "5c2dd318a448e77bea9ca41dbb33eb8316fb6a97380d4f25e2ab4d5b49d463a1": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1181774",
         "1184418",
@@ -40522,12 +42464,12 @@
       ],
       "active_runner_count": 12,
       "context_signature": "baf785d746fb34999888101e3e4105ac9c67a7ecc8dc7244eff07443ce906cb5",
-      "runner_source_sha256": "f5f46d8a2f0fa70e10f3b1f8f6d013c4d78287fe575e7a0d58f4eb70cd3af628",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "551db70e2494a130df0c75f498bba5917deac448db29a8244313127148b985e5",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "a3c230b9af8937699156422725b49cc9f23e2abe0af62c12a5edf1dd01688428": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1001763",
         "1050589",
@@ -40543,12 +42485,12 @@
       ],
       "active_runner_count": 11,
       "context_signature": "fc1640aaaf4f1def87a24ca675f8930ad5a5d0e355cb941da339e39ffaadf6c5",
-      "runner_source_sha256": "874829b62cc05cfaf7865712501f6b1565287480610b6b18cac34b24bfe5cbff",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "a73dd8243cec0c182ac0e138341bfb4881e6739ee059cafe075a20f87c1b2c30",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "9d8687f06e3a8072d7c51fa50cd72591a13c2566a1b38c1523c720f61d9c5dd9": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1068217",
         "1101394",
@@ -40562,12 +42504,12 @@
       ],
       "active_runner_count": 9,
       "context_signature": "eda1a049ba065903dd4d4acf228342b955cb5b8016fb2902e4dba741dd59c298",
-      "runner_source_sha256": "78fe73f393bf2fdefdbd3e464d33c6f1ece7edec8f9002bc7001f6fe38e10c0f",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "ae085a4e247a88696eab68490f5b31e54fabf9d7f2bf5c96fa8f14aa76b60869",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "4d05211a86652d878eb89b071697b12ed9b8c7f49a2f980943babf93ea219d53": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1020754",
         "1068103",
@@ -40586,12 +42528,12 @@
       ],
       "active_runner_count": 14,
       "context_signature": "9c703637df40fccd73133a40b30ac965c829ec76c6a881e2e7f1ee087767ce8d",
-      "runner_source_sha256": "38eb2f47607fae3f3317b46c9c56e25c4f639994e51925ec166b092990304121",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "6d178a84671e7810bbc923f166b396713ab28e31c4319593e90555d580afac70",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "08574449a81ca820e0cb60946f2c7a4b007e8ceb904dfc93cac5d3c6e1278fe9": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1059156",
         "1104029",
@@ -40610,12 +42552,12 @@
       ],
       "active_runner_count": 14,
       "context_signature": "e2aeec1a74fe66ae10ca794be5df2da4f8a14c92aaa356def464644357d2e894",
-      "runner_source_sha256": "14fceff28f7730f8a9ec4d14322757caf49cf242dfae947344d2d5f656820ad9",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "98e93fdc6dec30aede603acbada3316217542d81e51dce0690033b501884ba6b",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "94e7bfcc2a899ebb3c40af918be5e4ce44a8fdc07bea55bf383f15fae292c78c": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1216444",
         "1221475",
@@ -40634,12 +42576,12 @@
       ],
       "active_runner_count": 14,
       "context_signature": "a50cddd104fb65555cd6b991c5b12f5fa927193c6e57fd2539760ffcda1d78aa",
-      "runner_source_sha256": "cb55061a2b1f853ac3696a6e5b30c02217c4c7c23943aafd199db75f04ebf8b7",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "8760d8366f45cb4ea42d2d15a607b2164e90768733f22f9a9d373cc7e0d88569",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "ebf2ff0f96f657122e5d0bfb8af319976c649f3b1c95d7ebc9e3098a0811e4ca": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1018916",
         "1109789",
@@ -40661,12 +42603,12 @@
       ],
       "active_runner_count": 17,
       "context_signature": "bdb6284a28bc2f2b1269583628605c73f161db299ae7c2d4bb893d79915586ca",
-      "runner_source_sha256": "e6d3b5f8e6037abe4a989ef06b6402973530787f45e82465d797b4274d8b0588",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "c8dbb5213d471325a564f8bf24046ed82586f669963996bf086a972bba6ce260",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "d0883cbb9f0f8951beeed893c73a36ef4b252b9778b317638b0232fc0496b78d": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1006288",
         "1099209",
@@ -40683,12 +42625,12 @@
       ],
       "active_runner_count": 12,
       "context_signature": "95fbea41d896310bdf2a1b29157c3103bc8d742c1e4d85dcff03f8342b6bc564",
-      "runner_source_sha256": "d492ff1e619fbf6d90a25b3b621d3913900a5a19bc3ad41fe09d45769b21a13a",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "754db8267bb84f1a120df2ba6bb4ec62b0ca3548b550c78010ca53ec36722fb6",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     },
     "40f40790fef9ab51ce8493f454b3ea77f24d4b1050d5f7ebf1150760a8948251": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-08T06:17:58.519304+00:00",
+      "runner_observed_at_utc": "2026-12-08T07:19:34.513182+00:00",
       "active_runner_ids": [
         "1076258",
         "1098253",
@@ -40707,21 +42649,21 @@
       ],
       "active_runner_count": 14,
       "context_signature": "61cf59783e715c4b84c4f828b5cf137b0073f3554d9cde8892e9f72973d229f9",
-      "runner_source_sha256": "3e5a63a3bcf36e251d1035f6fd8d9979c7693048802e3a52b15f9df337b079b7",
-      "checked_at_utc": "2026-12-08T06:18:29.831903+00:00"
+      "runner_source_sha256": "d64065d63e6d1d5877b36208096367e1d428976c0171454e2246259182411d45",
+      "checked_at_utc": "2026-12-08T07:20:06.942880+00:00"
     }
   },
   "coverage": {
     "observed_races": 69,
-    "forecast_count": 23,
-    "archived_forecast_count": 630,
+    "forecast_count": 24,
+    "archived_forecast_count": 631,
     "discipline_counts": {
       "CHASE": 0,
-      "FLAT": 22,
+      "FLAT": 23,
       "HURDLE": 1,
       "NH_FLAT": 0
     },
-    "skipped_count": 46
+    "skipped_count": 45
   },
   "limitations": [
     "Untrained context-weighted form research, not calibrated win probabilities. Distance, broad going, class similarity and course history reweight dated same-discipline outcomes using declared exploratory choices. No learned draw/pace bias, weight or official-rating effect, trainer/jockey statistics, fitness, market odds or verified EV. Inferred race discipline and sparse contextual evidence remain uncertain.",
