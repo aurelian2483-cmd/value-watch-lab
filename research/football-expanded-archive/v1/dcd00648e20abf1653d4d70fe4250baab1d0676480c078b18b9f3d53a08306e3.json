@@ -1,0 +1,75 @@
+{
+  "league": "SP1",
+  "home": "Sevilla",
+  "away": "Racing Santander",
+  "kickoff_utc": "2026-12-19T13:00:00Z",
+  "espn_event_id": "401882758",
+  "league_name": "La Liga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261219&limit=100",
+      "sha256": "0bbcbe65bc837a657dcfd2295642fd04077e64728a58d41d8a187a2742aa2d28",
+      "observed_at_utc": "2026-12-08T06:15:45.230728Z"
+    },
+    {
+      "url": "https://www.skysports.com/la-liga-scores-fixtures/2026-12-01",
+      "sha256": "2eea814f0d905b86773b24eedb8f272b6ee99c4fd0337628079f187ec1e391c0",
+      "observed_at_utc": "2026-12-08T06:15:58.448612Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_SP1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.654913380024978,
+  "prob_draw": 0.1794730998403687,
+  "prob_away": 0.16561352013465336,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 8,
+    "away_matches": 7,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 151,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+        "sha256": "ec474e0505ff5b839fd1f2d615b047d287a165f81b0e60037f69af68008598ec",
+        "observed_at_utc": "2026-12-08T06:16:05.185685Z"
+      }
+    ],
+    "training_sha256": "78ba2aaae82183be2b45fd2b889506d60d1cb57284ed591f9b828aa604981bc4",
+    "lambda_home": 2.4525538174383277,
+    "lambda_away": 1.1710733068815333,
+    "home_venue_inputs": {
+      "hgf": 14,
+      "hga": 9,
+      "hn": 8,
+      "agf": 14,
+      "aga": 14,
+      "an": 7
+    },
+    "away_venue_inputs": {
+      "hgf": 15,
+      "hga": 15,
+      "hn": 8,
+      "agf": 9,
+      "aga": 20,
+      "an": 7
+    },
+    "league_home_mean": 1.6291390728476822,
+    "league_away_mean": 1.4105960264900663
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-08T06:16:30.093153Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "b3ab406e50b401270529a8d2ba8b1f6e3c8969bd6beaf8976f41ec548b68f73b",
+  "record_sha256": "dcd00648e20abf1653d4d70fe4250baab1d0676480c078b18b9f3d53a08306e3"
+}

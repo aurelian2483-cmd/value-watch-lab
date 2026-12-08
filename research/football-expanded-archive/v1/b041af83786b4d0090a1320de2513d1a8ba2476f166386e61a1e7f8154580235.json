@@ -1,0 +1,75 @@
+{
+  "league": "SP1",
+  "home": "Deportivo",
+  "away": "Athletic Club",
+  "kickoff_utc": "2026-12-13T15:15:00Z",
+  "espn_event_id": "401882774",
+  "league_name": "La Liga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261213&limit=100",
+      "sha256": "6d8b761d64faee15bf2eedfe3ffe21b0daa05736c2bba512a1de110f0bdbe733",
+      "observed_at_utc": "2026-12-08T06:15:45.195128Z"
+    },
+    {
+      "url": "https://www.skysports.com/la-liga-scores-fixtures/2026-12-01",
+      "sha256": "2eea814f0d905b86773b24eedb8f272b6ee99c4fd0337628079f187ec1e391c0",
+      "observed_at_utc": "2026-12-08T06:15:58.448612Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_SP1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.3535647951217839,
+  "prob_draw": 0.25113457550899004,
+  "prob_away": 0.395300629369226,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 7,
+    "away_matches": 6,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 151,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+        "sha256": "ec474e0505ff5b839fd1f2d615b047d287a165f81b0e60037f69af68008598ec",
+        "observed_at_utc": "2026-12-08T06:16:05.185685Z"
+      }
+    ],
+    "training_sha256": "78ba2aaae82183be2b45fd2b889506d60d1cb57284ed591f9b828aa604981bc4",
+    "lambda_home": 1.367030219820561,
+    "lambda_away": 1.4594687665763122,
+    "home_venue_inputs": {
+      "hgf": 9,
+      "hga": 11,
+      "hn": 7,
+      "agf": 10,
+      "aga": 12,
+      "an": 8
+    },
+    "away_venue_inputs": {
+      "hgf": 12,
+      "hga": 7,
+      "hn": 8,
+      "agf": 8,
+      "aga": 9,
+      "an": 6
+    },
+    "league_home_mean": 1.6291390728476822,
+    "league_away_mean": 1.4105960264900663
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-08T06:16:30.093153Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "98e265261fb41481ed35a9a505d8ef3f5ab26a060eddf6608d0718a443fb2d27",
+  "record_sha256": "b041af83786b4d0090a1320de2513d1a8ba2476f166386e61a1e7f8154580235"
+}

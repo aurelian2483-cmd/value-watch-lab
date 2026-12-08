@@ -1,0 +1,75 @@
+{
+  "league": "D1",
+  "home": "SV Elversberg",
+  "away": "Hamburg SV",
+  "kickoff_utc": "2026-12-19T14:30:00Z",
+  "espn_event_id": "401884692",
+  "league_name": "Bundesliga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=20261219&limit=100",
+      "sha256": "442a48b83ae141147b1cdee99e2404bc459c4dc8cac215d03ea8aa8cf234a83c",
+      "observed_at_utc": "2026-12-08T06:15:45.397538Z"
+    },
+    {
+      "url": "https://www.skysports.com/bundesliga-scores-fixtures/2026-12-01",
+      "sha256": "cfcf94c6341136243423fe04d2234846859ddc05968553f451af34de08958a51",
+      "observed_at_utc": "2026-12-08T06:16:06.498998Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_D1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.6979368329966706,
+  "prob_draw": 0.15642392649373013,
+  "prob_away": 0.14563924050959923,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 6,
+    "away_matches": 7,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 108,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+        "sha256": "35add8e782fc8a571e8b56c1afb6cba5690701856a08db83db2b70799947f285",
+        "observed_at_utc": "2026-12-08T06:16:13.017869Z"
+      }
+    ],
+    "training_sha256": "056ae8838e5f770eb7eaf9264d726434d98bf13d38efa2638ddcc1d349e49104",
+    "lambda_home": 2.833055555555556,
+    "lambda_away": 1.2706320871550756,
+    "home_venue_inputs": {
+      "hgf": 17,
+      "hga": 11,
+      "hn": 6,
+      "agf": 5,
+      "aga": 15,
+      "an": 6
+    },
+    "away_venue_inputs": {
+      "hgf": 6,
+      "hga": 7,
+      "hn": 5,
+      "agf": 6,
+      "aga": 18,
+      "an": 7
+    },
+    "league_home_mean": 2.0833333333333335,
+    "league_away_mean": 1.3425925925925926
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-08T06:16:30.093153Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "e5af9a165fbe23c7110d395ad0c216904878ef5d8973f1d106a08e2a553bade2",
+  "record_sha256": "39caa1a39754cfee92bd2e496450741fa3410e9b4d53f1c4dc67812a2c393a4c"
+}
