@@ -1,0 +1,75 @@
+{
+  "league": "E1",
+  "home": "Sheffield United",
+  "away": "Burnley",
+  "kickoff_utc": "2026-12-12T15:00:00Z",
+  "espn_event_id": "401880092",
+  "league_name": "Championship",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261212&limit=100",
+      "sha256": "50d830f71bbf302122e71c8d4ecca5bf3217ada718feae9119ac8e61adc64572",
+      "observed_at_utc": "2026-12-09T23:41:46.444894Z"
+    },
+    {
+      "url": "https://www.skysports.com/championship-scores-fixtures/2026-12-01",
+      "sha256": "265893f79d37cb8f4bcc224c87c31dc2df452602f7987c5e9238eaa334809967",
+      "observed_at_utc": "2026-12-09T23:41:54.462784Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_E1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.5486106396559981,
+  "prob_draw": 0.21693871493784372,
+  "prob_away": 0.23445064540615826,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 10,
+    "away_matches": 9,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 236,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/E1.csv",
+        "sha256": "bfec0cdfcc53a7242c28dd1f58b18acde2799262c2688834b500da78ae3eb1db",
+        "observed_at_utc": "2026-12-09T23:42:01.516043Z"
+      }
+    ],
+    "training_sha256": "6610eae485d594d424fb8e47eb0e02744971850ef7f7d9e149967b903a4a833e",
+    "lambda_home": 1.9863084266211088,
+    "lambda_away": 1.233290796850119,
+    "home_venue_inputs": {
+      "hgf": 15,
+      "hga": 9,
+      "hn": 10,
+      "agf": 15,
+      "aga": 15,
+      "an": 10
+    },
+    "away_venue_inputs": {
+      "hgf": 11,
+      "hga": 15,
+      "hn": 10,
+      "agf": 15,
+      "aga": 21,
+      "an": 9
+    },
+    "league_home_mean": 1.597457627118644,
+    "league_away_mean": 1.2542372881355932
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-09T23:42:30.429639Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "8112825ce749833ee641c3d63ab78a05d0916b143bae9396890cf37fc234b138",
+  "record_sha256": "063d39316adc8b0a16182185b04ab6784920a58c7ce924fbd831edcc7484636d"
+}

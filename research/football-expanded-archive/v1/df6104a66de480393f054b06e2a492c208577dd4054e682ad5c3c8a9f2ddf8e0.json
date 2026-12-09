@@ -1,0 +1,75 @@
+{
+  "league": "SP1",
+  "home": "Sevilla",
+  "away": "Racing Santander",
+  "kickoff_utc": "2026-12-19T13:00:00Z",
+  "espn_event_id": "401882758",
+  "league_name": "La Liga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261219&limit=100",
+      "sha256": "f51396347ad76daec0f8162ea7054b7b8b7256da73d25200aa93154dc39fd551",
+      "observed_at_utc": "2026-12-09T23:41:47.896713Z"
+    },
+    {
+      "url": "https://www.skysports.com/la-liga-scores-fixtures/2026-12-01",
+      "sha256": "68f1e04d087563a4d810ee862e5e64cea32a6e3794246009915dd9b2908c83fa",
+      "observed_at_utc": "2026-12-09T23:42:02.867818Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_SP1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.6564066581247617,
+  "prob_draw": 0.17896409672160288,
+  "prob_away": 0.16462924515363545,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 8,
+    "away_matches": 7,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 152,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+        "sha256": "5304485eda4d8051b2f776e63ad59b7f70fabc22aa7fdc181fcf0d4ecc30d6d0",
+        "observed_at_utc": "2026-12-09T23:42:09.143043Z"
+      }
+    ],
+    "training_sha256": "1ed6f090c0d70f463b589396b88f1d09f151562c077f57f31659a1bfcad0d07f",
+    "lambda_home": 2.458132412801861,
+    "lambda_away": 1.168796970372296,
+    "home_venue_inputs": {
+      "hgf": 14,
+      "hga": 9,
+      "hn": 8,
+      "agf": 14,
+      "aga": 14,
+      "an": 7
+    },
+    "away_venue_inputs": {
+      "hgf": 15,
+      "hga": 15,
+      "hn": 8,
+      "agf": 9,
+      "aga": 20,
+      "an": 7
+    },
+    "league_home_mean": 1.618421052631579,
+    "league_away_mean": 1.4342105263157894
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-09T23:42:30.429639Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "dcd00648e20abf1653d4d70fe4250baab1d0676480c078b18b9f3d53a08306e3",
+  "record_sha256": "df6104a66de480393f054b06e2a492c208577dd4054e682ad5c3c8a9f2ddf8e0"
+}
