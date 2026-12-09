@@ -7,8 +7,8 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "ew-variance":"Use earlier squared standardized team scoring errors to estimate a decayed variance and test it against the same fixed-mean count law.",
-    "arch":"Fit a season-frozen ARCH(1) variance on preceding scoring errors. Compare with constant variance and the exponentially weighted variance control.",
+    "mad-score":"Standardize a team's latest available scoring error using the median and MAD of its previous 12 errors. Compare a bounded next-match adjustment with an unscaled control.",
+    "ecdf":"Estimate a residual percentile on the same prior team window. Compare a percentile-triggered adjustment with the median/MAD control.",
 }
 
 

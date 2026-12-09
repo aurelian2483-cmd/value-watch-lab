@@ -92,3 +92,12 @@ haar-wavelet,Eight-appearance Haar detail scaled into the difference of the two 
 pettitt,Trailing 16-appearance rank break using an approximate operational cutoff and minimum segment lengths,benchmark-audit/residual_changes_results.json
 hmm-forward,Two-state attack filtering with earlier dates and fixed Poisson emissions,benchmark-audit/regime_form_results.json
 viterbi,Prefix-only most probable attack state path for the next pre-match forecast,benchmark-audit/regime_form_results.json
+ew-variance,Prior squared standardized errors in a conditional goal-count model and delayed Elo shrinkage trigger,benchmark-audit/variance_form_results.json|variance_sports_results.json
+arch,Season-frozen ARCH(1) conditional variance fitted on earlier eligible scoring residuals,benchmark-audit/variance_form_results.json
+garch,"Fixed mean-reverting GARCH(1,1) variance recursion compared with constant and ARCH controls",benchmark-audit/variance_form_results.json
+ljung-box,Three-lag within-club portmanteau statistic on signed and squared scoring errors,benchmark-audit/serial_errors_results.json
+durbin-watson,First-lag residual diagnostic with within-club random order reference,benchmark-audit/serial_errors_results.json
+quantile-regression,Prior-season linear quantile predictions of goal margin at ten fixed levels,benchmark-audit/margin_quantiles_results.json
+pinball,Held-season pinball loss by margin quantile and model,benchmark-audit/margin_quantiles_results.json
+split-conformal,"Chronologically disjoint training, calibration and later scoring for 90% margin intervals",benchmark-audit/margin_quantiles_results.json
+interval-score,Interval width plus penalties for margin outside a nominal 90% prediction interval,benchmark-audit/margin_quantiles_results.json

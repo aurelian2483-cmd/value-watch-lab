@@ -66,7 +66,7 @@ def smooth(history,key,prior,nprior):
     total,count=history.get(key,(0,0))
     return (total+nprior*prior)/(count+nprior)
 
-def run(path, observe=None, observe_strengths=None, through=None):
+def run(path, observe=None, observe_strengths=None, through=None, observe_models=None):
     races,coverage=load(path)
     if through is not None:
         races = [r for r in races if r[0]<=through]
@@ -113,6 +113,8 @@ def run(path, observe=None, observe_strengths=None, through=None):
                     for j in range(10):
                         mask=(np.minimum((10*p).astype(int),9)==j)
                         bins[m,endpoint,j]+=[mask.sum(),p[mask].sum(),target[mask].sum()]
+            if observe_models is not None:
+                observe_models(day,race,np.asarray(strengths).T)
             if observe_strengths is not None:
                 observe_strengths(day,race,np.asarray(strengths)[:,3],ranks,row[3])
             if observe is not None:
