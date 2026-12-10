@@ -101,3 +101,13 @@ quantile-regression,Prior-season linear quantile predictions of goal margin at t
 pinball,Held-season pinball loss by margin quantile and model,benchmark-audit/margin_quantiles_results.json
 split-conformal,"Chronologically disjoint training, calibration and later scoring for 90% margin intervals",benchmark-audit/margin_quantiles_results.json
 interval-score,Interval width plus penalties for margin outside a nominal 90% prediction interval,benchmark-audit/margin_quantiles_results.json
+mad-score,Pre-event median/MAD surprise relative to preceding 12 scoring errors,benchmark-audit/robust_form_results.json|robust_sports_results.json
+ecdf,Midrank empirical percentile on the same 12-observation window,benchmark-audit/robust_form_results.json|robust_sports_results.json
+pit,Integrated jitter distribution over observed match-result CDF intervals for prior-season recalibration,benchmark-audit/pit_transport_results.json
+ks-one-sample,Uniform-reference maximum empirical CDF discrepancy of randomized ordered result PITs,benchmark-audit/pit_transport_results.json
+cvm,Integrated squared uniform-reference distribution discrepancy,benchmark-audit/pit_transport_results.json
+anderson-darling,Tail-weighted uniform-reference statistic on randomized ordered result PITs,benchmark-audit/pit_transport_results.json
+normal-normal-update,Conjugate prior-season pooled home and away scoring bias,benchmark-audit/gp_errors_results.json
+gaussian-process,Gaussian kernel regression of standardized goal errors on the two log source rates,benchmark-audit/gp_errors_results.json
+cholesky-solve,GP posterior solve with explicit linear-system residual and reference test,benchmark-audit/gp_errors_results.json
+bma,Equal-prior evidence weighting under two conditional Gaussian scoring-error models,benchmark-audit/gp_errors_results.json
