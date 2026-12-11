@@ -7,8 +7,8 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "bayesian-hierarchical":"Compare club scoring-error effects partially pooled toward a league effect with the existing pooled Gaussian control. Estimate hyperparameters only from preceding seasons.",
-    "trueskill":"Compare Gaussian performance-difference ratings with win/draw/loss thresholds against the archived Elo-based controls. Update only after the full date.",
+    "markov-switching-ar":"Compare a two-state lag-dependent scoring-error forecast with the existing constant-emission regime control, using only past dates.",
+    "moving-average-model":"Fit a season-frozen MA(1) to team scoring errors and compare one-step innovations against the AR(1) and fixed recent-form forecasts.",
 }
 
 

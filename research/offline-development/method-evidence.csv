@@ -111,3 +111,11 @@ normal-normal-update,Conjugate prior-season pooled home and away scoring bias,be
 gaussian-process,Gaussian kernel regression of standardized goal errors on the two log source rates,benchmark-audit/gp_errors_results.json
 cholesky-solve,GP posterior solve with explicit linear-system residual and reference test,benchmark-audit/gp_errors_results.json
 bma,Equal-prior evidence weighting under two conditional Gaussian scoring-error models,benchmark-audit/gp_errors_results.json
+bayesian-hierarchical,Club scoring residual deviations partially pooled toward the league by venue with season-frozen empirical Bayes variances,benchmark-audit/club_strength_results.json
+trueskill,TrueSkill-style two-team Gaussian moment matching on thresholded performance differences,benchmark-audit/club_strength_results.json|benchmark-audit/joint_rating_results.json|rating_sports_results.json
+spearman,Within-race rank correlation between historical model strengths and observed finishing order,racing/rank_course_results.json
+kendall-tau-b,Tie-aware runner strength and finish ordering on complete recorded race fields,racing/rank_course_results.json
+multinomial-fixed,Daily joint home/draw counts under shared probabilities conditional on eligible fixture count,benchmark-audit/slate_counts_results.json
+binomial-fixed-count,Home and draw count marginals of the common-probability multinomial law,benchmark-audit/slate_counts_results.json
+poisson-binomial,Marginal counts implied by convolution over heterogeneous fixture probabilities,benchmark-audit/slate_counts_results.json
+dirichlet-multinomial,Daily result-count overdispersion against shared and fixture-specific controls,benchmark-audit/slate_counts_results.json
