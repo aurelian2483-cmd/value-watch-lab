@@ -7,8 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "markov-switching-ar":"Compare a two-state lag-dependent scoring-error forecast with the existing constant-emission regime control, using only past dates.",
-    "moving-average-model":"Fit a season-frozen MA(1) to team scoring errors and compare one-step innovations against the AR(1) and fixed recent-form forecasts.",
+    "arima":"Test an integrated moving-average model on season-reset team scoring residual sequences against the new MA and fixed source controls.",
+    "categorical-markov":"Compare outcome transitions conditioned on the previous club result with marginal result frequencies and the fixed recent-form benchmark on identical fixtures.",
+
 }
 
 

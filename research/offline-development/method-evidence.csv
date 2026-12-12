@@ -119,3 +119,20 @@ multinomial-fixed,Daily joint home/draw counts under shared probabilities condit
 binomial-fixed-count,Home and draw count marginals of the common-probability multinomial law,benchmark-audit/slate_counts_results.json
 poisson-binomial,Marginal counts implied by convolution over heterogeneous fixture probabilities,benchmark-audit/slate_counts_results.json
 dirichlet-multinomial,Daily result-count overdispersion against shared and fixture-specific controls,benchmark-audit/slate_counts_results.json
+moving-average-model,Season-frozen invertible MA(1) on scoring and concession errors and delayed one-step innovations for Elo,benchmark-audit/lag_models_results.json|lag_sports_results.json
+vector-autoregression,Ridge-stabilized bivariate one-step scoring and concession residuals against diagonal slopes,benchmark-audit/lag_models_results.json
+markov-switching-ar,Forward-filtered two-state Poisson rates with state-dependent autoregressive effect of the preceding scoring error,benchmark-audit/lag_models_results.json
+theil-sen-simple,Median of pair slopes mapping pre-event goal-rate differential to margin with empirical residual law,benchmark-audit/robust_margin_results.json
+siegel-repeated-median,Repeated-median slope and hierarchical intercept for margin forecasts on the same dates,benchmark-audit/robust_margin_results.json
+ransac-consensus-regression,Seeded two-point consensus lines and least-squares refit to consensus margin inliers,benchmark-audit/robust_margin_results.json
+bootstrap-iid,Paired fixture-level resampling sensitivity for the locked development finalist against calendar blocks,benchmark-audit/finalist_influence_results.json
+jackknife,Leave-one-fixture influence and jackknife standard error plus leave-four-week-block sensitivity,benchmark-audit/finalist_influence_results.json
+wilcoxon-signed-rank,Exact signed-rank sensitivity on nonoverlapping four-week block mean differences with Holm across seasons,benchmark-audit/finalist_influence_results.json
+monte-carlo,Independent exponential races to estimate top-four inclusion against exact Plackett-Luce enumeration,racing/sampling_accuracy_results.json
+control-variate,Adjust simulated top-four inclusion using the analytically known probability of winning,racing/sampling_accuracy_results.json
+antithetic,Pair complementary uniforms for exponential race times and measure approximation error,racing/sampling_accuracy_results.json
+importance-sampling,Likelihood-ratio weighted top-four samples under a flatter Plackett-Luce proposal,racing/sampling_accuracy_results.json
+latin-hypercube,Randomized marginal stratification for every runner time against exact inclusion,racing/sampling_accuracy_results.json
+stratified-mc,Sixteen equal-probability strata for the leading runner with equal sampling allocation,racing/sampling_accuracy_results.json
+conformal-quantile,Earlier fitted quantile margins with split chronological calibration and held-season coverage and width,benchmark-audit/margin_quantiles_results.json
+damped-holt,Archived damped team scoring-error trend with multiplier 0.8 versus level-only and source controls,benchmark-audit/holt_form_results.json
