@@ -7,8 +7,8 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "arima":"Test an integrated moving-average model on season-reset team scoring residual sequences against the new MA and fixed source controls.",
-    "categorical-markov":"Compare outcome transitions conditioned on the previous club result with marginal result frequencies and the fixed recent-form benchmark on identical fixtures.",
+    "pelt":"Test penalized segmentation on preceding team scoring errors against a no-change control and verify cuts against exhaustive dynamic programming.",
+    "dynamic-factor-model":"Estimate shared attack and concession factors on earlier aligned club-week histories and test next-week forecasts with an explicit missing-match mask.",
 
 }
 

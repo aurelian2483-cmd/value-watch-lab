@@ -35,7 +35,8 @@ def hold(p):
     return p**4*(1+4*q+10*q*q) + 20*p**3*q**3 * p*p/(p*p+q*q)
 
 
-def run(folder):
+def run(folder, alternatives=None):
+    names = NAMES + list(alternatives or {})
     rows, _ = replay.load(folder)
     forecasts = replay.predict(rows,first_scored=2018)
     allowed = {r[1] for r in rows}
@@ -69,7 +70,7 @@ def run(folder):
             first,second = sorted((w,l))
             stamp,won,model = next(iters[day.year])
             assert (stamp,won) == (day,first==w)
-            probabilities = [model[0]]*3
+            probabilities = [model[0]]*len(names)
             a,b = ledger[first],ledger[second]
             assert (a>=0).all() and (b>=0).all()
             if a[1]>0 and b[1]>0:
@@ -80,6 +81,8 @@ def run(folder):
                 p,q = service(a,b),service(b,a)
                 probabilities = [model[0],expit(logit(model[0])+logit(p)-logit(q)),
                     expit(logit(model[0])+.5*(logit(hold(p))-logit(hold(q))))]
+                for transform in (alternatives or {}).values():
+                    probabilities.append(expit(logit(model[0])+.5*(logit(transform(p))-logit(transform(q)))))
                 counts["both_players_with_prior_points"] += 1
             counts["paired"] += 1
             samples[day.year].append((day,won,probabilities))
@@ -94,7 +97,11 @@ def run(folder):
     for year,sample in samples.items():
         assert next(iters[year],None) is None
         if year>=2021:
-            r = replay.metrics(sample,year,NAMES,8)
+            family = 4*(len(names)-1+len(alternatives or {}))
+            r = replay.metrics(sample,year,names,family)
+            if alternatives:
+                paired = [(d,y,[v[2],*v[len(NAMES):]]) for d,y,v in sample]
+                r["versus_plugin_hold"] = replay.metrics(paired,year,[names[2],*alternatives],family)["models"]
             assert abs(r["models"]["global_elo"]["log_loss"]-refs[str(year)]["models"]["global_elo"]["log_loss"])<1e-12
             report[year] = r
     return dict(development=report,coverage=audit)

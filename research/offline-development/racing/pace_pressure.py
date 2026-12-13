@@ -19,7 +19,7 @@ def pressure(draw, early):
     return -np.sum(inside * faster, axis=1) / (len(draw)-1)
 
 
-def evaluate(path, previous):
+def evaluate(path, previous, compare_direction=False):
     races, _ = load(path)
     through = sorted({r[0] for r in races})[-121] if previous else None
     if through:
@@ -43,16 +43,33 @@ def evaluate(path, previous):
             absolute[rid] = offsets, counts
             effect[rid] = pressure(draw, offsets), counts
     reference = json.loads((root/"course_history_results.json").read_text())["earlier" if previous else "later"]["distance"]
+    reference_name = "distance"
+    variants = [("prior_sectional", absolute), ("inside_rival_pressure", effect)]
+    if compare_direction:
+        outside, symmetric = {}, {}
+        for _, rid, _, runners in races:
+            if rid in base:
+                offsets, counts = early[rid]
+                draw = np.array([int(r["draw"]) for r in runners])
+                inner = effect[rid][0]
+                outer = pressure(-draw, offsets)
+                # Both contrasts start from exactly the historical inside-pressure forecast.
+                base[rid] = base[rid][0]+inner, counts
+                outside[rid] = outer-inner, counts
+                symmetric[rid] = (outer-inner)/2, counts
+        variants = [("outside_rivals", outside), ("both_sides_average", symmetric)]
+        reference_name = "inside_rival_pressure"
+        reference = json.loads((root/"pace_pressure_results.json").read_text())["earlier" if previous else "later"][reference_name]
     reports = {}
-    for name, changes in [("prior_sectional", absolute), ("inside_rival_pressure", effect)]:
+    for name, changes in variants:
         report = analyze(path, lambda _: (changes, coverage.copy()), name, "runners_with_prior_distance_sectional",
-                         base_offsets=base, base_label="distance", comparisons=8, through=through)
+                         base_offsets=base, base_label=reference_name, comparisons=8, through=through)
         for endpoint, values in report["development"].items():
-            for k, v in values["metrics"]["distance"].items():
-                assert abs(v-reference["development"][endpoint]["metrics"]["distance"][k]) < 1e-12
+            for k, v in values["metrics"][reference_name].items():
+                assert abs(v-reference["development"][endpoint]["metrics"][reference_name][k]) < 1e-12
         reports[name] = report
     return reports
 
 
 if __name__ == "__main__":
-    print(json.dumps({k:evaluate(Path(sys.argv[1]), flag) for k,flag in [("earlier",True),("later",False)]}, indent=2))
+    print(json.dumps({k:evaluate(Path(sys.argv[1]), flag, compare_direction="--direction" in sys.argv[2:]) for k,flag in [("earlier",True),("later",False)]}, indent=2))
