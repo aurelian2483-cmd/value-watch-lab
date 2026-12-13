@@ -134243,7 +134243,8 @@
         "verdict_sha256": "17049dc72e4378e2049a3ac8621db4f54f800a742c0e111b25955f08460e3ad0",
         "observed_at_utc": "2026-12-13T19:51:40.376747+00:00",
         "original_publication_at_utc": null
-      }
+      },
+      "first_observed_at_utc": "2026-12-13T19:51:40.376747+00:00"
     },
     {
       "id": "olbg-f574466ead30524e49350f96",
@@ -134468,10 +134469,42 @@
         "horse_id": "1198124",
         "source_start_utc": "2026-12-14T15:12:00.000Z"
       }
+    },
+    {
+      "id": "olbg-c8453e9d7dbab4f48db1f459",
+      "group": "tipster",
+      "publisher": "OLBG aggregate tips",
+      "author": "OLBG aggregate (individual authors not captured)",
+      "race_id": "953229",
+      "startUTC": "2026-12-14T19:30:00+00:00",
+      "event": "AWC Season 14 Fillies' Handicap",
+      "horse": "Um Wadi",
+      "stance": "support",
+      "market": "WIN",
+      "verification": "PUBLIC_SELECTION_OBSERVED",
+      "extraction_method": "OLBG_PUBLIC_WIN_TIPS_V1",
+      "url": "https://www.olbg.com/betting-tips/Horse_Racing/UK/Wolverhampton/7:30_Wolverhampton/2?event_id=1146106",
+      "source_feed": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+      "publication_date": "2026-12-14",
+      "observed_at_utc": "2026-12-13T22:39:47.371206+00:00",
+      "aggregate_counts": {
+        "win_tips": 4,
+        "all_win_tips": 5,
+        "independent_authors_verified": false
+      },
+      "summary": "OLBG aggregate win selection; reported counts are unverified and do not establish independently checked authors or consensus.",
+      "selection_receipt": {
+        "url": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+        "sha256": "a6098af869a06dcce30e025c1cb23857a5a8d439332670aa38b64fdf2772bf3f",
+        "observed_at_utc": "2026-12-13T22:39:47.371206+00:00",
+        "race_id": "953229",
+        "horse_id": "1131337",
+        "source_start_utc": "2026-12-14T19:30:00.000Z"
+      }
     }
   ],
-  "last_collector_run_utc": "2026-12-13T21:27:39.351562+00:00",
-  "collector_added": 8,
+  "last_collector_run_utc": "2026-12-13T22:39:35.814967+00:00",
+  "collector_added": 1,
   "collector_errors": [
     {
       "publisher": "Get Your Tips Out",
@@ -134479,19 +134512,11 @@
     },
     {
       "publisher": "The Racing Forum",
-      "error": "not well-formed (invalid token): line 1, column 159"
-    },
-    {
-      "publisher": "Fat Jockey articles",
-      "error": "mismatched tag: line 93, column 2"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "publisher": "Reddit HorseRacingUK",
       "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "publisher": "Fat Jockey Forum",
-      "error": "mismatched tag: line 93, column 2"
     }
   ],
   "collector_source_health": [
@@ -134607,13 +134632,24 @@
       "publisher": "The Racing Forum",
       "source_type": "forum",
       "status": "error",
-      "error": "not well-formed (invalid token): line 1, column 159"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "publisher": "Fat Jockey articles",
       "source_type": "blog",
-      "status": "error",
-      "error": "mismatched tag: line 93, column 2"
+      "status": "fetched",
+      "items_scanned": 10,
+      "new_observations": 0,
+      "explicit_tip_observations": 0,
+      "review_only_mentions": 0,
+      "skip_reasons": {
+        "invalid_date": 10,
+        "invalid_link": 0,
+        "no_tip_language": 0,
+        "no_runner_match": 0,
+        "already_recorded": 0,
+        "after_start": 0
+      }
     },
     {
       "publisher": "Reddit HorseRacingUK",
@@ -134624,8 +134660,19 @@
     {
       "publisher": "Fat Jockey Forum",
       "source_type": "forum",
-      "status": "error",
-      "error": "mismatched tag: line 93, column 2"
+      "status": "fetched",
+      "items_scanned": 20,
+      "new_observations": 0,
+      "explicit_tip_observations": 0,
+      "review_only_mentions": 0,
+      "skip_reasons": {
+        "invalid_date": 6,
+        "invalid_link": 0,
+        "no_tip_language": 12,
+        "no_runner_match": 2,
+        "already_recorded": 0,
+        "after_start": 0
+      }
     },
     {
       "publisher": "Timeform race-specific verdicts",
@@ -134674,9 +134721,9 @@
   "primary_post_checks": [],
   "community_pipeline": {
     "upcoming_races": 42,
-    "upcoming_source_selections": 68,
+    "upcoming_source_selections": 69,
     "publisher_selections_matched": 59,
-    "forum_items_scanned": 0,
+    "forum_items_scanned": 20,
     "upcoming_forum_candidates": 0,
     "checked_primary_posts": 0,
     "distinct_checked_authors": 0,
