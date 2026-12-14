@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from sectional_context import contexts
 from course_history import adjustments
 from early_position import analyze, features as sectionals
 from hong_kong import load, run
@@ -19,7 +20,7 @@ def pressure(draw, early):
     return -np.sum(inside * faster, axis=1) / (len(draw)-1)
 
 
-def evaluate(path, previous, compare_direction=False):
+def evaluate(path, previous, compare_direction=False, compare_ground=False):
     races, _ = load(path)
     through = sorted({r[0] for r in races})[-121] if previous else None
     if through:
@@ -45,8 +46,11 @@ def evaluate(path, previous, compare_direction=False):
     reference = json.loads((root/"course_history_results.json").read_text())["earlier" if previous else "later"]["distance"]
     reference_name = "distance"
     variants = [("prior_sectional", absolute), ("inside_rival_pressure", effect)]
-    if compare_direction:
+    count_label = "runners_with_prior_distance_sectional"
+    if compare_direction or compare_ground:
         outside, symmetric = {}, {}
+        if compare_ground:
+            surface, going = contexts(races,early)
         for _, rid, _, runners in races:
             if rid in base:
                 offsets, counts = early[rid]
@@ -57,12 +61,18 @@ def evaluate(path, previous, compare_direction=False):
                 base[rid] = base[rid][0]+inner, counts
                 outside[rid] = outer-inner, counts
                 symmetric[rid] = (outer-inner)/2, counts
+                if compare_ground:
+                    outside[rid] = pressure(draw,surface[rid][0])-inner, surface[rid][1]
+                    symmetric[rid] = pressure(draw,going[rid][0])-inner, going[rid][1]
         variants = [("outside_rivals", outside), ("both_sides_average", symmetric)]
+        if compare_ground:
+            variants = [("surface_sectional", outside), ("going_sectional", symmetric)]
+            count_label = "runners_with_prior_sectional_at_context"
         reference_name = "inside_rival_pressure"
         reference = json.loads((root/"pace_pressure_results.json").read_text())["earlier" if previous else "later"][reference_name]
     reports = {}
     for name, changes in variants:
-        report = analyze(path, lambda _: (changes, coverage.copy()), name, "runners_with_prior_distance_sectional",
+        report = analyze(path, lambda _: (changes, coverage.copy()), name, count_label,
                          base_offsets=base, base_label=reference_name, comparisons=8, through=through)
         for endpoint, values in report["development"].items():
             for k, v in values["metrics"][reference_name].items():
@@ -72,4 +82,4 @@ def evaluate(path, previous, compare_direction=False):
 
 
 if __name__ == "__main__":
-    print(json.dumps({k:evaluate(Path(sys.argv[1]), flag, compare_direction="--direction" in sys.argv[2:]) for k,flag in [("earlier",True),("later",False)]}, indent=2))
+    print(json.dumps({k:evaluate(Path(sys.argv[1]), flag, compare_direction="--direction" in sys.argv[2:], compare_ground="--ground" in sys.argv[2:]) for k,flag in [("earlier",True),("later",False)]}, indent=2))

@@ -7,9 +7,8 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "pelt":"Test penalized segmentation on preceding team scoring errors against a no-change control and verify cuts against exhaustive dynamic programming.",
-    "dynamic-factor-model":"Estimate shared attack and concession factors on earlier aligned club-week histories and test next-week forecasts with an explicit missing-match mask.",
-
+    "lstm":"Fit a small season-frozen recurrent model to preceding team scoring and concession errors. Compare it with a linear lag and the fixed source on matched dates.",
+    "gru":"Use the same sequence lengths, training seasons and score-grid comparator for a gated recurrent unit. Retain both fitted and source-pooled forecasts.",
 }
 
 
