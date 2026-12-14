@@ -28,10 +28,20 @@ def evaluate(records,entries):
   if digest in frozen and frozen[digest]!=record:
    raise ValueError('Conflicting frozen records share an archive identity')
   frozen[digest]=record
+ latest={}
+ for record in frozen.values():
+  key=(record['model'],str(record['race_id']),_instant(record['startUTC']))
+  current=latest.get(key)
+  if current is not None and _instant(record['generated_at_utc'])==_instant(current['generated_at_utc']) and record!=current:
+   raise ValueError('Ambiguous latest forecast: conflicting records have the same capture time')
+  if current is None or _instant(record['generated_at_utc'])>_instant(current['generated_at_utc']):
+   latest[key]=record
  for e in entries:
   r=frozen.get(e['record_sha256'])
   if r is None:raise ValueError('Scored outcome lacks a frozen forecast')
-  key=(r['model'],r['race_id'],r['startUTC'])
+  key=(r['model'],str(r['race_id']),_instant(r['startUTC']))
+  if latest[key]['record_sha256']!=r['record_sha256']:
+   raise ValueError('Scored outcome does not reference the latest frozen revision')
   if key in seen:raise ValueError('More than one scored revision per race/model')
   seen.add(key)
   if not all(type(e.get(k)) in (int,float) and math.isfinite(e[k]) and e[k]>=0 for k in ('multiclass_brier_score','log_loss','equal_chance_brier_score','equal_chance_log_loss')):raise ValueError('Invalid scored metric')

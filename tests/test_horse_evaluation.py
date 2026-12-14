@@ -142,6 +142,30 @@ class FrozenIdentityIntegrity(unittest.TestCase):
         result=evaluate([r,copy.deepcopy(r)],[e])
         self.assertEqual(next(iter(result['models'].values()))['scored_races'],1)
 
+    def test_older_scored_revision_cannot_be_used_when_latest_is_unscored(self):
+        r,e=fixture()
+        later={**r,'record_sha256':'d'*64,
+               'generated_at_utc':'2026-11-04T14:00:00Z',
+               'revision_of':r['record_sha256']}
+        for records in ([r,later],[later,r]):
+            with self.assertRaisesRegex(ValueError,'latest frozen revision'):
+                evaluate(records,[e])
+
+    def test_latest_scored_revision_is_used_and_capture_ties_fail_closed(self):
+        r,e=fixture()
+        later={**r,'record_sha256':'d'*64,
+               'generated_at_utc':'2026-11-04T14:00:00Z',
+               'revision_of':r['record_sha256']}
+        latest_entry={**e,'record_sha256':later['record_sha256']}
+        result=evaluate([r,later],[latest_entry])
+        self.assertEqual(next(iter(result['models'].values()))['scored_races'],1)
+
+        tied={**later,'record_sha256':'e'*64,
+              'revision_of':later['record_sha256']}
+        for records in ([later,tied],[tied,later]):
+            with self.assertRaisesRegex(ValueError,'Ambiguous latest forecast'):
+                evaluate(records,[latest_entry])
+
 class BootstrapOrderIntegrity(unittest.TestCase):
     def test_identical_race_deltas_have_order_independent_intervals(self):
         from horse_evaluation import paired_interval
