@@ -5,6 +5,7 @@ from datetime import timedelta
 import json
 import math
 from pathlib import Path
+import re
 
 from horse_model_pipeline import PARAMETERS, sha, stamp, validate_record
 
@@ -37,6 +38,16 @@ def market_vector(forecast, quote, field):
     age = stamp(forecast['generated_at_utc']) - stamp(quote['observed_at_utc'])
     if not timedelta(0) <= age <= MAX_QUOTE_AGE:
         return None, 'QUOTE_OUTSIDE_CAPTURE_WINDOW'
+    if any(not isinstance(quote.get(key), str) or not quote[key].strip()
+           or quote[key] != forecast.get(key) for key in ('racecourse', 'source')):
+        return None, 'QUOTE_IDENTITY_MISMATCH'
+    # The record digest binds these metadata fields, while the source digest
+    # is a publisher response receipt. Neither attests executable availability.
+    source_digest = quote.get('source_sha256')
+    if (not isinstance(source_digest, str) or not re.fullmatch(r'[a-f0-9]{64}', source_digest)
+            or any(not isinstance(quote.get(key), str) or not quote[key].strip()
+                   for key in ('bookmaker_race_id', 'bookmaker_market_id'))):
+        return None, 'QUOTE_PROVENANCE_INCOMPLETE'
     prices = {row['horse_id']: row['decimal'] for row in quote['quotes']}
     if (len(quote['quotes']) != len(field) or sorted(prices) != field
             or any(type(price) not in (int, float) or not 1 < price <= 10000
