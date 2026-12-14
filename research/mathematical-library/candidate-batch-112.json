@@ -1,0 +1,202 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "112",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "lucas-binomial-mod-prime",
+    "name": "Lucas digit product binomial residue",
+    "definition": "For integers 0≤k≤n and prime p, binomial(n,k)≡∏_i binomial(n_i,k_i) mod p, with digit factors zero for k_i>n_i.",
+    "variables": "n_i,k_i base-p digits; p prime",
+    "assumptions": "Exact integers 0≤k≤n; independently verified prime p≥2; empty digit product is 1",
+    "limitations": "O(1+log_p n) digits for n≥1; at most O(p) modular multiplications per digit plus one modular inverse; bit costs and primality verification excluded",
+    "failure_conditions": [
+      "Noninteger n or k, k outside [0,n], unverified prime, arithmetic failure"
+    ],
+    "computation": "Start accumulator at 1; extract paired digits using divmod p while either integer is nonzero. If k_i>n_i return zero; otherwise use products of k_i numerator and denominator factors and invert the denominator modulo p to obtain the digit binomial, multiplying it into the accumulator modulo p.",
+    "source": {
+      "kind": "literature",
+      "citation": "Andrew Granville, Binomial coefficients modulo prime powers, pp. 1–2, equation (1) and digit-product form, https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf",
+      "url": "https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf"
+    },
+    "required_inputs": "Nonnegative n,k in range and verified prime",
+    "compatible_methods": [
+      "binomial-prime-valuation-kummer-carries"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "binomial-prime-valuation-kummer-carries"
+      }
+    ],
+    "mechanism_note": "Over F_p, (1+x)^(p^i)=1+x^(p^i). Expansion of the digit factors has a unique base-p representation for the coefficient of x^k. Returns a residue rather than Kummer's valuation; diagnostic."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "112",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "wilson-factorial-prime-congruence",
+    "name": "Wilson factorial prime congruence",
+    "definition": "For integer n≥2, n is prime iff (n−1)!≡−1 mod n.",
+    "variables": "n candidate integer",
+    "assumptions": "Exact integer n≥2; no prior primality assumption",
+    "limitations": "n−2 modular multiplications with a constant number of integer accumulators; bit costs excluded; impractical for large n and exponential in input bit length",
+    "failure_conditions": [
+      "Noninteger n or n<2, arithmetic or resource failure"
+    ],
+    "computation": "Set r=1 and for j=2,…,n−1 replace r by rj mod n. Return whether r=n−1, including empty loop for n=2.",
+    "source": {
+      "kind": "literature",
+      "citation": "Number Theory: In Context and Interactive, Gordon College, §7.5.1 Wilson's Theorem; converse independently derived, https://www.math.gordon.edu/ntic/ntic2023/section-wilson-flt.html",
+      "url": "https://www.math.gordon.edu/ntic/ntic2023/section-wilson-flt.html"
+    },
+    "required_inputs": "Integer n≥2",
+    "compatible_methods": [
+      "miller-rabin-strong-probable-prime-test"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "miller-rabin-strong-probable-prime-test"
+      }
+    ],
+    "mechanism_note": "For prime n, inverse pairs cancel except self-inverse residues 1 and −1 (n=2 directly). For composite n a proper divisor d>1 divides (n−1)! but cannot divide an integer congruent to −1 modulo n. Exact primality diagnostic, unrelated to the statistical Wilson interval."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "112",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "diagnostic",
+    "id": "polynomial-squarefree-derivative-gcd",
+    "name": "Polynomial squarefree derivative gcd test",
+    "definition": "For nonzero polynomial f over a characteristic-zero field, f has no repeated irreducible factor iff gcd(f,f′)=1 in monic normalization.",
+    "variables": "f polynomial; f′ formal derivative",
+    "assumptions": "Nonzero univariate polynomial over an exact characteristic-zero field; constants are squarefree; monic gcd convention",
+    "limitations": "One formal derivative and one polynomial gcd; conservative dense long-division bound O((D+1)^3) field operations for degree D, excluding coefficient growth; not a complete factorization or general positive-characteristic criterion",
+    "failure_conditions": [
+      "Zero polynomial, unsupported field or invalid coefficient, arithmetic failure"
+    ],
+    "computation": "Trim leading zeros, reject zero polynomial, form derivative coefficientwise and compute monic gcd with f. Return true iff gcd equals constant 1.",
+    "source": {
+      "kind": "literature",
+      "citation": "Victor Adamchik, Carnegie Mellon University, 15-355 Modern Computer Algebra, Symbolic Integration, p. 2, squarefree lemma, https://www.andrew.cmu.edu/course/15-355/lectures/lecture18.pdf",
+      "url": "https://www.andrew.cmu.edu/course/15-355/lectures/lecture18.pdf"
+    },
+    "required_inputs": "Nonzero polynomial over exact characteristic-zero field",
+    "compatible_methods": [
+      "polynomial-euclidean-gcd"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "polynomial-euclidean-gcd"
+      }
+    ],
+    "mechanism_note": "For irreducible h with f=h^e g and h not dividing g, f′=h^(e−1)(e h′g+h g′). In characteristic zero e is nonzero and h does not divide h′, so the gcd contains exactly multiplicity e−1. Diagnostic built on polynomial Euclid."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "112",
+    "family": "number-theory",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "model-variant",
+    "id": "polynomial-extended-euclidean-bezout",
+    "name": "Polynomial extended Euclidean Bezout recurrence",
+    "definition": "Set (r0,r1)=(A,B), (s0,s1)=(1,0), (t0,t1)=(0,1); apply quotient recurrence until r1=0, then scale r0,s0,t0 by inverse leading coefficient of r0 to obtain d=A s+B t.",
+    "variables": "A,B field polynomials; r remainders; s,t coefficients",
+    "assumptions": "Univariate polynomials over an exact field with effective equality and inverses; not both zero; strip leading zeros",
+    "limitations": "At most D+2 quotient iterations for maximum nonzero input degree D; conservative O((D+1)^3) field-operation bound with classical dense arithmetic; coefficient growth and bit costs excluded; Bézout pairs need not be unique",
+    "failure_conditions": [
+      "Both inputs zero, invalid field or coefficient, failed inversion, nondecreasing nonzero remainder degree, arithmetic failure"
+    ],
+    "computation": "Initialize three pairs as stated. While r1 is nonzero compute q by exact polynomial division of r0 by r1; simultaneously replace each pair (u0,u1) by (u1,u0−q u1). At termination divide r0,s0,t0 by leading coefficient of r0. Verify identity and divisibility.",
+    "source": {
+      "kind": "literature",
+      "citation": "UC Davis MATH165, Extended Euclidean Algorithm (pseudocode version), p. 1; source scales each remainder, this variant scales only at termination, https://www.math.ucdavis.edu/~deloera/TEACHING/MATH165/extendedeuclid.pdf",
+      "url": "https://www.math.ucdavis.edu/~deloera/TEACHING/MATH165/extendedeuclid.pdf"
+    },
+    "required_inputs": "Two exact polynomials over a field, not both zero",
+    "compatible_methods": [
+      "extended-euclidean-bezout"
+    ],
+    "relationships": [
+      {
+        "type": "variant-of",
+        "target": "extended-euclidean-bezout"
+      }
+    ],
+    "mechanism_note": "Invariant r_i=A s_i+B t_i survives each quotient update. Common divisors are preserved and nonzero remainder degree decreases. Final unit scaling gives monic d and matching coefficients. Variant of extended integer Euclid."
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "118",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "lexicographic-next-permutation",
+    "name": "Lexicographic next permutation",
+    "definition": "For a_0,…,a_(n−1), i=max{t:a_t<a_(t+1)}; j=max{t>i:a_t>a_i}; swap a_i,a_j; a_(i+1)…a_(n−1)←reverse suffix; if no i return END",
+    "variables": "a array of n distinct ordered keys; i pivot; j successor index; END sentinel",
+    "assumptions": "Distinct keys with strict total order; mutable random-access array; empty array has one permutation and no successor",
+    "limitations": "O(n) comparisons and swaps per call and O(1) auxiliary cells using in-place reversal; materializing all permutations costs Θ(n·n!) key positions",
+    "failure_conditions": [
+      "Inconsistent order, repeated keys outside specified scope or resource exhaustion"
+    ],
+    "computation": "Scan right to left for an ascending pair; find rightmost key larger than pivot, swap and reverse suffix in place. With no pivot, stop without wrapping. Begin enumeration at ascending order.",
+    "source": {
+      "kind": "literature",
+      "citation": "cppreference, std::next_permutation, ordering contract and possible implementation; stop convention adapted. https://en.cppreference.com/cpp/algorithm/next_permutation",
+      "url": "https://en.cppreference.com/cpp/algorithm/next_permutation"
+    },
+    "required_inputs": "Array of distinct comparable keys",
+    "compatible_methods": [
+      "robinson-schensted-row-insertion"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "robinson-schensted-row-insertion"
+      }
+    ],
+    "mechanism_note": "The maximal decreasing suffix cannot be increased with its prefix unchanged. The smallest larger pivot and ascending suffix give the immediate successor. Distinct ordered successor mechanism, not random permutation sampling or tableau encoding."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "118",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "heap-permutation-generation",
+    "name": "Heap permutation generation",
+    "definition": "H(k): if k≤1 emit a; otherwise H(k−1), then for i=0,…,k−2 swap a_j,a_(k−1), j=i if k even else 0, and H(k−1)",
+    "variables": "a mutable array of n distinct keys; k active prefix length; i loop index; j exchange index",
+    "assumptions": "Distinct keys; recursive calls mutate prefix in place; no extra final swap; H(0) emits empty permutation",
+    "limitations": "n! emissions and n!−1 swaps for n≥1; O(n) stack cells; Θ(n·n!) output cost if copying arrays; factorial growth",
+    "failure_conditions": [
+      "Non-distinct keys outside specified scope, invalid prefix or resource exhaustion"
+    ],
+    "computation": "Emit once at length zero or one. Otherwise enumerate shorter prefix, exchanging last active position with indexed position for even k or first position for odd k between successive recursive calls. Preserve mutations across calls.",
+    "source": {
+      "kind": "literature",
+      "citation": "R. Sedgewick (1977), Permutation Generation Methods, ACM Computing Surveys 9(2), pp. 140–141, Algorithm 1 and Heap exchange rule. https://www.princeton.edu/~rblee/ELE572Papers/p137-sedgewick.pdf",
+      "url": "https://www.princeton.edu/~rblee/ELE572Papers/p137-sedgewick.pdf"
+    },
+    "required_inputs": "Array of distinct keys",
+    "compatible_methods": [
+      "lexicographic-next-permutation"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "lexicographic-next-permutation"
+      }
+    ],
+    "mechanism_note": "Parity-dependent exchanges organize shorter-prefix blocks with distinct last keys. Unlike lexicographic successor, generates a single-transposition sequence without comparisons or suffix sorting."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "118",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "binary-reflected-gray-code-enumeration",
+    "name": "Binary reflected Gray code enumeration",
+    "definition": "g(i)=i XOR (i>>1), 0≤i<2^n; g(0)=0; for n≥1 popcount(g(i) XOR g((i+1) mod 2^n))=1",
+    "variables": "n bit width; i binary index; g encoded word; XOR exclusive OR; >> unsigned right shift",
+    "assumptions": "Nonnegative integer width and exact unsigned arithmetic; width zero yields one empty word; fixed-width output includes leading zeros",
+    "limitations": "O(2^n) word operations and O(1) working words if width fits a machine word; arbitrary-width arithmetic and bitstring emission cost more; exponential output count",
+    "failure_conditions": [
+      "Negative width, overflow, invalid index or resource exhaustion"
+    ],
+    "computation": "Iterate increasing indices below 2^n and emit XOR with one-bit right shift. Inverse uses cumulative XOR from highest bit. Check uniqueness and one-bit adjacency, including wrap only for n≥1.",
+    "source": {
+      "kind": "literature",
+      "citation": "E. W. Weisstein, Gray Code, Wolfram MathWorld, binary conversion and reflected construction. https://mathworld.wolfram.com/GrayCode.html",
+      "url": "https://mathworld.wolfram.com/GrayCode.html"
+    },
+    "required_inputs": "Nonnegative integer bit width and exact integer representation",
+    "compatible_methods": [
+      "ryser-subset-permanent"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "ryser-subset-permanent"
+      }
+    ],
+    "mechanism_note": "Each bit is XOR of adjacent binary input bits, highest bit unchanged. Reflection gives the same order by induction; increment flips a trailing run that cancels to one Gray bit. Standalone enumeration used in Ryser updates, not a second permanent formula."
+  },
+  {
+    "profile": "multifeature",
+    "sports": [
+      "football",
+      "horse-racing",
+      "tennis",
+      "rugby",
+      "nfl",
+      "darts"
+    ],
+    "data_rights": "Use synthetic inputs or authorised development measurements; confirm source reuse rights.",
+    "input_timing": "as-of-cutoff",
+    "status": "SPECIFIED",
+    "implementation_ref": null,
+    "test_evidence": null,
+    "legacy_id": null,
+    "batch": "118",
+    "family": "combinatorics",
+    "application": "General mathematical computation on synthetic or authorised inputs; no empirical benefit claimed.",
+    "incompatible_methods": [
+      "Treating a mathematical specification as an implemented or validated algorithm"
+    ],
+    "classification": "distinct-algorithm",
+    "id": "knuth-algorithm-x-exact-cover",
+    "name": "Knuth Algorithm X exact cover",
+    "definition": "X(C,R,S): if C=∅ emit S; else c=min C; for each labelled r∈R with c∈r recurse X(C∖r,{q∈R:q∩r=∅},S∪{label(r)})",
+    "variables": "C uncovered columns; R remaining labelled nonempty row supports; S chosen labels; c selected column",
+    "assumptions": "Finite binary incidence matrix; all columns covered exactly once; nonempty row supports and unique labels; duplicate supports may have different labels; empty universe has one empty cover",
+    "limitations": "Exponential worst-case search with at most 2^m partial row subsets for m labelled rows and polynomial work per node using explicit set copies; no polynomial guarantee or dancing-links implementation",
+    "failure_conditions": [
+      "Unknown column, empty support outside scope, duplicate row label or resource exhaustion; uncovered column without row means no solution, not an error"
+    ],
+    "computation": "Select least uncovered column under fixed order. Branch over rows containing it; delete covered columns and conflicting rows, recurse with copied residual state. Emit labels when all columns covered. Empty branch set returns no solution.",
+    "source": {
+      "kind": "literature",
+      "citation": "D. E. Knuth (2000), Dancing Links, arXiv:cs/0011047, p. 4, Algorithm X. https://arxiv.org/abs/cs/0011047",
+      "url": "https://arxiv.org/abs/cs/0011047"
+    },
+    "required_inputs": "Finite column universe and labelled nonempty subsets",
+    "compatible_methods": [
+      "finite-set-inclusion-exclusion-cardinality"
+    ],
+    "relationships": [
+      {
+        "type": "related",
+        "target": "finite-set-inclusion-exclusion-cardinality"
+      }
+    ],
+    "mechanism_note": "Every exact cover contains precisely one row covering the chosen column. Disjoint residual covers partition solutions by that choice. Exact-cover branching differs from subset counting, flow and continuous line search; no DLX implementation claim."
+  }
+]
