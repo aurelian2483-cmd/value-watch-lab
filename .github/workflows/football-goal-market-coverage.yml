@@ -6,6 +6,11 @@ on:
       - scripts/check_football_goal_markets.py
       - tests/test_football_goal_markets.py
       - scripts/replay_btts.py
+      - scripts/score_btts_trial.cjs
+      - research/btts-first-capture.json
+      - research/totals-first-capture.json
+  schedule:
+    - cron: '17 11 * * *'
   workflow_dispatch:
     inputs:
       corners:
@@ -19,7 +24,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.event_name == 'workflow_dispatch' && 'sky-bet-free-quota' || github.run_id }}
+  group: ${{ github.event_name != 'pull_request' && 'sky-bet-free-quota' || github.run_id }}
   cancel-in-progress: false
 jobs:
   coverage:
@@ -35,8 +40,12 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_*odds.py'
       - run: python -m unittest discover -s tests -p test_football_goal_markets.py
       - run: python scripts/replay_btts.py
+      - name: Score the frozen football cohorts
+        run: |
+          node scripts/score_btts_trial.cjs
+          node scripts/score_btts_trial.cjs --totals
       - name: Check coverage on the next three Premier League fixtures
-        if: github.event_name == 'workflow_dispatch' && github.repository == 'aurelian2483-cmd/value-watch-lab' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.repository == 'aurelian2483-cmd/value-watch-lab' && github.ref == 'refs/heads/main'
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           CORNERS: ${{ inputs.corners }}
@@ -47,18 +56,20 @@ jobs:
             echo 'Choose one market probe per run.'
             exit 2
           elif [ "$CORNERS" = true ]; then
-            python scripts/check_football_goal_markets.py --slate 3 --corners
+            season=$(python -c 'from datetime import date; d=date.today(); y=d.year-(d.month<7); print(f"{y%100:02d}{(y+1)%100:02d}")')
+            curl --fail --silent --show-error --max-time 20 --max-filesize 2000000 "https://www.football-data.co.uk/mmz4281/$season/E0.csv" -o corners-history.csv
+            python scripts/check_football_goal_markets.py --slate 3 --corners --corners-history corners-history.csv | tee corners-paper-capture.json
           elif [ "$ALTERNATE_TOTALS" = true ]; then
             python scripts/check_football_goal_markets.py --slate 3 --alternate-totals | tee totals-paper-capture.json
           else
-            python scripts/check_football_goal_markets.py --slate 3
+            python scripts/check_football_goal_markets.py --slate 3 | tee btts-paper-capture.json
           fi
 
-      - name: Retain totals paper capture
-        if: github.event_name == 'workflow_dispatch' && github.repository == 'aurelian2483-cmd/value-watch-lab' && github.ref == 'refs/heads/main' && inputs.alternate_totals
+      - name: Retain football paper capture
+        if: github.event_name != 'pull_request' && github.repository == 'aurelian2483-cmd/value-watch-lab' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
-          name: totals-paper-capture
-          path: totals-paper-capture.json
+          name: football-paper-capture
+          path: '*-paper-capture.json'
           retention-days: 90
           if-no-files-found: error
