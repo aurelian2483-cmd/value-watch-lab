@@ -30,7 +30,7 @@ def features(races):
     return stored,coverage
 
 def analyze(path, feature_fn=features, label="plus_prior_sectional", prior_count="runners_with_prior_same_distance_sectional",
-            base_offsets=None, base_label="going_draw", observe_loss=None, through=None, comparisons=2):
+            base_offsets=None, base_label="going_draw", observe_loss=None, through=None, comparisons=2, challenger_four=None):
     races = load(path)[0]
     offsets,coverage = feature_fn(races if through is None else [r for r in races if r[0]<=through])
     daily = defaultdict(lambda:np.zeros((2,2)))
@@ -45,7 +45,7 @@ def analyze(path, feature_fn=features, label="plus_prior_sectional", prior_count
             logits = logits + base_offsets[race["race_id"]][0]
         for model,values in enumerate([logits,logits+offset]):
             weights = np.exp(values)
-            probs = [weights/weights.sum(),top_four(weights)]
+            probs = [weights/weights.sum(),(challenger_four(weights,race["race_id"]) if model and challenger_four else top_four(weights))]
             labels = [ranks==1,ranks<=4]
             losses = [-np.log(probs[0][labels[0]][0]),-np.where(labels[1],np.log(probs[1]),np.log1p(-probs[1])).mean()]
             if model==0 and base_offsets is None:

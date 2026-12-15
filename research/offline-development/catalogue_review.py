@@ -7,8 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "lstm":"Fit a small season-frozen recurrent model to preceding team scoring and concession errors. Compare it with a linear lag and the fixed source on matched dates.",
-    "gru":"Use the same sequence lengths, training seasons and score-grid comparator for a gated recurrent unit. Retain both fitted and source-pooled forecasts.",
+    "raw-minimum-covariance-determinant":"Estimate robust scatter on earlier football goal-rate features and compare its feature projections with the existing PCA and source on identical fixtures.",
+    "gillespie-direct":"Check simulation of constant competing football goal rates against the analytic margin distribution, then separately audit the evidence for time-varying hazards.",
+    "lognormal-duration":"Test race-winning time forecasts conditional on distance, course and surface using earlier dated winner times and a comparable empirical duration baseline.",
 }
 
 

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 from sectional_context import contexts
+from stage_law import inclusion,learn
 from course_history import adjustments
 from early_position import analyze, features as sectionals
 from hong_kong import load, run
@@ -20,7 +21,7 @@ def pressure(draw, early):
     return -np.sum(inside * faster, axis=1) / (len(draw)-1)
 
 
-def evaluate(path, previous, compare_direction=False, compare_ground=False):
+def evaluate(path, previous, compare_direction=False, compare_ground=False, compare_stages=False):
     races, _ = load(path)
     through = sorted({r[0] for r in races})[-121] if previous else None
     if through:
@@ -32,12 +33,15 @@ def evaluate(path, previous, compare_direction=False, compare_ground=False):
     root = Path(__file__).parent
     fits = json.loads((root/("previous_window_results.json" if previous else "equal_history_results.json")).read_text())["fits"]
     base, effect, absolute = {}, {}, {}
+    fields, benchmark_logits = [],{}
     def collect(day, race, models):
         rid = race["race_id"]
         weight = max((f for f in fits if f["first_day"] <= day), key=lambda f:f["first_day"])["coefficient"]
         base[rid] = forms[rid][2] - models[2] + weight*jockey[rid][0] + distance[rid][0], distance[rid][1]
+        if compare_stages:
+            benchmark_logits[rid] = models[3].copy()
     run(path, observe_models=collect, through=through)
-    for _, rid, _, runners in races:
+    for day, rid, _, runners in races:
         if rid in base:
             offsets, counts = early[rid]
             draw = np.array([int(r["draw"]) for r in runners])
@@ -47,11 +51,11 @@ def evaluate(path, previous, compare_direction=False, compare_ground=False):
     reference_name = "distance"
     variants = [("prior_sectional", absolute), ("inside_rival_pressure", effect)]
     count_label = "runners_with_prior_distance_sectional"
-    if compare_direction or compare_ground:
+    if compare_direction or compare_ground or compare_stages:
         outside, symmetric = {}, {}
         if compare_ground:
             surface, going = contexts(races,early)
-        for _, rid, _, runners in races:
+        for day, rid, _, runners in races:
             if rid in base:
                 offsets, counts = early[rid]
                 draw = np.array([int(r["draw"]) for r in runners])
@@ -59,6 +63,8 @@ def evaluate(path, previous, compare_direction=False, compare_ground=False):
                 outer = pressure(-draw, offsets)
                 # Both contrasts start from exactly the historical inside-pressure forecast.
                 base[rid] = base[rid][0]+inner, counts
+                if compare_stages:
+                    fields.append((day,rid,benchmark_logits[rid]+base[rid][0],np.array([int(r["result"]) for r in runners])))
                 outside[rid] = outer-inner, counts
                 symmetric[rid] = (outer-inner)/2, counts
                 if compare_ground:
@@ -70,16 +76,27 @@ def evaluate(path, previous, compare_direction=False, compare_ground=False):
             count_label = "runners_with_prior_sectional_at_context"
         reference_name = "inside_rival_pressure"
         reference = json.loads((root/"pace_pressure_results.json").read_text())["earlier" if previous else "later"][reference_name]
+    rules = {}
+    if compare_stages:
+        zero = {rid:(np.zeros_like(x),n) for rid,(x,n) in effect.items()}
+        chosen,receipts = learn(fields)
+        variants = [(key,zero) for key in ("flatter_places","sharper_places","fitted_common","fitted_separate")]
+        rules = {"flatter_places": lambda w,rid:inclusion(w,[1.,.85,.75,.65]),
+                 "fitted_common":lambda w,rid:inclusion(w,chosen[rid][0]),
+                 "fitted_separate":lambda w,rid:inclusion(w,chosen[rid][1]),
+                 "sharper_places": lambda w,rid:inclusion(w,[1.,1.15,1.25,1.35])}
     reports = {}
     for name, changes in variants:
         report = analyze(path, lambda _: (changes, coverage.copy()), name, count_label,
-                         base_offsets=base, base_label=reference_name, comparisons=8, through=through)
+                         base_offsets=base, base_label=reference_name, comparisons=16 if compare_stages else 8, through=through, challenger_four=rules.get(name))
         for endpoint, values in report["development"].items():
             for k, v in values["metrics"][reference_name].items():
                 assert abs(v-reference["development"][endpoint]["metrics"][reference_name][k]) < 1e-12
         reports[name] = report
+    if compare_stages:
+        reports["fits"] = receipts
     return reports
 
 
 if __name__ == "__main__":
-    print(json.dumps({k:evaluate(Path(sys.argv[1]), flag, compare_direction="--direction" in sys.argv[2:], compare_ground="--ground" in sys.argv[2:]) for k,flag in [("earlier",True),("later",False)]}, indent=2))
+    print(json.dumps({k:evaluate(Path(sys.argv[1]), flag, compare_direction="--direction" in sys.argv[2:], compare_ground="--ground" in sys.argv[2:], compare_stages="--stages" in sys.argv[2:]) for k,flag in [("earlier",True),("later",False)]}, indent=2))
