@@ -1,0 +1,75 @@
+{
+  "league": "SP1",
+  "home": "Sevilla",
+  "away": "Racing Santander",
+  "kickoff_utc": "2026-12-19T13:00:00Z",
+  "espn_event_id": "401882758",
+  "league_name": "La Liga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261219&limit=100",
+      "sha256": "abab3651a5b33fcf326eb8a7a2c1ce8a88317ce027193d414786996c7fc22406",
+      "observed_at_utc": "2026-12-15T05:39:37.526709Z"
+    },
+    {
+      "url": "https://www.skysports.com/la-liga-scores-fixtures/2026-12-01",
+      "sha256": "5ff54106e28f899bc834840867e5997d0ea143b3f0d7815d3cb7410b1dc04a97",
+      "observed_at_utc": "2026-12-15T05:39:50.314301Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_SP1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.6411644288670613,
+  "prob_draw": 0.18669628861261545,
+  "prob_away": 0.17213928252032334,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 8,
+    "away_matches": 8,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 162,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+        "sha256": "840a3673601221b17b096a8ce1f35f9bff9c137082d3e225c43cb5d6b979a4e4",
+        "observed_at_utc": "2026-12-15T05:39:56.836903Z"
+      }
+    ],
+    "training_sha256": "cc36759f4fd51be49d671d37b1642640ca3834011296eb0f59a48a9f0eeeffa3",
+    "lambda_home": 2.3472276732976742,
+    "lambda_away": 1.1458419924379253,
+    "home_venue_inputs": {
+      "hgf": 14,
+      "hga": 9,
+      "hn": 8,
+      "agf": 14,
+      "aga": 14,
+      "an": 8
+    },
+    "away_venue_inputs": {
+      "hgf": 15,
+      "hga": 15,
+      "hn": 8,
+      "agf": 10,
+      "aga": 21,
+      "an": 8
+    },
+    "league_home_mean": 1.623456790123457,
+    "league_away_mean": 1.4320987654320987
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-15T05:40:17.973499Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "df6104a66de480393f054b06e2a492c208577dd4054e682ad5c3c8a9f2ddf8e0",
+  "record_sha256": "6e93f2a7d2f91673146fa1791c5513ecbc7c0603d8b36489b35059298d62011c"
+}

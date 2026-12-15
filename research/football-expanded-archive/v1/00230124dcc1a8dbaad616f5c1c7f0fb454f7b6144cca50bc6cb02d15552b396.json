@@ -1,0 +1,75 @@
+{
+  "league": "SP1",
+  "home": "Deportivo",
+  "away": "Real Madrid",
+  "kickoff_utc": "2026-12-20T20:00:00Z",
+  "espn_event_id": "401882763",
+  "league_name": "La Liga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261220&limit=100",
+      "sha256": "a89a39da2af264d8b7497fba40171668dd758c8fa063302e0fbed94c07ac0f10",
+      "observed_at_utc": "2026-12-15T05:39:37.483579Z"
+    },
+    {
+      "url": "https://www.skysports.com/la-liga-scores-fixtures/2026-12-01",
+      "sha256": "5ff54106e28f899bc834840867e5997d0ea143b3f0d7815d3cb7410b1dc04a97",
+      "observed_at_utc": "2026-12-15T05:39:50.314301Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_SP1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.1894018907420084,
+  "prob_draw": 0.21862010694249798,
+  "prob_away": 0.5919780023154936,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 8,
+    "away_matches": 9,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 162,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+        "sha256": "840a3673601221b17b096a8ce1f35f9bff9c137082d3e225c43cb5d6b979a4e4",
+        "observed_at_utc": "2026-12-15T05:39:56.836903Z"
+      }
+    ],
+    "training_sha256": "cc36759f4fd51be49d671d37b1642640ca3834011296eb0f59a48a9f0eeeffa3",
+    "lambda_home": 0.9882636609506065,
+    "lambda_away": 1.9231283828984977,
+    "home_venue_inputs": {
+      "hgf": 10,
+      "hga": 12,
+      "hn": 8,
+      "agf": 10,
+      "aga": 12,
+      "an": 8
+    },
+    "away_venue_inputs": {
+      "hgf": 25,
+      "hga": 6,
+      "hn": 8,
+      "agf": 19,
+      "aga": 8,
+      "an": 9
+    },
+    "league_home_mean": 1.623456790123457,
+    "league_away_mean": 1.4320987654320987
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-15T05:40:17.973499Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "d00176b3e14e71117a7304c40231e5c8d52d98b216dcf806093f144cf4c1b668",
+  "record_sha256": "00230124dcc1a8dbaad616f5c1c7f0fb454f7b6144cca50bc6cb02d15552b396"
+}

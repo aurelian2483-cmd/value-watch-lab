@@ -1,0 +1,75 @@
+{
+  "league": "E1",
+  "home": "Birmingham City",
+  "away": "Cardiff City",
+  "kickoff_utc": "2026-12-29T20:00:00Z",
+  "espn_event_id": "401879677",
+  "league_name": "Championship",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261229&limit=100",
+      "sha256": "3e65b05d3a31daa18a3a5193ff0e0574d3452abd546b37cb3198106d92cec240",
+      "observed_at_utc": "2026-12-15T05:39:37.294423Z"
+    },
+    {
+      "url": "https://www.skysports.com/championship-scores-fixtures/2026-12-01",
+      "sha256": "92db072d864f7c8204e1bddfbad0baab9e6ec8b6a7313a9987acaeb7ec9912f1",
+      "observed_at_utc": "2026-12-15T05:39:40.338408Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_E1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.6814106372249409,
+  "prob_draw": 0.17271883544031685,
+  "prob_away": 0.14587052733474234,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 10,
+    "away_matches": 10,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 252,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/E1.csv",
+        "sha256": "06ffdc17729ff1ae9f8e1c306a118bb50ab23fbd32df3a300fe36dbe64accae8",
+        "observed_at_utc": "2026-12-15T05:39:47.710673Z"
+      }
+    ],
+    "training_sha256": "2125ab18f670cbf3aa911aa583e6df2b14c3453f68f2429bafcac66ba6946eab",
+    "lambda_home": 2.4923398878622756,
+    "lambda_away": 1.0813438015588555,
+    "home_venue_inputs": {
+      "hgf": 24,
+      "hga": 15,
+      "hn": 10,
+      "agf": 13,
+      "aga": 9,
+      "an": 11
+    },
+    "away_venue_inputs": {
+      "hgf": 28,
+      "hga": 20,
+      "hn": 11,
+      "agf": 8,
+      "aga": 20,
+      "an": 10
+    },
+    "league_home_mean": 1.5952380952380953,
+    "league_away_mean": 1.2301587301587302
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-15T05:40:17.973499Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "a0b68cf8fcdb67025289a3c02699be7a64bf8357e3b56d2974cf6f4692e1cf19",
+  "record_sha256": "74281a3da0bba4eb3e17fa6b47add4ce7118fc1fc7e0ec13ce857b18e7a542fd"
+}

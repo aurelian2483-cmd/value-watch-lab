@@ -1,0 +1,75 @@
+{
+  "league": "SP1",
+  "home": "Rayo Vallecano",
+  "away": "M\u00e1laga",
+  "kickoff_utc": "2026-12-20T13:00:00Z",
+  "espn_event_id": "401882759",
+  "league_name": "La Liga",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261220&limit=100",
+      "sha256": "a89a39da2af264d8b7497fba40171668dd758c8fa063302e0fbed94c07ac0f10",
+      "observed_at_utc": "2026-12-15T05:39:37.483579Z"
+    },
+    {
+      "url": "https://www.skysports.com/la-liga-scores-fixtures/2026-12-01",
+      "sha256": "5ff54106e28f899bc834840867e5997d0ea143b3f0d7815d3cb7410b1dc04a97",
+      "observed_at_utc": "2026-12-15T05:39:50.314301Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_SP1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.5719214811122405,
+  "prob_draw": 0.22832028558544823,
+  "prob_away": 0.1997582333023113,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 8,
+    "away_matches": 8,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 162,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+        "sha256": "840a3673601221b17b096a8ce1f35f9bff9c137082d3e225c43cb5d6b979a4e4",
+        "observed_at_utc": "2026-12-15T05:39:56.836903Z"
+      }
+    ],
+    "training_sha256": "cc36759f4fd51be49d671d37b1642640ca3834011296eb0f59a48a9f0eeeffa3",
+    "lambda_home": 1.8198129996414092,
+    "lambda_away": 0.9757746592406186,
+    "home_venue_inputs": {
+      "hgf": 11,
+      "hga": 14,
+      "hn": 8,
+      "agf": 7,
+      "aga": 16,
+      "an": 8
+    },
+    "away_venue_inputs": {
+      "hgf": 9,
+      "hga": 22,
+      "hn": 8,
+      "agf": 4,
+      "aga": 18,
+      "an": 8
+    },
+    "league_home_mean": 1.623456790123457,
+    "league_away_mean": 1.4320987654320987
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-15T05:40:17.973499Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "aad6b23ecd295ccc95ccc44bcb75d476308a4ee1b39fc52082b1ff6a87d7a210",
+  "record_sha256": "523fb810f33167be3fbe5ca4ed4395ee79828b1705a9e661a232712a9df2173c"
+}
