@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-15T16:45:47.785911+00:00",
+  "generated_at_utc": "2026-12-15T17:05:02.212223+00:00",
   "research_only": true,
   "publication_gate": "BLOCKED",
   "model_validation": "UNVALIDATED",
@@ -9,7 +9,7 @@
   "secondary_source_audit": {
     "provider": "The Racing API",
     "connection_status": "CONNECTED",
-    "schedule_matches": 44,
+    "schedule_matches": 43,
     "result_rows_cached": 1482,
     "errors": [],
     "verification_scope": "Second-publisher corroboration only; independent underlying data origin and timestamp attestation are not established."
@@ -22,21 +22,25 @@
     "superseded_racecards": [],
     "active_runner_observations": 91,
     "non_runner_observations": 6,
-    "pre_event_races": 8,
+    "pre_event_races": 7,
     "errors": [],
     "publication_gate": "BLOCKED",
     "model_validation": "UNVALIDATED",
-    "collection_completed_at_utc": "2026-12-15T16:45:22.775937+00:00"
+    "collection_completed_at_utc": "2026-12-15T17:04:41.690581+00:00"
   },
   "race_count": 45,
   "reference_baseline_audit": {
     "status": "REFERENCE_BENCHMARKS_ONLY",
     "model": "EQUAL_CHANCE_REFERENCE_V1",
-    "available_references": 44,
+    "available_references": 43,
     "new_archived_records": 0,
     "skipped": [
       {
         "race_id": "954111",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "953396",
         "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
       }
     ],
@@ -13760,7 +13764,7 @@
   "form_model_audit": {
     "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
     "generated_forecasts": 19,
-    "new_archived_records": 1,
+    "new_archived_records": 0,
     "archived_records": 575,
     "skipped": [
       {
@@ -13769,7 +13773,7 @@
       },
       {
         "race_id": "953396",
-        "reason": "INSUFFICIENT_FORM_FOR_FULL_FIELD"
+        "reason": "NOT_PRE_EVENT_WITH_BUFFER"
       },
       {
         "race_id": "953397",
@@ -13872,15 +13876,15 @@
     "model_validation": "UNVALIDATED"
   },
   "performance": {
-    "scored_forecasts": 274,
+    "scored_forecasts": 275,
     "independently_verified_results": 0,
     "verification": "SINGLE_SOURCE_PROVISIONAL",
     "metrics_status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
     "metrics": {
-      "mean_multiclass_brier_score": 0.8866090326453561,
-      "mean_log_loss": 2.256885023186726,
-      "mean_equal_chance_brier_score": 0.8955754201192158,
-      "mean_equal_chance_log_loss": 2.3023552121923707
+      "mean_multiclass_brier_score": 0.8865988062187988,
+      "mean_log_loss": 2.2560550712535674,
+      "mean_equal_chance_brier_score": 0.8954356653447563,
+      "mean_equal_chance_log_loss": 2.301059048326418
     },
     "entries": [
       {
@@ -20458,13 +20462,33 @@
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
         "result_last_checked_at_utc": "2026-12-15T14:03:00.682722+00:00"
+      },
+      {
+        "record_sha256": "c8f51e5218d03dd586f5a79a39782ea2221332ac4ddce9f9d07ebb21b6e6c9fb",
+        "race_id": "954111",
+        "racecourse": "Wolverhampton",
+        "startUTC": "2026-12-15T16:30:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1212602",
+        "scored_at_utc": "2026-12-15T17:05:02.212223+00:00",
+        "multiclass_brier_score": 0.8837967653421132,
+        "log_loss": 2.028648241568127,
+        "equal_chance_brier_score": 0.8571428571428571,
+        "equal_chance_log_loss": 1.9459101490553132,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-15/wolverhampton/racecard/954111/awc-apprentice-handicap",
+          "sha256": "2831f702edc759e90ea6c0266f0f6ca119f3a5e70d7549e8d8058aa9a1a09c1b",
+          "observed_at_utc": "2026-12-15T17:05:02.212223+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
       }
     ],
     "pending": [
-      {
-        "race_id": "954111",
-        "reason": "WAITING_FOR_FINAL_RESULT"
-      },
       {
         "race_id": "953398",
         "reason": "WAITING_FOR_FINAL_RESULT"
@@ -20670,7 +20694,7 @@
     },
     "source_unavailable_rechecks": 0,
     "selection_policy": "Latest archived forecast per race/model, captured at least five minutes before scheduled start.",
-    "cross_source_verified_results": 225,
+    "cross_source_verified_results": 226,
     "cross_source_entries": [
       {
         "record_sha256": "61e99fd669a27075ca5ddab4ada773b0f088313bd469e31d3304ef25a34ad009",
@@ -30346,6 +30370,49 @@
           "publication_gate": "BLOCKED",
           "challenge_eligible": 0
         }
+      },
+      {
+        "record_sha256": "c8f51e5218d03dd586f5a79a39782ea2221332ac4ddce9f9d07ebb21b6e6c9fb",
+        "race_id": "954111",
+        "racecourse": "Wolverhampton",
+        "startUTC": "2026-12-15T16:30:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1212602",
+        "scored_at_utc": "2026-12-15T17:05:02.212223+00:00",
+        "multiclass_brier_score": 0.8837967653421132,
+        "log_loss": 2.028648241568127,
+        "equal_chance_brier_score": 0.8571428571428571,
+        "equal_chance_log_loss": 1.9459101490553132,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-15/wolverhampton/racecard/954111/awc-apprentice-handicap",
+          "sha256": "2831f702edc759e90ea6c0266f0f6ca119f3a5e70d7549e8d8058aa9a1a09c1b",
+          "observed_at_utc": "2026-12-15T17:05:02.212223+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-15T17:05:02.212223+00:00",
+        "cross_source_evidence": {
+          "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
+          "record_sha256": "c8f51e5218d03dd586f5a79a39782ea2221332ac4ddce9f9d07ebb21b6e6c9fb",
+          "primary_receipt": {
+            "url": "https://www.sportinglife.com/racing/racecards/2026-12-15/wolverhampton/racecard/954111/awc-apprentice-handicap",
+            "sha256": "2831f702edc759e90ea6c0266f0f6ca119f3a5e70d7549e8d8058aa9a1a09c1b",
+            "observed_at_utc": "2026-12-15T17:05:02.212223+00:00"
+          },
+          "secondary_receipt": {
+            "url": "https://api.theracingapi.com/v1/results/today/free?region=gb&region=ire&limit=100&skip=0",
+            "sha256": "3076503797dc642dd356daf1f510be5eca6932a63c050c08f9e7f40467c9b9b8",
+            "observed_at_utc": "2026-12-15T16:45:44.906277+00:00",
+            "rate_limit_retries": 0
+          },
+          "secondary_race_id": "rac_32307635009",
+          "winner_horse_id": "1212602",
+          "publication_gate": "BLOCKED",
+          "challenge_eligible": 0
+        }
       }
     ],
     "cross_source_pending": [
@@ -30552,19 +30619,19 @@
         "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1": {
           "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
           "parameter_sha256": "92e1121e7d3bd3333574fe6371fdd456ba36d1838bb6a0297120dd666c1609ad",
-          "scored_races": 274,
+          "scored_races": 275,
           "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
-          "mean_brier_delta_vs_equal_chance": -0.008966387473859697,
-          "mean_log_loss_delta_vs_equal_chance": -0.0454701890056451,
+          "mean_brier_delta_vs_equal_chance": -0.008836859125957459,
+          "mean_log_loss_delta_vs_equal_chance": -0.045003977072850705,
           "brier_delta_bootstrap_95_interval": {
-            "lower": -0.011841044286401153,
-            "upper": -0.0060961478728246005,
+            "lower": -0.011795578531301672,
+            "upper": -0.0062727347374574305,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
           "log_loss_delta_bootstrap_95_interval": {
-            "lower": -0.058499459669199935,
-            "upper": -0.03213127893503234,
+            "lower": -0.058179658096512425,
+            "upper": -0.031678598515103545,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
@@ -30586,16 +30653,16 @@
             {
               "lower": 0.1,
               "upper": 0.15,
-              "runner_observations": 816,
-              "mean_model_probability": 0.11637383122708703,
-              "observed_win_frequency": 0.12867647058823528
+              "runner_observations": 821,
+              "mean_model_probability": 0.1164545627451377,
+              "observed_win_frequency": 0.12911084043848964
             },
             {
               "lower": 0.15,
               "upper": 0.2,
-              "runner_observations": 120,
-              "mean_model_probability": 0.17060170222705168,
-              "observed_win_frequency": 0.175
+              "runner_observations": 122,
+              "mean_model_probability": 0.1706889715966489,
+              "observed_win_frequency": 0.1721311475409836
             },
             {
               "lower": 0.2,
@@ -30620,19 +30687,19 @@
         "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1": {
           "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
           "parameter_sha256": "92e1121e7d3bd3333574fe6371fdd456ba36d1838bb6a0297120dd666c1609ad",
-          "scored_races": 225,
+          "scored_races": 226,
           "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
-          "mean_brier_delta_vs_equal_chance": -0.008826702178033373,
-          "mean_log_loss_delta_vs_equal_chance": -0.04504901533030075,
+          "mean_brier_delta_vs_equal_chance": -0.00866970832680643,
+          "mean_log_loss_delta_vs_equal_chance": -0.044483585649579,
           "brier_delta_bootstrap_95_interval": {
-            "lower": -0.012278217510663606,
-            "upper": -0.005732130379893893,
+            "lower": -0.011765837203258725,
+            "upper": -0.005435576263071794,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
           "log_loss_delta_bootstrap_95_interval": {
-            "lower": -0.060385428139312566,
-            "upper": -0.031426464458606834,
+            "lower": -0.05939891533883114,
+            "upper": -0.02886884407203472,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
@@ -30654,16 +30721,16 @@
             {
               "lower": 0.1,
               "upper": 0.15,
-              "runner_observations": 690,
-              "mean_model_probability": 0.1163749830007344,
-              "observed_win_frequency": 0.1289855072463768
+              "runner_observations": 695,
+              "mean_model_probability": 0.1164703424503047,
+              "observed_win_frequency": 0.12949640287769784
             },
             {
               "lower": 0.15,
               "upper": 0.2,
-              "runner_observations": 108,
-              "mean_model_probability": 0.1712510362237992,
-              "observed_win_frequency": 0.16666666666666666
+              "runner_observations": 110,
+              "mean_model_probability": 0.17133601981559343,
+              "observed_win_frequency": 0.16363636363636364
             },
             {
               "lower": 0.2,
@@ -30687,7 +30754,7 @@
   "current_field_checks": {
     "f661fc52f208f01d7a6cf51ea706ec87fd5de1c5339e1b2ff8df081816c8816b": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:21.425725+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:39.422762+00:00",
       "active_runner_ids": [
         "1080386",
         "1161731",
@@ -30701,11 +30768,11 @@
         "978207"
       ],
       "active_runner_count": 10,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "6ac5c373d35763fd38882f485f5425964056681d8ae5e5d48de671fcb727163a": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:22.154240+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:39.474077+00:00",
       "active_runner_ids": [
         "1021430",
         "1054046",
@@ -30720,11 +30787,11 @@
         "1222071"
       ],
       "active_runner_count": 11,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "f2fa29b061eb795672bd0de7da959748a27f25046f483909696f73127e8a1f79": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:21.825114+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:39.538783+00:00",
       "active_runner_ids": [
         "1035805",
         "1132646",
@@ -30739,11 +30806,11 @@
         "987099"
       ],
       "active_runner_count": 11,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "30950e52315fe3ad606535fce075eb01124bcfa4e8aaa3d7272df4f4277fc24c": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:22.411317+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:40.133716+00:00",
       "active_runner_ids": [
         "1031070",
         "1079328",
@@ -30758,11 +30825,11 @@
         "942473"
       ],
       "active_runner_count": 11,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "3e66638503a942a86e89a71e18df45d97c0af77119bdafbba5ae8aedbfb5fe6e": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:22.245264+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:40.560269+00:00",
       "active_runner_ids": [
         "1006284",
         "1037585",
@@ -30778,11 +30845,11 @@
         "1225156"
       ],
       "active_runner_count": 12,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "378ecf3151e63c59071bba11736d3592848b783ec1f79f262e243ad419827a52": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1212903",
         "1221395",
@@ -30799,11 +30866,11 @@
         "1238600"
       ],
       "active_runner_count": 13,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "79ba0dcc3806e96f1cd6c30482750d3eca477c4ae806baab8552c2ebee071f6e": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1018928",
         "1080600",
@@ -30814,11 +30881,11 @@
         "1196987"
       ],
       "active_runner_count": 7,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "9f4f56e818fa952384f2cf17235f4ea2b6e7caae55daafa96860abfb147c4f55": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1099250",
         "1111073",
@@ -30830,11 +30897,11 @@
         "1191482"
       ],
       "active_runner_count": 8,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "de02c18a6190a5f210b1399c779e14e15a5d59bcb14c6d5a526fe3dee084063e": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1061212",
         "1076258",
@@ -30850,11 +30917,11 @@
         "1208988"
       ],
       "active_runner_count": 12,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "349d9a0562e02b213b7e0667ca1d180c457e91de68078ba7146f97e9a05ac178": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1053192",
         "1061971",
@@ -30869,11 +30936,11 @@
         "985293"
       ],
       "active_runner_count": 11,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "68cd3346d97a04112dc082ce8b31cf4c46bfa00b9c76584e86f56de7d1bdd98a": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1053334",
         "1084878",
@@ -30889,11 +30956,11 @@
         "962692"
       ],
       "active_runner_count": 12,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "ffa391af5894e33aa340b6ad76f2fd085d68c71d8f738113d2f37176d5fe3b8e": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1216444",
         "1222828",
@@ -30914,11 +30981,11 @@
         "1246495"
       ],
       "active_runner_count": 17,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "c0ade46fbd3a28241d595c6bf592c2107924f78084a868412a0cc397e0a765c9": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1064054",
         "1064469",
@@ -30931,11 +30998,11 @@
         "952489"
       ],
       "active_runner_count": 9,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "481dad2a91d0d3f12a66bbfbf670f3f29b0aef8fe70b3e20d5b1b28dc7fa4da8": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1100060",
         "1101436",
@@ -30949,11 +31016,11 @@
         "1206847"
       ],
       "active_runner_count": 10,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "b1fbd23e52357f9916272b519905715b8f23875a98f48d16443a6638a87ae772": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1069938",
         "1073968",
@@ -30974,11 +31041,11 @@
         "1232553"
       ],
       "active_runner_count": 17,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "75b36b5547413e1ec1e09f125f00e41f5f3c0fcc45796789a1034315ff8b1388": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1111168",
         "1144312",
@@ -30993,11 +31060,11 @@
         "995304"
       ],
       "active_runner_count": 11,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "b3268fe391eabf0cc328f7f6d20c5405c53d6bce3fc3db665cd8af599e91133c": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1025749",
         "1036558",
@@ -31009,11 +31076,11 @@
         "1191507"
       ],
       "active_runner_count": 8,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "bdc18c9fbabfb2a3b57be7499dcb2555259abf109355c0453a5d9839a64407b6": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1101269",
         "1141166",
@@ -31034,11 +31101,11 @@
         "931468"
       ],
       "active_runner_count": 17,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     },
     "6ded04a2c277d706bb1b9bb61936f6e9a9f830681bb4bb83bdfd8358d75939db": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-15T16:45:32.981584+00:00",
+      "runner_observed_at_utc": "2026-12-15T17:04:48.985111+00:00",
       "active_runner_ids": [
         "1024584",
         "1098253",
@@ -31054,10 +31121,70 @@
         "1210754"
       ],
       "active_runner_count": 12,
-      "checked_at_utc": "2026-12-15T16:45:47.785911+00:00"
+      "checked_at_utc": "2026-12-15T17:05:02.212223+00:00"
     }
   },
   "settled_forecasts": [
+    {
+      "record_sha256": "c8f51e5218d03dd586f5a79a39782ea2221332ac4ddce9f9d07ebb21b6e6c9fb",
+      "race_id": "954111",
+      "racecourse": "Wolverhampton",
+      "race_name": "AWC Apprentice Handicap",
+      "startUTC": "2026-12-15T16:30:00+00:00",
+      "generated_at_utc": "2026-12-15T07:08:39.781102+00:00",
+      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+      "runners": [
+        {
+          "horse_id": "1112143",
+          "name": "Danehill Star",
+          "model_probability": 0.18854051639001412,
+          "equal_chance_reference": 0.14285714285714285
+        },
+        {
+          "horse_id": "1145108",
+          "name": "Mr Nugget",
+          "model_probability": 0.13954396604988267,
+          "equal_chance_reference": 0.14285714285714285
+        },
+        {
+          "horse_id": "1181968",
+          "name": "Galba",
+          "model_probability": 0.16330975115494917,
+          "equal_chance_reference": 0.14285714285714285
+        },
+        {
+          "horse_id": "1191742",
+          "name": "Oratorical",
+          "model_probability": 0.11012462748611625,
+          "equal_chance_reference": 0.14285714285714285
+        },
+        {
+          "horse_id": "1196174",
+          "name": "Viking Glory",
+          "model_probability": 0.1395626440153874,
+          "equal_chance_reference": 0.14285714285714285
+        },
+        {
+          "horse_id": "1212602",
+          "name": "Knowledge",
+          "model_probability": 0.13151317509216665,
+          "equal_chance_reference": 0.14285714285714285
+        },
+        {
+          "horse_id": "1223315",
+          "name": "Lunella",
+          "model_probability": 0.12740531981148376,
+          "equal_chance_reference": 0.14285714285714285
+        }
+      ],
+      "winner_horse_id": "1212602",
+      "result_verification": "TWO_PUBLISHER_CORROBORATED",
+      "result_recheck_status": "NOT_RECHECKED",
+      "result_last_checked_at_utc": "2026-12-15T17:05:02.212223+00:00",
+      "publication_gate": "BLOCKED",
+      "model_validation": "UNVALIDATED",
+      "research_only": true
+    },
     {
       "record_sha256": "6f43107b0c8c856ea3bcf6311f1a87dbd69de6cd32a302f3a7a1c4d2943540a5",
       "race_id": "953231",
@@ -32377,94 +32504,16 @@
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
-    },
-    {
-      "record_sha256": "0a85241f4e50114414a1d628b8efd79eaba872b1f7b64a2c2ae3c16df48d79b3",
-      "race_id": "953060",
-      "racecourse": "Newcastle",
-      "race_name": "AWC Finals Day At Newcastle 26th March Handicap",
-      "startUTC": "2026-12-12T17:15:00+00:00",
-      "generated_at_utc": "2026-12-12T01:56:01.651818+00:00",
-      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-      "runners": [
-        {
-          "horse_id": "1027669",
-          "name": "Jkr Cobbler",
-          "model_probability": 0.09535327723878016,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1033766",
-          "name": "The Gay Blade",
-          "model_probability": 0.09575398389100605,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1066978",
-          "name": "Sea Legend",
-          "model_probability": 0.09514018485180316,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1076261",
-          "name": "Tough Enough",
-          "model_probability": 0.1047419094555532,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1097107",
-          "name": "Moonstone Boy",
-          "model_probability": 0.10532045309920862,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1108363",
-          "name": "Lessay",
-          "model_probability": 0.11335871930443422,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1143549",
-          "name": "Jersey Maverick",
-          "model_probability": 0.08364265711250642,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1148909",
-          "name": "Flowstate",
-          "model_probability": 0.09863691412519628,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1163208",
-          "name": "Criminal Shore",
-          "model_probability": 0.09213352978957677,
-          "equal_chance_reference": 0.1
-        },
-        {
-          "horse_id": "1163287",
-          "name": "Jamaican Storm",
-          "model_probability": 0.11591837113193515,
-          "equal_chance_reference": 0.1
-        }
-      ],
-      "winner_horse_id": "1148909",
-      "result_verification": "TWO_PUBLISHER_CORROBORATED",
-      "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-14T08:18:32.911315+00:00",
-      "publication_gate": "BLOCKED",
-      "model_validation": "UNVALIDATED",
-      "research_only": true
     }
   ],
   "settled_history_limit": 20,
   "race_cycle_audit": {
-    "checked_at_utc": "2026-12-15T16:45:47.785911+00:00",
+    "checked_at_utc": "2026-12-15T17:05:02.212223+00:00",
     "race_date_uk": "2026-12-15",
     "collection_scope": "CURRENT_AND_NEXT_UK_DAY",
-    "upcoming_observed_races": 44,
+    "upcoming_observed_races": 43,
     "upcoming_form_forecasts": 19,
-    "next_observed_start_utc": "2026-12-15T17:00:00+00:00",
+    "next_observed_start_utc": "2026-12-15T17:30:00+00:00",
     "status": "UPCOMING_FORECASTS_AVAILABLE"
   },
   "limitations": [
