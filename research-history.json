@@ -4,11 +4,11 @@
   "model_validation": "UNVALIDATED",
   "publication_gate": "BLOCKED",
   "official_challenge": "0/100",
-  "generated_at_utc": "2026-12-14T08:00:49.108448+00:00",
-  "sample_size": 95,
+  "generated_at_utc": "2026-12-15T05:12:20.749038+00:00",
+  "sample_size": 115,
   "metrics_status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
-  "mean_multiclass_brier_score": 0.6694532575271441,
-  "mean_log_loss": 1.096139338239721,
+  "mean_multiclass_brier_score": 0.6636520280322665,
+  "mean_log_loss": 1.087425444905035,
   "entries": [
     {
       "record_sha256": "3fbc4929fc319fbd09d5ed1fb47959cf96bdbf56cc87d084306cade7c7103b15",
@@ -2574,26 +2574,566 @@
       "challenge_eligible": 0,
       "publication_gate": "BLOCKED",
       "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "046e8c96d64ac5877b0f3608eecb26cc004d7f2d5657fe8c2471b204f11053ed",
+      "home": "Ipswich Town",
+      "away": "Newcastle United",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "score_home": 0,
+      "score_away": 3,
+      "actual_outcome": "A",
+      "multiclass_brier_score": 0.627199172760305,
+      "log_loss": 1.024868806316867,
+      "model": "POISSON_CURRENT_SEASON_SHRINKAGE_V1",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212&limit=100",
+          "sha256": "1538d7174a6b2a0a76b9c88253e9794e63930f851a831a2a11c0ea1b05681bb4",
+          "received_at_utc": "2026-12-15T05:12:09.162733+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:10.085522+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "04f891b01317e47f56e86430573870d6862fde66f63a1e5825f891faf16df0ca",
+      "home": "Ipswich",
+      "away": "Newcastle",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "score_home": 0,
+      "score_away": 3,
+      "actual_outcome": "A",
+      "multiclass_brier_score": 0.5377259678213271,
+      "log_loss": 0.9016412640440962,
+      "model": "LEGACY_ARCHIVE",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212&limit=100",
+          "sha256": "1538d7174a6b2a0a76b9c88253e9794e63930f851a831a2a11c0ea1b05681bb4",
+          "received_at_utc": "2026-12-15T05:11:57.993726+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:11:58.942226+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "20a71c47c53cd816ca450b62d72cd8988f20b35fd989a05b20e5db9b2f957acc",
+      "home": "Liverpool",
+      "away": "Leeds",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "score_home": 0,
+      "score_away": 0,
+      "actual_outcome": "D",
+      "multiclass_brier_score": 0.8607150110319779,
+      "log_loss": 1.3686565084695772,
+      "model": "LEGACY_ARCHIVE",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212&limit=100",
+          "sha256": "1538d7174a6b2a0a76b9c88253e9794e63930f851a831a2a11c0ea1b05681bb4",
+          "received_at_utc": "2026-12-15T05:12:00.074114+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:01.011903+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "75e02db50097a00d3cc6d0802997b7518ca6c6a30021cb1ad985e78d6bc43f97",
+      "home": "Fulham",
+      "away": "Brentford",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "score_home": 0,
+      "score_away": 2,
+      "actual_outcome": "A",
+      "multiclass_brier_score": 0.9498813067419729,
+      "log_loss": 1.5023134147524124,
+      "model": "POISSON_BASELINE_2025_26_V1",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212&limit=100",
+          "sha256": "1538d7174a6b2a0a76b9c88253e9794e63930f851a831a2a11c0ea1b05681bb4",
+          "received_at_utc": "2026-12-15T05:12:13.359493+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:14.275747+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "77ffecd910c477442eb29b881a8b6fca83f4e04075ff0230fe6e661aad00383f",
+      "home": "Liverpool",
+      "away": "Leeds United",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "score_home": 0,
+      "score_away": 0,
+      "actual_outcome": "D",
+      "multiclass_brier_score": 1.1082375382777763,
+      "log_loss": 1.642830588840006,
+      "model": "POISSON_BASELINE_2025_26_V1",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212&limit=100",
+          "sha256": "1538d7174a6b2a0a76b9c88253e9794e63930f851a831a2a11c0ea1b05681bb4",
+          "received_at_utc": "2026-12-15T05:12:15.361414+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:16.330785+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "b5d54164dbd3a4b8d29c7f6b5d10a92be859d191699d12da97f69a1891dbbd2c",
+      "home": "Fulham",
+      "away": "Brentford",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "score_home": 0,
+      "score_away": 2,
+      "actual_outcome": "A",
+      "multiclass_brier_score": 0.49681139224342086,
+      "log_loss": 0.8557851959188422,
+      "model": "LEGACY_ARCHIVE",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212&limit=100",
+          "sha256": "1538d7174a6b2a0a76b9c88253e9794e63930f851a831a2a11c0ea1b05681bb4",
+          "received_at_utc": "2026-12-15T05:12:04.156684+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:05.101631+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "771d193da9872d3d5bf3c21e7c5a9e8ff6fce2532871cedb81e82e0639a9d65d",
+      "home": "Manchester City",
+      "away": "Chelsea",
+      "kickoff_utc": "2026-12-12T17:30:00Z",
+      "score_home": 3,
+      "score_away": 3,
+      "actual_outcome": "D",
+      "multiclass_brier_score": 1.0910887991342835,
+      "log_loss": 1.6413356783167006,
+      "model": "POISSON_BASELINE_2025_26_V1",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212&limit=100",
+          "sha256": "1538d7174a6b2a0a76b9c88253e9794e63930f851a831a2a11c0ea1b05681bb4",
+          "received_at_utc": "2026-12-15T05:12:14.349453+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:15.296240+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "d0a446ce7ca4b2ed9b7adcdf19bd6925bbb16422e5e53b9c7e8c049a0613860c",
+      "home": "Man City",
+      "away": "Chelsea",
+      "kickoff_utc": "2026-12-12T17:30:00Z",
+      "score_home": 3,
+      "score_away": 3,
+      "actual_outcome": "D",
+      "multiclass_brier_score": 1.1066546647196969,
+      "log_loss": 1.6910105029246443,
+      "model": "LEGACY_ARCHIVE",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212&limit=100",
+          "sha256": "1538d7174a6b2a0a76b9c88253e9794e63930f851a831a2a11c0ea1b05681bb4",
+          "received_at_utc": "2026-12-15T05:12:05.145262+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:06.069329+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "5c4382b5bbe0f2607313e71febe723af58550cc9e627cbdb2d1f39bdfc31959c",
+      "home": "Sunderland",
+      "away": "Nott'm Forest",
+      "kickoff_utc": "2026-12-13T14:00:00Z",
+      "score_home": 2,
+      "score_away": 2,
+      "actual_outcome": "D",
+      "multiclass_brier_score": 0.7194625392961821,
+      "log_loss": 1.1783829882143004,
+      "model": "LEGACY_ARCHIVE",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213&limit=100",
+          "sha256": "5b0b51323ba74fdb3913ddfc94ab58c060758acc24063cf8c2449bed99cc8680",
+          "received_at_utc": "2026-12-15T05:12:01.117726+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:02.062874+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "997bc923d0c95a33034db67341137f68bb765429c7c48fa46e0af545bc24cf52",
+      "home": "Sunderland",
+      "away": "Nottingham Forest",
+      "kickoff_utc": "2026-12-13T14:00:00Z",
+      "score_home": 2,
+      "score_away": 2,
+      "actual_outcome": "D",
+      "multiclass_brier_score": 0.8044841116373763,
+      "log_loss": 1.3180385453105736,
+      "model": "POISSON_BASELINE_2025_26_V1",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213&limit=100",
+          "sha256": "5b0b51323ba74fdb3913ddfc94ab58c060758acc24063cf8c2449bed99cc8680",
+          "received_at_utc": "2026-12-15T05:12:16.456855+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:17.475026+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "c8c976d34b0daf0da0e3d7448b02137c26524fa655ae0549b61022be480f497b",
+      "home": "Arsenal",
+      "away": "AFC Bournemouth",
+      "kickoff_utc": "2026-12-13T14:00:00Z",
+      "score_home": 4,
+      "score_away": 1,
+      "actual_outcome": "H",
+      "multiclass_brier_score": 0.08410783125573898,
+      "log_loss": 0.26641208377478015,
+      "model": "POISSON_BASELINE_2025_26_V1",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213&limit=100",
+          "sha256": "5b0b51323ba74fdb3913ddfc94ab58c060758acc24063cf8c2449bed99cc8680",
+          "received_at_utc": "2026-12-15T05:12:17.552404+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:18.537076+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "d32f720fc3f1041b4a662692b4c5a05ae925c986ec67491997ed3cbb34747044",
+      "home": "Brighton & Hove Albion",
+      "away": "Everton",
+      "kickoff_utc": "2026-12-13T14:00:00Z",
+      "score_home": 2,
+      "score_away": 1,
+      "actual_outcome": "H",
+      "multiclass_brier_score": 0.48367499188724533,
+      "log_loss": 0.8389537646324352,
+      "model": "POISSON_BASELINE_2025_26_V1",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213&limit=100",
+          "sha256": "5b0b51323ba74fdb3913ddfc94ab58c060758acc24063cf8c2449bed99cc8680",
+          "received_at_utc": "2026-12-15T05:12:18.601399+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:19.539509+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "eef82c5b9a7f5171583a93aad381de0dd5ceafa089b4c4b0603e364f31398543",
+      "home": "Arsenal",
+      "away": "Bournemouth",
+      "kickoff_utc": "2026-12-13T14:00:00Z",
+      "score_home": 4,
+      "score_away": 1,
+      "actual_outcome": "H",
+      "multiclass_brier_score": 0.20748679310494064,
+      "log_loss": 0.46155584344350586,
+      "model": "LEGACY_ARCHIVE",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213&limit=100",
+          "sha256": "5b0b51323ba74fdb3913ddfc94ab58c060758acc24063cf8c2449bed99cc8680",
+          "received_at_utc": "2026-12-15T05:12:07.140917+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:08.060740+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "efa5cedaf8cbc08f099f0bc2e6712d29bab5312cb5b27c56c6a9f9c24295a006",
+      "home": "Brighton",
+      "away": "Everton",
+      "kickoff_utc": "2026-12-13T14:00:00Z",
+      "score_home": 2,
+      "score_away": 1,
+      "actual_outcome": "H",
+      "multiclass_brier_score": 0.25342531306203264,
+      "log_loss": 0.5260274412689887,
+      "model": "LEGACY_ARCHIVE",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213&limit=100",
+          "sha256": "5b0b51323ba74fdb3913ddfc94ab58c060758acc24063cf8c2449bed99cc8680",
+          "received_at_utc": "2026-12-15T05:12:08.130568+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:09.112053+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "1348c7a66fa621bce03c9bd78e1c8e69d445cf94e557497ad6016262ed06ff91",
+      "home": "Coventry City",
+      "away": "Aston Villa",
+      "kickoff_utc": "2026-12-13T16:30:00Z",
+      "score_home": 0,
+      "score_away": 6,
+      "actual_outcome": "A",
+      "multiclass_brier_score": 0.551352839534778,
+      "log_loss": 0.916368341549747,
+      "model": "POISSON_CURRENT_SEASON_SHRINKAGE_V1",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213&limit=100",
+          "sha256": "5b0b51323ba74fdb3913ddfc94ab58c060758acc24063cf8c2449bed99cc8680",
+          "received_at_utc": "2026-12-15T05:12:10.191473+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:11.161006+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "18896f8e3e357b6b902901ba025b2d304ad0307ce6b16df5a264ef7b0ac2f3b8",
+      "home": "Coventry",
+      "away": "Aston Villa",
+      "kickoff_utc": "2026-12-13T16:30:00Z",
+      "score_home": 0,
+      "score_away": 6,
+      "actual_outcome": "A",
+      "multiclass_brier_score": 0.4422284833756074,
+      "log_loss": 0.7787515811406492,
+      "model": "LEGACY_ARCHIVE",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213&limit=100",
+          "sha256": "5b0b51323ba74fdb3913ddfc94ab58c060758acc24063cf8c2449bed99cc8680",
+          "received_at_utc": "2026-12-15T05:11:59.028277+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:11:59.966010+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "ded95f5356b0cee59eae3e405ca07748e38d059742ef2d32f917bad59db4e66d",
+      "home": "Crystal Palace",
+      "away": "Manchester United",
+      "kickoff_utc": "2026-12-13T19:00:00Z",
+      "score_home": 2,
+      "score_away": 1,
+      "actual_outcome": "H",
+      "multiclass_brier_score": 0.9595290864781951,
+      "log_loss": 1.5319672039787382,
+      "model": "POISSON_BASELINE_2025_26_V1",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213&limit=100",
+          "sha256": "5b0b51323ba74fdb3913ddfc94ab58c060758acc24063cf8c2449bed99cc8680",
+          "received_at_utc": "2026-12-15T05:12:19.584423+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:20.519313+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "df31d3119eb7b31489e6e08e7966f359412d23c9d442f00f2a82ad355cf7c86a",
+      "home": "Crystal Palace",
+      "away": "Man United",
+      "kickoff_utc": "2026-12-13T19:00:00Z",
+      "score_home": 2,
+      "score_away": 1,
+      "actual_outcome": "H",
+      "multiclass_brier_score": 0.6622877384845575,
+      "log_loss": 1.0613550241388845,
+      "model": "LEGACY_ARCHIVE",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213&limit=100",
+          "sha256": "5b0b51323ba74fdb3913ddfc94ab58c060758acc24063cf8c2449bed99cc8680",
+          "received_at_utc": "2026-12-15T05:12:06.150780+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:07.084054+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "525164ad11a1898751dfb19913b1d082f23eafa85aa06597449208c011e48223",
+      "home": "Hull City",
+      "away": "Tottenham Hotspur",
+      "kickoff_utc": "2026-12-14T20:00:00Z",
+      "score_home": 2,
+      "score_away": 0,
+      "actual_outcome": "H",
+      "multiclass_brier_score": 0.4032515134227134,
+      "log_loss": 0.7272789478707045,
+      "model": "POISSON_CURRENT_SEASON_SHRINKAGE_V1",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261214&limit=100",
+          "sha256": "3cdb9bab88be9d60483d8b995249dd6a77054c1d7014e15ef73982fc143abbc4",
+          "received_at_utc": "2026-12-15T05:12:12.309768+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:13.254485+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
+    },
+    {
+      "record_sha256": "a9e3d770b25107018bf9de71c4afc32c02a99b67b8f05ba75b78ab7e486e9f0a",
+      "home": "Hull",
+      "away": "Tottenham",
+      "kickoff_utc": "2026-12-14T20:00:00Z",
+      "score_home": 2,
+      "score_away": 0,
+      "actual_outcome": "H",
+      "multiclass_brier_score": 0.3723186643618331,
+      "log_loss": 0.6871553063990417,
+      "model": "LEGACY_ARCHIVE",
+      "source_receipts": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261214&limit=100",
+          "sha256": "3cdb9bab88be9d60483d8b995249dd6a77054c1d7014e15ef73982fc143abbc4",
+          "received_at_utc": "2026-12-15T05:12:03.137534+00:00"
+        },
+        {
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "sha256": "945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610",
+          "received_at_utc": "2026-12-15T05:12:04.090294+00:00"
+        }
+      ],
+      "challenge_eligible": 0,
+      "publication_gate": "BLOCKED",
+      "timestamp_independently_attested": false
     }
   ],
-  "unique_fixture_count": 83,
+  "unique_fixture_count": 102,
   "model_metrics": {
     "LEGACY_ARCHIVE": {
-      "scored_forecasts": 45,
-      "mean_multiclass_brier_score": 0.6427316733699239,
-      "mean_log_loss": 1.0614321114075562,
+      "scored_forecasts": 55,
+      "mean_multiclass_brier_score": 0.6287643976208754,
+      "mean_log_loss": 1.0413593939873191,
       "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION"
     },
     "POISSON_BASELINE_2025_26_V1": {
-      "scored_forecasts": 37,
-      "mean_multiclass_brier_score": 0.7522373494329889,
-      "mean_log_loss": 1.2066720312985115,
+      "scored_forecasts": 44,
+      "mean_multiclass_brier_score": 0.7571314907825722,
+      "mean_log_loss": 1.213379919037513,
       "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION"
     },
     "POISSON_CURRENT_SEASON_SHRINKAGE_V1": {
-      "scored_forecasts": 13,
-      "mean_multiclass_brier_score": 0.5263347872624249,
-      "mean_log_loss": 0.9016866893375813,
+      "scored_forecasts": 16,
+      "mean_multiclass_brier_score": 0.5265097350080825,
+      "mean_log_loss": 0.8994026910703672,
       "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION"
     }
   }
