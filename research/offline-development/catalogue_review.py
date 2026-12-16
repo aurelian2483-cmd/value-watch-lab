@@ -7,9 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "raw-minimum-covariance-determinant":"Estimate robust scatter on earlier football goal-rate features and compare its feature projections with the existing PCA and source on identical fixtures.",
-    "gillespie-direct":"Check simulation of constant competing football goal rates against the analytic margin distribution, then separately audit the evidence for time-varying hazards.",
-    "lognormal-duration":"Test race-winning time forecasts conditional on distance, course and surface using earlier dated winner times and a comparable empirical duration baseline.",
+    "normal-inverse-gaussian":"Compare a standardized normal-inverse-Gaussian margin law with the earlier normal and skew-normal fits on identical football fixtures.",
+    "fundamental-matrix":"Compare absorbing-chain tennis service-game duration and hold probabilities with existing game recursion at prior-only serve probabilities. Assess availability of observed game points.",
+    "inverse-gaussian-duration":"Compare a fitted positive winning-time law against the empirical and lognormal distributions in the same archived race contexts.",
 }
 
 
