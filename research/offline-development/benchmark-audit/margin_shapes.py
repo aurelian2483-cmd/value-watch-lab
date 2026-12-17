@@ -37,11 +37,11 @@ def interval(lo,hi,shape):
     return np.where(lo>0,cdf(-lo,reflected)-cdf(-hi,reflected),cdf(hi,shape)-cdf(lo,shape))
 
 
-def fit(mu,scale,margin,shape):
+def fit(mu,scale,margin,shape,interval_fn=interval):
     def objective(v):
         center = mu+v[0]
         dispersion = scale*np.exp(v[1])
-        mass = interval((margin-.5-center)/dispersion,(margin+.5-center)/dispersion,shape)
+        mass = interval_fn((margin-.5-center)/dispersion,(margin+.5-center)/dispersion,shape)
         return -np.log(np.maximum(mass,1e-14)).sum()+12.5*(v@v)
     opt = minimize(objective,np.zeros(2),method="Powell",options={"xtol":1e-7,"ftol":1e-10},bounds=[(-1.,1.),(-.7,.7)])
     if not opt.success:
@@ -49,22 +49,24 @@ def fit(mu,scale,margin,shape):
     return opt.x,opt.fun
 
 
-def run(folder):
+def run(folder, shapes=SHAPES, names=NAMES, probability=cdf, interval_fn=interval, reflection=None):
+    if reflection is None:
+        reflection = {"skew_-3":"skew_3","skew_3":"skew_-3"}
     history,report = [],{}
     for season,games,rows,digest,receipt in baseline_seasons(folder):
         rates = np.array([r["rates"] for r in rows])
         mu,scale = rates[:,0]-rates[:,1],np.sqrt(rates.sum(axis=1))
         base = np.array([r["p"] for r in rows])
         laws,coefs,objectives = [],[],[]
-        for shape in SHAPES:
+        for shape in shapes:
             if history:
-                v,cost = fit(*map(np.concatenate,zip(*history)),shape)
+                v,cost = fit(*map(np.concatenate,zip(*history)),shape,interval_fn)
             else:
                 v,cost = np.zeros(2),0.
             center,dispersion = mu+v[0],scale*np.exp(v[1])
             low,high = (-.5-center)/dispersion,(.5-center)/dispersion
-            reflect = {"skew_-3":"skew_3","skew_3":"skew_-3"}.get(shape,shape)
-            laws.append(np.column_stack([cdf(-high,reflect),interval(low,high,shape),cdf(low,shape)]))
+            reflect = reflection.get(shape,shape)
+            laws.append(np.column_stack([probability(-high,reflect),interval_fn(low,high,shape),probability(low,shape)]))
             coefs.append(v.tolist())
             objectives.append(cost)
         power = int(np.argmin(objectives[:3]))
@@ -75,16 +77,16 @@ def run(folder):
         y = np.array([r["y"] for r in rows])
         weeks = [date.fromisoformat(r["id"][:10]).isocalendar()[:2] for r in rows]
         family = 6*len(PAIRS)
-        metrics = score_arrays(p,y,weeks,NAMES,family)
+        metrics = score_arrays(p,y,weeks,names,family)
         assert abs(metrics[0]["loss"]-receipt["metrics"][0]["loss"])<1e-12
         loss = -np.log(p[np.arange(len(y)),:,y])
         contrasts = {}
         for i,j in PAIRS:
-            contrasts[NAMES[j]+"_vs_"+NAMES[i]] = dict(gain_pct=100*(1-loss[:,j].sum()/loss[:,i].sum()),
+            contrasts[names[j]+"_vs_"+names[i]] = dict(gain_pct=100*(1-loss[:,j].sum()/loss[:,i].sum()),
                 intervals_pct=blocks(p[:,[i,j]],y,weeks,family),hac=paired(loss[:,i]-loss[:,j],weeks))
         report[season] = dict(paired=len(y),source=len(games),fixture_sha256=digest,metrics=metrics,contrasts=contrasts,
             earlier_fixtures=sum(len(v[0]) for v in history),coefficients=coefs,prior_objectives=objectives,
-            selected=[SHAPES[j] for j in [power,skew,best]])
+            selected=[shapes[j] for j in [power,skew,best]])
         margins = {"|".join((g["date"],g["team1"],g["team2"])):g["score"]["ft"][0]-g["score"]["ft"][1] for g in games}
         history.append((mu,scale,np.array([margins[r["id"]] for r in rows])))
     holm([c["hac"] for r in report.values() for c in r["contrasts"].values()])

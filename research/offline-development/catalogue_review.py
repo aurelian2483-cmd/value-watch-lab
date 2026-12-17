@@ -7,9 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "normal-inverse-gaussian":"Compare a standardized normal-inverse-Gaussian margin law with the earlier normal and skew-normal fits on identical football fixtures.",
-    "fundamental-matrix":"Compare absorbing-chain tennis service-game duration and hold probabilities with existing game recursion at prior-only serve probabilities. Assess availability of observed game points.",
-    "inverse-gaussian-duration":"Compare a fitted positive winning-time law against the empirical and lognormal distributions in the same archived race contexts.",
+    "loggamma-residual":"Use a standardised log-gamma football margin with common earlier-season fitting and paired controls.",
+    "geometric":"Check geometric waiting counts for an advantage-game exit after deuce and document the availability of observed deuce loops.",
+    "ex-gaussian-duration":"Compare course-conditional race-winning time forecasts with a Gaussian plus positive exponential delay against the earlier duration controls.",
 }
 
 

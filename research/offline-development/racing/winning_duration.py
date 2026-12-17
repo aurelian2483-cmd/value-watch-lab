@@ -28,7 +28,7 @@ def score(sample, y):
             abs(y-np.median(x)), abs(y-np.exp(mu))]
 
 
-def run(path):
+def run(path, score_fn=score, labels=("empirical","lognormal"), comparisons=2):
     races,_ = load(path)
     days = sorted({r[0] for r in races})
     history = defaultdict(list)
@@ -47,7 +47,7 @@ def run(path):
                 for length in (5,4,3,2,1):
                     sample = history[factors[:length]]
                     if len(sample)>=12:
-                        scores.append(score(sample,y))
+                        scores.append(score_fn(sample,y))
                         counts[period][length]+=1
                         keys[period].append(rid)
                         break
@@ -70,11 +70,17 @@ def run(path):
         draw = (starts[:,:,None]+np.arange(4))%120
         s = a[draw].sum(axis=(1,2))
         gains = 100*(1-s[:,2]/s[:,1])
-        out.append(dict(n=int(totals[0]), matched_race_sha256=hashlib.sha256("\n".join(keys[i]).encode()).hexdigest(),
-            context_counts=dict(counts[i]),empirical_crps=values[0],lognormal_crps=values[1],
-            relative_crps_gain=100*(1-values[1]/values[0]),adjusted_interval=np.quantile(gains,[.0125,.9875]).tolist(),
-            empirical_80_coverage=values[2],lognormal_80_coverage=values[3],
-            empirical_median_mae=values[4],lognormal_median_mae=values[5]))
+        record = dict(n=int(totals[0]), matched_race_sha256=hashlib.sha256("\n".join(keys[i]).encode()).hexdigest(),
+            context_counts=dict(counts[i]))
+        record.update({labels[0]+"_crps":values[0],labels[1]+"_crps":values[1]})
+        record.update(
+            relative_crps_gain=100*(1-values[1]/values[0]),adjusted_interval=np.quantile(gains,[.025/comparisons,1-.025/comparisons]).tolist(),
+            )
+        for j,label in enumerate(labels):
+            record[label+"_80_coverage"] = values[2+j]
+        for j,label in enumerate(labels):
+            record[label+"_median_mae"] = values[4+j]
+        out.append(record)
     return out
 
 

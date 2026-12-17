@@ -11,7 +11,7 @@ import numpy as np
 from scipy.special import expit, logit
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent))
+sys.path.append(str(HERE.parent))
 from tennis import replay
 
 NAMES = ["global_elo", "prior_service_points", "prior_advantage_hold"]
@@ -35,7 +35,7 @@ def hold(p):
     return p**4*(1+4*q+10*q*q) + 20*p**3*q**3 * p*p/(p*p+q*q)
 
 
-def run(folder, alternatives=None):
+def run(folder, alternatives=None, observe=None):
     names = NAMES + list(alternatives or {})
     rows, _ = replay.load(folder)
     forecasts = replay.predict(rows,first_scored=2018)
@@ -73,6 +73,7 @@ def run(folder, alternatives=None):
             probabilities = [model[0]]*len(names)
             a,b = ledger[first],ledger[second]
             assert (a>=0).all() and (b>=0).all()
+            p,q = .62,.62
             if a[1]>0 and b[1]>0:
                 def service(server,receiver):
                     own = (62+server[0])/(100+server[1])
@@ -84,6 +85,8 @@ def run(folder, alternatives=None):
                 for transform in (alternatives or {}).values():
                     probabilities.append(expit(logit(model[0])+.5*(logit(transform(p))-logit(transform(q)))))
                 counts["both_players_with_prior_points"] += 1
+            if observe is not None:
+                observe(day,key,first==w,p,q)
             counts["paired"] += 1
             samples[day.year].append((day,won,probabilities))
             if observation[key] is None:
