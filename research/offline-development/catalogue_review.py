@@ -7,9 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "loggamma-residual":"Use a standardised log-gamma football margin with common earlier-season fitting and paired controls.",
-    "geometric":"Check geometric waiting counts for an advantage-game exit after deuce and document the availability of observed deuce loops.",
-    "ex-gaussian-duration":"Compare course-conditional race-winning time forecasts with a Gaussian plus positive exponential delay against the earlier duration controls.",
+    "gpd":"Evaluate threshold exceedance magnitudes in earlier-standardised football goal-margin residuals against an exponential tail on the same eligible fixtures.",
+    "hypergeometric":"Audit runs in fixed-length service-point blocks conditional on the block win count, with matches kept intact for uncertainty.",
+    "burr-xii-duration":"Compare a Burr XII winning-time distribution with the fitted lognormal on identical historical race contexts.",
 }
 
 

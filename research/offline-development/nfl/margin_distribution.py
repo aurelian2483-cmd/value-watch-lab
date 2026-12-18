@@ -13,12 +13,15 @@ from nig_margin import probability
 NAMES = ["home_elo","normal_margin","nig_4_margin","half_nig_home"]
 
 
-def audit(path):
+def audit(path, names=NAMES, tails=None):
+    if tails is None:
+        cdf = lambda z:probability(z,"nig_4_0")
+        tails = (cdf,cdf)
     games,coverage = load(path)
     seasons = iter((y,list(s)) for y,s in groupby(games,key=lambda r:r[0]))
     history = []
     out = {}
-    def evaluate(p,y,weeks,names,_):
+    def evaluate(p,y,weeks,source_names,_):
         year,season = next(seasons)
         base = p[:,0]
         x = np.log(base[:,0]/base[:,2])
@@ -29,16 +32,16 @@ def audit(path):
             slope = past@labels/(past@past+1.)
             sd = np.sqrt(np.mean((labels-slope*past)**2))
             forecasts = [base]
-            for cdf in (ndtr,lambda z:probability(z,"nig_4_0")):
-                win = cdf((slope*x-.5)/sd)
-                lose = cdf((-.5-slope*x)/sd)
+            for lower,reflected in ((ndtr,ndtr),tails):
+                win = reflected((slope*x-.5)/sd)
+                lose = lower((-.5-slope*x)/sd)
                 decisive = (1-base[:,1])/(win+lose)
                 forecasts.append(np.column_stack([decisive*win,base[:,1],decisive*lose]))
             forecasts.append((base+forecasts[-1])/2)
             arr = np.stack(forecasts,axis=1)
             assert np.all(arr>0) and np.allclose(arr.sum(axis=2),1)
-            out[year] = dict(training=len(past),slope=slope,sd=sd,metrics=score_arrays(arr,y,weeks,NAMES,16),
-                intervals={NAMES[j]+"_vs_"+NAMES[i]:blocks(arr[:,[i,j]],y,weeks,16) for i,j in [(0,1),(0,2),(0,3),(1,2)]})
+            out[year] = dict(training=len(past),slope=slope,sd=sd,metrics=score_arrays(arr,y,weeks,names,16),
+                intervals={names[j]+"_vs_"+names[i]:blocks(arr[:,[i,j]],y,weeks,16) for i,j in [(0,1),(0,2),(0,3),(1,2)]})
         history.append((x,margin))
     run(games,first_scored=2012,scorer=evaluate)
     return dict(coverage=coverage,seasons=out)

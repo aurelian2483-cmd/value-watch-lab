@@ -21,7 +21,7 @@ def pressure(draw, early):
     return -np.sum(inside * faster, axis=1) / (len(draw)-1)
 
 
-def evaluate(path, previous, compare_direction=False, compare_ground=False, compare_stages=False):
+def evaluate(path, previous, compare_direction=False, compare_ground=False, compare_stages=False, finish_laws=None):
     races, _ = load(path)
     through = sorted({r[0] for r in races})[-121] if previous else None
     if through:
@@ -51,7 +51,7 @@ def evaluate(path, previous, compare_direction=False, compare_ground=False, comp
     reference_name = "distance"
     variants = [("prior_sectional", absolute), ("inside_rival_pressure", effect)]
     count_label = "runners_with_prior_distance_sectional"
-    if compare_direction or compare_ground or compare_stages:
+    if compare_direction or compare_ground or compare_stages or finish_laws:
         outside, symmetric = {}, {}
         if compare_ground:
             surface, going = contexts(races,early)
@@ -85,10 +85,14 @@ def evaluate(path, previous, compare_direction=False, compare_ground=False, comp
                  "fitted_common":lambda w,rid:inclusion(w,chosen[rid][0]),
                  "fitted_separate":lambda w,rid:inclusion(w,chosen[rid][1]),
                  "sharper_places": lambda w,rid:inclusion(w,[1.,1.15,1.25,1.35])}
+    if finish_laws:
+        zero = {rid:(np.zeros_like(x),n) for rid,(x,n) in effect.items()}
+        variants = [(name,zero) for name in finish_laws]
     reports = {}
     for name, changes in variants:
         report = analyze(path, lambda _: (changes, coverage.copy()), name, count_label,
-                         base_offsets=base, base_label=reference_name, comparisons=16 if compare_stages else 8, through=through, challenger_four=rules.get(name))
+                         base_offsets=base, base_label=reference_name, comparisons=16 if compare_stages or finish_laws else 8, through=through, challenger_four=rules.get(name),
+                         challenger_ranks=(finish_laws or {}).get(name))
         for endpoint, values in report["development"].items():
             for k, v in values["metrics"][reference_name].items():
                 assert abs(v-reference["development"][endpoint]["metrics"][reference_name][k]) < 1e-12

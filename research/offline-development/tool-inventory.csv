@@ -243,3 +243,11 @@ research/offline-development/tennis/test_game_chain.py,Finite-state verification
 research/offline-development/nfl/margin_distribution.py,NFL margin forecasts,"Historic home Elo, margins and tie rate",Check regular-season coverage and paired loss
 research/offline-development/racing/inverse_duration.py,Race winning-time distribution,Prior context times in pinned HK archive,Direct CRPS comparison with empirical and lognormal forecasts
 research/offline-development/racing/test_inverse_duration.py,Inverse Gaussian score verification,SciPy CDF and independent integration,"Check both tails, median and central interval"
+research/offline-development/benchmark-audit/loggamma_margin.py,Discretised log-gamma margins,"Earlier goal rates and integer margins, SciPy incomplete gamma functions","Identical source fixtures, normal control and reflected tails"
+research/offline-development/benchmark-audit/test_loggamma_margin.py,Margin law regression,Standardised SciPy distribution,CDF and reflected interval mass
+research/offline-development/tennis/deuce_returns.py,Conditional deuce count forecasts,"Pinned Wimbledon point and match CSVs, reconciled score progression",Earlier-edition shrinkage and match-cluster uncertainty
+research/offline-development/tennis/test_deuce_returns.py,Game parsing regression,Synthetic point sequence,"Reconcile repeated deuce, missing terminal and score mismatch"
+research/offline-development/nfl/loggamma_nfl.py,NFL log-gamma margin,Past regular-season margins and home Elo,"Tie-preserving home and away tails, normal and half-pool controls"
+research/offline-development/racing/exgaussian_duration.py,Ex-Gaussian winning times,Previous comparable winning times,"CRPS, median and interval coverage against matched controls"
+research/offline-development/racing/finish_order.py,Conditional finish-order distribution,"Prior horse form, going, draw and earlier sectionals",Within-field rank integrals and fixed matched baseline
+research/offline-development/racing/test_finish_order.py,Finish-rank and duration regression,"Synthetic equal and heterogeneous fields, independent quadrature","Normalisation, translation invariance and direct CRPS"
