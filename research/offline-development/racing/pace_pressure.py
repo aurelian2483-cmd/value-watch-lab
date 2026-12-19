@@ -21,7 +21,8 @@ def pressure(draw, early):
     return -np.sum(inside * faster, axis=1) / (len(draw)-1)
 
 
-def evaluate(path, previous, compare_direction=False, compare_ground=False, compare_stages=False, finish_laws=None):
+def evaluate(path, previous, compare_direction=False, compare_ground=False, compare_stages=False, finish_laws=None, collect_fields=False):
+    compare_stages = compare_stages or collect_fields
     races, _ = load(path)
     through = sorted({r[0] for r in races})[-121] if previous else None
     if through:
@@ -76,6 +77,8 @@ def evaluate(path, previous, compare_direction=False, compare_ground=False, comp
             count_label = "runners_with_prior_sectional_at_context"
         reference_name = "inside_rival_pressure"
         reference = json.loads((root/"pace_pressure_results.json").read_text())["earlier" if previous else "later"][reference_name]
+    if collect_fields:
+        return fields
     rules = {}
     if compare_stages:
         zero = {rid:(np.zeros_like(x),n) for rid,(x,n) in effect.items()}

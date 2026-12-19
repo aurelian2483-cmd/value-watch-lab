@@ -7,9 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "gpd":"Evaluate threshold exceedance magnitudes in earlier-standardised football goal-margin residuals against an exponential tail on the same eligible fixtures.",
-    "hypergeometric":"Audit runs in fixed-length service-point blocks conditional on the block win count, with matches kept intact for uncertainty.",
-    "burr-xii-duration":"Compare a Burr XII winning-time distribution with the fitted lognormal on identical historical race contexts.",
+    "gev":"Use maxima of fixed nonoverlapping blocks of earlier standardised football margin errors and compare GEV forecasts against a Gumbel control.",
+    "beta-continuous":"Test earlier service-game probability distributions for held-out player-edition first-four point shares with explicit boundary handling.",
+    "f-reference-law":"Check the variance-ratio reference on independent simulated normal samples and assess departures under correlated match-level residuals.",
 }
 
 

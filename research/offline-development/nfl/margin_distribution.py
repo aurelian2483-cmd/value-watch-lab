@@ -13,7 +13,7 @@ from nig_margin import probability
 NAMES = ["home_elo","normal_margin","nig_4_margin","half_nig_home"]
 
 
-def audit(path, names=NAMES, tails=None):
+def audit(path, names=NAMES, tails=None, season_tail_fit=None):
     if tails is None:
         cdf = lambda z:probability(z,"nig_4_0")
         tails = (cdf,cdf)
@@ -32,7 +32,10 @@ def audit(path, names=NAMES, tails=None):
             slope = past@labels/(past@past+1.)
             sd = np.sqrt(np.mean((labels-slope*past)**2))
             forecasts = [base]
-            for lower,reflected in ((ndtr,ndtr),tails):
+            extra_tails=tails
+            if season_tail_fit is not None:
+                extra_tails,receipt=season_tail_fit((labels-slope*past)/sd)
+            for lower,reflected in ((ndtr,ndtr),extra_tails):
                 win = reflected((slope*x-.5)/sd)
                 lose = lower((-.5-slope*x)/sd)
                 decisive = (1-base[:,1])/(win+lose)
@@ -42,6 +45,9 @@ def audit(path, names=NAMES, tails=None):
             assert np.all(arr>0) and np.allclose(arr.sum(axis=2),1)
             out[year] = dict(training=len(past),slope=slope,sd=sd,metrics=score_arrays(arr,y,weeks,names,16),
                 intervals={names[j]+"_vs_"+names[i]:blocks(arr[:,[i,j]],y,weeks,16) for i,j in [(0,1),(0,2),(0,3),(1,2)]})
+            if season_tail_fit is not None:
+                out[year]["tail_fit"]=receipt
+                out[year]["changed_from_normal"]=int(np.any(np.abs(arr[:,1]-arr[:,2])>1e-12,axis=1).sum())
         history.append((x,margin))
     run(games,first_scored=2012,scorer=evaluate)
     return dict(coverage=coverage,seasons=out)

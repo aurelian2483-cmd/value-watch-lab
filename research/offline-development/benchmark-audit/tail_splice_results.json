@@ -1,0 +1,2281 @@
+{
+  "2020-21": {
+    "fixture_sha256": "0739a75903a2e733e1fec49507af8c8725fe0759147a7c19dd786e40e5913a7b",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 318,
+        "weeks": 28,
+        "loss": 1.0274242578755903,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.6142535440532197,
+        "top_label_ece": 0.03595656643979497,
+        "mean_pred_minus_observed": [
+          -0.022166891732910574,
+          0.021234261497275576,
+          0.0009326302356349765
+        ]
+      },
+      {
+        "method": "normal",
+        "n": 318,
+        "weeks": 28,
+        "loss": 1.0235094824716213,
+        "gain_pct": 0.3810281267899618,
+        "paired_week_interval_pct": [
+          -0.450943419957209,
+          1.3748525810575147
+        ],
+        "brier": 0.6124803257013848,
+        "top_label_ece": 0.04092692317449884,
+        "mean_pred_minus_observed": [
+          -0.011786853352733488,
+          0.0005223826671854503,
+          0.011264470685548018
+        ]
+      },
+      {
+        "method": "exp_1",
+        "n": 318,
+        "weeks": 28,
+        "loss": 1.023930634988849,
+        "gain_pct": 0.3400370255969065,
+        "paired_week_interval_pct": [
+          -0.41645073552592804,
+          1.2546908168843298
+        ],
+        "brier": 0.6126183327094423,
+        "top_label_ece": 0.04094736169155028,
+        "mean_pred_minus_observed": [
+          -0.012064467818735311,
+          0.0010276614348679032,
+          0.01103680638386736
+        ]
+      },
+      {
+        "method": "gpd_1",
+        "n": 318,
+        "weeks": 28,
+        "loss": 1.023930634988849,
+        "gain_pct": 0.3400370255969065,
+        "paired_week_interval_pct": [
+          -0.41645073552592804,
+          1.2546908168843298
+        ],
+        "brier": 0.6126183327094423,
+        "top_label_ece": 0.04094736169155028,
+        "mean_pred_minus_observed": [
+          -0.012064467818735311,
+          0.0010276614348679032,
+          0.01103680638386736
+        ]
+      },
+      {
+        "method": "exp_1.5",
+        "n": 318,
+        "weeks": 28,
+        "loss": 1.0234160554710947,
+        "gain_pct": 0.3901214492232685,
+        "paired_week_interval_pct": [
+          -0.44863771513069367,
+          1.386242248372459
+        ],
+        "brier": 0.6124674050510303,
+        "top_label_ece": 0.04092692317449884,
+        "mean_pred_minus_observed": [
+          -0.011793474194185872,
+          0.0005290035086378344,
+          0.011264470685548018
+        ]
+      },
+      {
+        "method": "gpd_1.5",
+        "n": 318,
+        "weeks": 28,
+        "loss": 1.0234160554710947,
+        "gain_pct": 0.3901214492232685,
+        "paired_week_interval_pct": [
+          -0.44863771513069367,
+          1.386242248372459
+        ],
+        "brier": 0.6124674050510303,
+        "top_label_ece": 0.04092692317449884,
+        "mean_pred_minus_observed": [
+          -0.011793474194185872,
+          0.0005290035086378344,
+          0.011264470685548018
+        ]
+      },
+      {
+        "method": "half_gpd_1",
+        "n": 318,
+        "weeks": 28,
+        "loss": 1.025354655876662,
+        "gain_pct": 0.2014359679620159,
+        "paired_week_interval_pct": [
+          -0.17369851479487872,
+          0.6553811339113403
+        ],
+        "brier": 0.6132663295687485,
+        "top_label_ece": 0.03758815159303987,
+        "mean_pred_minus_observed": [
+          -0.017115679775822967,
+          0.01113096146607173,
+          0.00598471830975119
+        ]
+      }
+    ],
+    "contrasts": {
+      "normal_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.003914775403969104,
+          "standard_error": 0.0035310125408091323,
+          "calendar_weeks": 30,
+          "raw_two_sided_p": 0.267566734827947,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.47318550576740687,
+            1.3841284873737587
+          ],
+          "2": [
+            -0.634174754772744,
+            1.5836784638344437
+          ],
+          "4": [
+            -0.5974697129105712,
+            1.6656790380827544
+          ]
+        }
+      },
+      "exp_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.0034936228867413228,
+          "standard_error": 0.003185393267765416,
+          "calendar_weeks": 30,
+          "raw_two_sided_p": 0.2727448147834094,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.43729779164012206,
+            1.2538688388174322
+          ],
+          "2": [
+            -0.5654969754883945,
+            1.399565926047304
+          ],
+          "4": [
+            -0.5002640127967243,
+            1.528400304921123
+          ]
+        }
+      },
+      "gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.0034936228867413228,
+          "standard_error": 0.003185393267765416,
+          "calendar_weeks": 30,
+          "raw_two_sided_p": 0.2727448147834094,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.43729779164012206,
+            1.2538688388174322
+          ],
+          "2": [
+            -0.5654969754883945,
+            1.399565926047304
+          ],
+          "4": [
+            -0.5002640127967243,
+            1.528400304921123
+          ]
+        }
+      },
+      "exp_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.00400820240449559,
+          "standard_error": 0.003528253211787814,
+          "calendar_weeks": 30,
+          "raw_two_sided_p": 0.25594390128812605,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.47318550576740687,
+            1.3942922254335026
+          ],
+          "2": [
+            -0.6293950073438925,
+            1.5843601915236727
+          ],
+          "4": [
+            -0.5862769665044041,
+            1.6677500038257793
+          ]
+        }
+      },
+      "gpd_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.00400820240449559,
+          "standard_error": 0.003528253211787814,
+          "calendar_weeks": 30,
+          "raw_two_sided_p": 0.25594390128812605,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.47318550576740687,
+            1.3942922254335026
+          ],
+          "2": [
+            -0.6293950073438925,
+            1.5843601915236727
+          ],
+          "4": [
+            -0.5862769665044041,
+            1.6677500038257793
+          ]
+        }
+      },
+      "half_gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.0020696019989283076,
+          "standard_error": 0.0015778498918346154,
+          "calendar_weeks": 30,
+          "raw_two_sided_p": 0.18963500501531616,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.1818034075645328,
+            0.6559000559749705
+          ],
+          "2": [
+            -0.24762710208453986,
+            0.7268066752663167
+          ],
+          "4": [
+            -0.2182615528329289,
+            0.7904422366880861
+          ]
+        }
+      },
+      "gpd_1_vs_exp_1": {
+        "hac": {
+          "mean_loss_advantage": 0.0,
+          "standard_error": 0.0,
+          "raw_two_sided_p": 1.0,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            0.0,
+            0.0
+          ],
+          "2": [
+            0.0,
+            0.0
+          ],
+          "4": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "gpd_1.5_vs_exp_1.5": {
+        "hac": {
+          "mean_loss_advantage": 0.0,
+          "standard_error": 0.0,
+          "raw_two_sided_p": 1.0,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            0.0,
+            0.0
+          ],
+          "2": [
+            0.0,
+            0.0
+          ],
+          "4": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "tail_diagnostics": {
+      "1.0": {
+        "earlier_exceedances": 0,
+        "scale": 0.5251352761609811,
+        "shape": 0.0,
+        "exp_scale": 0.5251352761609811,
+        "scored_exceedances": 102,
+        "fixtures_with_a_decision_boundary_in_tail": 35,
+        "observed_exceedance_rate": 0.32075471698113206,
+        "predicted_exceedance_rate": 0.31731050786291415,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.44420061928444027,
+            "probability_over_extra_half": 0.3859159741878914,
+            "brier": 0.22722409802405202,
+            "bias": 0.04277871928593063
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.44420061928444027,
+            "probability_over_extra_half": 0.3859159741878914,
+            "brier": 0.22722409802405202,
+            "bias": 0.04277871928593063
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": 0.0,
+          "standard_error": 0.0,
+          "raw_two_sided_p": 1.0,
+          "holm_p": 1.0
+        }
+      },
+      "1.5": {
+        "earlier_exceedances": 0,
+        "scale": 0.4386771666225433,
+        "shape": 0.0,
+        "exp_scale": 0.4386771666225433,
+        "scored_exceedances": 35,
+        "fixtures_with_a_decision_boundary_in_tail": 1,
+        "observed_exceedance_rate": 0.11006289308176101,
+        "predicted_exceedance_rate": 0.13361440253771614,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.8222324494161999,
+            "probability_over_extra_half": 0.3198860798378771,
+            "brier": 0.2670026882222713,
+            "bias": -0.13725677730498004
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.8222324494161999,
+            "probability_over_extra_half": 0.3198860798378771,
+            "brier": 0.2670026882222713,
+            "bias": -0.13725677730498004
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": 0.0,
+          "standard_error": 0.0,
+          "raw_two_sided_p": 1.0,
+          "holm_p": 1.0
+        }
+      }
+    }
+  },
+  "2021-22": {
+    "fixture_sha256": "6bace0685e68de4a43b4bf40cf369e6e3406082705497db6179a2fb666273072",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 320,
+        "weeks": 30,
+        "loss": 0.9905380380710657,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.5897166149321346,
+        "top_label_ece": 0.028613298349535854,
+        "mean_pred_minus_observed": [
+          -0.0022811768968692557,
+          0.002605780090127739,
+          -0.0003246031932585034
+        ]
+      },
+      {
+        "method": "normal",
+        "n": 320,
+        "weeks": 30,
+        "loss": 0.9900618273499336,
+        "gain_pct": 0.04807596506434253,
+        "paired_week_interval_pct": [
+          -1.1143757043844718,
+          1.3066029755870925
+        ],
+        "brier": 0.589861475440758,
+        "top_label_ece": 0.06286507463221129,
+        "mean_pred_minus_observed": [
+          0.007504022381306709,
+          -0.018424667574564645,
+          0.010920645193257954
+        ]
+      },
+      {
+        "method": "exp_1",
+        "n": 320,
+        "weeks": 30,
+        "loss": 0.9900599544569909,
+        "gain_pct": 0.048265043410733455,
+        "paired_week_interval_pct": [
+          -1.091768615326748,
+          1.2654720226849767
+        ],
+        "brier": 0.5898622740980966,
+        "top_label_ece": 0.06289530135657391,
+        "mean_pred_minus_observed": [
+          0.007365600726874798,
+          -0.017951504874357056,
+          0.010585904147482277
+        ]
+      },
+      {
+        "method": "gpd_1",
+        "n": 320,
+        "weeks": 30,
+        "loss": 0.9901073759692967,
+        "gain_pct": 0.043477593511465074,
+        "paired_week_interval_pct": [
+          -1.0585860293099945,
+          1.2178953244883703
+        ],
+        "brier": 0.5898732716719146,
+        "top_label_ece": 0.0635389054758387,
+        "mean_pred_minus_observed": [
+          0.00726086712527396,
+          -0.017558780561699638,
+          0.010297913436425686
+        ]
+      },
+      {
+        "method": "exp_1.5",
+        "n": 320,
+        "weeks": 30,
+        "loss": 0.9900618273499336,
+        "gain_pct": 0.04807596506434253,
+        "paired_week_interval_pct": [
+          -1.1143757043844718,
+          1.3066029755870925
+        ],
+        "brier": 0.5898593976125424,
+        "top_label_ece": 0.06286507463221129,
+        "mean_pred_minus_observed": [
+          0.007506334057815846,
+          -0.01846535776850551,
+          0.010959023710689676
+        ]
+      },
+      {
+        "method": "gpd_1.5",
+        "n": 320,
+        "weeks": 30,
+        "loss": 0.9900618273499336,
+        "gain_pct": 0.04807596506434253,
+        "paired_week_interval_pct": [
+          -1.1143757043844718,
+          1.3066029755870925
+        ],
+        "brier": 0.5898591799557505,
+        "top_label_ece": 0.06286507463221129,
+        "mean_pred_minus_observed": [
+          0.007506609707493052,
+          -0.01847056707414175,
+          0.010963957366648715
+        ]
+      },
+      {
+        "method": "half_gpd_1",
+        "n": 320,
+        "weeks": 30,
+        "loss": 0.989932926760823,
+        "gain_pct": 0.0610891542762948,
+        "paired_week_interval_pct": [
+          -0.4859268262835155,
+          0.6487783002911441
+        ],
+        "brier": 0.589618448211608,
+        "top_label_ece": 0.06155788546584021,
+        "mean_pred_minus_observed": [
+          0.002489845114202362,
+          -0.007476500235785959,
+          0.004986655121583582
+        ]
+      }
+    ],
+    "contrasts": {
+      "normal_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.00047621072113213856,
+          "standard_error": 0.003848804577158041,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.9015294421479374,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.1667472848100013,
+            1.3695826701316192
+          ],
+          "2": [
+            -1.0581074377808117,
+            1.2595608704707226
+          ],
+          "4": [
+            -1.116251952632476,
+            1.4093033347944761
+          ]
+        }
+      },
+      "exp_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.00047808361407486596,
+          "standard_error": 0.0036753207642406943,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.896503587760677,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.128910090389157,
+            1.345185033689507
+          ],
+          "2": [
+            -1.0039104755322132,
+            1.2450938090861963
+          ],
+          "4": [
+            -1.0591145472895824,
+            1.3528950514307725
+          ]
+        }
+      },
+      "gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.00043066210176900545,
+          "standard_error": 0.0035451842661334645,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.9033123927463547,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.099674198636762,
+            1.3144071627660823
+          ],
+          "2": [
+            -0.9718782094786669,
+            1.2291799062951965
+          ],
+          "4": [
+            -1.0164788508094345,
+            1.3220383845861658
+          ]
+        }
+      },
+      "exp_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.00047621072113213856,
+          "standard_error": 0.003848804577158041,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.9015294421479374,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.1667472848100013,
+            1.3695826701316192
+          ],
+          "2": [
+            -1.0581074377808117,
+            1.2595608704707226
+          ],
+          "4": [
+            -1.116251952632476,
+            1.4093033347944761
+          ]
+        }
+      },
+      "gpd_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.00047621072113213856,
+          "standard_error": 0.003848804577158041,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.9015294421479374,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.1667472848100013,
+            1.3695826701316192
+          ],
+          "2": [
+            -1.0581074377808117,
+            1.2595608704707226
+          ],
+          "4": [
+            -1.116251952632476,
+            1.4093033347944761
+          ]
+        }
+      },
+      "half_gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.0006051113102427603,
+          "standard_error": 0.0017595098997467736,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.7309147146371607,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.5016353509868482,
+            0.694886707811586
+          ],
+          "2": [
+            -0.44415884546441575,
+            0.6495244999208315
+          ],
+          "4": [
+            -0.46594178725226215,
+            0.6940843348181414
+          ]
+        }
+      },
+      "gpd_1_vs_exp_1": {
+        "hac": {
+          "mean_loss_advantage": -4.742151230586089e-05,
+          "standard_error": 0.00021004607355809262,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.8213824949504349,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.07953229466224528,
+            0.06024095794583725
+          ],
+          "2": [
+            -0.07559804434682076,
+            0.0637497797287767
+          ],
+          "4": [
+            -0.07168529692124537,
+            0.05674437226322752
+          ]
+        }
+      },
+      "gpd_1.5_vs_exp_1.5": {
+        "hac": {
+          "mean_loss_advantage": 0.0,
+          "standard_error": 0.0,
+          "raw_two_sided_p": 1.0,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            0.0,
+            0.0
+          ],
+          "2": [
+            0.0,
+            0.0
+          ],
+          "4": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "tail_diagnostics": {
+      "1.0": {
+        "earlier_exceedances": 102,
+        "scale": 0.5185579282961025,
+        "shape": 0.10301115406773793,
+        "exp_scale": 0.5666237268418495,
+        "scored_exceedances": 110,
+        "fixtures_with_a_decision_boundary_in_tail": 69,
+        "observed_exceedance_rate": 0.34375,
+        "predicted_exceedance_rate": 0.31731050786291415,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.5134886645335555,
+            "probability_over_extra_half": 0.4137804302504353,
+            "brier": 0.24646041442149175,
+            "bias": -0.022583206113201026
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.5270103376418366,
+            "probability_over_extra_half": 0.40030375899199355,
+            "brier": 0.24725072797919828,
+            "bias": -0.03605987737164279
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": -0.013521673108281168,
+          "standard_error": 0.006186598852886371,
+          "calendar_weeks": 32,
+          "raw_two_sided_p": 0.02884201065369631,
+          "holm_p": 0.2884201065369631
+        }
+      },
+      "1.5": {
+        "earlier_exceedances": 35,
+        "scale": 0.6726001448346625,
+        "shape": 0.06359563671979107,
+        "exp_scale": 0.6497820495261257,
+        "scored_exceedances": 48,
+        "fixtures_with_a_decision_boundary_in_tail": 5,
+        "observed_exceedance_rate": 0.15,
+        "predicted_exceedance_rate": 0.13361440253771614,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.4621461355401692,
+            "probability_over_extra_half": 0.46324982791009534,
+            "brier": 0.24828806080781218,
+            "bias": 0.0049164945767620205
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.4790330770193167,
+            "probability_over_extra_half": 0.4816305454681953,
+            "brier": 0.24880664898214566,
+            "bias": 0.023297212134861967
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": -0.016886941479147474,
+          "standard_error": 0.004338335360136755,
+          "calendar_weeks": 32,
+          "raw_two_sided_p": 9.921922580694218e-05,
+          "holm_p": 0.0011906307096833063
+        }
+      }
+    }
+  },
+  "2022-23": {
+    "fixture_sha256": "4eb7598bb3336c949f68bb976a2f594e7886577c9e526ce15086f00cf12a93f9",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 320,
+        "weeks": 29,
+        "loss": 0.9911928158352786,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.5920700473998017,
+        "top_label_ece": 0.05927012478387619,
+        "mean_pred_minus_observed": [
+          0.005666450649509144,
+          0.014328674110324586,
+          -0.019995124759833716
+        ]
+      },
+      {
+        "method": "normal",
+        "n": 320,
+        "weeks": 29,
+        "loss": 0.9900920896853478,
+        "gain_pct": 0.11105065859494667,
+        "paired_week_interval_pct": [
+          -1.119694387422904,
+          1.3353065007608529
+        ],
+        "brier": 0.5913161989445144,
+        "top_label_ece": 0.06530176176048581,
+        "mean_pred_minus_observed": [
+          0.0149273437331475,
+          -0.006821914624510791,
+          -0.008105429108636712
+        ]
+      },
+      {
+        "method": "exp_1",
+        "n": 320,
+        "weeks": 29,
+        "loss": 0.9898560203508373,
+        "gain_pct": 0.1348673500336961,
+        "paired_week_interval_pct": [
+          -1.0765315371978725,
+          1.3567703482513156
+        ],
+        "brier": 0.591258007422429,
+        "top_label_ece": 0.06528217273590335,
+        "mean_pred_minus_observed": [
+          0.014906140501698065,
+          -0.006571456731886671,
+          -0.008334683769811387
+        ]
+      },
+      {
+        "method": "gpd_1",
+        "n": 320,
+        "weeks": 29,
+        "loss": 0.989847887438971,
+        "gain_pct": 0.13568786767025331,
+        "paired_week_interval_pct": [
+          -1.0748403018185728,
+          1.3579506759682267
+        ],
+        "brier": 0.5912559809886521,
+        "top_label_ece": 0.06528147272271594,
+        "mean_pred_minus_observed": [
+          0.014905382406922282,
+          -0.006562451176027504,
+          -0.008342931230894758
+        ]
+      },
+      {
+        "method": "exp_1.5",
+        "n": 320,
+        "weeks": 29,
+        "loss": 0.9900344642322791,
+        "gain_pct": 0.11686440665164,
+        "paired_week_interval_pct": [
+          -1.1194370619916127,
+          1.3535802445130525
+        ],
+        "brier": 0.5913081803155066,
+        "top_label_ece": 0.06530176176048581,
+        "mean_pred_minus_observed": [
+          0.0149273437331475,
+          -0.0068490415182941135,
+          -0.008078302214853386
+        ]
+      },
+      {
+        "method": "gpd_1.5",
+        "n": 320,
+        "weeks": 29,
+        "loss": 0.9900250210737174,
+        "gain_pct": 0.11781711316957155,
+        "paired_week_interval_pct": [
+          -1.1188853215161303,
+          1.3591301930143416
+        ],
+        "brier": 0.5913069083586049,
+        "top_label_ece": 0.06530176176048581,
+        "mean_pred_minus_observed": [
+          0.0149273437331475,
+          -0.006852977465537977,
+          -0.008074366267609526
+        ]
+      },
+      {
+        "method": "half_gpd_1",
+        "n": 320,
+        "weeks": 29,
+        "loss": 0.9900896019859801,
+        "gain_pct": 0.11130163896203582,
+        "paired_week_interval_pct": [
+          -0.4891320213955552,
+          0.7312907771013776
+        ],
+        "brier": 0.5914728657745496,
+        "top_label_ece": 0.06529172250096285,
+        "mean_pred_minus_observed": [
+          0.010285916528215732,
+          0.0038831114671485393,
+          -0.014169027995364231
+        ]
+      }
+    ],
+    "contrasts": {
+      "normal_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.001100726149930982,
+          "standard_error": 0.0034718622331968616,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.7512117326364082,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.2028177535561937,
+            1.3318446524992609
+          ],
+          "2": [
+            -1.0617727365691532,
+            1.2696936222252528
+          ],
+          "4": [
+            -1.0852637545241683,
+            1.4500014393432827
+          ]
+        }
+      },
+      "exp_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.0013367954844414518,
+          "standard_error": 0.0034634651975889432,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.6995184974145878,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.1681887350645843,
+            1.3490441597907816
+          ],
+          "2": [
+            -1.0168153789851813,
+            1.2897496325707432
+          ],
+          "4": [
+            -1.0461332619654578,
+            1.471947157101032
+          ]
+        }
+      },
+      "gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.00134492839630774,
+          "standard_error": 0.0034630959905900005,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.6977495476387219,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.16696032382854,
+            1.349675515870552
+          ],
+          "2": [
+            -1.0153953292455247,
+            1.290394053890082
+          ],
+          "4": [
+            -1.0446212372535895,
+            1.472314482795967
+          ]
+        }
+      },
+      "exp_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.0011583516029995285,
+          "standard_error": 0.003509944398329723,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.7413849033865414,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.2028177535561937,
+            1.349950204518724
+          ],
+          "2": [
+            -1.0617727365691532,
+            1.299963449685432
+          ],
+          "4": [
+            -1.0852637545241683,
+            1.479801592810963
+          ]
+        }
+      },
+      "gpd_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.0011677947615614038,
+          "standard_error": 0.0035162313678172076,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.7398020845459846,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.2028177535561937,
+            1.3531939662064123
+          ],
+          "2": [
+            -1.0617727365691532,
+            1.3050707851895496
+          ],
+          "4": [
+            -1.0852637545241683,
+            1.4847082226543897
+          ]
+        }
+      },
+      "half_gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": 0.0011032138492986427,
+          "standard_error": 0.001727071968124946,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.5229680132216163,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.5353228597839521,
+            0.7221006956700998
+          ],
+          "2": [
+            -0.4608442590895649,
+            0.6950986858612419
+          ],
+          "4": [
+            -0.4747977071903664,
+            0.78688817647266
+          ]
+        }
+      },
+      "gpd_1_vs_exp_1": {
+        "hac": {
+          "mean_loss_advantage": 8.132911866288659e-06,
+          "standard_error": 3.056187012761915e-06,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.007787881240273269,
+          "holm_p": 0.3738182995331169
+        },
+        "intervals_pct": {
+          "1": [
+            -0.0005574035499361524,
+            0.002149867445454921
+          ],
+          "2": [
+            -0.0003507229296731071,
+            0.0020876076822006384
+          ],
+          "4": [
+            -0.00020595349640988025,
+            0.0021738305350535126
+          ]
+        }
+      },
+      "gpd_1.5_vs_exp_1.5": {
+        "hac": {
+          "mean_loss_advantage": 9.443158561875387e-06,
+          "standard_error": 9.21320180631938e-06,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.3053823057371329,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            0.0,
+            0.0055010199243361165
+          ],
+          "2": [
+            0.0,
+            0.005602221444163793
+          ],
+          "4": [
+            0.0,
+            0.005780868145527221
+          ]
+        }
+      }
+    },
+    "tail_diagnostics": {
+      "1.0": {
+        "earlier_exceedances": 212,
+        "scale": 0.5869282598059259,
+        "shape": 0.011278319949910996,
+        "exp_scale": 0.5893148137847188,
+        "scored_exceedances": 99,
+        "fixtures_with_a_decision_boundary_in_tail": 76,
+        "observed_exceedance_rate": 0.309375,
+        "predicted_exceedance_rate": 0.31731050786291415,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.573275574209708,
+            "probability_over_extra_half": 0.4280809560871341,
+            "brier": 0.2588046238224349,
+            "bias": -0.09717156916539121
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.5742908673143765,
+            "probability_over_extra_half": 0.42831855567202176,
+            "brier": 0.25875850442700454,
+            "bias": -0.09693396958050354
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": -0.0010152931046685872,
+          "standard_error": 0.000745383899710351,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.17316391750701032,
+          "holm_p": 1.0
+        }
+      },
+      "1.5": {
+        "earlier_exceedances": 83,
+        "scale": 0.6387167444036358,
+        "shape": -0.00011829870365963868,
+        "exp_scale": 0.6147395907410891,
+        "scored_exceedances": 52,
+        "fixtures_with_a_decision_boundary_in_tail": 3,
+        "observed_exceedance_rate": 0.1625,
+        "predicted_exceedance_rate": 0.13361440253771614,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.35780561142975426,
+            "probability_over_extra_half": 0.44336916442487206,
+            "brier": 0.24667272435619164,
+            "bias": 0.0010614721171797736
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.3636514883452835,
+            "probability_over_extra_half": 0.4557257739942445,
+            "brier": 0.24685164254928305,
+            "bias": 0.01341808168655223
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": -0.005845876915529232,
+          "standard_error": 0.004326277007092282,
+          "calendar_weeks": 37,
+          "raw_two_sided_p": 0.17661572475352239,
+          "holm_p": 1.0
+        }
+      }
+    }
+  },
+  "2023-24": {
+    "fixture_sha256": "85836966cef6d69b95ad0dafc81d36d891a7ec988f95508e553ec55fe9dcc264",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 314,
+        "weeks": 32,
+        "loss": 0.9777691306171314,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.5796062873491458,
+        "top_label_ece": 0.03368686420769919,
+        "mean_pred_minus_observed": [
+          -0.014596511061800734,
+          -0.0073400173794588314,
+          0.021936528441259588
+        ]
+      },
+      {
+        "method": "normal",
+        "n": 314,
+        "weeks": 32,
+        "loss": 0.9783209002289942,
+        "gain_pct": -0.05643148209377724,
+        "paired_week_interval_pct": [
+          -1.1055240776447426,
+          1.0299472244481307
+        ],
+        "brier": 0.5798368867317837,
+        "top_label_ece": 0.036200910186220035,
+        "mean_pred_minus_observed": [
+          -0.007249210725675737,
+          -0.023650788803290752,
+          0.030899999528966524
+        ]
+      },
+      {
+        "method": "exp_1",
+        "n": 314,
+        "weeks": 32,
+        "loss": 0.9785854937419312,
+        "gain_pct": -0.08349242159899628,
+        "paired_week_interval_pct": [
+          -1.1118450064721574,
+          1.0370248836460256
+        ],
+        "brier": 0.5798543107139175,
+        "top_label_ece": 0.03619352090893562,
+        "mean_pred_minus_observed": [
+          -0.007247127240137818,
+          -0.023681592656690318,
+          0.030928719896828164
+        ]
+      },
+      {
+        "method": "gpd_1",
+        "n": 314,
+        "weeks": 32,
+        "loss": 0.978469993823677,
+        "gain_pct": -0.07167982549247665,
+        "paired_week_interval_pct": [
+          -1.1112633414343531,
+          1.0643511592121748
+        ],
+        "brier": 0.5798272803605613,
+        "top_label_ece": 0.03619519637611672,
+        "mean_pred_minus_observed": [
+          -0.007231885709704119,
+          -0.02380864911530032,
+          0.031040534825004486
+        ]
+      },
+      {
+        "method": "exp_1.5",
+        "n": 314,
+        "weeks": 32,
+        "loss": 0.9785634376074883,
+        "gain_pct": -0.08123666062720414,
+        "paired_week_interval_pct": [
+          -1.108677993678895,
+          1.0097111352743398
+        ],
+        "brier": 0.5798620884926485,
+        "top_label_ece": 0.036200910186220035,
+        "mean_pred_minus_observed": [
+          -0.007239982492760363,
+          -0.02367722214100472,
+          0.030917204633765114
+        ]
+      },
+      {
+        "method": "gpd_1.5",
+        "n": 314,
+        "weeks": 32,
+        "loss": 0.9785850765036699,
+        "gain_pct": -0.08344974912670722,
+        "paired_week_interval_pct": [
+          -1.1099242043526294,
+          1.0097111352743398
+        ],
+        "brier": 0.5798642541986533,
+        "top_label_ece": 0.036200910186220035,
+        "mean_pred_minus_observed": [
+          -0.007239114855722421,
+          -0.023679652442846626,
+          0.03091876729856909
+        ]
+      },
+      {
+        "method": "half_gpd_1",
+        "n": 314,
+        "weeks": 32,
+        "loss": 0.9778249826684913,
+        "gain_pct": -0.005712192133189298,
+        "paired_week_interval_pct": [
+          -0.5251779363705026,
+          0.5744104324075066
+        ],
+        "brier": 0.5796026178363763,
+        "top_label_ece": 0.039633409670486,
+        "mean_pred_minus_observed": [
+          -0.010914198385752428,
+          -0.01557433324737959,
+          0.02648853163313203
+        ]
+      }
+    ],
+    "contrasts": {
+      "normal_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0005517696118628639,
+          "standard_error": 0.0030282080717037385,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.8554179723732489,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.123629488285599,
+            1.1360205909115157
+          ],
+          "2": [
+            -1.1205310533005965,
+            1.010353964326577
+          ],
+          "4": [
+            -1.125937816565995,
+            0.9136805208699071
+          ]
+        }
+      },
+      "exp_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0008163631247997497,
+          "standard_error": 0.0028821860988635516,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.7769894810381276,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.1347641368172405,
+            1.128415358399855
+          ],
+          "2": [
+            -1.1122610316915431,
+            0.9897056191917547
+          ],
+          "4": [
+            -1.1191951708522865,
+            0.8423694949925676
+          ]
+        }
+      },
+      "gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0007008632065455786,
+          "standard_error": 0.0029280570363815614,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.8108255239418733,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.139404215514929,
+            1.162066390062088
+          ],
+          "2": [
+            -1.1183758966443593,
+            1.0285188838871646
+          ],
+          "4": [
+            -1.1197149603646952,
+            0.8744784302309445
+          ]
+        }
+      },
+      "exp_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0007943069903568748,
+          "standard_error": 0.002913095745470037,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.7851086991888504,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.1429136178827686,
+            1.1099272050322877
+          ],
+          "2": [
+            -1.1205310533005965,
+            0.977810749111306
+          ],
+          "4": [
+            -1.125937816565995,
+            0.8389967015436336
+          ]
+        }
+      },
+      "gpd_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0008159458865383878,
+          "standard_error": 0.002903430593738406,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.7786887671680508,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.1441877883316924,
+            1.1078342131792944
+          ],
+          "2": [
+            -1.1205310533005965,
+            0.9741455353324457
+          ],
+          "4": [
+            -1.125937816565995,
+            0.8334391649773579
+          ]
+        }
+      },
+      "half_gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -5.585205135993328e-05,
+          "standard_error": 0.0014736745522791487,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.9697675289250522,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.5401323285665256,
+            0.6188253546013194
+          ],
+          "2": [
+            -0.5324123738484394,
+            0.5549117604259274
+          ],
+          "4": [
+            -0.5259695022341928,
+            0.475868574919761
+          ]
+        }
+      },
+      "gpd_1_vs_exp_1": {
+        "hac": {
+          "mean_loss_advantage": 0.00011549991825417093,
+          "standard_error": 9.541830098979991e-05,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.22610290638838826,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.01668225125646122,
+            0.04606375074175664
+          ],
+          "2": [
+            -0.014940382185301046,
+            0.045952779854434946
+          ],
+          "4": [
+            -0.015670108212501102,
+            0.04419448207527845
+          ]
+        }
+      },
+      "gpd_1.5_vs_exp_1.5": {
+        "hac": {
+          "mean_loss_advantage": -2.163889618151298e-05,
+          "standard_error": 1.9829964414910026e-05,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.2751751485948132,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.012081600109733111,
+            0.0
+          ],
+          "2": [
+            -0.010948838294111649,
+            0.0
+          ],
+          "4": [
+            -0.010014296863853888,
+            0.0
+          ]
+        }
+      }
+    },
+    "tail_diagnostics": {
+      "1.0": {
+        "earlier_exceedances": 311,
+        "scale": 0.6317731048725983,
+        "shape": -0.036530400739696926,
+        "exp_scale": 0.607751358144911,
+        "scored_exceedances": 98,
+        "fixtures_with_a_decision_boundary_in_tail": 51,
+        "observed_exceedance_rate": 0.31210191082802546,
+        "predicted_exceedance_rate": 0.31731050786291415,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.5648762256759021,
+            "probability_over_extra_half": 0.4392419553689052,
+            "brier": 0.2574114202709305,
+            "bias": -0.09137028952905402
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.5595951768966426,
+            "probability_over_extra_half": 0.44707293317413166,
+            "brier": 0.25604170706559826,
+            "bias": -0.08353931172382756
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": 0.005281048779259545,
+          "standard_error": 0.00214074327179558,
+          "calendar_weeks": 35,
+          "raw_two_sided_p": 0.013627966562888123,
+          "holm_p": 0.14990763219176936
+        }
+      },
+      "1.5": {
+        "earlier_exceedances": 135,
+        "scale": 0.591034794071825,
+        "shape": 0.004697828668716576,
+        "exp_scale": 0.5808947528915996,
+        "scored_exceedances": 52,
+        "fixtures_with_a_decision_boundary_in_tail": 3,
+        "observed_exceedance_rate": 0.16560509554140126,
+        "predicted_exceedance_rate": 0.13361440253771614,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.377989519398606,
+            "probability_over_extra_half": 0.42284858476933895,
+            "brier": 0.23814816812655676,
+            "bias": 0.038233200153954316
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.3801570889234473,
+            "probability_over_extra_half": 0.4291582519824251,
+            "brier": 0.23867045756582217,
+            "bias": 0.04454286736704044
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": -0.0021675695248412853,
+          "standard_error": 0.001717903112285005,
+          "calendar_weeks": 33,
+          "raw_two_sided_p": 0.20703765417248032,
+          "holm_p": 1.0
+        }
+      }
+    }
+  },
+  "2024-25": {
+    "fixture_sha256": "b853dd6290c1351073ee430074a67469c8e2b6dc1fdc007293cfbfd5029f8f3f",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0146738845431107,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.6085626271310172,
+        "top_label_ece": 0.04925819337232674,
+        "mean_pred_minus_observed": [
+          -0.011615212719303188,
+          -0.004998053967765101,
+          0.01661326668706835
+        ]
+      },
+      {
+        "method": "normal",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0161241362392106,
+        "gain_pct": -0.14292786265539537,
+        "paired_week_interval_pct": [
+          -0.7811986942307027,
+          0.5719724644957349
+        ],
+        "brier": 0.6090952677083386,
+        "top_label_ece": 0.03987726928201669,
+        "mean_pred_minus_observed": [
+          -0.0023661829326558762,
+          -0.023641418586584428,
+          0.026007601519240336
+        ]
+      },
+      {
+        "method": "exp_1",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.016150995343773,
+        "gain_pct": -0.1455749303459708,
+        "paired_week_interval_pct": [
+          -0.7836410698379752,
+          0.5693388150492398
+        ],
+        "brier": 0.6090985352167007,
+        "top_label_ece": 0.03987823129039376,
+        "mean_pred_minus_observed": [
+          -0.002330428134777951,
+          -0.02366460460384055,
+          0.025995032738618522
+        ]
+      },
+      {
+        "method": "gpd_1",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0162090211052481,
+        "gain_pct": -0.15129359151966337,
+        "paired_week_interval_pct": [
+          -0.8126385393078233,
+          0.5890580415793035
+        ],
+        "brier": 0.609117087737965,
+        "top_label_ece": 0.039877219792928,
+        "mean_pred_minus_observed": [
+          -0.0022523972445359568,
+          -0.023840886136571742,
+          0.02609328338110774
+        ]
+      },
+      {
+        "method": "exp_1.5",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0161241362392106,
+        "gain_pct": -0.14292786265539537,
+        "paired_week_interval_pct": [
+          -0.7811986942307027,
+          0.5719724644957349
+        ],
+        "brier": 0.6090951640827573,
+        "top_label_ece": 0.03987726928201669,
+        "mean_pred_minus_observed": [
+          -0.00236444334046505,
+          -0.02364315817877526,
+          0.026007601519240336
+        ]
+      },
+      {
+        "method": "gpd_1.5",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0161241362392106,
+        "gain_pct": -0.14292786265539537,
+        "paired_week_interval_pct": [
+          -0.7811986942307027,
+          0.5719724644957349
+        ],
+        "brier": 0.6090951348022758,
+        "top_label_ece": 0.03987726928201669,
+        "mean_pred_minus_observed": [
+          -0.002363946544118685,
+          -0.023643654975121626,
+          0.026007601519240336
+        ]
+      },
+      {
+        "method": "half_gpd_1",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0150950275114097,
+        "gain_pct": -0.041505253531637365,
+        "paired_week_interval_pct": [
+          -0.37056201622676804,
+          0.32993641718380934
+        ],
+        "brier": 0.6086906616761218,
+        "top_label_ece": 0.03894456249143534,
+        "mean_pred_minus_observed": [
+          -0.006933804981919575,
+          -0.01441947005216845,
+          0.021353275034088025
+        ]
+      }
+    ],
+    "contrasts": {
+      "normal_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.001450251696099928,
+          "standard_error": 0.002350073966570532,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.5371628606364065,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.7497671128094942,
+            0.5670931525020039
+          ],
+          "2": [
+            -0.7883611920535746,
+            0.6599684227803672
+          ],
+          "4": [
+            -0.7845645770674726,
+            0.6963041660382306
+          ]
+        }
+      },
+      "exp_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0014771108006623817,
+          "standard_error": 0.0023539251897425235,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.5303252045984252,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.7588291719319558,
+            0.5881984404048932
+          ],
+          "2": [
+            -0.7921326622190682,
+            0.667584898193785
+          ],
+          "4": [
+            -0.7889811172788157,
+            0.6966575159437856
+          ]
+        }
+      },
+      "gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.001535136562137327,
+          "standard_error": 0.0023907796858624597,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.520803659482574,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.7813726185163711,
+            0.6011476580264332
+          ],
+          "2": [
+            -0.8004779495532053,
+            0.6855568718160728
+          ],
+          "4": [
+            -0.7971735355312943,
+            0.7067089106346095
+          ]
+        }
+      },
+      "exp_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.001450251696099928,
+          "standard_error": 0.002350073966570532,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.5371628606364065,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.7497671128094942,
+            0.5670931525020039
+          ],
+          "2": [
+            -0.7883611920535746,
+            0.6599684227803672
+          ],
+          "4": [
+            -0.7845645770674726,
+            0.6963041660382306
+          ]
+        }
+      },
+      "gpd_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.001450251696099928,
+          "standard_error": 0.002350073966570532,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.5371628606364065,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.7497671128094942,
+            0.5670931525020039
+          ],
+          "2": [
+            -0.7883611920535746,
+            0.6599684227803672
+          ],
+          "4": [
+            -0.7845645770674726,
+            0.6963041660382306
+          ]
+        }
+      },
+      "half_gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.00042114296829888964,
+          "standard_error": 0.0011785742685971954,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.7208428525574537,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.3533921427694908,
+            0.32984309040378895
+          ],
+          "2": [
+            -0.3636325541944408,
+            0.3727590454978349
+          ],
+          "4": [
+            -0.36016600083340805,
+            0.37688352292806643
+          ]
+        }
+      },
+      "gpd_1_vs_exp_1": {
+        "hac": {
+          "mean_loss_advantage": -5.8025761474945254e-05,
+          "standard_error": 0.00015255395222439999,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.7036765474667661,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.05881814573705313,
+            0.048684273206029936
+          ],
+          "2": [
+            -0.05740000718046601,
+            0.04771157107268311
+          ],
+          "4": [
+            -0.05408829539581611,
+            0.0427341374437296
+          ]
+        }
+      },
+      "gpd_1.5_vs_exp_1.5": {
+        "hac": {
+          "mean_loss_advantage": 0.0,
+          "standard_error": 0.0,
+          "raw_two_sided_p": 1.0,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            0.0,
+            0.0
+          ],
+          "2": [
+            0.0,
+            0.0
+          ],
+          "4": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "tail_diagnostics": {
+      "1.0": {
+        "earlier_exceedances": 409,
+        "scale": 0.6588199736492923,
+        "shape": -0.06906639579665835,
+        "exp_scale": 0.6166450765552977,
+        "scored_exceedances": 96,
+        "fixtures_with_a_decision_boundary_in_tail": 47,
+        "observed_exceedance_rate": 0.3,
+        "predicted_exceedance_rate": 0.31731050786291415,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.5703381178745146,
+            "probability_over_extra_half": 0.44448489833931915,
+            "brier": 0.25308192651239575,
+            "bias": -0.055515101660680855
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.5637295110619144,
+            "probability_over_extra_half": 0.4572009832334207,
+            "brier": 0.25183175583618583,
+            "bias": -0.04279901676657932
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": 0.006608606812600379,
+          "standard_error": 0.008557477333002128,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.4399598031172458,
+          "holm_p": 1.0
+        }
+      },
+      "1.5": {
+        "earlier_exceedances": 187,
+        "scale": 0.5895360924264073,
+        "shape": -0.022926065581633757,
+        "exp_scale": 0.5689298118077233,
+        "scored_exceedances": 48,
+        "fixtures_with_a_decision_boundary_in_tail": 2,
+        "observed_exceedance_rate": 0.15,
+        "predicted_exceedance_rate": 0.13361440253771614,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.3971698203942295,
+            "probability_over_extra_half": 0.4152630805404968,
+            "brier": 0.24305752560956914,
+            "bias": -0.0014035861261698646
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.397821220140069,
+            "probability_over_extra_half": 0.4237156968387195,
+            "brier": 0.24310524438192213,
+            "bias": 0.007049030172052828
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": -0.0006513997458395666,
+          "standard_error": 0.0025935761482699885,
+          "calendar_weeks": 32,
+          "raw_two_sided_p": 0.8016912553030648,
+          "holm_p": 1.0
+        }
+      }
+    }
+  },
+  "2025-26": {
+    "fixture_sha256": "abc00952f0278a39f62b6734f12bfe9a8ba98daf83b5123cfdc6c829d794d793",
+    "metrics": [
+      {
+        "method": "source_recent_form",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0496305733962412,
+        "gain_pct": 0.0,
+        "paired_week_interval_pct": [
+          0.0,
+          0.0
+        ],
+        "brier": 0.6319839832031321,
+        "top_label_ece": 0.03638388182196276,
+        "mean_pred_minus_observed": [
+          0.030135577621478865,
+          -0.03160002565248484,
+          0.0014644480310060106
+        ]
+      },
+      {
+        "method": "normal",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0528008206703456,
+        "gain_pct": -0.3020345781131972,
+        "paired_week_interval_pct": [
+          -1.4138059150900846,
+          0.8347701063217515
+        ],
+        "brier": 0.6334805519201734,
+        "top_label_ece": 0.05005519820040908,
+        "mean_pred_minus_observed": [
+          0.040202040684374385,
+          -0.053126438579152634,
+          0.012924397894778217
+        ]
+      },
+      {
+        "method": "exp_1",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0528052770569627,
+        "gain_pct": -0.30245914526376705,
+        "paired_week_interval_pct": [
+          -1.409791980915691,
+          0.8286640683678558
+        ],
+        "brier": 0.6334777394485009,
+        "top_label_ece": 0.05005357846387357,
+        "mean_pred_minus_observed": [
+          0.04020452860683581,
+          -0.05316904101164038,
+          0.012964512404804503
+        ]
+      },
+      {
+        "method": "gpd_1",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0529113808191635,
+        "gain_pct": -0.31256782205826283,
+        "paired_week_interval_pct": [
+          -1.429623524451734,
+          0.8365101605845024
+        ],
+        "brier": 0.6335081345980687,
+        "top_label_ece": 0.05005668104888226,
+        "mean_pred_minus_observed": [
+          0.04021761311321128,
+          -0.053353250249647856,
+          0.013135637136436538
+        ]
+      },
+      {
+        "method": "exp_1.5",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0528008206703456,
+        "gain_pct": -0.3020345781131972,
+        "paired_week_interval_pct": [
+          -1.4138059150900846,
+          0.8347701063217515
+        ],
+        "brier": 0.633480093488196,
+        "top_label_ece": 0.05005519820040908,
+        "mean_pred_minus_observed": [
+          0.040202040684374385,
+          -0.05313240275191221,
+          0.012930362067537792
+        ]
+      },
+      {
+        "method": "gpd_1.5",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0528008206703456,
+        "gain_pct": -0.3020345781131972,
+        "paired_week_interval_pct": [
+          -1.4138059150900846,
+          0.8347701063217515
+        ],
+        "brier": 0.6334799923847537,
+        "top_label_ece": 0.05005519820040908,
+        "mean_pred_minus_observed": [
+          0.040202040684374385,
+          -0.05313376387992883,
+          0.012931723195554407
+        ]
+      },
+      {
+        "method": "half_gpd_1",
+        "n": 320,
+        "weeks": 30,
+        "loss": 1.0508355181752527,
+        "gain_pct": -0.11479703521901641,
+        "paired_week_interval_pct": [
+          -0.6668435052530282,
+          0.4554446086709502
+        ],
+        "brier": 0.6325475002382341,
+        "top_label_ece": 0.062118741855610324,
+        "mean_pred_minus_observed": [
+          0.035176595367345076,
+          -0.04247663795106636,
+          0.007300042583721277
+        ]
+      }
+    ],
+    "contrasts": {
+      "normal_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0031702472741041545,
+          "standard_error": 0.004261206075063941,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.4568892593566203,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.3915917195434355,
+            0.885584686115119
+          ],
+          "2": [
+            -1.5303899022233067,
+            1.0636400985235084
+          ],
+          "4": [
+            -1.4733978558098266,
+            1.1896747048701066
+          ]
+        }
+      },
+      "exp_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.003174703660721362,
+          "standard_error": 0.004246988944035673,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.4547505183415277,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.3872266390549604,
+            0.8816622135729305
+          ],
+          "2": [
+            -1.5261009103005647,
+            1.0536655846231269
+          ],
+          "4": [
+            -1.4659165122348432,
+            1.1931165995599284
+          ]
+        }
+      },
+      "gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0032808074229222607,
+          "standard_error": 0.00432895277578575,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.44852549453772983,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.4113064568311884,
+            0.8888186610913944
+          ],
+          "2": [
+            -1.5548146910924943,
+            1.0640226853107317
+          ],
+          "4": [
+            -1.4984195167181844,
+            1.2123937634684652
+          ]
+        }
+      },
+      "exp_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0031702472741041545,
+          "standard_error": 0.004261206075063941,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.4568892593566203,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.3915917195434355,
+            0.885584686115119
+          ],
+          "2": [
+            -1.5303899022233067,
+            1.0636400985235084
+          ],
+          "4": [
+            -1.4733978558098266,
+            1.1896747048701066
+          ]
+        }
+      },
+      "gpd_1.5_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0031702472741041545,
+          "standard_error": 0.004261206075063941,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.4568892593566203,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -1.3915917195434355,
+            0.885584686115119
+          ],
+          "2": [
+            -1.5303899022233067,
+            1.0636400985235084
+          ],
+          "4": [
+            -1.4733978558098266,
+            1.1896747048701066
+          ]
+        }
+      },
+      "half_gpd_1_vs_source_recent_form": {
+        "hac": {
+          "mean_loss_advantage": -0.0012049447790112918,
+          "standard_error": 0.002140528468366616,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.5734898398892844,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.659229833983829,
+            0.48147916870300184
+          ],
+          "2": [
+            -0.7285408836462477,
+            0.5686924095827065
+          ],
+          "4": [
+            -0.7020981286204758,
+            0.6411670734087371
+          ]
+        }
+      },
+      "gpd_1_vs_exp_1": {
+        "hac": {
+          "mean_loss_advantage": -0.00010610376220089858,
+          "standard_error": 0.00016271245185220487,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.514340738139169,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            -0.0551381230409456,
+            0.03868913844636342
+          ],
+          "2": [
+            -0.052664642673489276,
+            0.04175061192445046
+          ],
+          "4": [
+            -0.0537733326659349,
+            0.04470997225233374
+          ]
+        }
+      },
+      "gpd_1.5_vs_exp_1.5": {
+        "hac": {
+          "mean_loss_advantage": 0.0,
+          "standard_error": 0.0,
+          "raw_two_sided_p": 1.0,
+          "holm_p": 1.0
+        },
+        "intervals_pct": {
+          "1": [
+            0.0,
+            0.0
+          ],
+          "2": [
+            0.0,
+            0.0
+          ],
+          "4": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "tail_diagnostics": {
+      "1.0": {
+        "earlier_exceedances": 505,
+        "scale": 0.6723714523372825,
+        "shape": -0.08222686996443479,
+        "exp_scale": 0.6228052997893543,
+        "scored_exceedances": 82,
+        "fixtures_with_a_decision_boundary_in_tail": 39,
+        "observed_exceedance_rate": 0.25625,
+        "predicted_exceedance_rate": 0.31731050786291415,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.35880700723134096,
+            "probability_over_extra_half": 0.4480640376265502,
+            "brier": 0.24636369023967472,
+            "bias": 0.009039647382647786
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.35710964019013797,
+            "probability_over_extra_half": 0.4626265869806908,
+            "brier": 0.24683903870567417,
+            "bias": 0.023602196736788372
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": 0.001697367041202947,
+          "standard_error": 0.00394958608757426,
+          "calendar_weeks": 34,
+          "raw_two_sided_p": 0.6673715360671449,
+          "holm_p": 1.0
+        }
+      },
+      "1.5": {
+        "earlier_exceedances": 235,
+        "scale": 0.5818824188635122,
+        "shape": -0.01993266009832713,
+        "exp_scale": 0.5646364999233338,
+        "scored_exceedances": 36,
+        "fixtures_with_a_decision_boundary_in_tail": 3,
+        "observed_exceedance_rate": 0.1125,
+        "predicted_exceedance_rate": 0.13361440253771614,
+        "models": {
+          "exponential": {
+            "conditional_mean_negative_log_density": 0.21701829856694363,
+            "probability_over_extra_half": 0.41249736277343424,
+            "brier": 0.22362790815571726,
+            "bias": 0.10694180721787866
+          },
+          "pareto_mixture": {
+            "conditional_mean_negative_log_density": 0.21905377346516836,
+            "probability_over_extra_half": 0.4195433882474139,
+            "brier": 0.22518458402647845,
+            "bias": 0.1139878326918583
+          }
+        },
+        "conditional_density_hac": {
+          "mean_loss_advantage": -0.0020354748982247695,
+          "standard_error": 0.00208947968966851,
+          "calendar_weeks": 31,
+          "raw_two_sided_p": 0.32998010432648317,
+          "holm_p": 1.0
+        }
+      }
+    }
+  }
+}
