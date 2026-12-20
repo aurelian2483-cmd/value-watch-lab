@@ -158978,18 +158978,58 @@
         "horse_id": "1202637",
         "source_start_utc": "2026-12-21T13:50:00.000Z"
       }
+    },
+    {
+      "id": "olbg-d2b59fc44046cfd91d300027",
+      "group": "tipster",
+      "publisher": "OLBG aggregate tips",
+      "author": "OLBG aggregate (individual authors not captured)",
+      "race_id": "954209",
+      "startUTC": "2026-12-20T12:45:00+00:00",
+      "event": "Sky Bet For The Fans Mares' Novices' Handicap Hurdle",
+      "horse": "Zaraquelle",
+      "stance": "support",
+      "market": "WIN",
+      "verification": "PUBLIC_SELECTION_OBSERVED",
+      "extraction_method": "OLBG_PUBLIC_WIN_TIPS_V1",
+      "url": "https://www.olbg.com/betting-tips/Horse_Racing/UK/Fakenham/12:45_Fakenham/2?event_id=1147354",
+      "source_feed": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+      "publication_date": "2026-12-20",
+      "observed_at_utc": "2026-12-20T12:07:58.011198+00:00",
+      "aggregate_counts": {
+        "win_tips": 12,
+        "all_win_tips": 33,
+        "independent_authors_verified": false
+      },
+      "summary": "OLBG aggregate win selection; reported counts are unverified and do not establish independently checked authors or consensus.",
+      "selection_receipt": {
+        "url": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+        "sha256": "cf21ec4eb15f56654e0b7e94b22abdcaaa632e6c034e13b383716e3c737c1dc5",
+        "observed_at_utc": "2026-12-20T12:07:58.011198+00:00",
+        "race_id": "954209",
+        "horse_id": "1157841",
+        "source_start_utc": "2026-12-20T12:45:00.000Z"
+      }
     }
   ],
-  "last_collector_run_utc": "2026-12-20T11:15:48.792675+00:00",
-  "collector_added": 0,
+  "last_collector_run_utc": "2026-12-20T12:07:53.135167+00:00",
+  "collector_added": 1,
   "collector_errors": [
     {
       "publisher": "The Racing Forum",
-      "error": "HTTP Error 403: Forbidden"
+      "error": "not well-formed (invalid token): line 1, column 159"
+    },
+    {
+      "publisher": "Fat Jockey articles",
+      "error": "mismatched tag: line 93, column 2"
     },
     {
       "publisher": "Reddit HorseRacingUK",
       "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "publisher": "Fat Jockey Forum",
+      "error": "mismatched tag: line 93, column 2"
     }
   ],
   "collector_source_health": [
@@ -159116,24 +159156,13 @@
       "publisher": "The Racing Forum",
       "source_type": "forum",
       "status": "error",
-      "error": "HTTP Error 403: Forbidden"
+      "error": "not well-formed (invalid token): line 1, column 159"
     },
     {
       "publisher": "Fat Jockey articles",
       "source_type": "blog",
-      "status": "fetched",
-      "items_scanned": 10,
-      "new_observations": 0,
-      "explicit_tip_observations": 0,
-      "review_only_mentions": 0,
-      "skip_reasons": {
-        "invalid_date": 10,
-        "invalid_link": 0,
-        "no_tip_language": 0,
-        "no_runner_match": 0,
-        "already_recorded": 0,
-        "after_start": 0
-      }
+      "status": "error",
+      "error": "mismatched tag: line 93, column 2"
     },
     {
       "publisher": "Reddit HorseRacingUK",
@@ -159144,27 +159173,16 @@
     {
       "publisher": "Fat Jockey Forum",
       "source_type": "forum",
-      "status": "fetched",
-      "items_scanned": 20,
-      "new_observations": 0,
-      "explicit_tip_observations": 0,
-      "review_only_mentions": 0,
-      "skip_reasons": {
-        "invalid_date": 6,
-        "invalid_link": 0,
-        "no_tip_language": 13,
-        "no_runner_match": 1,
-        "already_recorded": 0,
-        "after_start": 0
-      }
+      "status": "error",
+      "error": "mismatched tag: line 93, column 2"
     },
     {
       "publisher": "Timeform race-specific verdicts",
       "source_type": "tipster",
       "status": "fetched",
-      "items_scanned": 45,
-      "matched_selections": 44,
-      "explicit_tip_observations": 44,
+      "items_scanned": 43,
+      "matched_selections": 42,
+      "explicit_tip_observations": 42,
       "url": "https://www.sportinglife.com/racing/racecards"
     },
     {
@@ -159172,8 +159190,8 @@
       "source_type": "tipster",
       "status": "fetched",
       "items_scanned": 16,
-      "matched_selections": 15,
-      "explicit_tip_observations": 15,
+      "matched_selections": 13,
+      "explicit_tip_observations": 13,
       "url": "https://www.sportinglife.com/racing/timeform-racing-tips-today"
     },
     {
@@ -159190,24 +159208,24 @@
       "source_type": "tipster",
       "url": "https://www.olbg.com/betting-tips/Horse_Racing/2",
       "status": "fetched",
-      "items_scanned": 18,
-      "matched_selections": 15,
-      "explicit_tip_observations": 15,
+      "items_scanned": 17,
+      "matched_selections": 14,
+      "explicit_tip_observations": 14,
       "rejected_rows": 3,
       "limitation": "Partial first-page aggregate coverage; counts are not independently verified individual authors."
     }
   ],
   "racecard_health": {
-    "future_races": 45,
+    "future_races": 43,
     "status": "ready",
     "message": "Current and future source racecards checked"
   },
   "primary_post_checks": [],
   "community_pipeline": {
-    "upcoming_races": 45,
-    "upcoming_source_selections": 98,
-    "publisher_selections_matched": 74,
-    "forum_items_scanned": 20,
+    "upcoming_races": 43,
+    "upcoming_source_selections": 92,
+    "publisher_selections_matched": 69,
+    "forum_items_scanned": 0,
     "upcoming_forum_candidates": 0,
     "checked_primary_posts": 0,
     "distinct_checked_authors": 0,
