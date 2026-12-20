@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-20T08:01:11.243684+00:00",
+  "generated_at_utc": "2026-12-20T11:15:07.372867+00:00",
   "research_only": true,
   "publication_gate": "BLOCKED",
   "model_validation": "UNVALIDATED",
@@ -2635,6 +2635,732 @@
       "limitation": "Untrained context-weighted form research, not calibrated win probabilities. Distance, broad going, class similarity and course history reweight dated same-discipline outcomes using declared exploratory choices. No learned draw/pace bias, weight or official-rating effect, trainer/jockey statistics, fitness, market odds or verified EV. Inferred race discipline and sparse contextual evidence remain uncertain.",
       "revision_of": "fa6704193c8177677d04d73e9fcf390095884cc8281686655a99427b1bd7bfe8",
       "record_sha256": "1506c6978d523ae1d8f5a13727d7906854df198d30362295b379dea2019c67d6"
+    },
+    {
+      "schema_version": 1,
+      "model": "CONTEXT_FORM_RESEARCH_V1",
+      "race_id": "954209",
+      "racecourse": "Fakenham",
+      "race_name": "Sky Bet For The Fans Mares' Novices' Handicap Hurdle",
+      "startUTC": "2026-12-20T12:45:00+00:00",
+      "source": "https://www.sportinglife.com/racing/racecards/2026-12-20/fakenham/racecard/954209/sky-bet-for-the-fans-mares-novices-handicap-hurdle",
+      "generated_at_utc": "2026-12-20T11:15:07.372867+00:00",
+      "parameters": {
+        "minimum_form_runs": 3,
+        "maximum_form_runs": 6,
+        "maximum_age_days": 730,
+        "recency_half_life_days": 90,
+        "neutral_prior_runs": 5,
+        "softmax_temperature_inverse": 2,
+        "capture_buffer_minutes": 5,
+        "maximum_runner_age_minutes": 30,
+        "distance_log_scale": 0.25,
+        "similarity_bonus": {
+          "distance": 1.0,
+          "going": 1.0,
+          "class": 0.5,
+          "course": 0.5
+        },
+        "known_non_finisher_percentile": 0.0
+      },
+      "runners": [
+        {
+          "horse_id": "1143023",
+          "name": "Assured",
+          "context_features": {
+            "usable_runs": 3,
+            "numeric_finishes": 3,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.08413553543868807,
+            "shrunk_context_strength": 0.3646706748976538,
+            "comparable_distance_runs": 3,
+            "comparable_going_runs": 1,
+            "same_course_runs": 0,
+            "comparable_class_runs": 2,
+            "effective_recency_runs": 2.4119852750592954,
+            "history": [
+              {
+                "race_id": "951559",
+                "date": "2026-12-03",
+                "run_type": "HURDLE",
+                "position": 3,
+                "field_size": 3,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.0,
+                "distance": "1m 7f 113y",
+                "going": "Soft (G/S places (Straight) Good, G/F places (R))",
+                "race_class": "3",
+                "course": "Leicester",
+                "recency_weight": 0.8772811111231658,
+                "similarities": {
+                  "distance": 0.880835035252721,
+                  "going": null,
+                  "class": 0.3333333333333333,
+                  "course": 0.0
+                },
+                "context_weight": 1.7962345680864136
+              },
+              {
+                "race_id": "949611",
+                "date": "2026-11-21",
+                "run_type": "HURDLE",
+                "position": 12,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.08333333333333333,
+                "distance": "1m 7f 171y",
+                "going": "Good (Good to Soft in places)",
+                "race_class": "4",
+                "course": "Huntingdon",
+                "recency_weight": 0.7998369177983302,
+                "similarities": {
+                  "distance": 0.9422537661026513,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 2.5532824131096565
+              },
+              {
+                "race_id": "947820",
+                "date": "2026-11-10",
+                "run_type": "HURDLE",
+                "position": 6,
+                "field_size": 7,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.16666666666666666,
+                "distance": "1m 7f 171y",
+                "going": "Good",
+                "race_class": "4",
+                "course": "Huntingdon",
+                "recency_weight": 0.7348672461377994,
+                "similarities": {
+                  "distance": 0.9422537661026513,
+                  "going": 0.3333333333333333,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 1.8559712366436745
+              }
+            ]
+          },
+          "model_probability": 0.12736732771386144,
+          "equal_chance_reference": 0.16666666666666666
+        },
+        {
+          "horse_id": "1143922",
+          "name": "Amberelli",
+          "context_features": {
+            "usable_runs": 5,
+            "numeric_finishes": 5,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.6957020603786768,
+            "shrunk_context_strength": 0.5410977183697161,
+            "comparable_distance_runs": 2,
+            "comparable_going_runs": 3,
+            "same_course_runs": 0,
+            "comparable_class_runs": 5,
+            "effective_recency_runs": 1.3291256194904946,
+            "history": [
+              {
+                "race_id": "947492",
+                "date": "2026-11-07",
+                "run_type": "HURDLE",
+                "position": 1,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 1.0,
+                "distance": "2m 3f 207y",
+                "going": "Good",
+                "race_class": "5",
+                "course": "Uttoxeter",
+                "recency_weight": 0.7180828550393733,
+                "similarities": {
+                  "distance": 0.41589149116122864,
+                  "going": 0.3333333333333333,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.6151297835984884
+              },
+              {
+                "race_id": "942781",
+                "date": "2026-10-11",
+                "run_type": "HURDLE",
+                "position": 8,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.4166666666666667,
+                "distance": "2m 3f 100y",
+                "going": "Good to Soft (Good in places)",
+                "race_class": "5",
+                "course": "Chepstow",
+                "recency_weight": 0.5832645197880583,
+                "similarities": {
+                  "distance": 0.4590663890450173,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.7259184364273257
+              },
+              {
+                "race_id": "860408",
+                "date": "2025-05-31",
+                "run_type": "HURDLE",
+                "position": 4,
+                "field_size": 8,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5714285714285714,
+                "distance": "2m 70y",
+                "going": "Good",
+                "race_class": "5",
+                "course": "Stratford",
+                "recency_weight": 0.012594074255052152,
+                "similarities": {
+                  "distance": 0.9274121438821101,
+                  "going": 0.3333333333333333,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.03476903353935068
+              },
+              {
+                "race_id": "853945",
+                "date": "2025-04-23",
+                "run_type": "HURDLE",
+                "position": 6,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5833333333333334,
+                "distance": "2m 5f 55y",
+                "going": "Good to Soft (Good in places)",
+                "race_class": "5",
+                "course": "Ludlow",
+                "recency_weight": 0.009398633094391536,
+                "similarities": {
+                  "distance": 0.32249583630036405,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.026527602775834918
+              },
+              {
+                "race_id": "844273",
+                "date": "2025-02-19",
+                "run_type": "HURDLE",
+                "position": 5,
+                "field_size": 10,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5555555555555556,
+                "distance": "1m 7f 169y",
+                "going": "Good to Soft (Soft in places)",
+                "race_class": "4",
+                "course": "Ludlow",
+                "recency_weight": 0.00578553731361939,
+                "similarities": {
+                  "distance": 0.9400839252845024,
+                  "going": 1.0,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.0184563495833109
+              }
+            ]
+          },
+          "model_probability": 0.18125943414345388,
+          "equal_chance_reference": 0.16666666666666666
+        },
+        {
+          "horse_id": "1154323",
+          "name": "Chloe's Courage",
+          "context_features": {
+            "usable_runs": 4,
+            "numeric_finishes": 4,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.5814797570778831,
+            "shrunk_context_strength": 0.5283754808931098,
+            "comparable_distance_runs": 4,
+            "comparable_going_runs": 0,
+            "same_course_runs": 0,
+            "comparable_class_runs": 4,
+            "effective_recency_runs": 2.671675704078792,
+            "history": [
+              {
+                "race_id": "950207",
+                "date": "2026-11-25",
+                "run_type": "HURDLE",
+                "position": 3,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8,
+                "distance": "2m 53y",
+                "going": "Good (Good to Firm in places)",
+                "race_class": "5",
+                "course": "Hereford",
+                "recency_weight": 0.8248605943353025,
+                "similarities": {
+                  "distance": 0.9451886717898307,
+                  "going": 0.3333333333333333,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.2918933125196093
+              },
+              {
+                "race_id": "947820",
+                "date": "2026-11-10",
+                "run_type": "HURDLE",
+                "position": 3,
+                "field_size": 7,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.6666666666666666,
+                "distance": "1m 7f 171y",
+                "going": "Good",
+                "race_class": "4",
+                "course": "Huntingdon",
+                "recency_weight": 0.7348672461377994,
+                "similarities": {
+                  "distance": 0.9422537661026513,
+                  "going": 0.3333333333333333,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 1.8559712366436745
+              },
+              {
+                "race_id": "943167",
+                "date": "2026-10-13",
+                "run_type": "HURDLE",
+                "position": 4,
+                "field_size": 4,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.0,
+                "distance": "1m 7f 182y",
+                "going": "Good",
+                "race_class": "4",
+                "course": "Southwell",
+                "recency_weight": 0.5923182505897684,
+                "similarities": {
+                  "distance": 0.954255110312893,
+                  "going": 0.3333333333333333,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 1.5030599476573459
+              },
+              {
+                "race_id": "940382",
+                "date": "2026-09-26",
+                "run_type": "HURDLE",
+                "position": 3,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.75,
+                "distance": "2m 125y",
+                "going": "Good",
+                "race_class": "4",
+                "course": "Market Rasen",
+                "recency_weight": 0.5196296130159217,
+                "similarities": {
+                  "distance": 0.8726908894145594,
+                  "going": 0.3333333333333333,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 1.2762229164242174
+              }
+            ]
+          },
+          "model_probability": 0.17670556411403152,
+          "equal_chance_reference": 0.16666666666666666
+        },
+        {
+          "horse_id": "1157841",
+          "name": "Zaraquelle",
+          "context_features": {
+            "usable_runs": 5,
+            "numeric_finishes": 5,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.6828083989355854,
+            "shrunk_context_strength": 0.5775231108254416,
+            "comparable_distance_runs": 2,
+            "comparable_going_runs": 0,
+            "same_course_runs": 0,
+            "comparable_class_runs": 5,
+            "effective_recency_runs": 3.681573761014985,
+            "history": [
+              {
+                "race_id": "951561",
+                "date": "2026-12-03",
+                "run_type": "HURDLE",
+                "position": 3,
+                "field_size": 7,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.6666666666666666,
+                "distance": "2m 4f 110y",
+                "going": "Soft (G/S places (Straight) Good, G/F places (R))",
+                "race_class": "5",
+                "course": "Leicester",
+                "recency_weight": 0.8772811111231658,
+                "similarities": {
+                  "distance": 0.3723440388000059,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.642572058763305
+              },
+              {
+                "race_id": "949818",
+                "date": "2026-11-23",
+                "run_type": "HURDLE",
+                "position": 2,
+                "field_size": 8,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8571428571428571,
+                "distance": "2m 4f 145y",
+                "going": "Good",
+                "race_class": "5",
+                "course": "Huntingdon",
+                "recency_weight": 0.8122523963562356,
+                "similarities": {
+                  "distance": 0.3610065007905397,
+                  "going": 0.3333333333333333,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.7823577886870603
+              },
+              {
+                "race_id": "947828",
+                "date": "2026-11-10",
+                "run_type": "HURDLE",
+                "position": 5,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.5,
+                "distance": "2m",
+                "going": "Good",
+                "race_class": "5",
+                "course": "Lingfield",
+                "recency_weight": 0.7348672461377994,
+                "similarities": {
+                  "distance": 0.9965981604160807,
+                  "going": 0.3333333333333333,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.079623963570261
+              },
+              {
+                "race_id": "945762",
+                "date": "2026-10-28",
+                "run_type": "HURDLE",
+                "position": 4,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.625,
+                "distance": "1m 7f 171y",
+                "going": "Good",
+                "race_class": "5",
+                "course": "Huntingdon",
+                "recency_weight": 0.6648547568080159,
+                "similarities": {
+                  "distance": 0.9422537661026513,
+                  "going": 0.3333333333333333,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.8453622859949776
+              },
+              {
+                "race_id": "943161",
+                "date": "2026-10-13",
+                "run_type": "HURDLE",
+                "position": 2,
+                "field_size": 7,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.8333333333333334,
+                "distance": "2m 3f 147y",
+                "going": "Good to Firm",
+                "race_class": "5",
+                "course": "Hereford",
+                "recency_weight": 0.5923182505897684,
+                "similarities": {
+                  "distance": 0.4394434462835631,
+                  "going": 0.3333333333333333,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 1.3462071660837276
+              }
+            ]
+          },
+          "model_probability": 0.19495721568330848,
+          "equal_chance_reference": 0.16666666666666666
+        },
+        {
+          "horse_id": "1182078",
+          "name": "Mc'flo",
+          "context_features": {
+            "usable_runs": 6,
+            "numeric_finishes": 6,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.5183078612776636,
+            "shrunk_context_strength": 0.5081129734313304,
+            "comparable_distance_runs": 4,
+            "comparable_going_runs": 2,
+            "same_course_runs": 0,
+            "comparable_class_runs": 6,
+            "effective_recency_runs": 3.978941972494794,
+            "history": [
+              {
+                "race_id": "953084",
+                "date": "2026-12-13",
+                "run_type": "HURDLE",
+                "position": 4,
+                "field_size": 12,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.7272727272727273,
+                "distance": "1m 7f 182y",
+                "going": "Good to Soft (Good in places)",
+                "race_class": "5",
+                "course": "Southwell",
+                "recency_weight": 0.9475160078148386,
+                "similarities": {
+                  "distance": 0.954255110312893,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 3.2729620120976772
+              },
+              {
+                "race_id": "951562",
+                "date": "2026-12-03",
+                "run_type": "HURDLE",
+                "position": 3,
+                "field_size": 4,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.3333333333333333,
+                "distance": "1m 7f 113y",
+                "going": "Soft (G/S places (Straight) Good, G/F places (R))",
+                "race_class": "5",
+                "course": "Leicester",
+                "recency_weight": 0.8772811111231658,
+                "similarities": {
+                  "distance": 0.880835035252721,
+                  "going": null,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.0886616051274687
+              },
+              {
+                "race_id": "946334",
+                "date": "2026-11-01",
+                "run_type": "HURDLE",
+                "position": 2,
+                "field_size": 5,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.75,
+                "distance": "1m 7f 171y",
+                "going": "Good",
+                "race_class": "4",
+                "course": "Huntingdon",
+                "recency_weight": 0.6856553850463664,
+                "similarities": {
+                  "distance": 0.9422537661026513,
+                  "going": 0.3333333333333333,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 1.7316823951319156
+              },
+              {
+                "race_id": "944230",
+                "date": "2026-10-19",
+                "run_type": "HURDLE",
+                "position": 4,
+                "field_size": 6,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.4,
+                "distance": "1m 7f 195y",
+                "going": "Good (Good to Soft in places)",
+                "race_class": "5",
+                "course": "Plumpton",
+                "recency_weight": 0.6203314226820597,
+                "similarities": {
+                  "distance": 0.9685859111565278,
+                  "going": 1.0,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 2.151672832962677
+              },
+              {
+                "race_id": "936914",
+                "date": "2026-09-05",
+                "run_type": "HURDLE",
+                "position": 8,
+                "field_size": 9,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.125,
+                "distance": "2m 6f 7y",
+                "going": "Good (Good to Firm in places)",
+                "race_class": "5",
+                "course": "Stratford",
+                "recency_weight": 0.4420318476502459,
+                "similarities": {
+                  "distance": 0.2790991371422789,
+                  "going": 0.3333333333333333,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.9337624279607084
+              },
+              {
+                "race_id": "934790",
+                "date": "2026-08-25",
+                "run_type": "HURDLE",
+                "position": 5,
+                "field_size": 8,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.42857142857142855,
+                "distance": "2m 6f 7y",
+                "going": "Good to Firm",
+                "race_class": "5",
+                "course": "Stratford",
+                "recency_weight": 0.40612619817811774,
+                "similarities": {
+                  "distance": 0.2790991371422789,
+                  "going": 0.3333333333333333,
+                  "class": 1.0,
+                  "course": 0.0
+                },
+                "context_weight": 0.8579141681422694
+              }
+            ]
+          },
+          "model_probability": 0.16968772786023106,
+          "equal_chance_reference": 0.16666666666666666
+        },
+        {
+          "horse_id": "1221309",
+          "name": "Lilycala",
+          "context_features": {
+            "usable_runs": 3,
+            "numeric_finishes": 3,
+            "non_finishes": 0,
+            "weighted_finish_percentile": 0.22037488821038262,
+            "shrunk_context_strength": 0.44652645654787887,
+            "comparable_distance_runs": 3,
+            "comparable_going_runs": 1,
+            "same_course_runs": 0,
+            "comparable_class_runs": 2,
+            "effective_recency_runs": 1.1822501131701233,
+            "history": [
+              {
+                "race_id": "950774",
+                "date": "2026-11-28",
+                "run_type": "HURDLE",
+                "position": 7,
+                "field_size": 8,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.14285714285714285,
+                "distance": "2m 145y",
+                "going": "Good to Soft",
+                "race_class": "3",
+                "course": "Bangor-on-Dee",
+                "recency_weight": 0.8441407967796914,
+                "similarities": {
+                  "distance": 0.8537970635650483,
+                  "going": 1.0,
+                  "class": 0.3333333333333333,
+                  "course": 0.0
+                },
+                "context_weight": 2.549696659881959
+              },
+              {
+                "race_id": "917311",
+                "date": "2026-05-16",
+                "run_type": "HURDLE",
+                "position": 4,
+                "field_size": 11,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.7,
+                "distance": "2m 145y",
+                "going": "Good",
+                "race_class": "4",
+                "course": "Bangor-on-Dee",
+                "recency_weight": 0.1865685580387389,
+                "similarities": {
+                  "distance": 0.8537970635650483,
+                  "going": 0.3333333333333333,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.45469190390171044
+              },
+              {
+                "race_id": "912770",
+                "date": "2026-04-19",
+                "run_type": "HURDLE",
+                "position": 11,
+                "field_size": 13,
+                "outcome": "NUMERIC_FINISH",
+                "finish_percentile": 0.16666666666666666,
+                "distance": "2m 70y",
+                "going": "Good",
+                "race_class": "4",
+                "course": "Stratford",
+                "recency_weight": 0.15154075835169306,
+                "similarities": {
+                  "distance": 0.9274121438821101,
+                  "going": 0.3333333333333333,
+                  "class": 0.5,
+                  "course": 0.0
+                },
+                "context_weight": 0.38048027364531173
+              }
+            ]
+          },
+          "model_probability": 0.15002273048511366,
+          "equal_chance_reference": 0.16666666666666666
+        }
+      ],
+      "active_runner_count": 6,
+      "run_type": "HURDLE",
+      "run_type_basis": "SECOND_PUBLISHER_STRUCTURED_TYPE",
+      "surface": "TURF",
+      "going": "Good (Good to Soft in places)",
+      "going_basis": "PRIMARY_RACECARD",
+      "going_source_receipt": null,
+      "distance": "2m 3y",
+      "race_class": "5",
+      "discipline_source_receipt": {
+        "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
+        "sha256": "dfea941e9cedc4747612b8cc6e82f641999058ad2ae3e002c1babbb0d0a54b8c",
+        "observed_at_utc": "2026-12-20T11:14:41.724194+00:00",
+        "rate_limit_retries": 0
+      },
+      "context_signature": "68259e14933c8bc33f24093ab02c1423e807dae48380ffb65d5de4448e0f7f00",
+      "runner_source_sha256": "667b56ffc2c60008c10ee8781f8460d4af8925170a459111a002f09e954954aa",
+      "runner_observed_at_utc": "2026-12-20T11:14:25.633075+00:00",
+      "research_only": true,
+      "reference_only": false,
+      "model_validation": "UNVALIDATED",
+      "publication_gate": "BLOCKED",
+      "challenge_eligible": 0,
+      "independent_timestamp_attested": false,
+      "historical_first_availability_verified": false,
+      "odds": null,
+      "expected_value": null,
+      "limitation": "Untrained context-weighted form research, not calibrated win probabilities. Distance, broad going, class similarity and course history reweight dated same-discipline outcomes using declared exploratory choices. No learned draw/pace bias, weight or official-rating effect, trainer/jockey statistics, fitness, market odds or verified EV. Inferred race discipline and sparse contextual evidence remain uncertain.",
+      "revision_of": null,
+      "record_sha256": "c78e701813e49242aa3187b5d39ed7a6c3afad2ed8a5fe374a236f9b53ec081b"
     },
     {
       "schema_version": 1,
@@ -5986,7 +6712,7 @@
       "race_name": "Happy Christmas From Sky Bet Handicap Chase (GBB Race)",
       "startUTC": "2026-12-20T14:15:00+00:00",
       "source": "https://www.sportinglife.com/racing/racecards/2026-12-20/fakenham/racecard/954212/happy-christmas-from-sky-bet-handicap-chase-gbb-race",
-      "generated_at_utc": "2026-12-20T00:10:25.086574+00:00",
+      "generated_at_utc": "2026-12-20T11:15:07.372867+00:00",
       "parameters": {
         "minimum_form_runs": 3,
         "maximum_form_runs": 6,
@@ -6013,10 +6739,10 @@
             "usable_runs": 6,
             "numeric_finishes": 3,
             "non_finishes": 3,
-            "weighted_finish_percentile": 0.14126122546253708,
-            "shrunk_context_strength": 0.4181978958645389,
+            "weighted_finish_percentile": 0.12005512477810296,
+            "shrunk_context_strength": 0.4133623336682534,
             "comparable_distance_runs": 0,
-            "comparable_going_runs": 2,
+            "comparable_going_runs": 4,
             "same_course_runs": 0,
             "comparable_class_runs": 6,
             "effective_recency_runs": 1.4769099378698554,
@@ -6036,11 +6762,11 @@
                 "recency_weight": 0.8840636953004919,
                 "similarities": {
                   "distance": 0.4656047423966152,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.0324076904968202
+                "context_weight": 2.621783487363815
               },
               {
                 "race_id": "918533",
@@ -6057,11 +6783,11 @@
                 "recency_weight": 0.19842513149602492,
                 "similarities": {
                   "distance": 0.4656047423966152,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.5884505109752834
+                "context_weight": 0.4561670899779335
               },
               {
                 "race_id": "910040",
@@ -6078,11 +6804,11 @@
                 "recency_weight": 0.13192389254538825,
                 "similarities": {
                   "distance": 0.24121599365147833,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.36163188419017733
+                "context_weight": 0.2736826224932518
               },
               {
                 "race_id": "905241",
@@ -6099,11 +6825,11 @@
                 "recency_weight": 0.1047080629031445,
                 "similarities": {
                   "distance": 0.48345909542529664,
-                  "going": 0.25,
+                  "going": 0.5,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.23386117545539217
+                "context_weight": 0.2600381911811783
               },
               {
                 "race_id": "900752",
@@ -6120,11 +6846,11 @@
                 "recency_weight": 0.08374937430108476,
                 "similarities": {
                   "distance": 0.45202533858038346,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.1913973588263318
+                "context_weight": 0.24723027502705497
               },
               {
                 "race_id": "898471",
@@ -6141,15 +6867,15 @@
                 "recency_weight": 0.07403978132372105,
                 "similarities": {
                   "distance": 0.45202533858038346,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.16920745631476114
+                "context_weight": 0.21856731053057515
               }
             ]
           },
-          "model_probability": 0.14486266696545136,
+          "model_probability": 0.14243364898636326,
           "equal_chance_reference": 0.16666666666666666
         },
         {
@@ -6159,10 +6885,10 @@
             "usable_runs": 6,
             "numeric_finishes": 6,
             "non_finishes": 0,
-            "weighted_finish_percentile": 0.7194969267786681,
-            "shrunk_context_strength": 0.544649847767149,
+            "weighted_finish_percentile": 0.7095619641571053,
+            "shrunk_context_strength": 0.5426288874961543,
             "comparable_distance_runs": 2,
-            "comparable_going_runs": 2,
+            "comparable_going_runs": 4,
             "same_course_runs": 0,
             "comparable_class_runs": 6,
             "effective_recency_runs": 1.2768256701676828,
@@ -6182,11 +6908,11 @@
                 "recency_weight": 0.8312378961427878,
                 "similarities": {
                   "distance": 0.45202533858038346,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 1.6918672603375364
+                "context_weight": 2.2460258577660617
               },
               {
                 "race_id": "910756",
@@ -6203,11 +6929,11 @@
                 "recency_weight": 0.13710312246182824,
                 "similarities": {
                   "distance": 0.5616782325562809,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.3854898650414206
+                "context_weight": 0.29408778340020175
               },
               {
                 "race_id": "906735",
@@ -6224,11 +6950,11 @@
                 "recency_weight": 0.11222332313317117,
                 "similarities": {
                   "distance": 0.43105172736337666,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.22606098558119947
+                "context_weight": 0.30087653433664696
               },
               {
                 "race_id": "899559",
@@ -6245,11 +6971,11 @@
                 "recency_weight": 0.07814092924347694,
                 "similarities": {
                   "distance": 0.4599972219237203,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.17920298065024512
+                "context_weight": 0.23129693347922975
               },
               {
                 "race_id": "895900",
@@ -6266,11 +6992,11 @@
                 "recency_weight": 0.0649537016269902,
                 "similarities": {
                   "distance": 0.6622228731324209,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.1891596555727394
+                "context_weight": 0.1458571878214126
               },
               {
                 "race_id": "892735",
@@ -6287,15 +7013,15 @@
                 "recency_weight": 0.05316669755942848,
                 "similarities": {
                   "distance": 0.45202533858038346,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.1082132989345966
+                "context_weight": 0.14365776397421556
               }
             ]
           },
-          "model_probability": 0.18654827878136998,
+          "model_probability": 0.18445570950539544,
           "equal_chance_reference": 0.16666666666666666
         },
         {
@@ -6305,10 +7031,10 @@
             "usable_runs": 5,
             "numeric_finishes": 3,
             "non_finishes": 2,
-            "weighted_finish_percentile": 0.46143925104373534,
-            "shrunk_context_strength": 0.4863085780760902,
+            "weighted_finish_percentile": 0.4982330367770647,
+            "shrunk_context_strength": 0.49937262009519895,
             "comparable_distance_runs": 0,
-            "comparable_going_runs": 3,
+            "comparable_going_runs": 2,
             "same_course_runs": 0,
             "comparable_class_runs": 5,
             "effective_recency_runs": 2.7526723795334984,
@@ -6328,11 +7054,11 @@
                 "recency_weight": 0.7815686173483609,
                 "similarities": {
                   "distance": 0.447223898019453,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 1.587019807755113
+                "context_weight": 2.10806555265402
               },
               {
                 "race_id": "947462",
@@ -6349,11 +7075,11 @@
                 "recency_weight": 0.7016818199634473,
                 "similarities": {
                   "distance": 0.43338240630010044,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.0583011055014104
+                "context_weight": 1.5905132255257792
               },
               {
                 "race_id": "943755",
@@ -6370,11 +7096,11 @@
                 "recency_weight": 0.6061630334067722,
                 "similarities": {
                   "distance": 0.4656047423966152,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 1.7976399665366416
+                "context_weight": 1.3935312775987934
               },
               {
                 "race_id": "941584",
@@ -6391,11 +7117,11 @@
                 "recency_weight": 0.548412489847313,
                 "similarities": {
                   "distance": 0.20025923631127127,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 1.480855891018668
+                "context_weight": 1.115247564453793
               },
               {
                 "race_id": "907344",
@@ -6412,15 +7138,15 @@
                 "recency_weight": 0.11484641896760507,
                 "similarities": {
                   "distance": 0.46209407196078267,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.23491001275622936
+                "context_weight": 0.3114742920679661
               }
             ]
           },
-          "model_probability": 0.16600327775302962,
+          "model_probability": 0.1691687678534185,
           "equal_chance_reference": 0.16666666666666666
         },
         {
@@ -6430,10 +7156,10 @@
             "usable_runs": 6,
             "numeric_finishes": 6,
             "non_finishes": 0,
-            "weighted_finish_percentile": 0.7372898382780781,
-            "shrunk_context_strength": 0.6047251994878567,
+            "weighted_finish_percentile": 0.7412081094309073,
+            "shrunk_context_strength": 0.6064544843620226,
             "comparable_distance_runs": 2,
-            "comparable_going_runs": 4,
+            "comparable_going_runs": 2,
             "same_course_runs": 0,
             "comparable_class_runs": 6,
             "effective_recency_runs": 3.949967368506939,
@@ -6453,11 +7179,11 @@
                 "recency_weight": 0.8705505632961241,
                 "similarities": {
                   "distance": 0.5657417228376639,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 2.4512455429127273
+                "context_weight": 1.8708785007153115
               },
               {
                 "race_id": "949390",
@@ -6474,11 +7200,11 @@
                 "recency_weight": 0.7937005259840998,
                 "similarities": {
                   "distance": 0.5657417228376639,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 2.2348556864516294
+                "context_weight": 1.7057220024622295
               },
               {
                 "race_id": "947566",
@@ -6495,11 +7221,11 @@
                 "recency_weight": 0.7071067811865476,
                 "similarities": {
                   "distance": 0.2267204595837402,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 1.2799013112840936
+                "context_weight": 1.7513058320751254
               },
               {
                 "race_id": "944007",
@@ -6516,11 +7242,11 @@
                 "recency_weight": 0.6155722066724582,
                 "similarities": {
                   "distance": 0.2774975700697387,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 1.5558572565671047
+                "context_weight": 1.1454757854521327
               },
               {
                 "race_id": "941319",
@@ -6537,11 +7263,11 @@
                 "recency_weight": 0.5442050397551315,
                 "similarities": {
                   "distance": 0.22590068022974874,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 1.3473976281141875
+                "context_weight": 0.9845942682774331
               },
               {
                 "race_id": "935686",
@@ -6558,15 +7284,15 @@
                 "recency_weight": 0.418832251612578,
                 "similarities": {
                   "distance": 0.2789332087400098,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.7799772889193479
+                "context_weight": 1.0591987899944
               }
             ]
           },
-          "model_probability": 0.21036429722836233,
+          "model_probability": 0.2095705782213769,
           "equal_chance_reference": 0.16666666666666666
         },
         {
@@ -6576,10 +7302,10 @@
             "usable_runs": 6,
             "numeric_finishes": 4,
             "non_finishes": 2,
-            "weighted_finish_percentile": 0.24090736012246908,
-            "shrunk_context_strength": 0.4478892104198529,
+            "weighted_finish_percentile": 0.24468923236306855,
+            "shrunk_context_strength": 0.448649850894403,
             "comparable_distance_runs": 1,
-            "comparable_going_runs": 2,
+            "comparable_going_runs": 4,
             "same_course_runs": 4,
             "comparable_class_runs": 6,
             "effective_recency_runs": 1.2588250975937312,
@@ -6599,11 +7325,11 @@
                 "recency_weight": 0.8312378961427878,
                 "similarities": {
                   "distance": 0.45202533858038346,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 1.6918672603375364
+                "context_weight": 2.2460258577660617
               },
               {
                 "race_id": "910742",
@@ -6620,11 +7346,11 @@
                 "recency_weight": 0.13710312246182824,
                 "similarities": {
                   "distance": 0.47554107914572535,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 1.0
                 },
-                "context_weight": 0.44223175357977396
+                "context_weight": 0.3508296719385552
               },
               {
                 "race_id": "907098",
@@ -6641,11 +7367,11 @@
                 "recency_weight": 0.1139653110697771,
                 "similarities": {
                   "distance": 0.47554107914572535,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 1.0
                 },
-                "context_weight": 0.29162291840666904
+                "context_weight": 0.3675997924531871
               },
               {
                 "race_id": "902660",
@@ -6662,11 +7388,11 @@
                 "recency_weight": 0.09185840576722491,
                 "similarities": {
                   "distance": 1.0,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 1.0
                 },
-                "context_weight": 0.2832300844489435
+                "context_weight": 0.3444690216270934
               },
               {
                 "race_id": "898675",
@@ -6683,11 +7409,11 @@
                 "recency_weight": 0.07518906475513229,
                 "similarities": {
                   "distance": 0.2813383098008633,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 1.0
                 },
-                "context_weight": 0.1777974493002422
+                "context_weight": 0.22792349247033036
               },
               {
                 "race_id": "854172",
@@ -6704,15 +7430,15 @@
                 "recency_weight": 0.009471297396980816,
                 "similarities": {
                   "distance": 0.09700919476407781,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.02222922207705905
+                "context_weight": 0.015915023812405175
               }
             ]
           },
-          "model_probability": 0.15372553903916006,
+          "model_probability": 0.1528491220689039,
           "equal_chance_reference": 0.16666666666666666
         },
         {
@@ -6722,10 +7448,10 @@
             "usable_runs": 6,
             "numeric_finishes": 6,
             "non_finishes": 0,
-            "weighted_finish_percentile": 0.20367449124835413,
-            "shrunk_context_strength": 0.39572531764418395,
+            "weighted_finish_percentile": 0.24467306396671581,
+            "shrunk_context_strength": 0.41015240212050563,
             "comparable_distance_runs": 5,
-            "comparable_going_runs": 5,
+            "comparable_going_runs": 1,
             "same_course_runs": 1,
             "comparable_class_runs": 5,
             "effective_recency_runs": 2.7147678641303736,
@@ -6745,11 +7471,11 @@
                 "recency_weight": 0.8840636953004919,
                 "similarities": {
                   "distance": 0.8087574497007483,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.925152337835475
+                "context_weight": 2.3357765409684803
               },
               {
                 "race_id": "947082",
@@ -6766,11 +7492,11 @@
                 "recency_weight": 0.7071067811865476,
                 "similarities": {
                   "distance": 0.6088908137617185,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.1983177763794752
+                "context_weight": 1.7269132555884437
               },
               {
                 "race_id": "945753",
@@ -6787,11 +7513,11 @@
                 "recency_weight": 0.6648547568080159,
                 "similarities": {
                   "distance": 0.2699341972124866,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 1.3983674225232372
+                "context_weight": 1.8416039270619144
               },
               {
                 "race_id": "915269",
@@ -6808,11 +7534,11 @@
                 "recency_weight": 0.17009875002179714,
                 "similarities": {
                   "distance": 1.0,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 1.0
                 },
-                "context_weight": 0.6378703125817393
+                "context_weight": 0.5244711459005412
               },
               {
                 "race_id": "912766",
@@ -6829,11 +7555,11 @@
                 "recency_weight": 0.15154075835169306,
                 "similarities": {
                   "distance": 0.6088908137617185,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.471123671550063
+                "context_weight": 0.37009649931560096
               },
               {
                 "race_id": "910766",
@@ -6850,15 +7576,15 @@
                 "recency_weight": 0.13710312246182824,
                 "similarities": {
                   "distance": 0.9153805982831401,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.3333333333333333,
                   "course": 0.0
                 },
-                "context_weight": 0.42255830359955615
+                "context_weight": 0.3311562219583373
               }
             ]
           },
-          "model_probability": 0.13849594023262674,
+          "model_probability": 0.14152217336454206,
           "equal_chance_reference": 0.16666666666666666
         }
       ],
@@ -6866,25 +7592,20 @@
       "run_type": "CHASE",
       "run_type_basis": "SECOND_PUBLISHER_STRUCTURED_TYPE",
       "surface": "TURF",
-      "going": "Good",
-      "going_basis": "SECOND_PUBLISHER_STRUCTURED_GOING",
-      "going_source_receipt": {
-        "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
-        "sha256": "f0df01f4a877279af3f0feb0fcdb614d9932b9c38c2dee869c3f0d60cb0bb270",
-        "observed_at_utc": "2026-12-20T00:09:56.953885+00:00",
-        "rate_limit_retries": 0
-      },
+      "going": "Good (Good to Soft in places)",
+      "going_basis": "PRIMARY_RACECARD",
+      "going_source_receipt": null,
       "distance": "3m 5f 24y",
       "race_class": "4",
       "discipline_source_receipt": {
         "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
-        "sha256": "f0df01f4a877279af3f0feb0fcdb614d9932b9c38c2dee869c3f0d60cb0bb270",
-        "observed_at_utc": "2026-12-20T00:09:56.953885+00:00",
+        "sha256": "dfea941e9cedc4747612b8cc6e82f641999058ad2ae3e002c1babbb0d0a54b8c",
+        "observed_at_utc": "2026-12-20T11:14:41.724194+00:00",
         "rate_limit_retries": 0
       },
-      "context_signature": "7d183f718082795553d56863630df47c24eceb8e4a223fefd0b0dcc6f90d5aa0",
-      "runner_source_sha256": "c8cd9ebeef24b03597408bd9d2728cd4acb842aa9ded71cc30ec4370bab0ae78",
-      "runner_observed_at_utc": "2026-12-20T00:09:43.408520+00:00",
+      "context_signature": "e0e4337501559994811babbc5769602b32524a04fedaded558ed49ba2c481f89",
+      "runner_source_sha256": "0518275e973866171b90b36bf5740d8fcc7a53c5903e4dde0f30acb417e97d0d",
+      "runner_observed_at_utc": "2026-12-20T11:14:26.889111+00:00",
       "research_only": true,
       "reference_only": false,
       "model_validation": "UNVALIDATED",
@@ -6895,8 +7616,8 @@
       "odds": null,
       "expected_value": null,
       "limitation": "Untrained context-weighted form research, not calibrated win probabilities. Distance, broad going, class similarity and course history reweight dated same-discipline outcomes using declared exploratory choices. No learned draw/pace bias, weight or official-rating effect, trainer/jockey statistics, fitness, market odds or verified EV. Inferred race discipline and sparse contextual evidence remain uncertain.",
-      "revision_of": "ce34b411ee5be9e8b0a7b9e0fd39104b76862af8b561313f6e0ef31dce431a1c",
-      "record_sha256": "85ebf08a386dae7c105787e352b5b50730a09d45867483b02103edf12c86e014"
+      "revision_of": "85ebf08a386dae7c105787e352b5b50730a09d45867483b02103edf12c86e014",
+      "record_sha256": "a865b357b734b98455e68a86b1401f51fd838ced81f4ef14258d3a2f35aa561f"
     },
     {
       "schema_version": 1,
@@ -7826,7 +8547,7 @@
       "race_name": "Sky Bet Extra Places Female Jockeys' Handicap Chase (GBB Race)",
       "startUTC": "2026-12-20T14:45:00+00:00",
       "source": "https://www.sportinglife.com/racing/racecards/2026-12-20/fakenham/racecard/954213/sky-bet-extra-places-female-jockeys-handicap-chase-gbb-race",
-      "generated_at_utc": "2026-12-20T00:10:25.086574+00:00",
+      "generated_at_utc": "2026-12-20T11:15:07.372867+00:00",
       "parameters": {
         "minimum_form_runs": 3,
         "maximum_form_runs": 6,
@@ -7853,10 +8574,10 @@
             "usable_runs": 6,
             "numeric_finishes": 5,
             "non_finishes": 1,
-            "weighted_finish_percentile": 0.49364894376350676,
-            "shrunk_context_strength": 0.49828946914688377,
+            "weighted_finish_percentile": 0.4935782191483529,
+            "shrunk_context_strength": 0.49827042087651885,
             "comparable_distance_runs": 6,
-            "comparable_going_runs": 0,
+            "comparable_going_runs": 6,
             "same_course_runs": 0,
             "comparable_class_runs": 3,
             "effective_recency_runs": 1.8430357683675116,
@@ -7876,11 +8597,11 @@
                 "recency_weight": 0.8441407967796914,
                 "similarities": {
                   "distance": 0.5951906260551202,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.05001615007674
+                "context_weight": 2.612776681263201
               },
               {
                 "race_id": "945943",
@@ -7897,11 +8618,11 @@
                 "recency_weight": 0.6699949944086782,
                 "similarities": {
                   "distance": 0.7786766569511652,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.3333333333333333,
                   "course": 0.0
                 },
-                "context_weight": 1.5267019540331814
+                "context_weight": 1.9733652836389668
               },
               {
                 "race_id": "906022",
@@ -7918,11 +8639,11 @@
                 "recency_weight": 0.10798395657421142,
                 "similarities": {
                   "distance": 0.7625773250373747,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.3333333333333333,
                   "course": 0.0
                 },
-                "context_weight": 0.2443220516126313
+                "context_weight": 0.3163113559954389
               },
               {
                 "race_id": "902519",
@@ -7939,11 +8660,11 @@
                 "recency_weight": 0.09115366314197842,
                 "similarities": {
                   "distance": 0.8102498011705782,
-                  "going": 0.25,
+                  "going": 0.5,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.2105877321497255
+                "context_weight": 0.2333761479352201
               },
               {
                 "race_id": "898855",
@@ -7960,11 +8681,11 @@
                 "recency_weight": 0.07577037917584653,
                 "similarities": {
                   "distance": 0.6623262909194271,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.3333333333333333,
                   "course": 0.0
                 },
-                "context_weight": 0.16384028296486683
+                "context_weight": 0.21435386908209783
               },
               {
                 "race_id": "892949",
@@ -7981,15 +8702,15 @@
                 "recency_weight": 0.05399197828710571,
                 "similarities": {
                   "distance": 0.5885125364150298,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.11726225504239385
+                "context_weight": 0.15325690723379765
               }
             ]
           },
-          "model_probability": 0.20770204605544676,
+          "model_probability": 0.20614134489532723,
           "equal_chance_reference": 0.2
         },
         {
@@ -7999,10 +8720,10 @@
             "usable_runs": 6,
             "numeric_finishes": 6,
             "non_finishes": 0,
-            "weighted_finish_percentile": 0.2280166798892547,
-            "shrunk_context_strength": 0.42265144502036717,
+            "weighted_finish_percentile": 0.23922185214902286,
+            "shrunk_context_strength": 0.4258380517660971,
             "comparable_distance_runs": 6,
-            "comparable_going_runs": 2,
+            "comparable_going_runs": 4,
             "same_course_runs": 0,
             "comparable_class_runs": 6,
             "effective_recency_runs": 1.9870179648411797,
@@ -8022,11 +8743,11 @@
                 "recency_weight": 0.8638716525936915,
                 "similarities": {
                   "distance": 0.8573876548210433,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 2.108469673557029
+                "context_weight": 2.68438410861949
               },
               {
                 "race_id": "946314",
@@ -8043,11 +8764,11 @@
                 "recency_weight": 0.6803950000871885,
                 "similarities": {
                   "distance": 0.6992652958987439,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.176764111281965
+                "context_weight": 1.7231674445571725
               },
               {
                 "race_id": "915813",
@@ -8064,11 +8785,11 @@
                 "recency_weight": 0.17407461983359304,
                 "similarities": {
                   "distance": 0.7700058272425547,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.5257063662724833
+                "context_weight": 0.40965661971675466
               },
               {
                 "race_id": "907641",
@@ -8085,11 +8806,11 @@
                 "recency_weight": 0.11753082676077023,
                 "similarities": {
                   "distance": 0.6992652958987439,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.26827570405664686
+                "context_weight": 0.34662958856382703
               },
               {
                 "race_id": "903450",
@@ -8106,11 +8827,11 @@
                 "recency_weight": 0.0954646956821652,
                 "similarities": {
                   "distance": 0.8573876548210433,
-                  "going": 0.25,
+                  "going": 0.5,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.225047295072384
+                "context_weight": 0.2489134689929253
               },
               {
                 "race_id": "893235",
@@ -8127,15 +8848,15 @@
                 "recency_weight": 0.0556811698837712,
                 "similarities": {
                   "distance": 0.8102498011705782,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.14719780161418466
+                "context_weight": 0.18431858153669878
               }
             ]
           },
-          "model_probability": 0.178542833067081,
+          "model_probability": 0.1783409799531658,
           "equal_chance_reference": 0.2
         },
         {
@@ -8145,10 +8866,10 @@
             "usable_runs": 6,
             "numeric_finishes": 6,
             "non_finishes": 0,
-            "weighted_finish_percentile": 0.6018629660310056,
-            "shrunk_context_strength": 0.5377136314031558,
+            "weighted_finish_percentile": 0.6054858920121453,
+            "shrunk_context_strength": 0.5390549794943945,
             "comparable_distance_runs": 5,
-            "comparable_going_runs": 3,
+            "comparable_going_runs": 6,
             "same_course_runs": 0,
             "comparable_class_runs": 3,
             "effective_recency_runs": 2.9395185173738834,
@@ -8168,11 +8889,11 @@
                 "recency_weight": 0.9475160078148386,
                 "similarities": {
                   "distance": 0.8573876548210433,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 2.312622206885923
+                "context_weight": 2.9442995454291485
               },
               {
                 "race_id": "951942",
@@ -8189,11 +8910,11 @@
                 "recency_weight": 0.8908987181403393,
                 "similarities": {
                   "distance": 0.7078299812868143,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.2639191395803455
+                "context_weight": 2.8578516183405713
               },
               {
                 "race_id": "947670",
@@ -8210,11 +8931,11 @@
                 "recency_weight": 0.7292293051358275,
                 "similarities": {
                   "distance": 0.7786766569511652,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 1.9047542302230043
+                "context_weight": 2.3909071003135565
               },
               {
                 "race_id": "915218",
@@ -8281,7 +9002,7 @@
               }
             ]
           },
-          "model_probability": 0.22474196151221176,
+          "model_probability": 0.2236609280583521,
           "equal_chance_reference": 0.2
         },
         {
@@ -8291,10 +9012,10 @@
             "usable_runs": 6,
             "numeric_finishes": 6,
             "non_finishes": 0,
-            "weighted_finish_percentile": 0.4595887587910988,
-            "shrunk_context_strength": 0.4957186468503476,
+            "weighted_finish_percentile": 0.49114937740433645,
+            "shrunk_context_strength": 0.49906232424957087,
             "comparable_distance_runs": 4,
-            "comparable_going_runs": 4,
+            "comparable_going_runs": 2,
             "same_course_runs": 2,
             "comparable_class_runs": 6,
             "effective_recency_runs": 0.5924946601870834,
@@ -8314,11 +9035,11 @@
                 "recency_weight": 0.209416125806289,
                 "similarities": {
                   "distance": 1.0,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 1.0
                 },
-                "context_weight": 0.837664503225156
+                "context_weight": 0.69805375268763
               },
               {
                 "race_id": "912014",
@@ -8335,11 +9056,11 @@
                 "recency_weight": 0.1458161299470146,
                 "similarities": {
                   "distance": 0.622394998219404,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.4188415223195154
+                "context_weight": 0.32163076902150567
               },
               {
                 "race_id": "907641",
@@ -8356,11 +9077,11 @@
                 "recency_weight": 0.11753082676077023,
                 "similarities": {
                   "distance": 0.6992652958987439,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.26827570405664686
+                "context_weight": 0.34662958856382703
               },
               {
                 "race_id": "894775",
@@ -8377,11 +9098,11 @@
                 "recency_weight": 0.06060394654041988,
                 "similarities": {
                   "distance": 1.0,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 1.0
                 },
-                "context_weight": 0.20201315513473295
+                "context_weight": 0.24241578616167953
               },
               {
                 "race_id": "883802",
@@ -8398,11 +9119,11 @@
                 "recency_weight": 0.035076939009667914,
                 "similarities": {
                   "distance": 0.3285161339016139,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.09044645316431162
+                "context_weight": 0.06706182715786634
               },
               {
                 "race_id": "875210",
@@ -8419,15 +9140,15 @@
                 "recency_weight": 0.02405069212292175,
                 "similarities": {
                   "distance": 0.44112057149000367,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.06472331233056731
+                "context_weight": 0.048689517581952814
               }
             ]
           },
-          "model_probability": 0.20663685671254475,
+          "model_probability": 0.2064680916315638,
           "equal_chance_reference": 0.2
         },
         {
@@ -8437,10 +9158,10 @@
             "usable_runs": 4,
             "numeric_finishes": 3,
             "non_finishes": 1,
-            "weighted_finish_percentile": 0.197193656598442,
-            "shrunk_context_strength": 0.4332732529899044,
+            "weighted_finish_percentile": 0.25139269816537435,
+            "shrunk_context_strength": 0.4452166148567673,
             "comparable_distance_runs": 4,
-            "comparable_going_runs": 1,
+            "comparable_going_runs": 3,
             "same_course_runs": 0,
             "comparable_class_runs": 4,
             "effective_recency_runs": 1.4132256245357744,
@@ -8460,11 +9181,11 @@
                 "recency_weight": 0.7348672461377994,
                 "similarities": {
                   "distance": 0.6526787667033174,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 2.133083551709931
+                "context_weight": 1.643172054284731
               },
               {
                 "race_id": "945942",
@@ -8481,11 +9202,11 @@
                 "recency_weight": 0.6699949944086782,
                 "similarities": {
                   "distance": 0.7078299812868143,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 1.702566700770464
+                "context_weight": 2.1492300303762493
               },
               {
                 "race_id": "839261",
@@ -8502,11 +9223,11 @@
                 "recency_weight": 0.004487102949207168,
                 "similarities": {
                   "distance": 0.9623197636960161,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.011422607519338757
+                "context_weight": 0.014414009485476867
               },
               {
                 "race_id": "836429",
@@ -8523,15 +9244,15 @@
                 "recency_weight": 0.003876281040089623,
                 "similarities": {
                   "distance": 0.6116087149924497,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.00947728250604312
+                "context_weight": 0.012061469866102868
               }
             ]
           },
-          "model_probability": 0.1823763026527158,
+          "model_probability": 0.18538865546159106,
           "equal_chance_reference": 0.2
         }
       ],
@@ -8539,25 +9260,20 @@
       "run_type": "CHASE",
       "run_type_basis": "SECOND_PUBLISHER_STRUCTURED_TYPE",
       "surface": "TURF",
-      "going": "Good",
-      "going_basis": "SECOND_PUBLISHER_STRUCTURED_GOING",
-      "going_source_receipt": {
-        "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
-        "sha256": "f0df01f4a877279af3f0feb0fcdb614d9932b9c38c2dee869c3f0d60cb0bb270",
-        "observed_at_utc": "2026-12-20T00:09:56.953885+00:00",
-        "rate_limit_retries": 0
-      },
+      "going": "Good (Good to Soft in places)",
+      "going_basis": "PRIMARY_RACECARD",
+      "going_source_receipt": null,
       "distance": "2m 5f 44y",
       "race_class": "3",
       "discipline_source_receipt": {
         "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
-        "sha256": "f0df01f4a877279af3f0feb0fcdb614d9932b9c38c2dee869c3f0d60cb0bb270",
-        "observed_at_utc": "2026-12-20T00:09:56.953885+00:00",
+        "sha256": "dfea941e9cedc4747612b8cc6e82f641999058ad2ae3e002c1babbb0d0a54b8c",
+        "observed_at_utc": "2026-12-20T11:14:41.724194+00:00",
         "rate_limit_retries": 0
       },
-      "context_signature": "d81dd437a78b4261c8485171d8e561830095b9b038057d6bae8ed14c309810d6",
-      "runner_source_sha256": "97bbe51dd260d91f55ddf35716590ae29b209b136f8bcfc279464bf0ac8a349c",
-      "runner_observed_at_utc": "2026-12-20T00:09:43.490922+00:00",
+      "context_signature": "802a7c885da4b5aa04e30b4d1a39290051a1675aa09f2972d51f950326e3923e",
+      "runner_source_sha256": "83e5f7c4f8d5e0694c18b0b147f589f33a9b714fb9498065f7e8dd2a4dddde75",
+      "runner_observed_at_utc": "2026-12-20T11:14:27.288648+00:00",
       "research_only": true,
       "reference_only": false,
       "model_validation": "UNVALIDATED",
@@ -8568,8 +9284,8 @@
       "odds": null,
       "expected_value": null,
       "limitation": "Untrained context-weighted form research, not calibrated win probabilities. Distance, broad going, class similarity and course history reweight dated same-discipline outcomes using declared exploratory choices. No learned draw/pace bias, weight or official-rating effect, trainer/jockey statistics, fitness, market odds or verified EV. Inferred race discipline and sparse contextual evidence remain uncertain.",
-      "revision_of": "6a36a8f8928fe73d59c7ed391043922652e563c6b1bb3d9be47e666de378c9bf",
-      "record_sha256": "26ef741902ff99e7e117ba2d86c716bf5999f1c35482bbba9d03a3ec7f43d228"
+      "revision_of": "26ef741902ff99e7e117ba2d86c716bf5999f1c35482bbba9d03a3ec7f43d228",
+      "record_sha256": "28ee23406b1285115e1dd4e6acc17ac4262e465b15169d4bdbb4756e0557be6b"
     },
     {
       "schema_version": 1,
@@ -9645,7 +10361,7 @@
       "race_name": "Sky Bet Handicap Hurdle",
       "startUTC": "2026-12-20T15:15:00+00:00",
       "source": "https://www.sportinglife.com/racing/racecards/2026-12-20/fakenham/racecard/954214/sky-bet-handicap-hurdle",
-      "generated_at_utc": "2026-12-20T05:44:16.422573+00:00",
+      "generated_at_utc": "2026-12-20T11:15:07.372867+00:00",
       "parameters": {
         "minimum_form_runs": 3,
         "maximum_form_runs": 6,
@@ -9672,10 +10388,10 @@
             "usable_runs": 3,
             "numeric_finishes": 3,
             "non_finishes": 0,
-            "weighted_finish_percentile": 0.7480509644113567,
-            "shrunk_context_strength": 0.5685366138640593,
+            "weighted_finish_percentile": 0.7478948826458466,
+            "shrunk_context_strength": 0.5684934883889402,
             "comparable_distance_runs": 1,
-            "comparable_going_runs": 3,
+            "comparable_going_runs": 0,
             "same_course_runs": 0,
             "comparable_class_runs": 3,
             "effective_recency_runs": 1.9089452641281082,
@@ -9695,11 +10411,11 @@
                 "recency_weight": 0.8248605943353025,
                 "similarities": {
                   "distance": 0.4964012910124812,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.471613349771623
+                "context_weight": 1.921706286881421
               },
               {
                 "race_id": "946735",
@@ -9716,11 +10432,11 @@
                 "recency_weight": 0.6962984793343721,
                 "similarities": {
                   "distance": 0.47963900156079003,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.074718105752165
+                "context_weight": 1.61051911952925
               },
               {
                 "race_id": "933816",
@@ -9737,15 +10453,15 @@
                 "recency_weight": 0.38778619045843365,
                 "similarities": {
                   "distance": 0.530757362731802,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 1.1752858518976146
+                "context_weight": 0.9167617249253256
               }
             ]
           },
-          "model_probability": 0.22345396749153026,
+          "model_probability": 0.22286893880939046,
           "equal_chance_reference": 0.2
         },
         {
@@ -9755,10 +10471,10 @@
             "usable_runs": 6,
             "numeric_finishes": 5,
             "non_finishes": 1,
-            "weighted_finish_percentile": 0.45216377894488363,
-            "shrunk_context_strength": 0.48094327595917474,
+            "weighted_finish_percentile": 0.5074694216365808,
+            "shrunk_context_strength": 0.5029756260785919,
             "comparable_distance_runs": 5,
-            "comparable_going_runs": 4,
+            "comparable_going_runs": 2,
             "same_course_runs": 0,
             "comparable_class_runs": 6,
             "effective_recency_runs": 3.3108160353466576,
@@ -9778,11 +10494,11 @@
                 "recency_weight": 0.9117224885582168,
                 "similarities": {
                   "distance": 0.7417371059223358,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.3477496290908793
+                "context_weight": 2.9555646214630236
               },
               {
                 "race_id": "950404",
@@ -9799,11 +10515,11 @@
                 "recency_weight": 0.8312378961427878,
                 "similarities": {
                   "distance": 0.9282979446514389,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.8497311708627056
+                "context_weight": 2.2955725734341805
               },
               {
                 "race_id": "946100",
@@ -9820,11 +10536,11 @@
                 "recency_weight": 0.6546922875874867,
                 "similarities": {
                   "distance": 0.7083999960534377,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.1005147329119085
+                "context_weight": 1.664053207853584
               },
               {
                 "race_id": "942783",
@@ -9841,11 +10557,11 @@
                 "recency_weight": 0.5832645197880583,
                 "similarities": {
                   "distance": 0.9725469203521276,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 1.6365703987486457
+                "context_weight": 2.0254134119406846
               },
               {
                 "race_id": "916962",
@@ -9862,11 +10578,11 @@
                 "recency_weight": 0.17952071375984333,
                 "similarities": {
                   "distance": 0.574508838577688,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.5070578427224527
+                "context_weight": 0.38737736688255703
               },
               {
                 "race_id": "912746",
@@ -9883,15 +10599,15 @@
                 "recency_weight": 0.15037812951026458,
                 "similarities": {
                   "distance": 0.48547928745867885,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.4113562585621075
+                "context_weight": 0.31110417222193104
               }
             ]
           },
-          "model_probability": 0.18754498844893858,
+          "model_probability": 0.19549761028053955,
           "equal_chance_reference": 0.2
         },
         {
@@ -9901,8 +10617,8 @@
             "usable_runs": 6,
             "numeric_finishes": 5,
             "non_finishes": 1,
-            "weighted_finish_percentile": 0.48068545213196584,
-            "shrunk_context_strength": 0.49426624504375005,
+            "weighted_finish_percentile": 0.4227932698608201,
+            "shrunk_context_strength": 0.47708025708828394,
             "comparable_distance_runs": 6,
             "comparable_going_runs": 3,
             "same_course_runs": 2,
@@ -9924,11 +10640,11 @@
                 "recency_weight": 0.8772811111231658,
                 "similarities": {
                   "distance": 0.6010713840886044,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.135657275423394
+                "context_weight": 2.7205113495055047
               },
               {
                 "race_id": "946558",
@@ -9945,11 +10661,11 @@
                 "recency_weight": 0.690956439983888,
                 "similarities": {
                   "distance": 0.8684596602307235,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 1.8668212684064325
+                "context_weight": 2.3274588950623576
               },
               {
                 "race_id": "915271",
@@ -9966,11 +10682,11 @@
                 "recency_weight": 0.17009875002179714,
                 "similarities": {
                   "distance": 1.0,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 1.0
                 },
-                "context_weight": 0.6803950000871886
+                "context_weight": 0.5669958334059905
               },
               {
                 "race_id": "911884",
@@ -9987,11 +10703,11 @@
                 "recency_weight": 0.14469742076233147,
                 "similarities": {
                   "distance": 1.0,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 1.0
                 },
-                "context_weight": 0.5787896830493259
+                "context_weight": 0.48232473587443825
               },
               {
                 "race_id": "908694",
@@ -10008,11 +10724,11 @@
                 "recency_weight": 0.12404099328286794,
                 "similarities": {
                   "distance": 0.574508838577688,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.3813651301941331
+                "context_weight": 0.2986711346722211
               },
               {
                 "race_id": "905132",
@@ -10029,15 +10745,15 @@
                 "recency_weight": 0.10390473701784847,
                 "similarities": {
                   "distance": 0.76614025706598,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.27009761979528296
+                "context_weight": 0.33936744447384865
               }
             ]
           },
-          "model_probability": 0.19260947496457945,
+          "model_probability": 0.18563036615925055,
           "equal_chance_reference": 0.2
         },
         {
@@ -10047,10 +10763,10 @@
             "usable_runs": 6,
             "numeric_finishes": 6,
             "non_finishes": 0,
-            "weighted_finish_percentile": 0.6490900895563734,
-            "shrunk_context_strength": 0.5287358474242775,
+            "weighted_finish_percentile": 0.6532685322995508,
+            "shrunk_context_strength": 0.5295412067442451,
             "comparable_distance_runs": 6,
-            "comparable_going_runs": 1,
+            "comparable_going_runs": 5,
             "same_course_runs": 2,
             "comparable_class_runs": 6,
             "effective_recency_runs": 1.1938028487910808,
@@ -10070,11 +10786,11 @@
                 "recency_weight": 0.8772811111231658,
                 "similarities": {
                   "distance": 0.940095070063193,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 2.4330763513522524
+                "context_weight": 3.0179304254343626
               },
               {
                 "race_id": "902664",
@@ -10091,11 +10807,11 @@
                 "recency_weight": 0.09185840576722491,
                 "similarities": {
                   "distance": 1.0,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 1.0
                 },
-                "context_weight": 0.3061946858907497
+                "context_weight": 0.36743362306889965
               },
               {
                 "race_id": "898671",
@@ -10112,11 +10828,11 @@
                 "recency_weight": 0.07518906475513229,
                 "similarities": {
                   "distance": 1.0,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 1.0
                 },
-                "context_weight": 0.250630215850441
+                "context_weight": 0.30075625902052916
               },
               {
                 "race_id": "894009",
@@ -10133,11 +10849,11 @@
                 "recency_weight": 0.05831456197105048,
                 "similarities": {
                   "distance": 0.7331317779885048,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.14966228878071627
+                "context_weight": 0.1885386634280833
               },
               {
                 "race_id": "891053",
@@ -10154,11 +10870,11 @@
                 "recency_weight": 0.049606282874006244,
                 "similarities": {
                   "distance": 0.8684596602307235,
-                  "going": 0.3333333333333333,
+                  "going": 1.0,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.13402590750574675
+                "context_weight": 0.16709676275508423
               },
               {
                 "race_id": "887414",
@@ -10175,15 +10891,15 @@
                 "recency_weight": 0.041553422300501,
                 "similarities": {
                   "distance": 0.76614025706598,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 1.0,
                   "course": 0.0
                 },
-                "context_weight": 0.13571930539452956
+                "context_weight": 0.10801702386086222
               }
             ]
           },
-          "model_probability": 0.20635621984504868,
+          "model_probability": 0.20616551499992278,
           "equal_chance_reference": 0.2
         },
         {
@@ -10193,10 +10909,10 @@
             "usable_runs": 4,
             "numeric_finishes": 4,
             "non_finishes": 0,
-            "weighted_finish_percentile": 0.40120693939898744,
-            "shrunk_context_strength": 0.48753895021671695,
+            "weighted_finish_percentile": 0.4071292924725562,
+            "shrunk_context_strength": 0.48828595345798675,
             "comparable_distance_runs": 4,
-            "comparable_going_runs": 4,
+            "comparable_going_runs": 0,
             "same_course_runs": 2,
             "comparable_class_runs": 3,
             "effective_recency_runs": 0.7216934752968819,
@@ -10216,11 +10932,11 @@
                 "recency_weight": 0.21596791314842284,
                 "similarities": {
                   "distance": 0.9807420174605914,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.6977366114318894
+                "context_weight": 0.5537580026662741
               },
               {
                 "race_id": "917594",
@@ -10237,11 +10953,11 @@
                 "recency_weight": 0.1909293913643304,
                 "similarities": {
                   "distance": 0.6042558612779719,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 0.0
                 },
-                "context_weight": 0.5449613343918759
+                "context_weight": 0.41767507348232225
               },
               {
                 "race_id": "915270",
@@ -10258,11 +10974,11 @@
                 "recency_weight": 0.17009875002179714,
                 "similarities": {
                   "distance": 0.5312400339410371,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.25,
                   "course": 1.0
                 },
-                "context_weight": 0.536872484542125
+                "context_weight": 0.4234733178609269
               },
               {
                 "race_id": "911882",
@@ -10279,15 +10995,15 @@
                 "recency_weight": 0.14469742076233147,
                 "similarities": {
                   "distance": 1.0,
-                  "going": 1.0,
+                  "going": 0.3333333333333333,
                   "class": 0.5,
                   "course": 1.0
                 },
-                "context_weight": 0.542615327858743
+                "context_weight": 0.4461503806838554
               }
             ]
           },
-          "model_probability": 0.19003534924990298,
+          "model_probability": 0.18983756975089658,
           "equal_chance_reference": 0.2
         }
       ],
@@ -10295,25 +11011,20 @@
       "run_type": "HURDLE",
       "run_type_basis": "SECOND_PUBLISHER_STRUCTURED_TYPE",
       "surface": "TURF",
-      "going": "Good",
-      "going_basis": "SECOND_PUBLISHER_STRUCTURED_GOING",
-      "going_source_receipt": {
-        "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
-        "sha256": "4ffa556460c1bda150fc3316e7f896f001d78d30c2b32ce3f8bcdff7ee097c18",
-        "observed_at_utc": "2026-12-20T05:43:54.140586+00:00",
-        "rate_limit_retries": 0
-      },
+      "going": "Good (Good to Soft in places)",
+      "going_basis": "PRIMARY_RACECARD",
+      "going_source_receipt": null,
       "distance": "2m 7f 95y",
       "race_class": "5",
       "discipline_source_receipt": {
         "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
-        "sha256": "4ffa556460c1bda150fc3316e7f896f001d78d30c2b32ce3f8bcdff7ee097c18",
-        "observed_at_utc": "2026-12-20T05:43:54.140586+00:00",
+        "sha256": "dfea941e9cedc4747612b8cc6e82f641999058ad2ae3e002c1babbb0d0a54b8c",
+        "observed_at_utc": "2026-12-20T11:14:41.724194+00:00",
         "rate_limit_retries": 0
       },
-      "context_signature": "ee120ba10dcddb94dc2dba77024dc80d2f36fcef2b3007f7443cecf579ec93b4",
-      "runner_source_sha256": "77abe5a773773f6de594f4de5302d248b4957f22b2c0b57f9c0710fc8ce28e91",
-      "runner_observed_at_utc": "2026-12-20T05:43:44.968043+00:00",
+      "context_signature": "b08413b9a1608467d3cc167006cb9f05d5a72995474f220a8a448b87655ce4f0",
+      "runner_source_sha256": "50fc35477952a235df4931805f25fce2f027505df5658519c8b0fdaf72e5b6f9",
+      "runner_observed_at_utc": "2026-12-20T11:14:27.749599+00:00",
       "research_only": true,
       "reference_only": false,
       "model_validation": "UNVALIDATED",
@@ -10324,8 +11035,8 @@
       "odds": null,
       "expected_value": null,
       "limitation": "Untrained context-weighted form research, not calibrated win probabilities. Distance, broad going, class similarity and course history reweight dated same-discipline outcomes using declared exploratory choices. No learned draw/pace bias, weight or official-rating effect, trainer/jockey statistics, fitness, market odds or verified EV. Inferred race discipline and sparse contextual evidence remain uncertain.",
-      "revision_of": null,
-      "record_sha256": "56e4063b5c07cd772071162e93898fcbfe0ef60ea6aabd194eadaa149e12a026"
+      "revision_of": "56e4063b5c07cd772071162e93898fcbfe0ef60ea6aabd194eadaa149e12a026",
+      "record_sha256": "9d1f86a6cc5d459299766dec705e7e28604235a59d3f470667109f4c648f9a84"
     },
     {
       "schema_version": 1,
@@ -21966,20 +22677,6 @@
       ]
     },
     {
-      "race_id": "954209",
-      "reason": "INSUFFICIENT_SAME_DISCIPLINE_HISTORY",
-      "run_type": "HURDLE",
-      "surface": "TURF",
-      "runner_form_shortages": [
-        {
-          "horse_id": "1204583",
-          "name": "Crystal Jet",
-          "usable_runs": 1,
-          "required_runs": 3
-        }
-      ]
-    },
-    {
       "race_id": "954247",
       "reason": "INSUFFICIENT_SAME_DISCIPLINE_HISTORY",
       "run_type": "FLAT",
@@ -22018,12 +22715,6 @@
         {
           "horse_id": "1240505",
           "name": "Wellington Square",
-          "usable_runs": 2,
-          "required_runs": 3
-        },
-        {
-          "horse_id": "1242614",
-          "name": "Albion Beauty",
           "usable_runs": 2,
           "required_runs": 3
         },
@@ -22731,7 +23422,7 @@
   "current_field_checks": {
     "03f5acf480f3d9f6bc5111cc6745877497b3fb7cea8566ea2de385583c04165f": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:23.049882+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:24.585133+00:00",
       "active_runner_ids": [
         "1015359",
         "1058193",
@@ -22744,12 +23435,12 @@
       ],
       "active_runner_count": 8,
       "context_signature": "b0c26a75de8ac006e6561345bfb0b8e4839922e30362d8e5e2ffc8d04688f398",
-      "runner_source_sha256": "46939c6d0d9b95f63c72e951e8d770fe89a9a703b1d6667b8636a4ae3b7aa238",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "50d4e3d3066d744087de0ff1a81824b6f20f6b6af4c73914a54d94d7833a2edc",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "1506c6978d523ae1d8f5a13727d7906854df198d30362295b379dea2019c67d6": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:22.788234+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:24.617361+00:00",
       "active_runner_ids": [
         "1049153",
         "1062177",
@@ -22763,12 +23454,28 @@
       ],
       "active_runner_count": 9,
       "context_signature": "e84f339debfac9557cd456e5d93a974e9743fcc3314103219d907308aafa7114",
-      "runner_source_sha256": "7be99b230721f2cb5c2dbbffa31e3247f451b64ae5ea8459a24507492d6ffd1d",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "8111d9fc616bfda24fd4fd17cbb1c742c02ab56f058cff5c7164a7b30282f4e5",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
+    },
+    "c78e701813e49242aa3187b5d39ed7a6c3afad2ed8a5fe374a236f9b53ec081b": {
+      "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
+      "runner_observed_at_utc": "2026-12-20T11:14:25.633075+00:00",
+      "active_runner_ids": [
+        "1143023",
+        "1143922",
+        "1154323",
+        "1157841",
+        "1182078",
+        "1221309"
+      ],
+      "active_runner_count": 6,
+      "context_signature": "68259e14933c8bc33f24093ab02c1423e807dae48380ffb65d5de4448e0f7f00",
+      "runner_source_sha256": "667b56ffc2c60008c10ee8781f8460d4af8925170a459111a002f09e954954aa",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "db8ff82e593d8469cb40089af6280704180645f7f52be78df9326fd9129d4b2d": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:24.366533+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:26.314388+00:00",
       "active_runner_ids": [
         "1076258",
         "1076379",
@@ -22787,12 +23494,12 @@
       ],
       "active_runner_count": 14,
       "context_signature": "31848cb4d3aac8b64e39374091d04136a976f5c82f655549cac8048249e554f2",
-      "runner_source_sha256": "afcd0e2495128d5e5177bc4d3c4e7d5b25e40cdc64ef28cd892fe4f187551645",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "1ef0de8edcc2c9a033fcd2da148e20b6d67e1f65da24f0ec7e890af613699ce1",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "e1b7806f4b29357db2e8d1445f9f5a16fd6abc843d4db2370ec03c8f722c631c": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:25.239958+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:26.914004+00:00",
       "active_runner_ids": [
         "1100464",
         "1101543",
@@ -22805,12 +23512,12 @@
       ],
       "active_runner_count": 8,
       "context_signature": "e8879331648a0ef74db9e3b588a50d2374bea3617ca2104e8be3dec2146f2f35",
-      "runner_source_sha256": "ff81d414a7969f7dc482861181ecd9c37031c4ec0017f1fc4e74171465283cbd",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "48c4140f54aa0915d34d45742afded312e60733e8a77b74cc211d2c25cd85ae4",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
-    "85ebf08a386dae7c105787e352b5b50730a09d45867483b02103edf12c86e014": {
+    "a865b357b734b98455e68a86b1401f51fd838ced81f4ef14258d3a2f35aa561f": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:25.429337+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:26.889111+00:00",
       "active_runner_ids": [
         "1058222",
         "1081530",
@@ -22820,13 +23527,13 @@
         "955169"
       ],
       "active_runner_count": 6,
-      "context_signature": "7d183f718082795553d56863630df47c24eceb8e4a223fefd0b0dcc6f90d5aa0",
-      "runner_source_sha256": "7ea832d6c910ef70283c95f8171eafe0cc4768a947f32eee68edbc315d39a1ed",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "context_signature": "e0e4337501559994811babbc5769602b32524a04fedaded558ed49ba2c481f89",
+      "runner_source_sha256": "0518275e973866171b90b36bf5740d8fcc7a53c5903e4dde0f30acb417e97d0d",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "35995a2f923b0d7a1261f0d47b2c1d14c61e373ca694b5acab14a1b87e3a9435": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:25.602218+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:27.334527+00:00",
       "active_runner_ids": [
         "1105708",
         "1146548",
@@ -22837,12 +23544,12 @@
       ],
       "active_runner_count": 6,
       "context_signature": "f87cf9a3417b8a6b733254539b30de6e3d98ca29509ac10999fac53b22450ecb",
-      "runner_source_sha256": "b67a866f35fe1ebf92c89e044d79a8a964d99d9b4cb9b08edaf9b8c5e9918853",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "747be557ec28dd09a0128da3e55c710c5c0246c16344b17e78970ba382b408c3",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
-    "26ef741902ff99e7e117ba2d86c716bf5999f1c35482bbba9d03a3ec7f43d228": {
+    "28ee23406b1285115e1dd4e6acc17ac4262e465b15169d4bdbb4756e0557be6b": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:25.859494+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:27.288648+00:00",
       "active_runner_ids": [
         "1004521",
         "1019966",
@@ -22851,13 +23558,13 @@
         "957189"
       ],
       "active_runner_count": 5,
-      "context_signature": "d81dd437a78b4261c8485171d8e561830095b9b038057d6bae8ed14c309810d6",
-      "runner_source_sha256": "84ff1f49dfb15c815f4d318443d2db7da3a3cffd9baeedee27d5491f2655ee4e",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "context_signature": "802a7c885da4b5aa04e30b4d1a39290051a1675aa09f2972d51f950326e3923e",
+      "runner_source_sha256": "83e5f7c4f8d5e0694c18b0b147f589f33a9b714fb9498065f7e8dd2a4dddde75",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "2790ba6aa02e5697e16861d21388bc883daa6ee4564557cc6b993c767aa86f4d": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:25.978393+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:27.548559+00:00",
       "active_runner_ids": [
         "1068780",
         "1114530",
@@ -22869,12 +23576,12 @@
       ],
       "active_runner_count": 7,
       "context_signature": "7a9f01a0a548b902df0554a06156b3f702fe813387e2c9c421bfee16660d84bf",
-      "runner_source_sha256": "ee219be237dba450744e02fc72d5ffdbc4538f1e183ef4c459ccfd0010fa2121",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "0546fae6a5ea24d661e5c9d3bbaa9fad03076b7a51f6fdf18629c0265222f2d2",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
-    "56e4063b5c07cd772071162e93898fcbfe0ef60ea6aabd194eadaa149e12a026": {
+    "9d1f86a6cc5d459299766dec705e7e28604235a59d3f470667109f4c648f9a84": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:26.241055+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:27.749599+00:00",
       "active_runner_ids": [
         "1062262",
         "1091559",
@@ -22883,13 +23590,13 @@
         "1184507"
       ],
       "active_runner_count": 5,
-      "context_signature": "ee120ba10dcddb94dc2dba77024dc80d2f36fcef2b3007f7443cecf579ec93b4",
-      "runner_source_sha256": "6fa465d55418ae32bbf36013a34e8d1db40f603351a981bc3e70740bb0039701",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "context_signature": "b08413b9a1608467d3cc167006cb9f05d5a72995474f220a8a448b87655ce4f0",
+      "runner_source_sha256": "50fc35477952a235df4931805f25fce2f027505df5658519c8b0fdaf72e5b6f9",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "f8cfdb575f43b89bacf327fb75ee22445a603e8ea4d8e4be5970ecbe68248d3e": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:26.349708+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:27.976579+00:00",
       "active_runner_ids": [
         "1104486",
         "1115928",
@@ -22908,12 +23615,12 @@
       ],
       "active_runner_count": 14,
       "context_signature": "07759fcb8d3d5721b2fc1ddaa279d2803459b410d61eb12623b4f1225fd89969",
-      "runner_source_sha256": "f3c6da1b93d9659bf13ace8ad8c9647bf5d1402b9a992b24f49ea92cf3f380cc",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "aa3da97638cd6b402607e9d3ebec43cf2781966ea5b226ca72888a23ba62c0cf",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "b8aed2f95e1f826d08102d30c9789b9a229c7d478da81ded09ecae7858dbc98d": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:37.477461+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:35.080998+00:00",
       "active_runner_ids": [
         "1175458",
         "1179894",
@@ -22925,12 +23632,12 @@
       ],
       "active_runner_count": 7,
       "context_signature": "ece548f6fbd351f1b40d64c7296766acf6d45d4a6e0c9f33c21417e9ac903240",
-      "runner_source_sha256": "83092dba92be63f4873bf08611855db507fe87e97db7243dadd981e3e730b682",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "a914f8be5b1e1224819143f82be8fb68853a33a8129ce7fb5ea66c7239a4beda",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "12f14bbf282144f839bb9bc8219e4028cd94246efbd1d454e8e0bfec39bb3daa": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:37.477461+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:35.080998+00:00",
       "active_runner_ids": [
         "1061173",
         "1125033",
@@ -22947,12 +23654,12 @@
       ],
       "active_runner_count": 12,
       "context_signature": "ae4530671d900cf509a0961450dca14c3bfb9aaf86a2124b709c540873fa47d8",
-      "runner_source_sha256": "b694cf01bcd44615bf28c609e0bd6c3e5ca3d148e1e30a2e7c0d94b99d1bc5e2",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "904e8cf1c7e5784f9fadae24b087d7dd8147af0e5c9ef879a0de787a53bf7c71",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "9d5b84f089a7cf202c667d82458c26146d04860b1b67f6d192cc59836de0e1e1": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:37.477461+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:35.080998+00:00",
       "active_runner_ids": [
         "1181727",
         "1185029",
@@ -22965,12 +23672,12 @@
       ],
       "active_runner_count": 8,
       "context_signature": "f1d2a22450bb3a9528c6107e9cec5cdad7cf374b27e1b306e21464c2df6f0f80",
-      "runner_source_sha256": "beb0f9802ebc7b1a329779c1c5fdce756d09e8d88e45de5674b90238ba5a867a",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "966de2b04dac5c5f376ba30790150cc04b0957c90717ea713c0a1c45020d2a24",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "6e5373248650ad943964104b24ba713d802676bc01010270eae44ad5daf718c0": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:37.477461+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:35.080998+00:00",
       "active_runner_ids": [
         "1212853",
         "1220880",
@@ -22982,12 +23689,12 @@
       ],
       "active_runner_count": 7,
       "context_signature": "880c6029ffa743abfc266c19bc715cc4ac7c3f89bb1257f7a102f7b4e6d0df66",
-      "runner_source_sha256": "eb09d4a529cd972a942bcab55ade19eda1dea55d04e990a59cd60a9aa96a8fd3",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "874e677862f2b2eca5a8b13cfea7aa64206a2f48a237fff582a75efb289c5483",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "9c6c0b61c0f86d13b9f8c4c0160b8fb357828288f9944b147f9f201fb5028767": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:37.477461+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:35.080998+00:00",
       "active_runner_ids": [
         "1025748",
         "1058190",
@@ -23001,12 +23708,12 @@
       ],
       "active_runner_count": 9,
       "context_signature": "86a370b99bc83eb522630aa9ad850ea25457d04bb2d1a3fbbc21de9c0a625ee4",
-      "runner_source_sha256": "4a440bc039837029736c5307d2cf24c320305f170a79d126d6f6e31c106daca9",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "3979fe24e25e63fc9e56e1e40cbe63a05f704b10ca51458b25bef63cfba741a6",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "24fb3e6c4432eee5885d8d5dad5041ae9a0fe0da3d1fe6dc0417664551d25c70": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:37.477461+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:35.080998+00:00",
       "active_runner_ids": [
         "1061241",
         "1115578",
@@ -23017,12 +23724,12 @@
       ],
       "active_runner_count": 6,
       "context_signature": "bd04c9ab91d8805ef25aedc145f5900dd7013c10327eb8205b4d31fc6993837d",
-      "runner_source_sha256": "666df680b67aa591460d5bceb1ddf84b60b2ec284e4084698ad338f0b6acfe91",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "c9d30c159e3ee058720309194bbd266781ef897aa90060cce0f458da4b835831",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "8f09033604130aa5c823f97d70d5069cee35c9353fcbb7e366cde61353da47b7": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:37.477461+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:35.080998+00:00",
       "active_runner_ids": [
         "1006284",
         "1076278",
@@ -23036,12 +23743,12 @@
       ],
       "active_runner_count": 9,
       "context_signature": "4eb0c58043b313f6ed052de1e7b5519d5dcac923c07fa3b52253b0619754f706",
-      "runner_source_sha256": "07f6f4ea06ba8d3f26d9484eb04b560c90b5e5a82c24d44bd090bb93800a544e",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "7257f76665dd9f2d53fb4482eeeaeeb554671619b060ee480c1bf79c4387a3c3",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     },
     "4ce2c66e7dcb1c3ada5919665bdc098267ae89c97f3af6867b04a8d696140518": {
       "status": "FRESH_MATCHING_FIELD_AND_CONTEXT",
-      "runner_observed_at_utc": "2026-12-20T08:00:37.477461+00:00",
+      "runner_observed_at_utc": "2026-12-20T11:14:35.080998+00:00",
       "active_runner_ids": [
         "1113722",
         "1120405",
@@ -23054,21 +23761,21 @@
       ],
       "active_runner_count": 8,
       "context_signature": "9c44170e0878d38082543e0d2bdb173cc26f162b3fccbdc27c6002d70f9f203e",
-      "runner_source_sha256": "ce9804d4155eebcb0aacafc127eb67934dd4f932038248af271c4afd5fae76a9",
-      "checked_at_utc": "2026-12-20T08:01:11.243684+00:00"
+      "runner_source_sha256": "e4bc9c2d1d20418f59553d4998886e91ce37ed8fc1aa1929bfb5d32d78958b78",
+      "checked_at_utc": "2026-12-20T11:15:07.372867+00:00"
     }
   },
   "coverage": {
     "observed_races": 44,
-    "forecast_count": 18,
-    "archived_forecast_count": 975,
+    "forecast_count": 19,
+    "archived_forecast_count": 979,
     "discipline_counts": {
       "CHASE": 2,
       "FLAT": 14,
-      "HURDLE": 2,
+      "HURDLE": 3,
       "NH_FLAT": 0
     },
-    "skipped_count": 26
+    "skipped_count": 25
   },
   "limitations": [
     "Untrained context-weighted form research, not calibrated win probabilities. Distance, broad going, class similarity and course history reweight dated same-discipline outcomes using declared exploratory choices. No learned draw/pace bias, weight or official-rating effect, trainer/jockey statistics, fitness, market odds or verified EV. Inferred race discipline and sparse contextual evidence remain uncertain.",
