@@ -161118,19 +161118,92 @@
         "verdict_sha256": "82564a9dc67254a35a5bfad815269e050793354bd164c2b94203ada8190fc508",
         "observed_at_utc": "2026-12-20T20:33:03.483205+00:00",
         "original_publication_at_utc": null
+      },
+      "first_observed_at_utc": "2026-12-20T20:33:03.483205+00:00"
+    },
+    {
+      "id": "olbg-9964c9725b69aaf5602ff97c",
+      "group": "tipster",
+      "publisher": "OLBG aggregate tips",
+      "author": "OLBG aggregate (individual authors not captured)",
+      "race_id": "954394",
+      "startUTC": "2026-12-21T17:00:00+00:00",
+      "event": "Midnite Ain't Your Grandad's Bookie Handicap",
+      "horse": "Jamie Sommers",
+      "stance": "support",
+      "market": "WIN",
+      "verification": "PUBLIC_SELECTION_OBSERVED",
+      "extraction_method": "OLBG_PUBLIC_WIN_TIPS_V1",
+      "url": "https://www.olbg.com/betting-tips/Horse_Racing/UK/Wolverhampton/5:00_Wolverhampton/2?event_id=1147577",
+      "source_feed": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+      "publication_date": "2026-12-21",
+      "observed_at_utc": "2026-12-20T21:11:25.699477+00:00",
+      "aggregate_counts": {
+        "win_tips": 2,
+        "all_win_tips": 6,
+        "independent_authors_verified": false
+      },
+      "summary": "OLBG aggregate win selection; reported counts are unverified and do not establish independently checked authors or consensus.",
+      "selection_receipt": {
+        "url": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+        "sha256": "73f2e3ddc8a2cb7f4dd7630f6ce813fd4bde959e06de255089d16da2a914c22a",
+        "observed_at_utc": "2026-12-20T21:11:25.699477+00:00",
+        "race_id": "954394",
+        "horse_id": "1189561",
+        "source_start_utc": "2026-12-21T17:00:00.000Z"
+      }
+    },
+    {
+      "id": "olbg-a0e6d95c5cfc9edfeb917334",
+      "group": "tipster",
+      "publisher": "OLBG aggregate tips",
+      "author": "OLBG aggregate (individual authors not captured)",
+      "race_id": "954400",
+      "startUTC": "2026-12-21T20:00:00+00:00",
+      "event": "ARC 1M Bonus Handicap (Div 1)",
+      "horse": "King Of Speed",
+      "stance": "support",
+      "market": "WIN",
+      "verification": "PUBLIC_SELECTION_OBSERVED",
+      "extraction_method": "OLBG_PUBLIC_WIN_TIPS_V1",
+      "url": "https://www.olbg.com/betting-tips/Horse_Racing/UK/Wolverhampton/8:00_Wolverhampton/2?event_id=1147584",
+      "source_feed": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+      "publication_date": "2026-12-21",
+      "observed_at_utc": "2026-12-20T21:11:25.699477+00:00",
+      "aggregate_counts": {
+        "win_tips": 2,
+        "all_win_tips": 4,
+        "independent_authors_verified": false
+      },
+      "summary": "OLBG aggregate win selection; reported counts are unverified and do not establish independently checked authors or consensus.",
+      "selection_receipt": {
+        "url": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+        "sha256": "73f2e3ddc8a2cb7f4dd7630f6ce813fd4bde959e06de255089d16da2a914c22a",
+        "observed_at_utc": "2026-12-20T21:11:25.699477+00:00",
+        "race_id": "954400",
+        "horse_id": "1006284",
+        "source_start_utc": "2026-12-21T20:00:00.000Z"
       }
     }
   ],
-  "last_collector_run_utc": "2026-12-20T20:33:32.076442+00:00",
-  "collector_added": 1,
+  "last_collector_run_utc": "2026-12-20T21:11:18.706168+00:00",
+  "collector_added": 2,
   "collector_errors": [
     {
       "publisher": "The Racing Forum",
-      "error": "HTTP Error 403: Forbidden"
+      "error": "not well-formed (invalid token): line 1, column 159"
+    },
+    {
+      "publisher": "Fat Jockey articles",
+      "error": "mismatched tag: line 93, column 2"
     },
     {
       "publisher": "Reddit HorseRacingUK",
       "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "publisher": "Fat Jockey Forum",
+      "error": "mismatched tag: line 93, column 2"
     }
   ],
   "collector_source_health": [
@@ -161257,24 +161330,13 @@
       "publisher": "The Racing Forum",
       "source_type": "forum",
       "status": "error",
-      "error": "HTTP Error 403: Forbidden"
+      "error": "not well-formed (invalid token): line 1, column 159"
     },
     {
       "publisher": "Fat Jockey articles",
       "source_type": "blog",
-      "status": "fetched",
-      "items_scanned": 10,
-      "new_observations": 0,
-      "explicit_tip_observations": 0,
-      "review_only_mentions": 0,
-      "skip_reasons": {
-        "invalid_date": 10,
-        "invalid_link": 0,
-        "no_tip_language": 0,
-        "no_runner_match": 0,
-        "already_recorded": 0,
-        "after_start": 0
-      }
+      "status": "error",
+      "error": "mismatched tag: line 93, column 2"
     },
     {
       "publisher": "Reddit HorseRacingUK",
@@ -161285,19 +161347,8 @@
     {
       "publisher": "Fat Jockey Forum",
       "source_type": "forum",
-      "status": "fetched",
-      "items_scanned": 20,
-      "new_observations": 0,
-      "explicit_tip_observations": 0,
-      "review_only_mentions": 0,
-      "skip_reasons": {
-        "invalid_date": 8,
-        "invalid_link": 0,
-        "no_tip_language": 11,
-        "no_runner_match": 1,
-        "already_recorded": 0,
-        "after_start": 0
-      }
+      "status": "error",
+      "error": "mismatched tag: line 93, column 2"
     },
     {
       "publisher": "Timeform race-specific verdicts",
@@ -161346,9 +161397,9 @@
   "primary_post_checks": [],
   "community_pipeline": {
     "upcoming_races": 52,
-    "upcoming_source_selections": 93,
+    "upcoming_source_selections": 95,
     "publisher_selections_matched": 72,
-    "forum_items_scanned": 20,
+    "forum_items_scanned": 0,
     "upcoming_forum_candidates": 0,
     "checked_primary_posts": 0,
     "distinct_checked_authors": 0,
