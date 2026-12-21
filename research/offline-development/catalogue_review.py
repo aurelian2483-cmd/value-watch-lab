@@ -7,9 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "gev":"Use maxima of fixed nonoverlapping blocks of earlier standardised football margin errors and compare GEV forecasts against a Gumbel control.",
-    "beta-continuous":"Test earlier service-game probability distributions for held-out player-edition first-four point shares with explicit boundary handling.",
-    "f-reference-law":"Check the variance-ratio reference on independent simulated normal samples and assess departures under correlated match-level residuals.",
+    "breusch-pagan":"Check whether earlier football source goal rates explain squared standardised errors, then assess the fitted variance on the next inspected season.",
+    "cook-distance":"Measure influence of earlier fixtures on a venue and rate margin regression, with chronological sensitivity against the untrimmed control.",
+    "vif":"Assess collinearity of earlier pre-event rate and venue features in that regression, reporting constant or aliased columns.",
 }
 
 
