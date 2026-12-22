@@ -164632,24 +164632,16 @@
       }
     }
   ],
-  "last_collector_run_utc": "2026-12-22T13:56:30.083091+00:00",
-  "collector_added": 1,
+  "last_collector_run_utc": "2026-12-22T14:49:33.599703+00:00",
+  "collector_added": 0,
   "collector_errors": [
     {
       "publisher": "The Racing Forum",
-      "error": "not well-formed (invalid token): line 1, column 159"
-    },
-    {
-      "publisher": "Fat Jockey articles",
-      "error": "mismatched tag: line 93, column 2"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "publisher": "Reddit HorseRacingUK",
       "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "publisher": "Fat Jockey Forum",
-      "error": "mismatched tag: line 93, column 2"
     }
   ],
   "collector_source_health": [
@@ -164679,10 +164671,10 @@
       "explicit_tip_observations": 0,
       "review_only_mentions": 0,
       "skip_reasons": {
-        "invalid_date": 8,
+        "invalid_date": 9,
         "invalid_link": 0,
         "no_tip_language": 1,
-        "no_runner_match": 1,
+        "no_runner_match": 0,
         "already_recorded": 0,
         "after_start": 0
       }
@@ -164776,13 +164768,24 @@
       "publisher": "The Racing Forum",
       "source_type": "forum",
       "status": "error",
-      "error": "not well-formed (invalid token): line 1, column 159"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "publisher": "Fat Jockey articles",
       "source_type": "blog",
-      "status": "error",
-      "error": "mismatched tag: line 93, column 2"
+      "status": "fetched",
+      "items_scanned": 10,
+      "new_observations": 0,
+      "explicit_tip_observations": 0,
+      "review_only_mentions": 0,
+      "skip_reasons": {
+        "invalid_date": 10,
+        "invalid_link": 0,
+        "no_tip_language": 0,
+        "no_runner_match": 0,
+        "already_recorded": 0,
+        "after_start": 0
+      }
     },
     {
       "publisher": "Reddit HorseRacingUK",
@@ -164793,16 +164796,27 @@
     {
       "publisher": "Fat Jockey Forum",
       "source_type": "forum",
-      "status": "error",
-      "error": "mismatched tag: line 93, column 2"
+      "status": "fetched",
+      "items_scanned": 20,
+      "new_observations": 0,
+      "explicit_tip_observations": 0,
+      "review_only_mentions": 0,
+      "skip_reasons": {
+        "invalid_date": 9,
+        "invalid_link": 0,
+        "no_tip_language": 10,
+        "no_runner_match": 1,
+        "already_recorded": 0,
+        "after_start": 0
+      }
     },
     {
       "publisher": "Timeform race-specific verdicts",
       "source_type": "tipster",
       "status": "fetched",
-      "items_scanned": 16,
-      "matched_selections": 16,
-      "explicit_tip_observations": 16,
+      "items_scanned": 12,
+      "matched_selections": 12,
+      "explicit_tip_observations": 12,
       "url": "https://www.sportinglife.com/racing/racecards"
     },
     {
@@ -164810,8 +164824,8 @@
       "source_type": "tipster",
       "status": "fetched",
       "items_scanned": 23,
-      "matched_selections": 16,
-      "explicit_tip_observations": 16,
+      "matched_selections": 12,
+      "explicit_tip_observations": 12,
       "url": "https://www.sportinglife.com/racing/timeform-racing-tips-today"
     },
     {
@@ -164828,24 +164842,24 @@
       "source_type": "tipster",
       "url": "https://www.olbg.com/betting-tips/Horse_Racing/2",
       "status": "fetched",
-      "items_scanned": 18,
-      "matched_selections": 15,
-      "explicit_tip_observations": 15,
+      "items_scanned": 14,
+      "matched_selections": 11,
+      "explicit_tip_observations": 11,
       "rejected_rows": 3,
       "limitation": "Partial first-page aggregate coverage; counts are not independently verified individual authors."
     }
   ],
   "racecard_health": {
-    "future_races": 16,
+    "future_races": 12,
     "status": "ready",
     "message": "Current and future source racecards checked"
   },
   "primary_post_checks": [],
   "community_pipeline": {
-    "upcoming_races": 16,
-    "upcoming_source_selections": 65,
-    "publisher_selections_matched": 47,
-    "forum_items_scanned": 0,
+    "upcoming_races": 12,
+    "upcoming_source_selections": 44,
+    "publisher_selections_matched": 35,
+    "forum_items_scanned": 20,
     "upcoming_forum_candidates": 0,
     "checked_primary_posts": 0,
     "distinct_checked_authors": 0,
