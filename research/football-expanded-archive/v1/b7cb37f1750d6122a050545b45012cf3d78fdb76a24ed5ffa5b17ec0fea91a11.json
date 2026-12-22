@@ -1,0 +1,75 @@
+{
+  "league": "E1",
+  "home": "Bolton Wanderers",
+  "away": "Burnley",
+  "kickoff_utc": "2026-12-26T12:30:00Z",
+  "espn_event_id": "401880075",
+  "league_name": "Championship",
+  "verification": "SCHEDULE_CROSS_CHECK",
+  "forecast_eligible": false,
+  "paper_prediction": null,
+  "result": null,
+  "schedule_source_receipts": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261226&limit=100",
+      "sha256": "db25d2125437463701e0aaf20555cb82776427e5a938b2b48ee4b887888a0b86",
+      "observed_at_utc": "2026-12-22T00:59:24.312064Z"
+    },
+    {
+      "url": "https://www.skysports.com/championship-scores-fixtures/2026-12-01",
+      "sha256": "c7d4481784b4ccf7acff83febbecb61f08b872d1e716cc8e00d863e3deac9d73",
+      "observed_at_utc": "2026-12-22T00:59:28.286009Z"
+    }
+  ],
+  "model": "LEAGUE_POISSON_SHRINKAGE_V1_E1_CURRENT_SEASON_SMALL_SAMPLE",
+  "prob_home": 0.39598550292516715,
+  "prob_draw": 0.21660409658489002,
+  "prob_away": 0.38741040048994285,
+  "training_basis": {
+    "mode": "CURRENT_SEASON_SMALL_SAMPLE",
+    "home_matches": 11,
+    "away_matches": 11,
+    "league_average_pseudo_matches": 5,
+    "small_sample": true,
+    "training_matches": 264,
+    "source_receipts": [
+      {
+        "url": "https://www.football-data.co.uk/mmz4281/2627/E1.csv",
+        "sha256": "cb9220f23ba0231ff5ac7d059a53874b83809f6f7b8acc2ae18ad9b2836906aa",
+        "observed_at_utc": "2026-12-22T00:59:37.283571Z"
+      }
+    ],
+    "training_sha256": "490bd52f5366d7ac45b37ea4798cb1e17ae4272291422c3ae9e370aed64619fa",
+    "lambda_home": 1.851950669426983,
+    "lambda_away": 1.830553053399852,
+    "home_venue_inputs": {
+      "hgf": 15,
+      "hga": 20,
+      "hn": 11,
+      "agf": 19,
+      "aga": 20,
+      "an": 11
+    },
+    "away_venue_inputs": {
+      "hgf": 14,
+      "hga": 18,
+      "hn": 11,
+      "agf": 16,
+      "aga": 25,
+      "an": 11
+    },
+    "league_home_mean": 1.6022727272727273,
+    "league_away_mean": 1.2424242424242424
+  },
+  "research_only": true,
+  "model_validation": "UNVALIDATED",
+  "publication_gate": "BLOCKED",
+  "challenge_eligible": 0,
+  "odds": null,
+  "expected_value": null,
+  "generated_at_utc": "2026-12-22T01:00:13.739608Z",
+  "independent_timestamp_attested": false,
+  "source_first_availability_verified": false,
+  "revision_of": "6b500b833ebe9f8f8be17cd272d13c5a5c79ae89ffa03b6343316776b45622b3",
+  "record_sha256": "b7cb37f1750d6122a050545b45012cf3d78fdb76a24ed5ffa5b17ec0fea91a11"
+}
