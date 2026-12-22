@@ -164470,26 +164470,54 @@
         "horse_id": "1212602",
         "source_start_utc": "2026-12-22T19:30:00.000Z"
       }
+    },
+    {
+      "id": "olbg-601f7c100d23fd8629aa7817",
+      "group": "tipster",
+      "publisher": "OLBG aggregate tips",
+      "author": "OLBG aggregate (individual authors not captured)",
+      "race_id": "954526",
+      "startUTC": "2026-12-22T14:15:00+00:00",
+      "event": "Virtus FM Handicap Chase",
+      "horse": "Yourcardismarked",
+      "stance": "support",
+      "market": "WIN",
+      "verification": "PUBLIC_SELECTION_OBSERVED",
+      "extraction_method": "OLBG_PUBLIC_WIN_TIPS_V1",
+      "url": "https://www.olbg.com/betting-tips/Horse_Racing/UK/Sedgefield/2:15_Sedgefield/2?event_id=1147746",
+      "source_feed": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+      "publication_date": "2026-12-22",
+      "observed_at_utc": "2026-12-22T03:32:56.577581+00:00",
+      "aggregate_counts": {
+        "win_tips": 3,
+        "all_win_tips": 8,
+        "independent_authors_verified": false
+      },
+      "summary": "OLBG aggregate win selection; reported counts are unverified and do not establish independently checked authors or consensus.",
+      "selection_receipt": {
+        "url": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+        "sha256": "1b256171cf71254dcc1e570e5b24f0fc44d79efa1ee3abbfbdc559fe5e279b2c",
+        "observed_at_utc": "2026-12-22T03:32:56.577581+00:00",
+        "race_id": "954526",
+        "horse_id": "1208538",
+        "source_start_utc": "2026-12-22T14:15:00.000Z"
+      }
     }
   ],
-  "last_collector_run_utc": "2026-12-22T02:55:41.728798+00:00",
+  "last_collector_run_utc": "2026-12-22T03:32:33.667032+00:00",
   "collector_added": 1,
   "collector_errors": [
     {
-      "publisher": "The Racing Forum",
-      "error": "not well-formed (invalid token): line 1, column 159"
+      "publisher": "Tipster Reviews",
+      "error": "<urlopen error [Errno 101] Network is unreachable>"
     },
     {
-      "publisher": "Fat Jockey articles",
-      "error": "mismatched tag: line 93, column 2"
+      "publisher": "The Racing Forum",
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "publisher": "Reddit HorseRacingUK",
       "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "publisher": "Fat Jockey Forum",
-      "error": "mismatched tag: line 93, column 2"
     }
   ],
   "collector_source_health": [
@@ -164513,19 +164541,8 @@
     {
       "publisher": "Tipster Reviews",
       "source_type": "blog",
-      "status": "fetched",
-      "items_scanned": 10,
-      "new_observations": 0,
-      "explicit_tip_observations": 0,
-      "review_only_mentions": 0,
-      "skip_reasons": {
-        "invalid_date": 8,
-        "invalid_link": 0,
-        "no_tip_language": 1,
-        "no_runner_match": 1,
-        "already_recorded": 0,
-        "after_start": 0
-      }
+      "status": "error",
+      "error": "<urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "publisher": "JPW Racing Tipster",
@@ -164616,13 +164633,24 @@
       "publisher": "The Racing Forum",
       "source_type": "forum",
       "status": "error",
-      "error": "not well-formed (invalid token): line 1, column 159"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "publisher": "Fat Jockey articles",
       "source_type": "blog",
-      "status": "error",
-      "error": "mismatched tag: line 93, column 2"
+      "status": "fetched",
+      "items_scanned": 10,
+      "new_observations": 0,
+      "explicit_tip_observations": 0,
+      "review_only_mentions": 0,
+      "skip_reasons": {
+        "invalid_date": 10,
+        "invalid_link": 0,
+        "no_tip_language": 0,
+        "no_runner_match": 0,
+        "already_recorded": 0,
+        "after_start": 0
+      }
     },
     {
       "publisher": "Reddit HorseRacingUK",
@@ -164633,8 +164661,19 @@
     {
       "publisher": "Fat Jockey Forum",
       "source_type": "forum",
-      "status": "error",
-      "error": "mismatched tag: line 93, column 2"
+      "status": "fetched",
+      "items_scanned": 20,
+      "new_observations": 0,
+      "explicit_tip_observations": 0,
+      "review_only_mentions": 0,
+      "skip_reasons": {
+        "invalid_date": 8,
+        "invalid_link": 0,
+        "no_tip_language": 11,
+        "no_runner_match": 1,
+        "already_recorded": 0,
+        "after_start": 0
+      }
     },
     {
       "publisher": "Timeform race-specific verdicts",
@@ -164683,9 +164722,9 @@
   "primary_post_checks": [],
   "community_pipeline": {
     "upcoming_races": 23,
-    "upcoming_source_selections": 90,
+    "upcoming_source_selections": 91,
     "publisher_selections_matched": 64,
-    "forum_items_scanned": 0,
+    "forum_items_scanned": 20,
     "upcoming_forum_candidates": 0,
     "checked_primary_posts": 0,
     "distinct_checked_authors": 0,
