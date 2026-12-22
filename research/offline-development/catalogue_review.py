@@ -7,9 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "breusch-pagan":"Check whether earlier football source goal rates explain squared standardised errors, then assess the fitted variance on the next inspected season.",
-    "cook-distance":"Measure influence of earlier fixtures on a venue and rate margin regression, with chronological sensitivity against the untrimmed control.",
-    "vif":"Assess collinearity of earlier pre-event rate and venue features in that regression, reporting constant or aliased columns.",
+    "fligner-killeen":"Test dispersion of earlier standardised football errors by predicted total-rate band, and assess a band-specific scale on the next season.",
+    "ansari-bradley":"Check earlier low/high rate bands for relative spread with ties and location shifts documented.",
+    "friedman-rank-test":"Compare the pre-specified source, fixed-variance and rate-variance football forecasts across aligned weeks, with season and within-week dependence recorded.",
 }
 
 

@@ -32,31 +32,36 @@ def law(counts):
     return np.array([iid,probs(0),probs(opt.x)]),opt.x
 
 
+def edition_table(folder, year):
+    prefix = str(year)+"-wimbledon-"
+    matches = {r["match_id"] for r in files(folder,prefix+"matches.csv")}
+    points = files(folder,prefix+"points.csv")
+    groups = defaultdict(list)
+    for r in points:
+        match = r["match_id"]
+        if match.split("-")[-1].startswith("1") and r["PointNumber"]!="0":
+            assert match in matches
+            groups[(match,r["SetNo"],r["GameNo"])].append(r)
+    bymatch = defaultdict(lambda:np.zeros(16))
+    audit = Counter()
+    keys = []
+    for key,game in groups.items():
+        reason,_ = parse(game)
+        audit[reason]+=1
+        if reason not in ("no_deuce","observed_deuce"):
+            continue
+        ix = sum((r["PointWinner"]==r["PointServer"])*(8>>i) for i,r in enumerate(game[:4]))
+        bymatch[key[0]][ix]+=1
+        keys.append("|".join(key))
+    table = np.array(list(bymatch.values()))
+    return table, keys, audit
+
+
 def replay(folder):
     counts = np.zeros(16)
     report = {}
     for year in range(2011,2015):
-        prefix = str(year)+"-wimbledon-"
-        matches = {r["match_id"] for r in files(folder,prefix+"matches.csv")}
-        points = files(folder,prefix+"points.csv")
-        groups = defaultdict(list)
-        for r in points:
-            match = r["match_id"]
-            if match.split("-")[-1].startswith("1") and r["PointNumber"]!="0":
-                assert match in matches
-                groups[(match,r["SetNo"],r["GameNo"])].append(r)
-        bymatch = defaultdict(lambda:np.zeros(16))
-        audit = Counter()
-        keys = []
-        for key,game in groups.items():
-            reason,_ = parse(game)
-            audit[reason]+=1
-            if reason not in ("no_deuce","observed_deuce"):
-                continue
-            ix = sum((r["PointWinner"]==r["PointServer"])*(8>>i) for i,r in enumerate(game[:4]))
-            bymatch[key[0]][ix]+=1
-            keys.append("|".join(key))
-        table = np.array(list(bymatch.values()))
+        table, keys, audit = edition_table(folder,year)
         actual = table.sum(axis=0)
         record = dict(training_games=int(counts.sum()),scored_games=int(actual.sum()),matches=len(table),
             fixture_sha256=hashlib.sha256("\n".join(keys).encode()).hexdigest(),coverage=audit)
