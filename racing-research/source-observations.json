@@ -164664,24 +164664,16 @@
       }
     }
   ],
-  "last_collector_run_utc": "2026-12-22T21:53:28.011168+00:00",
+  "last_collector_run_utc": "2026-12-22T22:07:07.862379+00:00",
   "collector_added": 0,
   "collector_errors": [
     {
       "publisher": "The Racing Forum",
-      "error": "not well-formed (invalid token): line 1, column 159"
-    },
-    {
-      "publisher": "Fat Jockey articles",
-      "error": "mismatched tag: line 93, column 2"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "publisher": "Reddit HorseRacingUK",
       "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "publisher": "Fat Jockey Forum",
-      "error": "mismatched tag: line 93, column 2"
     }
   ],
   "collector_source_health": [
@@ -164808,13 +164800,24 @@
       "publisher": "The Racing Forum",
       "source_type": "forum",
       "status": "error",
-      "error": "not well-formed (invalid token): line 1, column 159"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "publisher": "Fat Jockey articles",
       "source_type": "blog",
-      "status": "error",
-      "error": "mismatched tag: line 93, column 2"
+      "status": "fetched",
+      "items_scanned": 10,
+      "new_observations": 0,
+      "explicit_tip_observations": 0,
+      "review_only_mentions": 0,
+      "skip_reasons": {
+        "invalid_date": 10,
+        "invalid_link": 0,
+        "no_tip_language": 0,
+        "no_runner_match": 0,
+        "already_recorded": 0,
+        "after_start": 0
+      }
     },
     {
       "publisher": "Reddit HorseRacingUK",
@@ -164825,8 +164828,19 @@
     {
       "publisher": "Fat Jockey Forum",
       "source_type": "forum",
-      "status": "error",
-      "error": "mismatched tag: line 93, column 2"
+      "status": "fetched",
+      "items_scanned": 20,
+      "new_observations": 0,
+      "explicit_tip_observations": 0,
+      "review_only_mentions": 0,
+      "skip_reasons": {
+        "invalid_date": 7,
+        "invalid_link": 0,
+        "no_tip_language": 12,
+        "no_runner_match": 1,
+        "already_recorded": 0,
+        "after_start": 0
+      }
     },
     {
       "publisher": "Sporting Life timeform",
@@ -164868,7 +164882,7 @@
     "upcoming_races": 0,
     "upcoming_source_selections": 0,
     "publisher_selections_matched": 0,
-    "forum_items_scanned": 0,
+    "forum_items_scanned": 20,
     "upcoming_forum_candidates": 0,
     "checked_primary_posts": 0,
     "distinct_checked_authors": 0,
