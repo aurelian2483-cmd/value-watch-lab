@@ -14,7 +14,7 @@ NODES = ((LOCAL_NODES[None,:]+1+2*np.arange(8)[:,None])/8-1).ravel()
 WEIGHTS = np.tile(LOCAL_WEIGHTS/8,8)
 
 
-def ranks(logits,delay):
+def ranks(logits,delay, nodes=NODES, weights=WEIGHTS):
     # Match the variance of the standard extreme-value noise behind Plackett-Luce.
     sd = np.pi/np.sqrt(6)
     tau = delay*sd
@@ -22,7 +22,7 @@ def ranks(logits,delay):
     location = -logits-tau
     low,high = location.min()-12*sd,location.max()+max(12*sd,40*tau)
     half = (high-low)/2
-    times = (high+low)/2+half*NODES
+    times = (high+low)/2+half*nodes
     z = (times-location[:,None])/sigma
     if tau:
         term = np.exp(-z*sigma/tau+.5*(sigma/tau)**2+log_ndtr(z-sigma/tau))
@@ -37,7 +37,7 @@ def ranks(logits,delay):
         before[j] = 0
         mass[1:] = mass[1:]*(1-before)+mass[:-1]*before
         mass[0] *= 1-before
-    integrals = half*(mass*density)@WEIGHTS
+    integrals = half*(mass*density)@weights
     win,place = integrals[0],integrals.sum(axis=0)
     assert abs(win.sum()-1)<1e-9 and abs(place.sum()-4)<1e-9
     assert np.all((win>0)&(place<1)&(win<=place))

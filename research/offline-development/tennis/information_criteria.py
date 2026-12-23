@@ -30,11 +30,11 @@ def fit(counts):
              selected=[FITS[i] for i in choices],training_games=int(n))
 
 
-def run(folder):
+def run(folder, estimator=fit, names=NAMES, comparisons=15):
     counts = np.zeros(16)
     report = {}
     for year in range(2011,2015):
-        p,criteria = fit(counts) if counts.sum() else (None,None)
+        p,criteria = estimator(counts) if counts.sum() else (None,None)
         table,keys,audit = edition_table(folder,year)
         actual = table.sum(axis=0)
         r = dict(scored_games=int(actual.sum()) if p is not None else 0, eligible_games=int(actual.sum()),
@@ -46,13 +46,13 @@ def run(folder):
             r.update(criteria=criteria,metrics={},versus_iid={})
             idx = np.random.default_rng(2212+year).integers(len(table),size=(20000,len(table)))
             sums = losses[idx].sum(axis=1)
-            for j,name in enumerate(NAMES):
+            for j,name in enumerate(names):
                 r["metrics"][name] = dict(log_loss=scores[j],class_bias=(p[j]-freq).tolist(),
                     brier=1+p[j]@p[j]-2*p[j]@freq)
                 if j:
                     gain = 100*(1-sums[:,j]/sums[:,0])
                     r["versus_iid"][name] = dict(gain_pct=100*(1-scores[j]/scores[0]),
-                        interval_pct=np.quantile(gain,[.025/15,1-.025/15]).tolist())
+                        interval_pct=np.quantile(gain,[.025/comparisons,1-.025/comparisons]).tolist())
         report[year] = r
         counts+=actual
     return report

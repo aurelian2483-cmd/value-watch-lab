@@ -7,9 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "fligner-killeen":"Test dispersion of earlier standardised football errors by predicted total-rate band, and assess a band-specific scale on the next season.",
-    "ansari-bradley":"Check earlier low/high rate bands for relative spread with ties and location shifts documented.",
-    "friedman-rank-test":"Compare the pre-specified source, fixed-variance and rate-variance football forecasts across aligned weeks, with season and within-week dependence recorded.",
+    "householder-qr":"Replay football mean and variance regression using triangular QR solves and compare coefficients and downstream forecasts with SVD.",
+    "pivoted-qr":"Check rank and forecast sensitivity after introducing an exactly redundant venue-rate column in the prior-season design.",
+    "complete-orthogonal-factorization":"Compare minimum-norm solutions of the aliased design with SVD and pivoted QR on all scored fixtures.",
 }
 
 
