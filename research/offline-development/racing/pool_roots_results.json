@@ -1,0 +1,146 @@
+{
+  "verification": [
+    {
+      "optimum": "endpoint",
+      "weight": 1.0,
+      "end_derivatives": [
+        -42.288841074075435,
+        -0.5898848125718992
+      ]
+    },
+    {
+      "optimum": "interior",
+      "weight": 0.26554039341298474,
+      "end_derivatives": [
+        -1.2835711944363426,
+        3.628087600147722
+      ],
+      "methods": {
+        "golden": {
+          "weight": 0.26554052712412474,
+          "error": 1.337111399934976e-07,
+          "objective_delta": -1.1368683772161603e-13
+        },
+        "bisection": {
+          "weight": 0.26554039341300495,
+          "error": 2.020605904817785e-14,
+          "objective_delta": 0.0
+        },
+        "newton": {
+          "weight": 0.26554039341298485,
+          "error": 1.1102230246251565e-16,
+          "objective_delta": 0.0
+        },
+        "halley": {
+          "weight": 0.26554039341298485,
+          "error": 1.1102230246251565e-16,
+          "objective_delta": 0.0
+        },
+        "secant": {
+          "weight": 0.2655403934129847,
+          "error": 5.551115123125783e-17,
+          "objective_delta": 0.0
+        }
+      }
+    }
+  ],
+  "earlier_fit": {
+    "weights": [
+      1.0,
+      0.26554039341298474
+    ],
+    "last_training_day": "2004-02-18",
+    "races": 1081
+  },
+  "later": {
+    "races": 1098,
+    "fixture_sha256": "19751f15eddf12b908090deb5b59c10317e651b21682789ff428508a736a4bc6",
+    "fits": [],
+    "endpoints": {
+      "win": {
+        "metrics": {
+          "inside_pressure": {
+            "loss": 2.2761881046081816,
+            "brier": 0.8723460943247019,
+            "runner_ece": 0.007313559372240201
+          },
+          "half_pool": {
+            "loss": 2.269004046649375,
+            "brier": 0.8707723474768653,
+            "runner_ece": 0.0012840050649063934
+          },
+          "frozen_earlier_pool": {
+            "loss": 2.2743732276331476,
+            "brier": 0.8713981023798113,
+            "runner_ece": 0.005443424038123571
+          }
+        },
+        "comparisons": {
+          "half_pool_vs_inside_pressure": {
+            "gain_pct": 0.3156179379139368,
+            "interval": [
+              -0.07936735120062831,
+              0.7249958701680398
+            ]
+          },
+          "frozen_earlier_pool_vs_inside_pressure": {
+            "gain_pct": 0.07973317193600282,
+            "interval": [
+              -0.7725604581327338,
+              0.9529199751974498
+            ]
+          },
+          "frozen_earlier_pool_vs_half_pool": {
+            "gain_pct": -0.23663161781053432,
+            "interval": [
+              -0.701967616337163,
+              0.23472872464235756
+            ]
+          }
+        }
+      },
+      "top_four": {
+        "metrics": {
+          "inside_pressure": {
+            "loss": 0.567444060414337,
+            "brier": 0.19276972020184735,
+            "runner_ece": 0.015407841370558634
+          },
+          "half_pool": {
+            "loss": 0.5669210951109297,
+            "brier": 0.19264299586803624,
+            "runner_ece": 0.013158625895975922
+          },
+          "frozen_earlier_pool": {
+            "loss": 0.567130837290921,
+            "brier": 0.19269141330801723,
+            "runner_ece": 0.01478101965187089
+          }
+        },
+        "comparisons": {
+          "half_pool_vs_inside_pressure": {
+            "gain_pct": 0.0921615609167592,
+            "interval": [
+              0.01844816647676527,
+              0.16022801535280712
+            ]
+          },
+          "frozen_earlier_pool_vs_inside_pressure": {
+            "gain_pct": 0.05519894299137462,
+            "interval": [
+              0.01615159648526143,
+              0.09125725741946712
+            ]
+          },
+          "frozen_earlier_pool_vs_half_pool": {
+            "gain_pct": -0.036996714675119335,
+            "interval": [
+              -0.06908541493296418,
+              -0.0022715475485895393
+            ]
+          }
+        }
+      }
+    }
+  }
+}

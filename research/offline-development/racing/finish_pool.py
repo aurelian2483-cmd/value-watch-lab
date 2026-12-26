@@ -25,7 +25,7 @@ def fit(history):
     return min([0.,result.x,1.],key=cost)
 
 
-def replay(path,previous,freeze=None,export_fit=False):
+def replay(path,previous,freeze=None,export_fit=False,final_estimator=fit):
     fields=evaluate(path,previous,collect_fields=True)
     names = NAMES if freeze is None else [*NAMES[:2], "frozen_earlier_pool"]
     hist=[[],[]]
@@ -93,7 +93,7 @@ def replay(path,previous,freeze=None,export_fit=False):
                 interval=np.quantile(gains,[.025/12,1-.025/12]).tolist())
         out[endpoint]=dict(metrics=metrics,comparisons=comparisons)
     if export_fit:
-        return dict(weights=[fit(h) for h in hist], last_training_day=day, races=len(ids))
+        return dict(weights=[final_estimator(h) for h in hist], last_training_day=day, races=len(ids))
     return dict(races=len(ids),fixture_sha256=hashlib.sha256("\n".join(ids).encode()).hexdigest(),fits=receipts,endpoints=out)
 
 

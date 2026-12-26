@@ -7,9 +7,9 @@ HERE = Path(__file__).resolve().parent
 NUMERICAL = {"numerical-linear-algebra", "numerical-quadrature", "numerical-interpolation",
     "numerical-optimisation", "numerical-ode", "operations-research"}
 NEXT = {
-    "householder-qr":"Replay football mean and variance regression using triangular QR solves and compare coefficients and downstream forecasts with SVD.",
-    "pivoted-qr":"Check rank and forecast sensitivity after introducing an exactly redundant venue-rate column in the prior-season design.",
-    "complete-orthogonal-factorization":"Compare minimum-norm solutions of the aliased design with SVD and pivoted QR on all scored fixtures.",
+    "prox-l1":"Apply a soft-thresholded correction to previous-season football recalibration coefficients and check shrinkage against the unpenalised control.",
+    "ista":"Solve the same sparse recalibration objective with proximal gradient and verify stationarity and next-season probabilities.",
+    "fista":"Compare accelerated and unaccelerated proximal fits under equal budgets and tolerance using the same dated design.",
 }
 
 
