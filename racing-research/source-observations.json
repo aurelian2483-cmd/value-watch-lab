@@ -180853,26 +180853,50 @@
         "horse_id": "1097437",
         "source_start_utc": "2026-12-28T15:15:00.000Z"
       }
+    },
+    {
+      "id": "olbg-3020b4a600dfde460bfeceef",
+      "group": "tipster",
+      "publisher": "OLBG aggregate tips",
+      "author": "OLBG aggregate (individual authors not captured)",
+      "race_id": "955402",
+      "startUTC": "2026-12-28T12:42:00+00:00",
+      "event": "Sky Bet Acca Freeze Novices' Handicap Chase (GBB Race)",
+      "horse": "Killycarn",
+      "stance": "support",
+      "market": "WIN",
+      "verification": "PUBLIC_SELECTION_OBSERVED",
+      "extraction_method": "OLBG_PUBLIC_WIN_TIPS_V1",
+      "url": "https://www.olbg.com/betting-tips/Horse_Racing/UK/Catterick/12:42_Catterick/2?event_id=1148553",
+      "source_feed": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+      "publication_date": "2026-12-28",
+      "observed_at_utc": "2026-12-27T23:07:55.962487+00:00",
+      "aggregate_counts": {
+        "win_tips": 3,
+        "all_win_tips": 6,
+        "independent_authors_verified": false
+      },
+      "summary": "OLBG aggregate win selection; reported counts are unverified and do not establish independently checked authors or consensus.",
+      "selection_receipt": {
+        "url": "https://www.olbg.com/betting-tips/Horse_Racing/2",
+        "sha256": "e00590faa77a6c4c967a51459b5be069edd88e910ffc76be3d60f42f9b9c6988",
+        "observed_at_utc": "2026-12-27T23:07:55.962487+00:00",
+        "race_id": "955402",
+        "horse_id": "1204110",
+        "source_start_utc": "2026-12-28T12:42:00.000Z"
+      }
     }
   ],
-  "last_collector_run_utc": "2026-12-27T22:42:53.265211+00:00",
-  "collector_added": 0,
+  "last_collector_run_utc": "2026-12-27T23:07:41.237827+00:00",
+  "collector_added": 1,
   "collector_errors": [
     {
       "publisher": "The Racing Forum",
-      "error": "not well-formed (invalid token): line 1, column 159"
-    },
-    {
-      "publisher": "Fat Jockey articles",
-      "error": "mismatched tag: line 93, column 2"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "publisher": "Reddit HorseRacingUK",
       "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "publisher": "Fat Jockey Forum",
-      "error": "mismatched tag: line 93, column 2"
     }
   ],
   "collector_source_health": [
@@ -180999,13 +181023,24 @@
       "publisher": "The Racing Forum",
       "source_type": "forum",
       "status": "error",
-      "error": "not well-formed (invalid token): line 1, column 159"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "publisher": "Fat Jockey articles",
       "source_type": "blog",
-      "status": "error",
-      "error": "mismatched tag: line 93, column 2"
+      "status": "fetched",
+      "items_scanned": 10,
+      "new_observations": 0,
+      "explicit_tip_observations": 0,
+      "review_only_mentions": 0,
+      "skip_reasons": {
+        "invalid_date": 10,
+        "invalid_link": 0,
+        "no_tip_language": 0,
+        "no_runner_match": 0,
+        "already_recorded": 0,
+        "after_start": 0
+      }
     },
     {
       "publisher": "Reddit HorseRacingUK",
@@ -181016,8 +181051,19 @@
     {
       "publisher": "Fat Jockey Forum",
       "source_type": "forum",
-      "status": "error",
-      "error": "mismatched tag: line 93, column 2"
+      "status": "fetched",
+      "items_scanned": 20,
+      "new_observations": 0,
+      "explicit_tip_observations": 0,
+      "review_only_mentions": 0,
+      "skip_reasons": {
+        "invalid_date": 6,
+        "invalid_link": 0,
+        "no_tip_language": 12,
+        "no_runner_match": 2,
+        "already_recorded": 0,
+        "after_start": 0
+      }
     },
     {
       "publisher": "Timeform race-specific verdicts",
@@ -181066,9 +181112,9 @@
   "primary_post_checks": [],
   "community_pipeline": {
     "upcoming_races": 90,
-    "upcoming_source_selections": 139,
+    "upcoming_source_selections": 140,
     "publisher_selections_matched": 103,
-    "forum_items_scanned": 0,
+    "forum_items_scanned": 20,
     "upcoming_forum_candidates": 0,
     "checked_primary_posts": 0,
     "distinct_checked_authors": 0,
