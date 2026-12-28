@@ -1,27 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-27T20:37:42.206004Z",
-  "collection_started_at_utc": "2026-12-27T20:37:38.055715Z",
+  "generated_at_utc": "2026-12-28T00:59:17.244045Z",
+  "collection_started_at_utc": "2026-12-28T00:59:14.261771Z",
   "research_only": true,
   "model_validation": "UNVALIDATED",
   "publication_gate": "BLOCKED",
   "official_challenge": "0/100",
   "sports": {
     "tennis": {
-      "generated_at_utc": "2026-12-27T20:37:40.650379Z",
+      "generated_at_utc": "2026-12-28T00:59:16.279300Z",
       "events": [],
       "schedule_window_uk": [
-        "2026-12-27",
-        "2027-01-02"
+        "2026-12-28",
+        "2027-01-03"
       ],
       "schedule_days_requested": 7,
       "tournament_schedule_days": [
-        {
-          "date": "2026-12-27",
-          "tournaments": [],
-          "draw_status": "NO_CONFIRMED_MATCHES_IN_SOURCE",
-          "confirmed_match_count": 0
-        },
         {
           "date": "2026-12-28",
           "tournaments": [],
@@ -57,18 +51,32 @@
           "tournaments": [],
           "draw_status": "NO_CONFIRMED_MATCHES_IN_SOURCE",
           "confirmed_match_count": 0
+        },
+        {
+          "date": "2027-01-03",
+          "tournaments": [
+            {
+              "tour": "ATP",
+              "name": "Brisbane International presented by ANZ",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270103&limit=100",
+              "verification": "SOURCE_OBSERVED_TOURNAMENT_ONLY",
+              "matchup_status": "DRAW_OR_MATCHUP_NOT_CONFIRMED"
+            },
+            {
+              "tour": "WTA",
+              "name": "Brisbane International presented by ANZ",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270103&limit=100",
+              "verification": "SOURCE_OBSERVED_TOURNAMENT_ONLY",
+              "matchup_status": "DRAW_OR_MATCHUP_NOT_CONFIRMED"
+            }
+          ],
+          "draw_status": "NO_CONFIRMED_MATCHES_IN_SOURCE",
+          "confirmed_match_count": 0
         }
       ],
       "schedule_coverage": "SOURCE_OBSERVED_NOT_COMPLETE_EXTERNAL_COVERAGE",
       "schedule_conflicts": [],
       "schedule_source_diagnostics": [
-        {
-          "tour": "ATP",
-          "requested_date": "2026-12-27",
-          "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261227&limit=100",
-          "tournaments": 0,
-          "actual_date_counts": {}
-        },
         {
           "tour": "ATP",
           "requested_date": "2026-12-28",
@@ -112,11 +120,32 @@
           "actual_date_counts": {}
         },
         {
-          "tour": "WTA",
-          "requested_date": "2026-12-27",
-          "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261227&limit=100",
-          "tournaments": 0,
-          "actual_date_counts": {}
+          "tour": "ATP",
+          "requested_date": "2027-01-03",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270103&limit=100",
+          "tournaments": 1,
+          "actual_date_counts": {
+            "2027-01-04": {
+              "raw_singles_slots": 16,
+              "participants_unconfirmed": 16
+            },
+            "2027-01-06": {
+              "raw_singles_slots": 8,
+              "participants_unconfirmed": 8
+            },
+            "2027-01-08": {
+              "raw_singles_slots": 4,
+              "participants_unconfirmed": 4
+            },
+            "2027-01-09": {
+              "raw_singles_slots": 2,
+              "participants_unconfirmed": 2
+            },
+            "2027-01-10": {
+              "raw_singles_slots": 1,
+              "participants_unconfirmed": 1
+            }
+          }
         },
         {
           "tour": "WTA",
@@ -159,116 +188,48 @@
           "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270102&limit=100",
           "tournaments": 0,
           "actual_date_counts": {}
+        },
+        {
+          "tour": "WTA",
+          "requested_date": "2027-01-03",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270103&limit=100",
+          "tournaments": 1,
+          "actual_date_counts": {
+            "2027-01-03": {
+              "raw_singles_slots": 32,
+              "participants_unconfirmed": 32
+            },
+            "2027-01-05": {
+              "raw_singles_slots": 16,
+              "participants_unconfirmed": 16
+            },
+            "2027-01-07": {
+              "raw_singles_slots": 8,
+              "participants_unconfirmed": 8
+            },
+            "2027-01-08": {
+              "raw_singles_slots": 4,
+              "participants_unconfirmed": 4
+            },
+            "2027-01-09": {
+              "raw_singles_slots": 2,
+              "participants_unconfirmed": 2
+            },
+            "2027-01-10": {
+              "raw_singles_slots": 1,
+              "participants_unconfirmed": 1
+            }
+          }
         }
       ],
       "limitations": "Seven UK calendar days requested from existing daily ATP/WTA scoreboards; future draws and confirmed participants may not yet be published. Conflicting repeated schedule observations are withheld. Fixed Elo baseline, separate ATP/WTA histories from January of the current year (history resets each January; early-year coverage can be insufficient). No surface, fitness, retirement or fatigue model. Scheduled times can move. Historical results are not a verified backtest.",
-      "collection_started_at_utc": "2026-12-27T20:37:38.055716Z",
+      "collection_started_at_utc": "2026-12-28T00:59:14.261773Z",
       "collection_status": "COLLECTED",
       "result_tracking_status": "NOT_IMPLEMENTED"
     },
     "nfl": {
-      "generated_at_utc": "2026-12-27T20:37:42.205883Z",
+      "generated_at_utc": "2026-12-28T00:59:17.243971Z",
       "events": [
-        {
-          "id": "nfl-401873152",
-          "name": "Las Vegas Raiders vs Tennessee Titans",
-          "competition": "NFL \u00b7 Week 16",
-          "startUTC": "2026-12-27T21:05Z",
-          "participants": [
-            {
-              "id": "13",
-              "name": "Las Vegas Raiders"
-            },
-            {
-              "id": "10",
-              "name": "Tennessee Titans"
-            }
-          ],
-          "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "forecast": {
-            "model": "FIXED_ELO_K24_V1",
-            "outcomes": [
-              {
-                "id": "13",
-                "name": "Las Vegas Raiders",
-                "probability": 0.5436482561496773,
-                "prior_matches": 31
-              },
-              {
-                "id": "tie",
-                "name": "Tie after overtime",
-                "probability": 0.006711409395973154
-              },
-              {
-                "id": "10",
-                "name": "Tennessee Titans",
-                "probability": 0.4496403344543496,
-                "prior_matches": 31
-              }
-            ],
-            "training_matches": 496,
-            "training_sha256": "c3be06d4ae264e894349fc88aed979931d88905420f9ee76f2cc7d75338e27fa",
-            "training_latest_start_utc": "2026-12-22T01:15:00Z",
-            "market": "GAME_RESULT_INCLUDING_OVERTIME",
-            "calibrated": false,
-            "odds": null,
-            "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
-          },
-          "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.180097Z",
-          "source_sha256": "9a3f6dea236b12671fd721df9e321ab0bd2691ac19cf1769151f28bf0a5d4b5f"
-        },
-        {
-          "id": "nfl-401873153",
-          "name": "Kansas City Chiefs vs San Francisco 49ers",
-          "competition": "NFL \u00b7 Week 16",
-          "startUTC": "2026-12-27T21:25Z",
-          "participants": [
-            {
-              "id": "12",
-              "name": "Kansas City Chiefs"
-            },
-            {
-              "id": "25",
-              "name": "San Francisco 49ers"
-            }
-          ],
-          "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "forecast": {
-            "model": "FIXED_ELO_K24_V1",
-            "outcomes": [
-              {
-                "id": "12",
-                "name": "Kansas City Chiefs",
-                "probability": 0.28162205477466196,
-                "prior_matches": 31
-              },
-              {
-                "id": "tie",
-                "name": "Tie after overtime",
-                "probability": 0.006711409395973154
-              },
-              {
-                "id": "25",
-                "name": "San Francisco 49ers",
-                "probability": 0.7116665358293649,
-                "prior_matches": 31
-              }
-            ],
-            "training_matches": 496,
-            "training_sha256": "c3be06d4ae264e894349fc88aed979931d88905420f9ee76f2cc7d75338e27fa",
-            "training_latest_start_utc": "2026-12-22T01:15:00Z",
-            "market": "GAME_RESULT_INCLUDING_OVERTIME",
-            "calibrated": false,
-            "odds": null,
-            "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
-          },
-          "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.180097Z",
-          "source_sha256": "9a3f6dea236b12671fd721df9e321ab0bd2691ac19cf1769151f28bf0a5d4b5f"
-        },
         {
           "id": "nfl-401873154",
           "name": "Dallas Cowboys vs Jacksonville Jaguars",
@@ -313,11 +274,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.180097Z",
-          "source_sha256": "9a3f6dea236b12671fd721df9e321ab0bd2691ac19cf1769151f28bf0a5d4b5f"
+          "source_collected_at_utc": "2026-12-28T00:59:16.997384Z",
+          "source_sha256": "06b177ff41588b06803635961e1ff97db6dfe6d1e7ae99f4a0d8200a3d41945b"
         },
         {
           "id": "nfl-401873155",
@@ -363,11 +324,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.180097Z",
-          "source_sha256": "9a3f6dea236b12671fd721df9e321ab0bd2691ac19cf1769151f28bf0a5d4b5f"
+          "source_collected_at_utc": "2026-12-28T00:59:16.997384Z",
+          "source_sha256": "06b177ff41588b06803635961e1ff97db6dfe6d1e7ae99f4a0d8200a3d41945b"
         },
         {
           "id": "nfl-401873156",
@@ -413,11 +374,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873160",
@@ -463,11 +424,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873158",
@@ -513,11 +474,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873164",
@@ -563,11 +524,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873162",
@@ -613,11 +574,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873165",
@@ -663,11 +624,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873166",
@@ -713,11 +674,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873161",
@@ -763,11 +724,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873163",
@@ -813,11 +774,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873159",
@@ -863,11 +824,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873167",
@@ -913,11 +874,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873168",
@@ -963,11 +924,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873169",
@@ -1013,11 +974,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873170",
@@ -1063,11 +1024,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873157",
@@ -1113,11 +1074,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         },
         {
           "id": "nfl-401873171",
@@ -1163,11 +1124,11 @@
             "calibrated": false,
             "odds": null,
             "expected_value": null,
-            "generated_at_utc": "2026-12-27T20:37:42.205883Z"
+            "generated_at_utc": "2026-12-28T00:59:17.243971Z"
           },
           "unavailable_reason": "Requires eight source-observed prior completed games per team.",
-          "source_collected_at_utc": "2026-12-27T20:37:42.120367Z",
-          "source_sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933"
+          "source_collected_at_utc": "2026-12-28T00:59:17.220997Z",
+          "source_sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117"
         }
       ],
       "training_coverage": {
@@ -1181,7 +1142,7 @@
           "week": 16,
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
           "raw_events": 16,
-          "accepted_upcoming_games": 4,
+          "accepted_upcoming_games": 2,
           "teams_on_bye": []
         },
         {
@@ -1193,7 +1154,7 @@
         }
       ],
       "limitations": "Regular-season NFL only; postseason and off-season forecasts are not implemented. Fixed Elo baseline; no home advantage, quarterback, injury, weather or spread model. Three-way result including overtime; tie prior is smoothed historical frequency. No verified value selections.",
-      "collection_started_at_utc": "2026-12-27T20:37:40.650421Z",
+      "collection_started_at_utc": "2026-12-28T00:59:16.279338Z",
       "collection_status": "COLLECTED",
       "result_tracking_status": "NOT_IMPLEMENTED"
     }
@@ -1293,93 +1254,93 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=1&limit=100",
-      "sha256": "0e7ec080f853fdd01c7918c4a06fc56de09d8365bcdb7a8cf170d1a232dc38e4",
-      "collected_at_utc": "2026-12-27T20:37:41.215716Z"
+      "sha256": "4ce725a29f2137ed6edf0d927bddba56967d1cac19e806e52a4de639597c1f0c",
+      "collected_at_utc": "2026-12-28T00:59:16.552440Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=10&limit=100",
-      "sha256": "e9220ab601c0c12f7d2bbd34ac3ad57f1f8e50a790dd7bffeb2b70263977a77e",
-      "collected_at_utc": "2026-12-27T20:37:41.604827Z"
+      "sha256": "0eeec1e67b87101306f31bda49ac467b095a6271c92b21b04d388e0f7c5a2fba",
+      "collected_at_utc": "2026-12-28T00:59:16.781432Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=11&limit=100",
-      "sha256": "e9144e2f7c527fd6af73f5c437fad5c769cf0f7b6df31d6e35f0efd207fd7718",
-      "collected_at_utc": "2026-12-27T20:37:41.630525Z"
+      "sha256": "294bae64f6609be5da79e0ab493e5b8291424a673ac13fbe8d55c9257038e33b",
+      "collected_at_utc": "2026-12-28T00:59:16.800827Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=12&limit=100",
       "sha256": "6413ba68b43d0a7e8cf0c470655670a5337b5a88f1c4400db8bf2ccc320a3c70",
-      "collected_at_utc": "2026-12-27T20:37:41.799187Z"
+      "collected_at_utc": "2026-12-28T00:59:16.849573Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100",
       "sha256": "d143cd1e65e7777c82b1c884a0adce2fc709b04fa70b648b02eae7564f148a20",
-      "collected_at_utc": "2026-12-27T20:37:41.919661Z"
+      "collected_at_utc": "2026-12-28T00:59:16.848365Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-      "sha256": "081f078002cb081b88c70d5a6ef05f1a1e2430fb9642d2025281665ed2bb0370",
-      "collected_at_utc": "2026-12-27T20:37:41.786010Z"
+      "sha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
+      "collected_at_utc": "2026-12-28T00:59:16.882007Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-      "sha256": "a805b612b2828fe509a7731d1448e5d3824f1a0b9eb70e9d55241824f8cc808f",
-      "collected_at_utc": "2026-12-27T20:37:41.969986Z"
+      "sha256": "fbc90b92891c15a5dfe8a8f35242251ef5c767faab9e4bc8689445dd3dc74c84",
+      "collected_at_utc": "2026-12-28T00:59:16.911170Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-      "sha256": "9a3f6dea236b12671fd721df9e321ab0bd2691ac19cf1769151f28bf0a5d4b5f",
-      "collected_at_utc": "2026-12-27T20:37:42.180097Z"
+      "sha256": "06b177ff41588b06803635961e1ff97db6dfe6d1e7ae99f4a0d8200a3d41945b",
+      "collected_at_utc": "2026-12-28T00:59:16.997384Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
-      "sha256": "3873af3420b1e1c823544abd0f436d1304464523e26df4811ca52e890c396933",
-      "collected_at_utc": "2026-12-27T20:37:42.120367Z"
+      "sha256": "79ad7bbc58f2df067c312d650e4d15d6630cb830c56d1dc7faef2fa21feca117",
+      "collected_at_utc": "2026-12-28T00:59:17.220997Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=2&limit=100",
-      "sha256": "655ab4767aef611d7f0cfd86e6809b4f256639a01e128531f55c5c0036b2c78e",
-      "collected_at_utc": "2026-12-27T20:37:41.212690Z"
+      "sha256": "983302e91184f7a52cb9ac3e76c8eff1098060b93e9920c4f0758238f734f97c",
+      "collected_at_utc": "2026-12-28T00:59:16.546436Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=3&limit=100",
       "sha256": "602b291061101a08c82d073ec4757c97085114bde814da60562c6b63d4598203",
-      "collected_at_utc": "2026-12-27T20:37:41.238287Z"
+      "collected_at_utc": "2026-12-28T00:59:16.612141Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=4&limit=100",
-      "sha256": "5e50c0f671244c4d0a154729485b29b5cf674bcce13bbc6e1810716ba200c358",
-      "collected_at_utc": "2026-12-27T20:37:41.293066Z"
+      "sha256": "2434c8f8e377054f39f4b89a1a33b1d55b2bf673538860c32866c12ad702f588",
+      "collected_at_utc": "2026-12-28T00:59:16.482401Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=5&limit=100",
-      "sha256": "866e0d92a21be5e1f1dba6c2ac70dc290b5e8cf5f653fb6c32c33414137f0a75",
-      "collected_at_utc": "2026-12-27T20:37:41.381068Z"
+      "sha256": "50d60265ac829852d380e7c853ef55e3b6cbd52ed885070192a5d45078197f03",
+      "collected_at_utc": "2026-12-28T00:59:16.698755Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=6&limit=100",
-      "sha256": "1b8b5199393e2516c84eb5545f412faac4ff59cd8090b6732ff396784b200023",
-      "collected_at_utc": "2026-12-27T20:37:41.412052Z"
+      "sha256": "22b52681c8dd3ccd1942f8d2f66b0213f12c3ed7112f94bd766b5fe88088e646",
+      "collected_at_utc": "2026-12-28T00:59:16.685104Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=7&limit=100",
       "sha256": "5424ba37a6726eed11eaccc7ac90aef7018771fe8ebf88f527376b4fc2d73a19",
-      "collected_at_utc": "2026-12-27T20:37:41.451460Z"
+      "collected_at_utc": "2026-12-28T00:59:16.771950Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=8&limit=100",
-      "sha256": "be5a7e836186057151f43be808150dc0627efdcbdca76afdd15fc14b5be26eaa",
-      "collected_at_utc": "2026-12-27T20:37:41.562565Z"
+      "sha256": "161a136e7943539d96d94754c881b80ee5bca660534d5c2ce2f86fe9085dab18",
+      "collected_at_utc": "2026-12-28T00:59:16.702004Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=9&limit=100",
-      "sha256": "fc15cfbfad0b82e2cf0185e2d77bcc2214cccc3765336647c078e1c6739dd122",
-      "collected_at_utc": "2026-12-27T20:37:41.746768Z"
+      "sha256": "5b298bc32d6de6e2870d8f32746e6f4ccff8b0371e035f619be94dc82f739b40",
+      "collected_at_utc": "2026-12-28T00:59:16.756480Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?limit=100",
-      "sha256": "aaf9c83f36a7c893b856c1c065849bfaefdc1a2c5dd776dfc12ad13809434b69",
-      "collected_at_utc": "2026-12-27T20:37:40.967897Z"
+      "sha256": "3b7e9720d8cb2a66f39d2bbf17b57c6d25115217aa72e22d7ee8027d72c74064",
+      "collected_at_utc": "2026-12-28T00:59:16.352559Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20260101-20260131&limit=100",
@@ -1437,44 +1398,44 @@
       "collected_at_utc": "2026-12-22T19:14:40.662923Z"
     },
     {
-      "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261201-20261227&limit=100",
-      "sha256": "e5f9ac4ace89001a2679248de460764e40dc42d6c6d3d666cde1a3d1b07ccb93",
-      "collected_at_utc": "2026-12-27T20:37:39.204545Z"
-    },
-    {
-      "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261227&limit=100",
-      "sha256": "1e554582280d5fd7c4b55f046e550bd95419df4553ec6ddd7002730de87d8f6a",
-      "collected_at_utc": "2026-12-27T20:37:39.823180Z"
+      "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261201-20261228&limit=100",
+      "sha256": "bc375a66495c32e16ef14ffea8b5e9e24eceeef55f6ef1f833bf90bc446f9b73",
+      "collected_at_utc": "2026-12-28T00:59:15.524338Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261228&limit=100",
       "sha256": "1e554582280d5fd7c4b55f046e550bd95419df4553ec6ddd7002730de87d8f6a",
-      "collected_at_utc": "2026-12-27T20:37:39.762535Z"
+      "collected_at_utc": "2026-12-28T00:59:15.785072Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261229&limit=100",
       "sha256": "1e554582280d5fd7c4b55f046e550bd95419df4553ec6ddd7002730de87d8f6a",
-      "collected_at_utc": "2026-12-27T20:37:39.735223Z"
+      "collected_at_utc": "2026-12-28T00:59:15.776829Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261230&limit=100",
       "sha256": "1e554582280d5fd7c4b55f046e550bd95419df4553ec6ddd7002730de87d8f6a",
-      "collected_at_utc": "2026-12-27T20:37:39.863040Z"
+      "collected_at_utc": "2026-12-28T00:59:15.809772Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261231&limit=100",
       "sha256": "1e554582280d5fd7c4b55f046e550bd95419df4553ec6ddd7002730de87d8f6a",
-      "collected_at_utc": "2026-12-27T20:37:39.872073Z"
+      "collected_at_utc": "2026-12-28T00:59:15.793801Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270101&limit=100",
       "sha256": "b7fc1caf79377fe3037101592283673148f9cf05667c8a26d95fec347097424f",
-      "collected_at_utc": "2026-12-27T20:37:39.960597Z"
+      "collected_at_utc": "2026-12-28T00:59:15.839356Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270102&limit=100",
       "sha256": "b7fc1caf79377fe3037101592283673148f9cf05667c8a26d95fec347097424f",
-      "collected_at_utc": "2026-12-27T20:37:40.029146Z"
+      "collected_at_utc": "2026-12-28T00:59:15.886109Z"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270103&limit=100",
+      "sha256": "47481c4ed78c92d5bb2dd27e91f2c7061681595c209f8fa0febb60b4f26b16c0",
+      "collected_at_utc": "2026-12-28T00:59:15.894959Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20260101-20260131&limit=100",
@@ -1532,45 +1493,45 @@
       "collected_at_utc": "2026-12-22T19:14:40.903713Z"
     },
     {
-      "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261201-20261227&limit=100",
-      "sha256": "80b9687dea1b50c2aae8d74de65320736dbaa8b6fee45f48c026de94fbe9ac82",
-      "collected_at_utc": "2026-12-27T20:37:39.289773Z"
-    },
-    {
-      "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261227&limit=100",
-      "sha256": "115bcddf3061b13a7209484d37ef37ddd3ae7095cb4fbf1d99c1b3160e753ace",
-      "collected_at_utc": "2026-12-27T20:37:40.314749Z"
+      "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261201-20261228&limit=100",
+      "sha256": "fa7a1a95e1e6552879489cd1f94707385ed2da2455ea16346ebe855a34ba9d6a",
+      "collected_at_utc": "2026-12-28T00:59:15.330599Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261228&limit=100",
       "sha256": "115bcddf3061b13a7209484d37ef37ddd3ae7095cb4fbf1d99c1b3160e753ace",
-      "collected_at_utc": "2026-12-27T20:37:40.265092Z"
+      "collected_at_utc": "2026-12-28T00:59:15.985446Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261229&limit=100",
       "sha256": "115bcddf3061b13a7209484d37ef37ddd3ae7095cb4fbf1d99c1b3160e753ace",
-      "collected_at_utc": "2026-12-27T20:37:40.300763Z"
+      "collected_at_utc": "2026-12-28T00:59:16.035545Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261230&limit=100",
       "sha256": "115bcddf3061b13a7209484d37ef37ddd3ae7095cb4fbf1d99c1b3160e753ace",
-      "collected_at_utc": "2026-12-27T20:37:40.172183Z"
+      "collected_at_utc": "2026-12-28T00:59:15.993585Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261231&limit=100",
       "sha256": "115bcddf3061b13a7209484d37ef37ddd3ae7095cb4fbf1d99c1b3160e753ace",
-      "collected_at_utc": "2026-12-27T20:37:40.343153Z"
+      "collected_at_utc": "2026-12-28T00:59:16.008647Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270101&limit=100",
       "sha256": "4cb388d4ac40e9086ac78800cee19e140d2f78870fa741e352667c0d00dfe45d",
-      "collected_at_utc": "2026-12-27T20:37:40.410652Z"
+      "collected_at_utc": "2026-12-28T00:59:16.093179Z"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270102&limit=100",
       "sha256": "4cb388d4ac40e9086ac78800cee19e140d2f78870fa741e352667c0d00dfe45d",
-      "collected_at_utc": "2026-12-27T20:37:40.459644Z"
+      "collected_at_utc": "2026-12-28T00:59:16.085732Z"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270103&limit=100",
+      "sha256": "5a6286c020470b4cd219240dd38d763d62428dbb1efc79041d2132686d5f5ba3",
+      "collected_at_utc": "2026-12-28T00:59:16.085627Z"
     }
   ],
-  "archive_sha256": "49baadd7767aa57aaf255579b3aab6a98e8db4e58b9fc4f71df55722e7ecb7ce"
+  "archive_sha256": "7617a45dcec756403c7ea87c2ca3a94eafe7d2a00d36e15127afff5e2c6dc759"
 }
