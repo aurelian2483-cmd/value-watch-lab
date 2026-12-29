@@ -36,11 +36,11 @@ def feature(history, day, lag, window):
     return sum(sample)/(3+len(sample))
 
 
-def run(folder, core):
+def matched_seasons(folder, core):
     pins = json.loads((HERE/"pins.json").read_text())
     receipts = json.loads((HERE/"opponent_strength_results.json").read_text())
     shot_pins = json.loads((HERE/"shot_window_pins.json").read_text())
-    history, ratings, report = defaultdict(list), {}, {}
+    ratings = {}
     for season in sorted(receipts):
         raw = (folder/(season+".json")).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == pins[season+".json"]
@@ -64,6 +64,12 @@ def run(folder, core):
         digest = hashlib.sha256("\n".join(r["id"] for r in reference).encode()).hexdigest()
         assert digest == receipt["fixture_sha256"] and len(reference) == receipt["n"]
         rows = {r["id"]:r for r in reference}
+        yield season, games, stats, elo, rows, digest, receipt
+
+
+def run(folder, core):
+    history, report = defaultdict(list), {}
+    for season, games, stats, elo, rows, digest, receipt in matched_seasons(folder, core):
         observations = []
         invalid = []
         for game in sorted(games,key=lambda g:g["date"]):
