@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-30T17:21:23.688855+00:00",
+  "generated_at_utc": "2026-12-30T17:41:25.147660+00:00",
   "research_only": true,
   "publication_gate": "BLOCKED",
   "model_validation": "UNVALIDATED",
@@ -9,8 +9,8 @@
   "secondary_source_audit": {
     "provider": "The Racing API",
     "connection_status": "CONNECTED",
-    "schedule_matches": 30,
-    "result_rows_cached": 1987,
+    "schedule_matches": 29,
+    "result_rows_cached": 1988,
     "errors": [],
     "verification_scope": "Second-publisher corroboration only; independent underlying data origin and timestamp attestation are not established."
   },
@@ -22,11 +22,11 @@
     "superseded_racecards": [],
     "active_runner_observations": 221,
     "non_runner_observations": 8,
-    "pre_event_races": 5,
+    "pre_event_races": 4,
     "errors": [],
     "publication_gate": "BLOCKED",
     "model_validation": "UNVALIDATED",
-    "collection_completed_at_utc": "2026-12-30T17:20:59.708682+00:00"
+    "collection_completed_at_utc": "2026-12-30T17:41:00.597332+00:00"
   },
   "race_count": 48,
   "reference_baseline_audit": {
@@ -6037,15 +6037,15 @@
     "model_validation": "UNVALIDATED"
   },
   "performance": {
-    "scored_forecasts": 384,
+    "scored_forecasts": 385,
     "independently_verified_results": 0,
     "verification": "SINGLE_SOURCE_PROVISIONAL",
     "metrics_status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
     "metrics": {
-      "mean_multiclass_brier_score": 0.8801002497645837,
-      "mean_log_loss": 2.210911760875262,
-      "mean_equal_chance_brier_score": 0.8907723280770156,
-      "mean_equal_chance_log_loss": 2.2600668419370886
+      "mean_multiclass_brier_score": 0.880185191913473,
+      "mean_log_loss": 2.211556567894832,
+      "mean_equal_chance_brier_score": 0.8908395860993262,
+      "mean_equal_chance_log_loss": 2.2606508414379998
     },
     "entries": [
       {
@@ -15263,13 +15263,33 @@
         "publication_gate": "BLOCKED",
         "result_recheck_status": "NOT_RECHECKED",
         "result_last_checked_at_utc": "2026-12-30T16:32:39.551454+00:00"
+      },
+      {
+        "record_sha256": "058e372cce074e19d8bdc7d3a3c3dcf8cfea05aa53a3211ea7bbca59ac7f2d26",
+        "race_id": "955533",
+        "racecourse": "Newcastle",
+        "startUTC": "2026-12-30T16:55:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1143512",
+        "scored_at_utc": "2026-12-30T17:41:25.147660+00:00",
+        "multiclass_brier_score": 0.9128029770869788,
+        "log_loss": 2.4591624634095877,
+        "equal_chance_brier_score": 0.9166666666666666,
+        "equal_chance_log_loss": 2.4849066497880004,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-30/newcastle/racecard/955533/chelmsford-now-included-in-arc-1m-bonus-handicap",
+          "sha256": "54281bb112830596ad8b29d5d80bfec96b3270137e60eb7147e6170af51321a1",
+          "observed_at_utc": "2026-12-30T17:41:25.147660+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-30T17:41:25.147660+00:00"
       }
     ],
     "pending": [
-      {
-        "race_id": "955533",
-        "reason": "WAITING_FOR_FINAL_RESULT"
-      },
       {
         "race_id": "955534",
         "reason": "WAITING_FOR_FINAL_RESULT"
@@ -15426,15 +15446,15 @@
         "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
       },
       {
-        "race_id": "949077",
+        "race_id": "949248",
         "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
+      },
+      {
+        "race_id": "949077",
+        "reason": "DEFERRED_RESULT_BATCH_LIMIT"
       },
       {
         "race_id": "949239",
-        "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
-      },
-      {
-        "race_id": "949248",
         "reason": "DEFERRED_RESULT_BATCH_LIMIT"
       },
       {
@@ -15467,7 +15487,7 @@
     },
     "source_unavailable_rechecks": 0,
     "selection_policy": "Latest archived forecast per race/model, captured at least five minutes before scheduled start.",
-    "cross_source_verified_results": 321,
+    "cross_source_verified_results": 322,
     "cross_source_entries": [
       {
         "record_sha256": "61e99fd669a27075ca5ddab4ada773b0f088313bd469e31d3304ef25a34ad009",
@@ -29271,6 +29291,49 @@
           "publication_gate": "BLOCKED",
           "challenge_eligible": 0
         }
+      },
+      {
+        "record_sha256": "058e372cce074e19d8bdc7d3a3c3dcf8cfea05aa53a3211ea7bbca59ac7f2d26",
+        "race_id": "955533",
+        "racecourse": "Newcastle",
+        "startUTC": "2026-12-30T16:55:00+00:00",
+        "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+        "winner_horse_id": "1143512",
+        "scored_at_utc": "2026-12-30T17:41:25.147660+00:00",
+        "multiclass_brier_score": 0.9128029770869788,
+        "log_loss": 2.4591624634095877,
+        "equal_chance_brier_score": 0.9166666666666666,
+        "equal_chance_log_loss": 2.4849066497880004,
+        "source_receipt": {
+          "url": "https://www.sportinglife.com/racing/racecards/2026-12-30/newcastle/racecard/955533/chelmsford-now-included-in-arc-1m-bonus-handicap",
+          "sha256": "54281bb112830596ad8b29d5d80bfec96b3270137e60eb7147e6170af51321a1",
+          "observed_at_utc": "2026-12-30T17:41:25.147660+00:00"
+        },
+        "verification": "SINGLE_SOURCE_PROVISIONAL",
+        "independently_verified": false,
+        "challenge_eligible": 0,
+        "publication_gate": "BLOCKED",
+        "result_recheck_status": "NOT_RECHECKED",
+        "result_last_checked_at_utc": "2026-12-30T17:41:25.147660+00:00",
+        "cross_source_evidence": {
+          "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
+          "record_sha256": "058e372cce074e19d8bdc7d3a3c3dcf8cfea05aa53a3211ea7bbca59ac7f2d26",
+          "primary_receipt": {
+            "url": "https://www.sportinglife.com/racing/racecards/2026-12-30/newcastle/racecard/955533/chelmsford-now-included-in-arc-1m-bonus-handicap",
+            "sha256": "54281bb112830596ad8b29d5d80bfec96b3270137e60eb7147e6170af51321a1",
+            "observed_at_utc": "2026-12-30T17:41:25.147660+00:00"
+          },
+          "secondary_receipt": {
+            "url": "https://api.theracingapi.com/v1/results/today/free?region=gb&region=ire&limit=100&skip=0",
+            "sha256": "ac44078975ff75d510d6e8e550240ed5fdae75da607c63a9126ce33e262a129b",
+            "observed_at_utc": "2026-12-30T17:21:20.615533+00:00",
+            "rate_limit_retries": 0
+          },
+          "secondary_race_id": "rac_32308963791",
+          "winner_horse_id": "1143512",
+          "publication_gate": "BLOCKED",
+          "challenge_eligible": 0
+        }
       }
     ],
     "cross_source_pending": [
@@ -29533,19 +29596,19 @@
         "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1": {
           "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
           "parameter_sha256": "92e1121e7d3bd3333574fe6371fdd456ba36d1838bb6a0297120dd666c1609ad",
-          "scored_races": 384,
+          "scored_races": 385,
           "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
-          "mean_brier_delta_vs_equal_chance": -0.010672078312431879,
-          "mean_log_loss_delta_vs_equal_chance": -0.04915508106182622,
+          "mean_brier_delta_vs_equal_chance": -0.010654394185853323,
+          "mean_log_loss_delta_vs_equal_chance": -0.049094273543168,
           "brier_delta_bootstrap_95_interval": {
-            "lower": -0.013280766932275936,
-            "upper": -0.00800199532178528,
+            "lower": -0.0132003437996235,
+            "upper": -0.008012550801546909,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
           "log_loss_delta_bootstrap_95_interval": {
-            "lower": -0.060220718050301686,
-            "upper": -0.037369279373558134,
+            "lower": -0.06052163986156886,
+            "upper": -0.038572227220306746,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
@@ -29560,9 +29623,9 @@
             {
               "lower": 0.05,
               "upper": 0.1,
-              "runner_observations": 2318,
-              "mean_model_probability": 0.08041567492141914,
-              "observed_win_frequency": 0.07161345987920621
+              "runner_observations": 2330,
+              "mean_model_probability": 0.08043070148834745,
+              "observed_win_frequency": 0.07167381974248926
             },
             {
               "lower": 0.1,
@@ -29601,19 +29664,19 @@
         "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1": {
           "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
           "parameter_sha256": "92e1121e7d3bd3333574fe6371fdd456ba36d1838bb6a0297120dd666c1609ad",
-          "scored_races": 321,
+          "scored_races": 322,
           "status": "DESCRIPTIVE_ONLY_NOT_MODEL_VALIDATION",
-          "mean_brier_delta_vs_equal_chance": -0.010718430122397354,
-          "mean_log_loss_delta_vs_equal_chance": -0.04853377394157093,
+          "mean_brier_delta_vs_equal_chance": -0.010697142108289561,
+          "mean_log_loss_delta_vs_equal_chance": -0.04846299882491516,
           "brier_delta_bootstrap_95_interval": {
-            "lower": -0.013763907528385624,
-            "upper": -0.007615788663019897,
+            "lower": -0.013986227691408101,
+            "upper": -0.007631270460739241,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
           "log_loss_delta_bootstrap_95_interval": {
-            "lower": -0.061810651412084396,
-            "upper": -0.03530695818259022,
+            "lower": -0.06174086723203531,
+            "upper": -0.03612169411900356,
             "method": "Paired bootstrap resampling whole races; 1000 replicates",
             "limitation": "Exploratory descriptive interval; not independent model validation."
           },
@@ -29628,9 +29691,9 @@
             {
               "lower": 0.05,
               "upper": 0.1,
-              "runner_observations": 1787,
-              "mean_model_probability": 0.0812082629245658,
-              "observed_win_frequency": 0.07218802462227196
+              "runner_observations": 1799,
+              "mean_model_probability": 0.0812224379356304,
+              "observed_win_frequency": 0.07226236798221233
             },
             {
               "lower": 0.1,
@@ -29668,7 +29731,7 @@
   "current_field_checks": {
     "3c561f31225a0c57e61323455761ee9ef7bb231e62b4dd7279f2ae650cc78720": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T17:20:58.845698+00:00",
+      "runner_observed_at_utc": "2026-12-30T17:41:00.346084+00:00",
       "active_runner_ids": [
         "1018538",
         "1048202",
@@ -29682,11 +29745,11 @@
         "1191495"
       ],
       "active_runner_count": 10,
-      "checked_at_utc": "2026-12-30T17:21:23.688855+00:00"
+      "checked_at_utc": "2026-12-30T17:41:25.147660+00:00"
     },
     "ff2ca5afa261221efe9172c8bb385fe4c0b3a9aad2f920253aff37858e1969f1": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T17:20:59.136373+00:00",
+      "runner_observed_at_utc": "2026-12-30T17:41:00.210382+00:00",
       "active_runner_ids": [
         "1134762",
         "1179887",
@@ -29697,11 +29760,11 @@
         "1217882"
       ],
       "active_runner_count": 7,
-      "checked_at_utc": "2026-12-30T17:21:23.688855+00:00"
+      "checked_at_utc": "2026-12-30T17:41:25.147660+00:00"
     },
     "e8416b25e5b0b6f300e08934f7cc119e658993d43a88a6bc01a11103efbf9a0a": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T17:20:59.334180+00:00",
+      "runner_observed_at_utc": "2026-12-30T17:41:00.576483+00:00",
       "active_runner_ids": [
         "1018455",
         "1018928",
@@ -29718,11 +29781,11 @@
         "982838"
       ],
       "active_runner_count": 13,
-      "checked_at_utc": "2026-12-30T17:21:23.688855+00:00"
+      "checked_at_utc": "2026-12-30T17:41:25.147660+00:00"
     },
     "f3c211a131bad93b4cb2dbd564c62e27028c727a15df2d1c20b2e3d4fd02450a": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T17:20:59.687345+00:00",
+      "runner_observed_at_utc": "2026-12-30T17:41:00.443347+00:00",
       "active_runner_ids": [
         "1011604",
         "1039908",
@@ -29740,11 +29803,11 @@
         "1220694"
       ],
       "active_runner_count": 14,
-      "checked_at_utc": "2026-12-30T17:21:23.688855+00:00"
+      "checked_at_utc": "2026-12-30T17:41:25.147660+00:00"
     },
     "0a73f46394bc5f4bf35c6635c89f0707289128587fe5f5f65061f4cd595930f6": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T17:21:07.918474+00:00",
+      "runner_observed_at_utc": "2026-12-30T17:41:09.076884+00:00",
       "active_runner_ids": [
         "1027655",
         "1104156",
@@ -29760,11 +29823,11 @@
         "1233404"
       ],
       "active_runner_count": 12,
-      "checked_at_utc": "2026-12-30T17:21:23.688855+00:00"
+      "checked_at_utc": "2026-12-30T17:41:25.147660+00:00"
     },
     "990fb1f26cdb58bebe2d79c20e5fcc180adb703e4e931ffc3bfa666fbaaeafee": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T17:21:07.918474+00:00",
+      "runner_observed_at_utc": "2026-12-30T17:41:09.076884+00:00",
       "active_runner_ids": [
         "1099444",
         "1101394",
@@ -29774,11 +29837,11 @@
         "951392"
       ],
       "active_runner_count": 6,
-      "checked_at_utc": "2026-12-30T17:21:23.688855+00:00"
+      "checked_at_utc": "2026-12-30T17:41:25.147660+00:00"
     },
     "4bf8eecc362c53db3d5dc7898d405908460d392dd55426e73e982f8ac4b8f447": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T17:21:07.918474+00:00",
+      "runner_observed_at_utc": "2026-12-30T17:41:09.076884+00:00",
       "active_runner_ids": [
         "1212884",
         "1212897",
@@ -29791,11 +29854,11 @@
         "1236191"
       ],
       "active_runner_count": 9,
-      "checked_at_utc": "2026-12-30T17:21:23.688855+00:00"
+      "checked_at_utc": "2026-12-30T17:41:25.147660+00:00"
     },
     "eae9dc04e20cc53bbd368322df43e76816a7faa14aba1c7aeb77d6096a3c9716": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T17:21:07.918474+00:00",
+      "runner_observed_at_utc": "2026-12-30T17:41:09.076884+00:00",
       "active_runner_ids": [
         "1119520",
         "1138298",
@@ -29805,11 +29868,11 @@
         "1186558"
       ],
       "active_runner_count": 6,
-      "checked_at_utc": "2026-12-30T17:21:23.688855+00:00"
+      "checked_at_utc": "2026-12-30T17:41:25.147660+00:00"
     },
     "7513df1cd996353fc2bc2ac3c8159c7e649a345e89d4099ab37deaf15c49a8ba": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T17:21:07.918474+00:00",
+      "runner_observed_at_utc": "2026-12-30T17:41:09.076884+00:00",
       "active_runner_ids": [
         "1109705",
         "1144352",
@@ -29826,10 +29889,100 @@
         "891228"
       ],
       "active_runner_count": 13,
-      "checked_at_utc": "2026-12-30T17:21:23.688855+00:00"
+      "checked_at_utc": "2026-12-30T17:41:25.147660+00:00"
     }
   },
   "settled_forecasts": [
+    {
+      "record_sha256": "058e372cce074e19d8bdc7d3a3c3dcf8cfea05aa53a3211ea7bbca59ac7f2d26",
+      "race_id": "955533",
+      "racecourse": "Newcastle",
+      "race_name": "Chelmsford Now Included In ARC 1M Bonus Handicap",
+      "startUTC": "2026-12-30T16:55:00+00:00",
+      "generated_at_utc": "2026-12-30T00:33:23.954274+00:00",
+      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
+      "runners": [
+        {
+          "horse_id": "1020742",
+          "name": "Abruzzo Mia",
+          "model_probability": 0.08143874852271533,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1027669",
+          "name": "Jkr Cobbler",
+          "model_probability": 0.08448116839183491,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1063273",
+          "name": "Benacre",
+          "model_probability": 0.08728063228868957,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1095201",
+          "name": "Grand Traverse",
+          "model_probability": 0.07024128045953462,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1133481",
+          "name": "Philanthropist",
+          "model_probability": 0.08200817153487276,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1143512",
+          "name": "Atmosphere",
+          "model_probability": 0.08550653583814623,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1148909",
+          "name": "Flowstate",
+          "model_probability": 0.09447027418912679,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1161031",
+          "name": "Packetofbiscuits",
+          "model_probability": 0.09334808843392008,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1164843",
+          "name": "Lord Capulet",
+          "model_probability": 0.08246085575277408,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1181812",
+          "name": "Bowfell",
+          "model_probability": 0.082968861507188,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1181950",
+          "name": "Dagger Strike",
+          "model_probability": 0.07776857722929406,
+          "equal_chance_reference": 0.08333333333333333
+        },
+        {
+          "horse_id": "1199626",
+          "name": "Hassaniya",
+          "model_probability": 0.07802680585190352,
+          "equal_chance_reference": 0.08333333333333333
+        }
+      ],
+      "winner_horse_id": "1143512",
+      "result_verification": "TWO_PUBLISHER_CORROBORATED",
+      "result_recheck_status": "NOT_RECHECKED",
+      "result_last_checked_at_utc": "2026-12-30T17:41:25.147660+00:00",
+      "publication_gate": "BLOCKED",
+      "model_validation": "UNVALIDATED",
+      "research_only": true
+    },
     {
       "record_sha256": "f16282cae68df89881fef8e27cd7987eb11c43c5ad3fd736bc3fab6e391418f6",
       "race_id": "955531",
@@ -31209,70 +31362,16 @@
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
-    },
-    {
-      "record_sha256": "32744562bfd89d8e58afed9ca14fe897c10febb6bb23f441e354cee4eb25e95b",
-      "race_id": "955235",
-      "racecourse": "Wolverhampton",
-      "race_name": "Midnite Built Different Handicap",
-      "startUTC": "2026-12-26T17:00:00+00:00",
-      "generated_at_utc": "2026-12-26T00:10:32.395120+00:00",
-      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-      "runners": [
-        {
-          "horse_id": "1036232",
-          "name": "Witch Hunter",
-          "model_probability": 0.144423874394927,
-          "equal_chance_reference": 0.16666666666666666
-        },
-        {
-          "horse_id": "1068780",
-          "name": "King's Code",
-          "model_probability": 0.13473167098326788,
-          "equal_chance_reference": 0.16666666666666666
-        },
-        {
-          "horse_id": "1147664",
-          "name": "Canvas",
-          "model_probability": 0.21454691606001494,
-          "equal_chance_reference": 0.16666666666666666
-        },
-        {
-          "horse_id": "1183538",
-          "name": "McMurray",
-          "model_probability": 0.15751746831867414,
-          "equal_chance_reference": 0.16666666666666666
-        },
-        {
-          "horse_id": "1189341",
-          "name": "Sunset On Leros",
-          "model_probability": 0.15563854679152833,
-          "equal_chance_reference": 0.16666666666666666
-        },
-        {
-          "horse_id": "1190427",
-          "name": "Kenergy",
-          "model_probability": 0.19314152345158764,
-          "equal_chance_reference": 0.16666666666666666
-        }
-      ],
-      "winner_horse_id": "1147664",
-      "result_verification": "TWO_PUBLISHER_CORROBORATED",
-      "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-28T11:44:29.014153+00:00",
-      "publication_gate": "BLOCKED",
-      "model_validation": "UNVALIDATED",
-      "research_only": true
     }
   ],
   "settled_history_limit": 20,
   "race_cycle_audit": {
-    "checked_at_utc": "2026-12-30T17:21:23.688855+00:00",
+    "checked_at_utc": "2026-12-30T17:41:25.147660+00:00",
     "race_date_uk": "2026-12-30",
     "collection_scope": "CURRENT_AND_NEXT_UK_DAY",
-    "upcoming_observed_races": 30,
+    "upcoming_observed_races": 29,
     "upcoming_form_forecasts": 9,
-    "next_observed_start_utc": "2026-12-30T17:25:00+00:00",
+    "next_observed_start_utc": "2026-12-30T17:55:00+00:00",
     "status": "UPCOMING_FORECASTS_AVAILABLE"
   },
   "limitations": [
