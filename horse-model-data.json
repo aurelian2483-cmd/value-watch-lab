@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-30T09:58:35.228113+00:00",
+  "generated_at_utc": "2026-12-30T16:01:57.256251+00:00",
   "research_only": true,
   "publication_gate": "BLOCKED",
   "model_validation": "UNVALIDATED",
@@ -9,8 +9,8 @@
   "secondary_source_audit": {
     "provider": "The Racing API",
     "connection_status": "CONNECTED",
-    "schedule_matches": 52,
-    "result_rows_cached": 1969,
+    "schedule_matches": 33,
+    "result_rows_cached": 1983,
     "errors": [],
     "verification_scope": "Second-publisher corroboration only; independent underlying data origin and timestamp attestation are not established."
   },
@@ -20,949 +20,92 @@
     "races_received": 23,
     "races_enriched": 23,
     "superseded_racecards": [],
-    "active_runner_observations": 223,
-    "non_runner_observations": 6,
-    "pre_event_races": 23,
+    "active_runner_observations": 221,
+    "non_runner_observations": 8,
+    "pre_event_races": 7,
     "errors": [],
     "publication_gate": "BLOCKED",
     "model_validation": "UNVALIDATED",
-    "collection_completed_at_utc": "2026-12-30T09:58:16.751038+00:00"
+    "collection_completed_at_utc": "2026-12-30T16:01:31.693505+00:00"
   },
-  "race_count": 52,
+  "race_count": 49,
   "reference_baseline_audit": {
     "status": "REFERENCE_BENCHMARKS_ONLY",
     "model": "EQUAL_CHANCE_REFERENCE_V1",
-    "available_references": 52,
+    "available_references": 33,
     "new_archived_records": 0,
-    "skipped": [],
+    "skipped": [
+      {
+        "race_id": "955516",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955523",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955517",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955524",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955518",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955525",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955519",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955526",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955520",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955527",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955521",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955528",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955530",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955522",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955529",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      },
+      {
+        "race_id": "955531",
+        "reason": "NOT_CONFIRMED_PRE_EVENT_WITH_5_MINUTE_BUFFER"
+      }
+    ],
     "reference_only": true,
     "publication_gate": "BLOCKED",
     "independent_schedule_verification": "NOT_CONNECTED",
     "official_challenge": "0/100"
   },
   "form_forecasts": [
-    {
-      "schema_version": 1,
-      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-      "race_id": "955530",
-      "racecourse": "Newcastle",
-      "race_name": "Midnite A Next Generation Betting App Handicap",
-      "startUTC": "2026-12-30T15:20:00+00:00",
-      "source": "https://www.sportinglife.com/racing/racecards/2026-12-30/newcastle/racecard/955530/midnite-a-next-generation-betting-app-handicap",
-      "generated_at_utc": "2026-12-30T00:33:23.954274+00:00",
-      "parameters": {
-        "minimum_form_runs": 3,
-        "maximum_form_runs": 6,
-        "maximum_age_days": 730,
-        "recency_half_life_days": 90,
-        "neutral_prior_runs": 5,
-        "softmax_temperature_inverse": 2,
-        "capture_buffer_minutes": 5,
-        "maximum_runner_age_minutes": 30
-      },
-      "runners": [
-        {
-          "horse_id": "1074435",
-          "name": "It's All About You",
-          "form_features": {
-            "usable_runs": 4,
-            "weighted_finish_percentile": 0.2896652993604782,
-            "shrunk_form_strength": 0.45574371575034744,
-            "history": [
-              {
-                "race_id": "943405",
-                "date": "2026-10-14",
-                "position": 7,
-                "field_size": 10,
-                "finish_percentile": 0.3333333333333333,
-                "recency_weight": 0.55265246928962
-              },
-              {
-                "race_id": "936436",
-                "date": "2026-09-03",
-                "position": 3,
-                "field_size": 4,
-                "finish_percentile": 0.3333333333333333,
-                "recency_weight": 0.4030103761616688
-              },
-              {
-                "race_id": "922207",
-                "date": "2026-06-13",
-                "position": 8,
-                "field_size": 9,
-                "finish_percentile": 0.125,
-                "recency_weight": 0.2143109957132682
-              },
-              {
-                "race_id": "916016",
-                "date": "2026-05-08",
-                "position": 13,
-                "field_size": 17,
-                "finish_percentile": 0.25,
-                "recency_weight": 0.16241736329396977
-              }
-            ]
-          },
-          "model_probability": 0.1330414967752146,
-          "equal_chance_reference": 0.14285714285714285
-        },
-        {
-          "horse_id": "1099205",
-          "name": "High Point",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.21413203995105665,
-            "shrunk_form_strength": 0.3755009350155868,
-            "history": [
-              {
-                "race_id": "953056",
-                "date": "2026-12-12",
-                "position": 10,
-                "field_size": 14,
-                "finish_percentile": 0.3076923076923077,
-                "recency_weight": 0.8705505632961241
-              },
-              {
-                "race_id": "950223",
-                "date": "2026-11-25",
-                "position": 10,
-                "field_size": 12,
-                "finish_percentile": 0.18181818181818182,
-                "recency_weight": 0.7637175654573216
-              },
-              {
-                "race_id": "947713",
-                "date": "2026-11-06",
-                "position": 14,
-                "field_size": 14,
-                "finish_percentile": 0.0,
-                "recency_weight": 0.6597539553864471
-              },
-              {
-                "race_id": "944382",
-                "date": "2026-10-20",
-                "position": 9,
-                "field_size": 9,
-                "finish_percentile": 0.0,
-                "recency_weight": 0.5787896830493259
-              },
-              {
-                "race_id": "942812",
-                "date": "2026-10-10",
-                "position": 8,
-                "field_size": 12,
-                "finish_percentile": 0.36363636363636365,
-                "recency_weight": 0.5358867312681466
-              },
-              {
-                "race_id": "938819",
-                "date": "2026-09-17",
-                "position": 6,
-                "field_size": 11,
-                "finish_percentile": 0.5,
-                "recency_weight": 0.4488932925326847
-              }
-            ]
-          },
-          "model_probability": 0.11331545017491014,
-          "equal_chance_reference": 0.14285714285714285
-        },
-        {
-          "horse_id": "1123074",
-          "name": "Jujubella",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.5173482618786537,
-            "shrunk_form_strength": 0.5063251379836492,
-            "history": [
-              {
-                "race_id": "951923",
-                "date": "2026-12-05",
-                "position": 10,
-                "field_size": 11,
-                "finish_percentile": 0.1,
-                "recency_weight": 0.8248605943353025
-              },
-              {
-                "race_id": "944361",
-                "date": "2026-10-16",
-                "position": 5,
-                "field_size": 12,
-                "finish_percentile": 0.6363636363636364,
-                "recency_weight": 0.5612310241546865
-              },
-              {
-                "race_id": "941148",
-                "date": "2026-10-01",
-                "position": 1,
-                "field_size": 11,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.5
-              },
-              {
-                "race_id": "937365",
-                "date": "2026-09-05",
-                "position": 2,
-                "field_size": 6,
-                "finish_percentile": 0.8,
-                "recency_weight": 0.40926610976499084
-              },
-              {
-                "race_id": "930252",
-                "date": "2026-07-30",
-                "position": 14,
-                "field_size": 17,
-                "finish_percentile": 0.1875,
-                "recency_weight": 0.3077861033362291
-              },
-              {
-                "race_id": "927275",
-                "date": "2026-07-11",
-                "position": 3,
-                "field_size": 6,
-                "finish_percentile": 0.6,
-                "recency_weight": 0.2658876897344409
-              }
-            ]
-          },
-          "model_probability": 0.14720466978189156,
-          "equal_chance_reference": 0.14285714285714285
-        },
-        {
-          "horse_id": "1143094",
-          "name": "Titainium",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.5881461748046428,
-            "shrunk_form_strength": 0.5396521493589794,
-            "history": [
-              {
-                "race_id": "954219",
-                "date": "2026-12-19",
-                "position": 3,
-                "field_size": 7,
-                "finish_percentile": 0.6666666666666666,
-                "recency_weight": 0.9187713517408406
-              },
-              {
-                "race_id": "951546",
-                "date": "2026-12-03",
-                "position": 5,
-                "field_size": 10,
-                "finish_percentile": 0.5555555555555556,
-                "recency_weight": 0.8122523963562356
-              },
-              {
-                "race_id": "949656",
-                "date": "2026-11-21",
-                "position": 9,
-                "field_size": 13,
-                "finish_percentile": 0.3333333333333333,
-                "recency_weight": 0.7405487761432821
-              },
-              {
-                "race_id": "947515",
-                "date": "2026-11-07",
-                "position": 2,
-                "field_size": 11,
-                "finish_percentile": 0.9,
-                "recency_weight": 0.6648547568080159
-              },
-              {
-                "race_id": "944384",
-                "date": "2026-10-20",
-                "position": 4,
-                "field_size": 12,
-                "finish_percentile": 0.7272727272727273,
-                "recency_weight": 0.5787896830493259
-              },
-              {
-                "race_id": "934641",
-                "date": "2026-08-24",
-                "position": 9,
-                "field_size": 11,
-                "finish_percentile": 0.2,
-                "recency_weight": 0.37313711607747774
-              }
-            ]
-          },
-          "model_probability": 0.15735083853511014,
-          "equal_chance_reference": 0.14285714285714285
-        },
-        {
-          "horse_id": "1153823",
-          "name": "West Tyrone",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.6947713349465371,
-            "shrunk_form_strength": 0.5708710692369843,
-            "history": [
-              {
-                "race_id": "950179",
-                "date": "2026-11-21",
-                "position": 1,
-                "field_size": 9,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.7405487761432821
-              },
-              {
-                "race_id": "945966",
-                "date": "2026-10-29",
-                "position": 3,
-                "field_size": 10,
-                "finish_percentile": 0.7777777777777778,
-                "recency_weight": 0.6203314226820597
-              },
-              {
-                "race_id": "942389",
-                "date": "2026-10-08",
-                "position": 10,
-                "field_size": 12,
-                "finish_percentile": 0.18181818181818182,
-                "recency_weight": 0.5276955701815529
-              },
-              {
-                "race_id": "937799",
-                "date": "2026-09-11",
-                "position": 7,
-                "field_size": 11,
-                "finish_percentile": 0.4,
-                "recency_weight": 0.4286219914265364
-              },
-              {
-                "race_id": "932256",
-                "date": "2026-08-10",
-                "position": 1,
-                "field_size": 11,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.3349974972043391
-              },
-              {
-                "race_id": "921345",
-                "date": "2026-06-09",
-                "position": 3,
-                "field_size": 10,
-                "finish_percentile": 0.7777777777777778,
-                "recency_weight": 0.20780947403569694
-              }
-            ]
-          },
-          "model_probability": 0.16748868426563784,
-          "equal_chance_reference": 0.14285714285714285
-        },
-        {
-          "horse_id": "1181668",
-          "name": "Circle Of Trust",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.3565439544482823,
-            "shrunk_form_strength": 0.45432309090914913,
-            "history": [
-              {
-                "race_id": "954005",
-                "date": "2026-12-18",
-                "position": 9,
-                "field_size": 12,
-                "finish_percentile": 0.2727272727272727,
-                "recency_weight": 0.9117224885582168
-              },
-              {
-                "race_id": "940734",
-                "date": "2026-09-29",
-                "position": 9,
-                "field_size": 10,
-                "finish_percentile": 0.1111111111111111,
-                "recency_weight": 0.49235737646721567
-              },
-              {
-                "race_id": "932080",
-                "date": "2026-08-08",
-                "position": 10,
-                "field_size": 12,
-                "finish_percentile": 0.18181818181818182,
-                "recency_weight": 0.32987697769322355
-              },
-              {
-                "race_id": "923455",
-                "date": "2026-06-20",
-                "position": 1,
-                "field_size": 8,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.22618192615817884
-              },
-              {
-                "race_id": "921337",
-                "date": "2026-06-05",
-                "position": 2,
-                "field_size": 9,
-                "finish_percentile": 0.875,
-                "recency_weight": 0.20150518808083442
-              },
-              {
-                "race_id": "917325",
-                "date": "2026-05-17",
-                "position": 9,
-                "field_size": 14,
-                "finish_percentile": 0.38461538461538464,
-                "recency_weight": 0.17407461983359304
-              }
-            ]
-          },
-          "model_probability": 0.13266402915856126,
-          "equal_chance_reference": 0.14285714285714285
-        },
-        {
-          "horse_id": "982594",
-          "name": "Clansman",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.5393521252366293,
-            "shrunk_form_strength": 0.512167591308163,
-            "history": [
-              {
-                "race_id": "951750",
-                "date": "2026-12-04",
-                "position": 2,
-                "field_size": 10,
-                "finish_percentile": 0.8888888888888888,
-                "recency_weight": 0.8185322195299817
-              },
-              {
-                "race_id": "941148",
-                "date": "2026-10-01",
-                "position": 8,
-                "field_size": 11,
-                "finish_percentile": 0.3,
-                "recency_weight": 0.5
-              },
-              {
-                "race_id": "935650",
-                "date": "2026-08-29",
-                "position": 7,
-                "field_size": 8,
-                "finish_percentile": 0.14285714285714285,
-                "recency_weight": 0.38778619045843365
-              },
-              {
-                "race_id": "924713",
-                "date": "2026-06-27",
-                "position": 17,
-                "field_size": 20,
-                "finish_percentile": 0.15789473684210525,
-                "recency_weight": 0.2387104009776041
-              },
-              {
-                "race_id": "914466",
-                "date": "2026-04-29",
-                "position": 1,
-                "field_size": 5,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.15154075835169306
-              },
-              {
-                "race_id": "912890",
-                "date": "2026-04-20",
-                "position": 3,
-                "field_size": 6,
-                "finish_percentile": 0.6,
-                "recency_weight": 0.1413925271046366
-              }
-            ]
-          },
-          "model_probability": 0.14893483130867452,
-          "equal_chance_reference": 0.14285714285714285
-        }
-      ],
-      "runner_source_sha256": "8d8d843c2e3fdf5c398824c4c69fa3754c78a6b73cec8131ab4b66e748292fde",
-      "runner_observed_at_utc": "2026-12-30T00:32:59.128616+00:00",
-      "active_runner_count": 7,
-      "research_only": true,
-      "reference_only": false,
-      "model_validation": "UNVALIDATED",
-      "publication_gate": "BLOCKED",
-      "challenge_eligible": 0,
-      "independent_timestamp_attested": false,
-      "independent_schedule_verified": false,
-      "schedule_cross_checked": true,
-      "secondary_schedule_receipt": {
-        "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
-        "sha256": "2e569297627c83a0b921223edc484b7b094be6288de3930294f99e7efe11b270",
-        "observed_at_utc": "2026-12-30T00:33:18.124585+00:00",
-        "rate_limit_retries": 0
-      },
-      "historical_first_availability_verified": false,
-      "odds": null,
-      "expected_value": null,
-      "limitation": "Untrained, uncalibrated form heuristic; parameters are exploratory. Ignores class, distance, going, weight, draw and trainer/jockey effects. Not verified betting value.",
-      "revision_of": "4df9823e91189d5b3c3beec57da9c3f055557471467bb328acd6e6b90df30a8a",
-      "record_sha256": "13c5bb46ce4ff80be29af5b16b6ee7569fa1e431910af6b508bfd7f5cfb97e14"
-    },
-    {
-      "schema_version": 1,
-      "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-      "race_id": "955531",
-      "racecourse": "Newcastle",
-      "race_name": "ARC 1M Bonus Nursery",
-      "startUTC": "2026-12-30T15:55:00+00:00",
-      "source": "https://www.sportinglife.com/racing/racecards/2026-12-30/newcastle/racecard/955531/arc-1m-bonus-nursery",
-      "generated_at_utc": "2026-12-30T00:33:23.954274+00:00",
-      "parameters": {
-        "minimum_form_runs": 3,
-        "maximum_form_runs": 6,
-        "maximum_age_days": 730,
-        "recency_half_life_days": 90,
-        "neutral_prior_runs": 5,
-        "softmax_temperature_inverse": 2,
-        "capture_buffer_minutes": 5,
-        "maximum_runner_age_minutes": 30
-      },
-      "runners": [
-        {
-          "horse_id": "1221410",
-          "name": "Thai Ginger",
-          "form_features": {
-            "usable_runs": 3,
-            "weighted_finish_percentile": 0.6416163633026088,
-            "shrunk_form_strength": 0.5260496380636702,
-            "history": [
-              {
-                "race_id": "951338",
-                "date": "2026-12-02",
-                "position": 3,
-                "field_size": 9,
-                "finish_percentile": 0.75,
-                "recency_weight": 0.8060207523233376
-              },
-              {
-                "race_id": "917324",
-                "date": "2026-05-17",
-                "position": 4,
-                "field_size": 6,
-                "finish_percentile": 0.4,
-                "recency_weight": 0.17407461983359304
-              },
-              {
-                "race_id": "913886",
-                "date": "2026-04-25",
-                "position": 5,
-                "field_size": 7,
-                "finish_percentile": 0.3333333333333333,
-                "recency_weight": 0.1469434882854511
-              }
-            ]
-          },
-          "model_probability": 0.11473283159967175,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1223639",
-          "name": "Lion's Den",
-          "form_features": {
-            "usable_runs": 3,
-            "weighted_finish_percentile": 0.6573225046563042,
-            "shrunk_form_strength": 0.5420604837029791,
-            "history": [
-              {
-                "race_id": "950782",
-                "date": "2026-11-28",
-                "position": 7,
-                "field_size": 12,
-                "finish_percentile": 0.45454545454545453,
-                "recency_weight": 0.7815686173483609
-              },
-              {
-                "race_id": "944543",
-                "date": "2026-10-17",
-                "position": 1,
-                "field_size": 7,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.5655701084185465
-              },
-              {
-                "race_id": "940131",
-                "date": "2026-09-25",
-                "position": 6,
-                "field_size": 13,
-                "finish_percentile": 0.5833333333333334,
-                "recency_weight": 0.4774208019552083
-              }
-            ]
-          },
-          "model_probability": 0.11846622671594616,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1227389",
-          "name": "Court Legend",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.6489724558686424,
-            "shrunk_form_strength": 0.5487169092693371,
-            "history": [
-              {
-                "race_id": "949653",
-                "date": "2026-11-21",
-                "position": 4,
-                "field_size": 9,
-                "finish_percentile": 0.625,
-                "recency_weight": 0.7405487761432821
-              },
-              {
-                "race_id": "938613",
-                "date": "2026-09-16",
-                "position": 3,
-                "field_size": 5,
-                "finish_percentile": 0.5,
-                "recency_weight": 0.44544935907016964
-              },
-              {
-                "race_id": "935660",
-                "date": "2026-08-30",
-                "position": 1,
-                "field_size": 9,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.39078430867418046
-              },
-              {
-                "race_id": "932801",
-                "date": "2026-08-13",
-                "position": 2,
-                "field_size": 10,
-                "finish_percentile": 0.8888888888888888,
-                "recency_weight": 0.3428276925231832
-              },
-              {
-                "race_id": "927605",
-                "date": "2026-07-10",
-                "position": 10,
-                "field_size": 12,
-                "finish_percentile": 0.18181818181818182,
-                "recency_weight": 0.26384778509077644
-              },
-              {
-                "race_id": "925342",
-                "date": "2026-07-01",
-                "position": 5,
-                "field_size": 11,
-                "finish_percentile": 0.6,
-                "recency_weight": 0.24617868823360783
-              }
-            ]
-          },
-          "model_probability": 0.12005389470151101,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1229341",
-          "name": "Bullrider",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.5366314942765809,
-            "shrunk_form_strength": 0.5125267382116409,
-            "history": [
-              {
-                "race_id": "950782",
-                "date": "2026-11-28",
-                "position": 8,
-                "field_size": 12,
-                "finish_percentile": 0.36363636363636365,
-                "recency_weight": 0.7815686173483609
-              },
-              {
-                "race_id": "941442",
-                "date": "2026-09-30",
-                "position": 6,
-                "field_size": 13,
-                "finish_percentile": 0.5833333333333334,
-                "recency_weight": 0.49616397313147176
-              },
-              {
-                "race_id": "938807",
-                "date": "2026-09-17",
-                "position": 6,
-                "field_size": 11,
-                "finish_percentile": 0.5,
-                "recency_weight": 0.4488932925326847
-              },
-              {
-                "race_id": "931653",
-                "date": "2026-08-06",
-                "position": 5,
-                "field_size": 8,
-                "finish_percentile": 0.42857142857142855,
-                "recency_weight": 0.32483472658793955
-              },
-              {
-                "race_id": "929896",
-                "date": "2026-07-27",
-                "position": 3,
-                "field_size": 12,
-                "finish_percentile": 0.8181818181818182,
-                "recency_weight": 0.30075625902052916
-              },
-              {
-                "race_id": "925336",
-                "date": "2026-07-01",
-                "position": 2,
-                "field_size": 8,
-                "finish_percentile": 0.8571428571428571,
-                "recency_weight": 0.24617868823360783
-              }
-            ]
-          },
-          "model_probability": 0.11167137677632752,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1231248",
-          "name": "Longshanks Luke",
-          "form_features": {
-            "usable_runs": 6,
-            "weighted_finish_percentile": 0.4160975212772623,
-            "shrunk_form_strength": 0.46724648746879055,
-            "history": [
-              {
-                "race_id": "954002",
-                "date": "2026-12-18",
-                "position": 5,
-                "field_size": 6,
-                "finish_percentile": 0.2,
-                "recency_weight": 0.9117224885582168
-              },
-              {
-                "race_id": "950786",
-                "date": "2026-11-28",
-                "position": 7,
-                "field_size": 9,
-                "finish_percentile": 0.25,
-                "recency_weight": 0.7815686173483609
-              },
-              {
-                "race_id": "944194",
-                "date": "2026-10-19",
-                "position": 1,
-                "field_size": 6,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.5743491774985174
-              },
-              {
-                "race_id": "932444",
-                "date": "2026-08-11",
-                "position": 4,
-                "field_size": 6,
-                "finish_percentile": 0.4,
-                "recency_weight": 0.3375874865420475
-              },
-              {
-                "race_id": "931413",
-                "date": "2026-08-05",
-                "position": 4,
-                "field_size": 8,
-                "finish_percentile": 0.5714285714285714,
-                "recency_weight": 0.3223425771098948
-              },
-              {
-                "race_id": "927806",
-                "date": "2026-07-15",
-                "position": 8,
-                "field_size": 10,
-                "finish_percentile": 0.2222222222222222,
-                "recency_weight": 0.2742062449236565
-              }
-            ]
-          },
-          "model_probability": 0.10200276501103864,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1232547",
-          "name": "Friendly Force",
-          "form_features": {
-            "usable_runs": 4,
-            "weighted_finish_percentile": 0.5119559868899689,
-            "shrunk_form_strength": 0.5037773759404783,
-            "history": [
-              {
-                "race_id": "953825",
-                "date": "2026-12-17",
-                "position": 3,
-                "field_size": 7,
-                "finish_percentile": 0.6666666666666666,
-                "recency_weight": 0.9047277046327152
-              },
-              {
-                "race_id": "944582",
-                "date": "2026-10-21",
-                "position": 5,
-                "field_size": 8,
-                "finish_percentile": 0.42857142857142855,
-                "recency_weight": 0.5832645197880583
-              },
-              {
-                "race_id": "937081",
-                "date": "2026-09-26",
-                "position": 5,
-                "field_size": 10,
-                "finish_percentile": 0.5555555555555556,
-                "recency_weight": 0.4811119184470726
-              },
-              {
-                "race_id": "933204",
-                "date": "2026-08-12",
-                "position": 10,
-                "field_size": 12,
-                "finish_percentile": 0.18181818181818182,
-                "recency_weight": 0.3401975000435942
-              }
-            ]
-          },
-          "model_probability": 0.10973426801038005,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1234514",
-          "name": "Huwa Baree",
-          "form_features": {
-            "usable_runs": 4,
-            "weighted_finish_percentile": 0.5322948236783583,
-            "shrunk_form_strength": 0.5098612780311377,
-            "history": [
-              {
-                "race_id": "953825",
-                "date": "2026-12-17",
-                "position": 6,
-                "field_size": 7,
-                "finish_percentile": 0.16666666666666666,
-                "recency_weight": 0.9047277046327152
-              },
-              {
-                "race_id": "942989",
-                "date": "2026-10-12",
-                "position": 4,
-                "field_size": 11,
-                "finish_percentile": 0.7,
-                "recency_weight": 0.5442050397551315
-              },
-              {
-                "race_id": "936653",
-                "date": "2026-09-04",
-                "position": 4,
-                "field_size": 12,
-                "finish_percentile": 0.7272727272727273,
-                "recency_weight": 0.40612619817811774
-              },
-              {
-                "race_id": "933392",
-                "date": "2026-08-13",
-                "position": 1,
-                "field_size": 11,
-                "finish_percentile": 1.0,
-                "recency_weight": 0.3428276925231832
-              }
-            ]
-          },
-          "model_probability": 0.11107764952256162,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1235282",
-          "name": "Mad Jack",
-          "form_features": {
-            "usable_runs": 3,
-            "weighted_finish_percentile": 0.2002643448414813,
-            "shrunk_form_strength": 0.44198458464321594,
-            "history": [
-              {
-                "race_id": "938807",
-                "date": "2026-09-17",
-                "position": 10,
-                "field_size": 11,
-                "finish_percentile": 0.1,
-                "recency_weight": 0.4488932925326847
-              },
-              {
-                "race_id": "936443",
-                "date": "2026-09-03",
-                "position": 8,
-                "field_size": 9,
-                "finish_percentile": 0.125,
-                "recency_weight": 0.4030103761616688
-              },
-              {
-                "race_id": "933266",
-                "date": "2026-08-15",
-                "position": 8,
-                "field_size": 13,
-                "finish_percentile": 0.4166666666666667,
-                "recency_weight": 0.3481492396671861
-              }
-            ]
-          },
-          "model_probability": 0.09697722093631497,
-          "equal_chance_reference": 0.1111111111111111
-        },
-        {
-          "horse_id": "1240251",
-          "name": "One Flash",
-          "form_features": {
-            "usable_runs": 3,
-            "weighted_finish_percentile": 0.6171325833502398,
-            "shrunk_form_strength": 0.5284448399063029,
-            "history": [
-              {
-                "race_id": "944555",
-                "date": "2026-10-20",
-                "position": 6,
-                "field_size": 13,
-                "finish_percentile": 0.5833333333333334,
-                "recency_weight": 0.5787896830493259
-              },
-              {
-                "race_id": "942970",
-                "date": "2026-10-11",
-                "position": 2,
-                "field_size": 7,
-                "finish_percentile": 0.8333333333333334,
-                "recency_weight": 0.540029869446153
-              },
-              {
-                "race_id": "940554",
-                "date": "2026-09-27",
-                "position": 8,
-                "field_size": 13,
-                "finish_percentile": 0.4166666666666667,
-                "recency_weight": 0.48483157232335894
-              }
-            ]
-          },
-          "model_probability": 0.11528376672624838,
-          "equal_chance_reference": 0.1111111111111111
-        }
-      ],
-      "runner_source_sha256": "0e7e736abbc6b304d95ccd3925436c2b786ea0c6d44bae0f1214febf260fbe39",
-      "runner_observed_at_utc": "2026-12-30T00:32:59.947020+00:00",
-      "active_runner_count": 9,
-      "research_only": true,
-      "reference_only": false,
-      "model_validation": "UNVALIDATED",
-      "publication_gate": "BLOCKED",
-      "challenge_eligible": 0,
-      "independent_timestamp_attested": false,
-      "independent_schedule_verified": false,
-      "schedule_cross_checked": true,
-      "secondary_schedule_receipt": {
-        "url": "https://api.theracingapi.com/v1/racecards/free?day=today&region_codes=gb&region_codes=ire&limit=100&skip=0",
-        "sha256": "2e569297627c83a0b921223edc484b7b094be6288de3930294f99e7efe11b270",
-        "observed_at_utc": "2026-12-30T00:33:18.124585+00:00",
-        "rate_limit_retries": 0
-      },
-      "historical_first_availability_verified": false,
-      "odds": null,
-      "expected_value": null,
-      "limitation": "Untrained, uncalibrated form heuristic; parameters are exploratory. Ignores class, distance, going, weight, draw and trainer/jockey effects. Not verified betting value.",
-      "revision_of": "860f8d60328851e60736cb84276c521f4cc7c48d7c54b2246928b29b3a9a5998",
-      "record_sha256": "f16282cae68df89881fef8e27cd7987eb11c43c5ad3fd736bc3fab6e391418f6"
-    },
     {
       "schema_version": 1,
       "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
@@ -8101,7 +7244,7 @@
   ],
   "form_model_audit": {
     "model": "FORM_PERCENTILE_SOFTMAX_RESEARCH_V1",
-    "generated_forecasts": 13,
+    "generated_forecasts": 11,
     "new_archived_records": 0,
     "archived_records": 821,
     "skipped": [
@@ -8154,12 +7297,20 @@
         "reason": "OUTSIDE_ALL_WEATHER_SCOPE"
       },
       {
+        "race_id": "955530",
+        "reason": "NOT_PRE_EVENT_WITH_BUFFER"
+      },
+      {
         "race_id": "955522",
         "reason": "OUTSIDE_ALL_WEATHER_SCOPE"
       },
       {
         "race_id": "955529",
         "reason": "OUTSIDE_ALL_WEATHER_SCOPE"
+      },
+      {
+        "race_id": "955531",
+        "reason": "NOT_PRE_EVENT_WITH_BUFFER"
       },
       {
         "race_id": "955532",
@@ -8210,19 +7361,11 @@
         "reason": "OUTSIDE_ALL_WEATHER_SCOPE"
       },
       {
-        "race_id": "955918",
-        "reason": "OUTSIDE_ALL_WEATHER_SCOPE"
-      },
-      {
         "race_id": "955911",
         "reason": "INSUFFICIENT_FORM_FOR_FULL_FIELD"
       },
       {
         "race_id": "955307",
-        "reason": "OUTSIDE_ALL_WEATHER_SCOPE"
-      },
-      {
-        "race_id": "955926",
         "reason": "OUTSIDE_ALL_WEATHER_SCOPE"
       },
       {
@@ -8247,10 +7390,6 @@
       },
       {
         "race_id": "955309",
-        "reason": "OUTSIDE_ALL_WEATHER_SCOPE"
-      },
-      {
-        "race_id": "955928",
         "reason": "OUTSIDE_ALL_WEATHER_SCOPE"
       },
       {
@@ -17251,7 +16390,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00"
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
       },
       {
         "record_sha256": "f867de78fc6bc496baeb9e3860064a74e0ad167a19cefc9ad46c29b6d4308966",
@@ -17275,7 +16414,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00"
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
       },
       {
         "record_sha256": "cf36131dfc51c2b47b95e377636bea0cd14281a8dcb1e79b68104e2ff71f13c6",
@@ -17299,7 +16438,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00"
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
       },
       {
         "record_sha256": "6d763e4e6a6798b53a1239d5a1057ff77e8ad88279f6e87fe4d3386948dd4f2e",
@@ -17323,7 +16462,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00"
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
       },
       {
         "record_sha256": "70e38e237d40abb9b4f990f3009861bceb01ef6308e96f8242821cd57ae4972e",
@@ -17347,7 +16486,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00"
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
       },
       {
         "record_sha256": "0aa55d0996dd2e75cf5c3c85a0929ca025bc56b814a8147cbca4fb11380e9067",
@@ -17371,7 +16510,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T09:27:31.712409+00:00"
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
       },
       {
         "record_sha256": "721392727999a8b671a72041bbf37dbcb2870522eed409fb31c5d0ba0abdc800",
@@ -17395,7 +16534,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
       },
       {
         "record_sha256": "6124dfc476dee409c6e3528fe771f60e0980c0ef46a8274129215a6580d9b055",
@@ -17419,7 +16558,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
       },
       {
         "record_sha256": "d9712b5fb2dc3bc0b85d7a0b1b585782b2a24b7dbba02a0ec5fc34ab1c73cb5a",
@@ -17443,7 +16582,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
       },
       {
         "record_sha256": "827f5a075abaa803791ff47f346c55b248fa633a6a9b04945504e8dda78374a3",
@@ -17467,13 +16606,13 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
       }
     ],
     "pending": [
       {
         "race_id": "955530",
-        "reason": "WAITING_FOR_FINAL_RESULT"
+        "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
       },
       {
         "race_id": "955531",
@@ -17604,31 +16743,31 @@
       },
       {
         "race_id": "950930",
-        "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
+        "reason": "DEFERRED_RESULT_BATCH_LIMIT"
       },
       {
         "race_id": "950789",
-        "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
+        "reason": "DEFERRED_RESULT_BATCH_LIMIT"
       },
       {
         "race_id": "950413",
-        "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
+        "reason": "DEFERRED_RESULT_BATCH_LIMIT"
       },
       {
         "race_id": "949833",
-        "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
+        "reason": "DEFERRED_RESULT_BATCH_LIMIT"
       },
       {
         "race_id": "949834",
-        "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
+        "reason": "DEFERRED_RESULT_BATCH_LIMIT"
       },
       {
         "race_id": "950390",
-        "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
+        "reason": "DEFERRED_RESULT_BATCH_LIMIT"
       },
       {
         "race_id": "949648",
-        "reason": "VOID_FIELD_CHANGED_AFTER_CAPTURE"
+        "reason": "DEFERRED_RESULT_BATCH_LIMIT"
       },
       {
         "race_id": "949413",
@@ -31030,7 +30169,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00",
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
         "cross_source_evidence": {
           "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
           "record_sha256": "c4051c728870da0d48bea4bf2bca588430bb8f4fb3dd02504de1656be5e1198e",
@@ -31073,7 +30212,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00",
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
         "cross_source_evidence": {
           "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
           "record_sha256": "f867de78fc6bc496baeb9e3860064a74e0ad167a19cefc9ad46c29b6d4308966",
@@ -31116,7 +30255,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00",
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
         "cross_source_evidence": {
           "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
           "record_sha256": "cf36131dfc51c2b47b95e377636bea0cd14281a8dcb1e79b68104e2ff71f13c6",
@@ -31159,7 +30298,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00",
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
         "cross_source_evidence": {
           "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
           "record_sha256": "6d763e4e6a6798b53a1239d5a1057ff77e8ad88279f6e87fe4d3386948dd4f2e",
@@ -31202,7 +30341,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00",
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
         "cross_source_evidence": {
           "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
           "record_sha256": "70e38e237d40abb9b4f990f3009861bceb01ef6308e96f8242821cd57ae4972e",
@@ -31245,7 +30384,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T09:27:31.712409+00:00",
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
         "cross_source_evidence": {
           "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
           "record_sha256": "0aa55d0996dd2e75cf5c3c85a0929ca025bc56b814a8147cbca4fb11380e9067",
@@ -31288,7 +30427,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00",
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
         "cross_source_evidence": {
           "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
           "record_sha256": "721392727999a8b671a72041bbf37dbcb2870522eed409fb31c5d0ba0abdc800",
@@ -31331,7 +30470,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00",
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
         "cross_source_evidence": {
           "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
           "record_sha256": "6124dfc476dee409c6e3528fe771f60e0980c0ef46a8274129215a6580d9b055",
@@ -31374,7 +30513,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00",
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
         "cross_source_evidence": {
           "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
           "record_sha256": "d9712b5fb2dc3bc0b85d7a0b1b585782b2a24b7dbba02a0ec5fc34ab1c73cb5a",
@@ -31417,7 +30556,7 @@
         "challenge_eligible": 0,
         "publication_gate": "BLOCKED",
         "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-        "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00",
+        "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
         "cross_source_evidence": {
           "verification": "TWO_PUBLISHER_RESULT_CORROBORATED",
           "record_sha256": "827f5a075abaa803791ff47f346c55b248fa633a6a9b04945504e8dda78374a3",
@@ -31832,41 +30971,9 @@
     "verification_note": "Two publishers corroborate race identity, full final field and winner. Independent underlying data origin is not established."
   },
   "current_field_checks": {
-    "13c5bb46ce4ff80be29af5b16b6ee7569fa1e431910af6b508bfd7f5cfb97e14": {
-      "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:14.082478+00:00",
-      "active_runner_ids": [
-        "1074435",
-        "1099205",
-        "1123074",
-        "1143094",
-        "1153823",
-        "1181668",
-        "982594"
-      ],
-      "active_runner_count": 7,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
-    },
-    "f16282cae68df89881fef8e27cd7987eb11c43c5ad3fd736bc3fab6e391418f6": {
-      "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:14.936126+00:00",
-      "active_runner_ids": [
-        "1221410",
-        "1223639",
-        "1227389",
-        "1229341",
-        "1231248",
-        "1232547",
-        "1234514",
-        "1235282",
-        "1240251"
-      ],
-      "active_runner_count": 9,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
-    },
     "058e372cce074e19d8bdc7d3a3c3dcf8cfea05aa53a3211ea7bbca59ac7f2d26": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:15.306437+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:30.710822+00:00",
       "active_runner_ids": [
         "1020742",
         "1027669",
@@ -31882,11 +30989,11 @@
         "1199626"
       ],
       "active_runner_count": 12,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     },
     "5027a7a281faec780a3d49c4f7be2a24a95387a957038f58c36500f0e60d9c16": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:15.411422+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:30.906810+00:00",
       "active_runner_ids": [
         "1068775",
         "1109222",
@@ -31900,11 +31007,11 @@
         "874931"
       ],
       "active_runner_count": 10,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     },
     "3c561f31225a0c57e61323455761ee9ef7bb231e62b4dd7279f2ae650cc78720": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:15.996517+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:31.012540+00:00",
       "active_runner_ids": [
         "1018538",
         "1048202",
@@ -31918,11 +31025,11 @@
         "1191495"
       ],
       "active_runner_count": 10,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     },
     "ff2ca5afa261221efe9172c8bb385fe4c0b3a9aad2f920253aff37858e1969f1": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:15.915519+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:31.295302+00:00",
       "active_runner_ids": [
         "1134762",
         "1179887",
@@ -31933,11 +31040,11 @@
         "1217882"
       ],
       "active_runner_count": 7,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     },
     "e8416b25e5b0b6f300e08934f7cc119e658993d43a88a6bc01a11103efbf9a0a": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:16.360930+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:31.373564+00:00",
       "active_runner_ids": [
         "1018455",
         "1018928",
@@ -31954,11 +31061,11 @@
         "982838"
       ],
       "active_runner_count": 13,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     },
     "f3c211a131bad93b4cb2dbd564c62e27028c727a15df2d1c20b2e3d4fd02450a": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:16.738744+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:31.672950+00:00",
       "active_runner_ids": [
         "1011604",
         "1039908",
@@ -31976,11 +31083,11 @@
         "1220694"
       ],
       "active_runner_count": 14,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     },
     "0a73f46394bc5f4bf35c6635c89f0707289128587fe5f5f65061f4cd595930f6": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:24.234788+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:41.246826+00:00",
       "active_runner_ids": [
         "1027655",
         "1104156",
@@ -31996,11 +31103,11 @@
         "1233404"
       ],
       "active_runner_count": 12,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     },
     "990fb1f26cdb58bebe2d79c20e5fcc180adb703e4e931ffc3bfa666fbaaeafee": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:24.234788+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:41.246826+00:00",
       "active_runner_ids": [
         "1099444",
         "1101394",
@@ -32010,11 +31117,11 @@
         "951392"
       ],
       "active_runner_count": 6,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     },
     "4bf8eecc362c53db3d5dc7898d405908460d392dd55426e73e982f8ac4b8f447": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:24.234788+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:41.246826+00:00",
       "active_runner_ids": [
         "1212884",
         "1212897",
@@ -32027,11 +31134,11 @@
         "1236191"
       ],
       "active_runner_count": 9,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     },
     "eae9dc04e20cc53bbd368322df43e76816a7faa14aba1c7aeb77d6096a3c9716": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:24.234788+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:41.246826+00:00",
       "active_runner_ids": [
         "1119520",
         "1138298",
@@ -32041,11 +31148,11 @@
         "1186558"
       ],
       "active_runner_count": 6,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     },
     "7513df1cd996353fc2bc2ac3c8159c7e649a345e89d4099ab37deaf15c49a8ba": {
       "status": "FRESH_MATCHING_FIELD",
-      "runner_observed_at_utc": "2026-12-30T09:58:24.234788+00:00",
+      "runner_observed_at_utc": "2026-12-30T16:01:41.246826+00:00",
       "active_runner_ids": [
         "1109705",
         "1144352",
@@ -32062,7 +31169,7 @@
         "891228"
       ],
       "active_runner_count": 13,
-      "checked_at_utc": "2026-12-30T09:58:35.228113+00:00"
+      "checked_at_utc": "2026-12-30T16:01:57.256251+00:00"
     }
   },
   "settled_forecasts": [
@@ -32121,7 +31228,7 @@
       "winner_horse_id": "1069230",
       "result_verification": "TWO_PUBLISHER_CORROBORATED",
       "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00",
+      "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
@@ -32175,7 +31282,7 @@
       "winner_horse_id": "1202808",
       "result_verification": "TWO_PUBLISHER_CORROBORATED",
       "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00",
+      "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
@@ -32235,7 +31342,7 @@
       "winner_horse_id": "1188650",
       "result_verification": "TWO_PUBLISHER_CORROBORATED",
       "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00",
+      "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
@@ -32319,7 +31426,7 @@
       "winner_horse_id": "1230964",
       "result_verification": "TWO_PUBLISHER_CORROBORATED",
       "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-30T09:58:35.228113+00:00",
+      "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
@@ -32391,7 +31498,7 @@
       "winner_horse_id": "1226194",
       "result_verification": "TWO_PUBLISHER_CORROBORATED",
       "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-30T09:27:31.712409+00:00",
+      "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
@@ -32445,7 +31552,7 @@
       "winner_horse_id": "1198539",
       "result_verification": "TWO_PUBLISHER_CORROBORATED",
       "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00",
+      "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
@@ -32505,7 +31612,7 @@
       "winner_horse_id": "1130760",
       "result_verification": "TWO_PUBLISHER_CORROBORATED",
       "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00",
+      "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
@@ -32589,7 +31696,7 @@
       "winner_horse_id": "1136771",
       "result_verification": "TWO_PUBLISHER_CORROBORATED",
       "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00",
+      "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
@@ -32637,7 +31744,7 @@
       "winner_horse_id": "1172452",
       "result_verification": "TWO_PUBLISHER_CORROBORATED",
       "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00",
+      "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
@@ -32721,7 +31828,7 @@
       "winner_horse_id": "1181638",
       "result_verification": "TWO_PUBLISHER_CORROBORATED",
       "result_recheck_status": "LATEST_SOURCE_CONFIRMED",
-      "result_last_checked_at_utc": "2026-12-30T07:53:14.725728+00:00",
+      "result_last_checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
       "publication_gate": "BLOCKED",
       "model_validation": "UNVALIDATED",
       "research_only": true
@@ -33491,12 +32598,12 @@
   ],
   "settled_history_limit": 20,
   "race_cycle_audit": {
-    "checked_at_utc": "2026-12-30T09:58:35.228113+00:00",
+    "checked_at_utc": "2026-12-30T16:01:57.256251+00:00",
     "race_date_uk": "2026-12-30",
     "collection_scope": "CURRENT_AND_NEXT_UK_DAY",
-    "upcoming_observed_races": 52,
-    "upcoming_form_forecasts": 13,
-    "next_observed_start_utc": "2026-12-30T12:15:00+00:00",
+    "upcoming_observed_races": 33,
+    "upcoming_form_forecasts": 11,
+    "next_observed_start_utc": "2026-12-30T16:25:00+00:00",
     "status": "UPCOMING_FORECASTS_AVAILABLE"
   },
   "limitations": [
