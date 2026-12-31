@@ -218,3 +218,11 @@ secant-root,Two-start secant fit on racing mixture score equation,racing/pool_ro
 prox-l1,Soft threshold on the L1 component of a football shot-history correction fitted on preceding seasons,benchmark-audit/fitted_shot_results.json
 ista,"Proximal-gradient fit of the sparse two-feature shot correction, tested for stationarity and downstream agreement",benchmark-audit/fitted_shot_results.json
 fista,"Accelerated proximal gradient on the identical earlier-season design, with the same iteration budget and stationarity tolerance",benchmark-audit/fitted_shot_results.json
+kaplan-meier,Wimbledon opening four games: product-limit probability of remaining unbroken through each game,tennis/first_break_results.json
+nelson-aalen,Wimbledon opening four games: cumulative discrete hazard of the first service break,tennis/first_break_results.json
+greenwood,Pointwise Greenwood standard errors for first-break survival; nominal across matches within edition,tennis/first_break_results.json
+restricted-mean-survival-time,"Mean games to first service break capped at four, using the area under discrete survival",tennis/first_break_results.json
+cumulative-incidence,First server broken and second server broken by each game in an administratively capped four-game risk set,tennis/first_break_results.json
+aalen-johansen,Discrete three-state product integral for the two mutually exclusive first-break causes; checked against empirical frequencies,tennis/first_break_results.json
+turnbull,Disjoint halftime/fulltime observation intervals: nonparametric interval-mass likelihood has the multinomial closed-form solution,benchmark-audit/first_goal_period_results.json
+steffensen-fixed-point,"Scalar shot-model gradient fixed point with safeguarded delta-squared acceleration, checked against reference probabilities",benchmark-audit/opponent_shot_results.json
