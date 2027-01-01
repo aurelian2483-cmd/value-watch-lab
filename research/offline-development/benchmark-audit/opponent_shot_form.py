@@ -60,7 +60,7 @@ def steffensen(x, base, y):
     raise RuntimeError("Steffensen iteration limit")
 
 
-def run(folder, core):
+def run(folder, core, observe=None):
     previous=json.loads((HERE/"fitted_shot_results.json").read_text())
     history,training,report=defaultdict(list),[],{}
     for season,games,stats,elo,rows,digest,receipt in matched_seasons(folder,core):
@@ -114,6 +114,8 @@ def run(folder, core):
         for idx,old in [(0,0),(1,1),(2,3)]:
             for key in ("loss","brier","top_label_ece"):
                 assert abs(metrics[idx][key]-ref["metrics"][old][key])<1e-12
+        if observe is not None:
+            observe(season,digest,p,y,weeks)
         contrasts={}
         if training:
             loss=-np.log(p[np.arange(len(y)),:,y])

@@ -10,7 +10,7 @@ import numpy as np
 from deuce_returns import files, parse
 
 
-def cohort(folder,year):
+def cohort(folder,year,include_ids=False):
     prefix=f"{year}-wimbledon-"
     ids=sorted(r["match_id"] for r in files(folder,prefix+"matches.csv")
                if r["match_id"].split("-")[-1].startswith("1"))
@@ -49,6 +49,8 @@ def cohort(folder,year):
             included.append(match)
             labels.append(event)
     assert len(ids)==len(labels)+sum(excluded.values())
+    if include_ids:
+        return included,np.array(labels)
     return np.array(labels),dict(listed=len(ids),eligible=len(labels),excluded=excluded,
                     fixture_sha256=hashlib.sha256("\n".join(included).encode()).hexdigest())
 
